@@ -23,7 +23,7 @@ def say(s): print(s, flush=True); log.write(s + '\n'); log.flush()
 say(f'start {time.ctime()}  NP={NP}')
 for tag, s0, n, modes, extra in JOBS:
     for mode in modes:
-        env = dict(os.environ, **BASE, **extra, TAG=tag, OPEN_MODE=mode)
+        env = {**os.environ, **BASE, **extra, 'TAG': tag, 'OPEN_MODE': mode}   # later keys override earlier ones
         p = subprocess.Popen([sys.executable, 'sitesec.py', str(s0), str(n)], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         for line in p.stdout:
             if any(k in line for k in ('seed', 'QC WARNING', 'Traceback', 'Error')): say(f'{tag} {mode}: {line.strip()}  [{(time.time() - T0) / 3600:.2f} h]')
