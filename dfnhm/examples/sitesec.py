@@ -50,6 +50,9 @@ _pr = lambda X: np.c_[(np.atleast_2d(X) - np.array(G['c0'])) @ np.array(G['Vt'])
 IVSEG = {r.key: (_pr([r.x_top, r.y_top, r.z_top])[0] + SHIFT, _pr([r.x_bot, r.y_bot, r.z_bot])[0] + SHIFT) for r in IC.itertuples() if r.key in STRUCT}
 WIN = os.environ.get('FIT_WINDOWS', '1') == '1'
 if WIN: PD.WINDOWS.update({(r.source, r.obs): float(r.window_s) for r in LINKS.itertuples()})
+if PD.FIT_PROTO == 'v13':   # v7: field noise of the same link/campaign for detection (protocol v1.3)
+    PD.SIGMA.update({(r.source, r.obs, r.campaign): float(r.sigma) for r in pd.read_csv(f'{DATA}/field_sigma_v13.csv').dropna(subset=['sigma']).itertuples()})
+SAVE_CURVES = os.environ.get('SAVE_CURVES', '0') == '1'; CURVES = {}
 SRCDP = {s_: (float(g.src_dp_pre.iloc[0]) * 1e3, float(g.src_dp_post.iloc[0]) * 1e3) for s_, g in LINKS.groupby('source')}
 PD.SRC_DP_TARGET.update(SRCDP)
 SRC = {}
@@ -267,6 +270,7 @@ def tests(S, bz, post, key=None):
     b, s = insitu(S, bz); x = {}; d = {}
     for src, prot in SRC.items():
         xs, dw = PD.tests(S['model'], b, s, [k for k in IVS], {src: prot}, post); x.update(xs); d.update(dw)
+        if SAVE_CURVES and key is not None: CURVES.setdefault(key, {})[src] = PD.LAST_CURVES[src]
     if key is not None: DPW[key] = d
     return x
 
@@ -288,7 +292,7 @@ def fieldlinks(x):
     return out
 
 def job(sd, full=True):
-    t0 = time.time(); PD.FAC = FAC; S = setup(sd); fl = S['model'].fluid
+    t0 = time.time(); PD.FAC = FAC; CURVES.clear(); S = setup(sd); fl = S['model'].fluid
     QC = {'pre': qc(S, S['bz'])}
     if 'ivcell' in S:
         it = interval_T(S, S['bz']); QC['cond'] = {k: float(abs(np.log10(v / T0_IV[k]))) for k, v in it.items() if k in T0_IV}
@@ -301,8 +305,8 @@ def job(sd, full=True):
     worst = max(max(v['mb'], v.get('berr', v['res'])) for key, st in QC.items() if key != 'cond' for v in st.values())   # backward error (audit 2026-12-02)
     if worst > QC_TOL: print(f'QC WARNING seed {sd}: mass balance / backward error {worst:.1e} > {QC_TOL:g}', flush=True)
     b0, _ = insitu(S, S['bz'])
-    return sd, dict(ivT0=interval_T(S, S['bz']) if 'ivcell' in S else None, qc=QC, params=dict(DELTA=DELTA, EV_DIST=EV_DIST, F_CLOSE=F_CLOSE, DX=os.environ.get('SITE_DX'), BC=BC, SUB=SUB, MATCH_SRC_DP=PD.MATCH_SRC_DP, T_INJ2P4=T0_IV['inj2p4'], BH_STORE=BH_STORE, SM_DIST=SM_DIST, DT_PER_DEC=DT_PER_DEC), cond=S['cond'], dpw=dict(DPW), drained=0 if S['drained'] is None else len(S['drained']), links0=fieldlinks(x0), m0=dict(resp=np.mean([v['resp'] for v in x0.values()])), snaps=snaps, info=info, snap=S['snap'],
-                    T0int={k: float(np.log10(K.b_to_T(b0[S['intv'][k]], fl).mean())) for k in IVS if S['intv'][k].any()}), time.time() - t0
+    return sd, dict(ivT0=interval_T(S, S['bz']) if 'ivcell' in S else None, qc=QC, params=dict(FIT_PROTO=PD.FIT_PROTO, DELTA=DELTA, EV_DIST=EV_DIST, F_CLOSE=F_CLOSE, DX=os.environ.get('SITE_DX'), BC=BC, SUB=SUB, MATCH_SRC_DP=PD.MATCH_SRC_DP, T_INJ2P4=T0_IV['inj2p4'], BH_STORE=BH_STORE, SM_DIST=SM_DIST, DT_PER_DEC=DT_PER_DEC), cond=S['cond'], dpw=dict(DPW), drained=0 if S['drained'] is None else len(S['drained']), links0=fieldlinks(x0), m0=dict(resp=np.mean([v['resp'] for v in x0.values()])), snaps=snaps, info=info, snap=S['snap'],
+                    T0int={k: float(np.log10(K.b_to_T(b0[S['intv'][k]], fl).mean())) for k in IVS if S['intv'][k].any()}, curves=dict(CURVES) if SAVE_CURVES else None), time.time() - t0
 
 if __name__ == '__main__':
     s0, ns = int(sys.argv[1]), int(sys.argv[2]); T0 = time.time()

@@ -20,6 +20,19 @@ FAC = float(os.environ.get('RATE_FAC', 1.0))
 MATCH_SRC_DP = os.environ.get('MATCH_SRC_DP', '0') == '1'   # match model source overpressure to the field (detection / S, T)
 SRC_DP_TARGET = {}   # source -> (dp_pre, dp_post) [Pa], set by sitesec
 WINDOWS = {}   # (source, observer) -> fit window [s]; field windows so model and field fits use the same time span
+# v7 (protocol v1.3 fitting of simulated curves, logged 2 Dec 2026). Default 'v6' keeps the original fit_theis path unchanged.
+FIT_PROTO = os.environ.get('FIT_PROTO', 'v6')
+SIGMA = {}        # (source, observer, 'pre'|'post') -> field noise sigma [kPa], set by sitesec under v13
+LAST_CURVES = {}  # source -> (t, {observer: dp [Pa]}) of the last call (saved by sitesec when SAVE_CURVES=1)
+def _fit_v13(tw, dp, d, Q, rho_g, wmax, sig):
+    from dfnhm import derivfit as DF
+    g = DF.diagnose(tw, dp / 1e3, wmax, sigma=sig)
+    if not g['ok']: return dict(resp=False, r=d, D=np.nan, n=np.nan, D_theis=np.nan, S=np.nan, quality='C')
+    th = DF.fit_curve(g['tb'], g['pb'], g['ts'], g['te'], d, False); gr = DF.fit_curve(g['tb'], g['pb'], g['ts'], g['te'], d, True)
+    q = DF.quality(gr); use = th is not None and q in ('A', 'B')
+    T = Q * rho_g / (4 * np.pi * th['C_kPa'] * 1e3) if use else np.nan     # same per-metre convention as fit_theis
+    return dict(resp=True, r=d, D=gr['D'] if gr else np.nan, n=gr['n'] if gr else np.nan, D_theis=th['D'] if use else np.nan,
+                S=T / th['D'] if use else np.nan, quality=q)
 def tests(model, b, s, intervals, srcmap, post):
     sol = LinearTransient(model, b=b, s=s); x = {}; dpw = {}
     for src, (name, q0, q1, dur) in srcmap.items():
@@ -29,11 +42,13 @@ def tests(model, b, s, intervals, srcmap, post):
         if tgt is not None:   # linear model: rescale the test so the source overpressure equals the field value
             sc = tgt[1 if post else 0] / max(dpw[src], 1e-30); Q = Q * sc
             xh = dict(xh, dp_obs={r: v * sc for r, v in xh['dp_obs'].items()}, dp_well=xh['dp_well'] * sc)
-        P = model.net.nodes[model.net.wells[src]]
+        P = model.net.nodes[model.net.wells[src]]; LAST_CURVES[src] = (np.asarray(t), {r: np.asarray(xh['dp_obs'][r]) for r in obs})
         for r in obs:
             dp = xh['dp_obs'][r]; d = np.hypot(*(model.net.nodes[model.net.wells[r]] - P)); tw = np.asarray(t)
             wmax = WINDOWS.get((src, r))
             if wmax: keep = tw <= wmax * (1 + 1e-9); tw, dp = tw[keep], dp[keep]
+            if FIT_PROTO == 'v13':
+                x[(src, r)] = _fit_v13(tw, dp, d, Q, model.fluid.rho_g, wmax or float(tw[-1]), SIGMA.get((src, r, 'post' if post else 'pre'), 0.03)); continue
             det = dp.max() >= cc.DP_DETECT
             g = fit_grf(tw, dp, d, dp_detect=cc.DP_DETECT) if det else dict(ok=False)
             th = fit_theis(tw, dp, d, Q, model.fluid.rho_g, dp_detect=cc.DP_DETECT) if det else dict(ok=False)
