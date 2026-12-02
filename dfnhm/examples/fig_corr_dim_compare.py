@@ -1,6 +1,7 @@
 """Figure: D2 of the ISC seismicity vs the model DFNs vs Brixel et al. (2020b) d_f = 2.23 (from the cross-hole connectivity exponent).
 Comparison in 3D-equivalent terms: a planar section through an isotropic fractal of dimension D (3D) has dimension D - 1 (section rule),
 so model 2D-section values are shown +1; projections keep D when D < 2."""
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import json, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 plt.rcParams.update({"font.size": 7.5, "axes.linewidth": 0.6, "axes.edgecolor": "#5a5a5a", "axes.spines.top": False, "axes.spines.right": False})
 S = json.load(open('out/concept_campaign/corr_dim/seismicity.json')); r = np.array(S['r']); rm = np.sqrt(r[1:] * r[:-1])
@@ -42,4 +43,4 @@ b.set_title('b. comparison (model sections +1; 5 network types)', loc='left', fo
 h = [plt.Line2D([], [], ls='none', marker='o', c='#2e7d32', ms=3.5, label='backbone ≥ 10% of Q'), plt.Line2D([], [], ls='none', marker='s', mfc='white', mec='#2e7d32', ms=3.5, label='backbone ≥ 1% of Q'),
      plt.Line2D([], [], ls='none', marker='o', c=SEIS, ms=4, label='3D locations'), plt.Line2D([], [], ls='none', marker='o', mfc='white', mec=SEIS, ms=4, label='projected on section')]
 b.legend(handles=h, fontsize=6.3, frameon=False, loc='lower right', bbox_to_anchor=(1.02, 0.12))
-fig.savefig('/home/claude/audited/figures_out/corr_dim_compare.png', dpi=250, bbox_inches='tight'); fig.savefig('/home/claude/audited/figures_out/corr_dim_compare.pdf', bbox_inches='tight')
+fig.savefig(str(_ROOT / "figures_out") + '/corr_dim_compare.png', dpi=250, bbox_inches='tight'); fig.savefig(str(_ROOT / "figures_out") + '/corr_dim_compare.pdf', bbox_inches='tight')

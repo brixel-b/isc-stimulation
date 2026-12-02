@@ -1,9 +1,10 @@
 """Pre/post-stimulation interval transmissivity and permeability of the six stimulated intervals: pulse tests vs DFN (fixed conditioning)."""
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import glob, re, pickle, numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 BLK, BLU, GRY, INK, INK2 = '#1a1a1a', '#257de0', '0.6', '#222222', '#6b6b6b'
 plt.rcParams.update({'font.size': 8, 'font.family': 'DejaVu Sans', 'axes.linewidth': 0.6, 'axes.edgecolor': INK2, 'xtick.color': INK2, 'ytick.color': INK2,
                      'axes.labelcolor': INK, 'xtick.major.width': 0.6, 'ytick.major.width': 0.6, 'legend.frameon': False})
-A = pd.read_csv('/home/claude/audited/data/aperture_all_intervals.csv', index_col=0)
+A = pd.read_csv(str(_ROOT / "data") + '/aperture_all_intervals.csv', index_col=0)
 HS = [('HS2', 'inj1p1'), ('HS4', 'inj1p4'), ('HS5', 'inj1p3'), ('HS3', 'inj1p2'), ('HS8', 'inj1p5'), ('HS1', 'inj2p1')]   # stimulation order
 iv = [k for _, k in HS]; lab = [f"{h} · {k[:4].upper()}.{k[4:].upper()}" for h, k in HS]
 T0f, T1f = ((A.loc[iv, c] - A.loc[iv, 'dk']).values for c in ('logk0', 'logk1')); se0, se1, dk = A.loc[iv, 'se0'].values, A.loc[iv, 'se1'].values, A.loc[iv, 'dk'].values
@@ -34,5 +35,5 @@ c.set_xticks(x); c.set_xticklabels(lab, fontsize=6, rotation=45, ha="right", rot
 for s in ('top', 'right'): c.spines[s].set_visible(False)
 for a, t in zip(ax, 'abc'): a.text(-0.3, 1.02, t + '.', transform=a.transAxes, fontweight='bold', fontsize=9)
 h, l = ax[0].get_legend_handles_labels(); fig.legend(h, l, loc='lower center', ncol=2, fontsize=6.5, bbox_to_anchor=(0.5, -0.3))
-for e in ('png', 'pdf'): fig.savefig(f'/home/claude/audited/figures_out/interval_T_prepost_v6.{e}', dpi=300, bbox_inches='tight')
+for e in ('png', 'pdf'): fig.savefig(str(_ROOT / "figures_out") + f'/interval_T_prepost_v6.{e}', dpi=300, bbox_inches='tight')
 print('field dlogT', np.round(T1f - T0f, 2), '\nDFN real median', np.round(np.nanmedian(postR - T0f, 0), 2), '\nDFN rot median ', np.round(np.nanmedian(postN - T0f, 0), 2))

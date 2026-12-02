@@ -1,4 +1,5 @@
 """Figure: correlation dimension D2 of the v6 site DFNs (corr_dim.py outputs)."""
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import json, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 plt.rcParams.update({"font.size": 7.5, "axes.linewidth": 0.6, "axes.edgecolor": "#5a5a5a", "axes.spines.top": False, "axes.spines.right": False})
 VARS = ['sparse', 'short', 'baseline', 'long', 'dense']; D = {v: json.load(open(f'out/concept_campaign/corr_dim/{v}.json')) for v in VARS}
@@ -24,4 +25,4 @@ for j, (k, lab, c) in enumerate(SETS):
 a.axvline(2, c='#bbbbbb', lw=0.6, ls=':'); a.set_yticks(range(len(VARS))); a.set_yticklabels(VARS); a.invert_yaxis()
 a.set(xlabel='D$_2$ (2–16 m; median, 10–90%)', xlim=(1.5, 2.08)); a.set_title('c. all network types (16 each)', loc='left', fontsize=8)
 fig.legend(*ax[0].get_legend_handles_labels(), loc='upper center', bbox_to_anchor=(0.5, -0.03), ncol=5, frameon=False, fontsize=6.5)
-fig.savefig('/home/claude/audited/figures_out/corr_dim_v6.png', dpi=250, bbox_inches='tight'); fig.savefig('/home/claude/audited/figures_out/corr_dim_v6.pdf', bbox_inches='tight')
+fig.savefig(str(_ROOT / "figures_out") + '/corr_dim_v6.png', dpi=250, bbox_inches='tight'); fig.savefig(str(_ROOT / "figures_out") + '/corr_dim_v6.pdf', bbox_inches='tight')

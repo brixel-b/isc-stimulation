@@ -1,0 +1,32 @@
+{
+ "sparse": {
+  "ALPHA": "1e+05",
+  "BG": "1e+03",
+  "score": 1.09,
+  "resp": 0.53
+ },
+ "dense": {
+  "ALPHA": "1e+04",
+  "BG": "1e+02",
+  "score": 0.43,
+  "resp": 0.93
+ },
+ "long": {
+  "ALPHA": "1e+04",
+  "BG": "1e+02",
+  "score": 0.61,
+  "resp": 0.83
+ },
+ "short": {
+  "ALPHA": "1e+05",
+  "BG": "1e+03",
+  "score": 0.94,
+  "resp": 0.62
+ },
+ "semicorr": {
+  "ALPHA": "1e+05",
+  "BG": "1e+03",
+  "score": 0.52,
+  "resp": 0.81
+ }
+}

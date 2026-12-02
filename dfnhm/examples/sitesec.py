@@ -2,14 +2,15 @@
 traces, measured pre-stimulation interval transmissivities (Brixel pulse tests), field cross-hole protocol for the 7 field
 sources, the 36 field links compared one by one. Stimulations applied sequentially (HS2, HS4, HS5, HS3, HS8, HS1).
 Env: ALPHA (fault-zone T scale), SS_M (matrix specific storage, 1/m), RATE_FAC, OPEN_MODE (random | events), R_INT."""
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import os, sys, copy, json, pickle, time, numpy as np, pandas as pd
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 from multiprocessing import Pool
 import concept_campaign as cc, kinematic as K, concept_model as CM, proto_domain as PD
 from dfnhm.model import HMModel
 from dfnhm.mechanics import barton_bandis, bb_invert
-G = json.load(open('/home/claude/audited/dfnhm/field/site_geom.json'))
-DATA = '/home/claude/audited/data'
+G = json.load(open(str(_ROOT / "dfnhm") + '/field/site_geom.json'))
+DATA = str(_ROOT / "data") + ''
 A = pd.read_csv(f'{DATA}/aperture_all_intervals.csv', index_col=0); LINKS = pd.read_csv(f'{DATA}/cri_paired_D.csv')
 DELTA = float(os.environ.get('DELTA', 80e-6)); EV_DIST = float(os.environ.get('EV_DIST', 1.0)); R_NEAR, LAM_SN = 1.5, 3.0
 ALPHA = float(os.environ.get('ALPHA', 1)); SS_M = float(os.environ.get('SS_M', 0)); FAC = float(os.environ.get('RATE_FAC', 1))
@@ -44,8 +45,8 @@ pts = np.array([G['intervals'][k] for k in IVS]); SHIFT = np.array([L / 2, L / 2
 XY = {k: np.array(G['intervals'][k]) + SHIFT for k in IVS}
 EV = {h: (np.array(v) + SHIFT if len(v) else np.zeros((0, 2))) for h, v in G['events'].items()}
 T0_IV = {k: 10 ** (A.loc[k, 'logk0'] - A.loc[k, 'dk']) for k in A.index}; T0_IV['inj2p4'] = float(os.environ.get('T_INJ2P4', 5e-6))   # Brixel 2020b Table 1: > 5e-6 (a lower bound); env T_INJ2P4 to calibrate
-TUN = [np.array(sg) for t in json.load(open('/home/claude/audited/dfnhm/field/tunnel_section.json')) for sg in t['segs']]
-IC = pd.read_csv('/home/claude/audited/data/ISC_interval_coordinates.csv'); IC = IC[IC.kind == 'monitoring']; IC['key'] = IC.interval.str.replace('.', '', regex=False).str.lower()
+TUN = [np.array(sg) for t in json.load(open(str(_ROOT / "dfnhm") + '/field/tunnel_section.json')) for sg in t['segs']]
+IC = pd.read_csv(str(_ROOT / "data") + '/ISC_interval_coordinates.csv'); IC = IC[IC.kind == 'monitoring']; IC['key'] = IC.interval.str.replace('.', '', regex=False).str.lower()
 _pr = lambda X: np.c_[(np.atleast_2d(X) - np.array(G['c0'])) @ np.array(G['Vt'])[1], -(np.atleast_2d(X) - np.array(G['c0'])) @ np.array(G['Vt'])[0]]
 IVSEG = {r.key: (_pr([r.x_top, r.y_top, r.z_top])[0] + SHIFT, _pr([r.x_bot, r.y_bot, r.z_bot])[0] + SHIFT) for r in IC.itertuples() if r.key in STRUCT}
 WIN = os.environ.get('FIT_WINDOWS', '1') == '1'

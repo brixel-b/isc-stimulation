@@ -1,4 +1,5 @@
 """Figure: 1D correlation dimension of fracture positions along the ISC boreholes vs random spacing and vs the model sections."""
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import json, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 plt.rcParams.update({"font.size": 7.5, "axes.linewidth": 0.6, "axes.edgecolor": "#5a5a5a", "axes.spines.top": False, "axes.spines.right": False})
 B = json.load(open('out/concept_campaign/corr_dim/boreholes.json')); r = np.array(B['r']); bh = B['boreholes']
@@ -27,4 +28,4 @@ c.set_yticks(range(len(VARS))); c.set_yticklabels(VARS); c.invert_yaxis(); c.set
 c.set(xlabel='3D-equivalent (D$_1$ + 2)', xlim=(2.78, 3.05)); c.set_title('c. model sections, same estimator', loc='left', fontsize=8)
 c.legend(handles=[plt.Line2D([], [], ls='none', marker='o', c=GEN, ms=4, label='generated'), plt.Line2D([], [], ls='none', marker='o', c=FLOW, ms=4, label='flow network')],
          fontsize=5.8, frameon=False, loc='upper center', bbox_to_anchor=(0.5, -0.2), ncol=2)
-fig.savefig('/home/claude/audited/figures_out/borehole_corr_dim.png', dpi=250, bbox_inches='tight'); fig.savefig('/home/claude/audited/figures_out/borehole_corr_dim.pdf', bbox_inches='tight')
+fig.savefig(str(_ROOT / "figures_out") + '/borehole_corr_dim.png', dpi=250, bbox_inches='tight'); fig.savefig(str(_ROOT / "figures_out") + '/borehole_corr_dim.pdf', bbox_inches='tight')

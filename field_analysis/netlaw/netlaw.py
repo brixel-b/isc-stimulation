@@ -1,8 +1,9 @@
 """Network-scale constitutive law for cross-hole diffusivity: D1^(1/3) = D0^(1/3) + D*^(1/3) on links whose path was hit
 by the stimulation (path-proximal seismicity, events within W of the source-receiver line), D1 = D0 otherwise."""
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import json, numpy as np, pandas as pd
 from scipy.optimize import minimize_scalar, minimize
-DATA = '/home/claude/audited/data'; W = 3.0
+DATA = str(_ROOT / "data") + ''; W = 3.0
 M = pd.read_csv(f'{DATA}/interval_midpoints.csv', index_col=0); cat = pd.read_csv(f'{DATA}/seismic_catalogue_viewer.csv').dropna(subset=['MA'])
 X = cat[['x', 'y', 'z']].values.astype(float); P = pd.read_csv(f'{DATA}/cri_paired_D.csv')
 def corridor_n(a, b, w=W):

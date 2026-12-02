@@ -1,3 +1,4 @@
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from scipy.stats import wilcoxon
 INK, INK2, BLU, ORG, GRY = '#222222', '#6b6b6b', '#257de0', '#f47230', '0.55'
@@ -28,6 +29,6 @@ paired(ax[2], 'CI', 'Δ flow-spreading index'); ax[2].set_title('c.', loc='left'
 paired(ax[3], 'L', 'Δ backbone length (m)'); ax[3].set_title('d.', loc='left', fontsize=8, weight='bold')
 for a in ax:
     for s_ in ('top', 'right'): a.spines[s_].set_visible(False)
-fig.savefig('/home/claude/audited/figures_out/backbone_stats.pdf'); fig.savefig('/home/claude/audited/figures_out/backbone_stats.png', dpi=300)
+fig.savefig(str(_ROOT / "figures_out") + '/backbone_stats.pdf'); fig.savefig(str(_ROOT / "figures_out") + '/backbone_stats.png', dpi=300)
 for k in ('loops', 'CI', 'L', 'f_core', 'f_bg'):
     dE = E['post_' + k] - E['pre_' + k]; dR = Rr['post_' + k] - Rr['pre_' + k]; print(k, 'real', round(dE.median(), 3), 'rot', round(dR.median(), 3), 'paired p', round(wilcoxon(dE, dR)[1], 4))

@@ -2,7 +2,7 @@
 # PROTOCOL v7, steps 1-2 (approved 2 Dec 2026). Resumable: finished seeds are skipped.
 # Step 1: variant calibration. Step 2: main ensemble (real + rotated, seeds 3-18) for the 7 settings
 # (bootstrap-tied v7 calibration settings + the v6 setting as bridge). Base environment = run_v6s.sh, plus FIT_PROTO=v13, SAVE_CURVES=1.
-cd /home/claude/audited/dfnhm/examples
+cd "$(dirname "$0")"
 python3 calib_net_v7.py 2>&1 | grep -v Warn | tail -2
 export SITE_L=80 SITE_DX=0.5 SUB=1 R_INT=0.5 SS_M=1e-7 FIT_WINDOWS=1 NP=2 TAPER_R=0 DELTA=80e-6 EV_DIST=1.0 F_CLOSE=0.35 OMP_NUM_THREADS=1 SEG_RULES=1 BC=edge MATCH_SRC_DP=0 FIT_PROTO=v13 SAVE_CURVES=1
 # TAG ALPHA BG LINE H

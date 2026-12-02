@@ -1,6 +1,6 @@
 #!/bin/bash
 # v6 sensitivity protocol (pre-registered 2026-12-01 16:50). Resumable.
-cd /home/claude/audited/dfnhm/examples
+cd "$(dirname "$0")"
 python3 calib_net.py 2>&1 | grep -v Warn | tail -2
 export SITE_L=80 SITE_DX=0.5 SUB=1 R_INT=0.5 SS_M=1e-7 RATE_FAC=2 FIT_WINDOWS=1 NP=2 TAPER_R=0 DELTA=80e-6 EV_DIST=1.0 F_CLOSE=0.35 OMP_NUM_THREADS=1 ALPHA=1e5 BG=1e3 LINE=1 SEG_RULES=1 BC=edge MATCH_SRC_DP=0
 ens() { # TAG then env assignments

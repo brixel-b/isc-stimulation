@@ -1,3 +1,4 @@
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import json, numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from scipy.optimize import minimize_scalar
 from scipy import stats
@@ -43,5 +44,5 @@ a3.text(0.03, 0.04, f'Spearman ρ = {rho:.2f}, p = {p:.2f}', transform=a3.transA
 a3.set_title('c.', loc='left', fontsize=8, weight='bold')
 for x in ax:
     for s_ in ('top', 'right'): x.spines[s_].set_visible(False)
-fig.savefig('/home/claude/audited/figures_out/network_D_law.pdf'); fig.savefig('/home/claude/audited/figures_out/network_D_law.png', dpi=300)
+fig.savefig(str(_ROOT / "figures_out") + '/network_D_law.pdf'); fig.savefig(str(_ROOT / "figures_out") + '/network_D_law.png', dpi=300)
 print(f'D* {Ds:.5f} [{Dlo:.5f}, {Dhi:.5f}] rms {rms:.3f} rho {rho:.2f} p {p:.2f}')

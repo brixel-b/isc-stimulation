@@ -1,4 +1,5 @@
 """Summary figure of the four additional verification checks (reciprocity, realisations, borehole P10, Oda)."""
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import json, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 plt.rcParams.update({"font.size": 7.5, "axes.linewidth": 0.6, "axes.edgecolor": "#5a5a5a", "axes.spines.top": False, "axes.spines.right": False})
 INK2 = '#777777'; BLUE, ORNG, FIELD = '#1f5fc9', '#d98c1f', '#7a4a1f'
@@ -31,4 +32,4 @@ d.axhline(1, c='k', lw=0.6, ls='--'); d.text(1.2, 1.03, 'Oda = flow (regular gri
 d.axvline(1, c='#cccccc', lw=0.6, ls=':'); d.set(xscale='log', xlabel='p / p$_c$', ylabel='K$_{flow}$ / K$_{Oda}$', ylim=(-0.03, 1.15))
 d.set_xticks([1, 2, 4, 8]); d.set_xticklabels(['1', '2', '4', '8']); d.legend(fontsize=6, frameon=False, loc='upper left', bbox_to_anchor=(0.0, 0.86))
 d.set_title('d. flow-based vs Oda permeability', loc='left', fontsize=8)
-fig.savefig('/home/claude/audited/figures_out/verification_checks.png', dpi=250, bbox_inches='tight'); fig.savefig('/home/claude/audited/figures_out/verification_checks.pdf', bbox_inches='tight')
+fig.savefig(str(_ROOT / "figures_out") + '/verification_checks.png', dpi=250, bbox_inches='tight'); fig.savefig(str(_ROOT / "figures_out") + '/verification_checks.pdf', bbox_inches='tight')

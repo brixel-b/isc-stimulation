@@ -1,11 +1,12 @@
 """One-mechanism collapse: interval transmissivity (6 injection intervals) and link diffusivity (36 cross-hole links) on a single
 dimensionless curve, log(X1/X0) = 3 log10(1 + (X0/X*)^(-1/3)), X* fitted separately at each scale."""
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from scipy.optimize import minimize_scalar
 INK, INK2, BLK, BLU = '#222222', '#6b6b6b', '#1a1a1a', '#257de0'
 plt.rcParams.update({'font.size': 8, 'font.family': 'DejaVu Sans', 'axes.linewidth': 0.6, 'axes.edgecolor': INK2, 'xtick.color': INK2, 'ytick.color': INK2,
                      'axes.labelcolor': INK, 'xtick.major.width': 0.6, 'ytick.major.width': 0.6, 'legend.frameon': False})
-A = pd.read_csv('/home/claude/audited/data/aperture_all_intervals.csv', index_col=0); A = A.loc[['inj1p1', 'inj1p2', 'inj1p3', 'inj1p4', 'inj1p5', 'inj2p1']]
+A = pd.read_csv(str(_ROOT / "data") + '/aperture_all_intervals.csv', index_col=0); A = A.loc[['inj1p1', 'inj1p2', 'inj1p3', 'inj1p4', 'inj1p5', 'inj2p1']]
 t0, t1 = A.logk0 - A.dk, A.logk1 - A.dk                                    # log10 interval T (m2/s)
 P = pd.read_csv('netlaw_links.csv'); d0, d1 = np.log10(P.D0.values), np.log10(P.D1.values)
 law = lambda x0, a: 3 * np.log10(10 ** (x0 / 3) + a)
@@ -23,5 +24,5 @@ for k, x, y in zip(A.index, xT, yT): ax.annotate(k.upper().replace('P', '.P'), (
 ax.axhline(0, color='0.85', lw=0.6); ax.set_xlim(-2.6, 3.4); ax.set_ylim(-0.7, 2.9)
 ax.set_xlabel('log (X₀ / X*)   — initial state relative to increment'); ax.set_ylabel('log (X₁ / X₀)')
 ax.legend(fontsize=5.6, loc='upper right', bbox_to_anchor=(1.0, 1.02)); [ax.spines[s].set_visible(False) for s in ('top', 'right')]
-fig.savefig('/home/claude/audited/figures_out/collapse_interval_link.pdf'); fig.savefig('/home/claude/audited/figures_out/collapse_interval_link.png', dpi=300)
+fig.savefig(str(_ROOT / "figures_out") + '/collapse_interval_link.pdf'); fig.savefig(str(_ROOT / "figures_out") + '/collapse_interval_link.png', dpi=300)
 print(f'T* = {Ts:.2e} m2/s (rms {rT:.2f}) | D* = {Ds:.2e} m2/s (rms {rD:.2f}) | x-range intervals {xT.min():.1f}..{xT.max():.1f}, links {xD.min():.1f}..{xD.max():.1f}')

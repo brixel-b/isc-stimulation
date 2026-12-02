@@ -1,7 +1,8 @@
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[0]  # project root
 import os, sys, warnings, numpy as np
 warnings.simplefilter('ignore')
 os.environ.update(SITE_L='80', SITE_DX='0.5', SUB='1', ALPHA='1e5', BG='1e4', R_INT='0.5', SS_M='1e-7', RATE_FAC='1', FIT_WINDOWS='1', BC='edge', OPEN_MODE='events', OMP_NUM_THREADS='1')
-sys.path.insert(0, '/home/claude/audited/dfnhm/examples'); sys.path.insert(0, '/home/claude/audited/dfnhm')
+sys.path.insert(0, str(_ROOT / "dfnhm/examples") + ''); sys.path.insert(0, str(_ROOT / "dfnhm") + '')
 import sitesec as Z
 rows = {}
 for sd in range(3, 11):

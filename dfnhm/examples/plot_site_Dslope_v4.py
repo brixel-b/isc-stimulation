@@ -1,3 +1,4 @@
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import os
 """log(D/D0) vs log D0: field cross-hole links vs site-specific DFN. Colour scheme of the pulse-test figure (final_fit.py):
 field black circles, model blue (open squares / 16-84% band), regression grey dashed; null in orange."""
@@ -7,7 +8,7 @@ BLK, BLU, ORG, GRY = '#1a1a1a', '#257de0', '#f47230', '0.55'
 INK, INK2 = '#222222', '#6b6b6b'   # axis style of the pulse-test figures (aperture_model_fig.py)
 plt.rcParams.update({'font.size': 8, 'font.family': 'DejaVu Sans', 'axes.linewidth': 0.6, 'axes.edgecolor': INK2, 'xtick.color': INK2, 'ytick.color': INK2,
                      'axes.labelcolor': INK, 'xtick.major.width': 0.6, 'ytick.major.width': 0.6, 'legend.fontsize': 5.8, 'legend.frameon': False})
-P = pd.read_csv('/home/claude/audited/data/cri_paired_D.csv'); K = list(zip(P.source, P.obs)); rng = np.random.default_rng(1); NOISE = 0.15
+P = pd.read_csv(str(_ROOT / "data") + '/cri_paired_D.csv'); K = list(zip(P.source, P.obs)); rng = np.random.default_rng(1); NOISE = 0.15
 def load(m):
     import re
     R = {int(re.findall(r'_(\d+)\.pkl', f)[0]): pickle.load(open(f, 'rb')) for f in glob.glob(f'out/concept_campaign/site{os.environ.get('SITE_TAG', '_v3')}_parts/{m}_[0-9]*.pkl')}
@@ -61,5 +62,5 @@ a.set_ylim(0, a.get_ylim()[1] * 1.45); a.set_xlabel('slope of log(D/D₀) vs log
 a.legend(fontsize=5.6, loc='upper left'); a.set_title('c.', loc='left', fontsize=8, weight='bold')
 for a in ax:
     for s_ in ('top', 'right'): a.spines[s_].set_visible(False)
-fig.savefig(f'/home/claude/audited/figures_out/site_D_slope{os.environ.get('SITE_TAG', '_v3')}.png', dpi=300); fig.savefig(f'/home/claude/audited/figures_out/site_D_slope{os.environ.get('SITE_TAG', '_v3')}.pdf')
+fig.savefig(str(_ROOT / "figures_out") + f'/site_D_slope{os.environ.get('SITE_TAG', '_v3')}.png', dpi=300); fig.savefig(str(_ROOT / "figures_out") + f'/site_D_slope{os.environ.get('SITE_TAG', '_v3')}.pdf')
 print(f'field slope {lr.slope:.2f} 95% CI {ci_s[0]:.2f}..{ci_s[1]:.2f} p {lr.pvalue:.4f} | model median {np.median(sE):.2f} 16-84 {np.percentile(sE,16):.2f}..{np.percentile(sE,84):.2f} | null {np.median(sR):.2f} | in field CI: events {np.mean((sE>=ci_s[0])&(sE<=ci_s[1])):.2f} null {np.mean((sR>=ci_s[0])&(sR<=ci_s[1])):.2f}')

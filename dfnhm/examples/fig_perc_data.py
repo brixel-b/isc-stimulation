@@ -1,6 +1,7 @@
 """Data counterpart of concept_percolation_v2 panels a-b: 5 statistical DFNs x 16 seeds x 6 stimulated fault patches.
 p = local conductive fraction (T >= 1e-8 m2/s, length-weighted) within 5 m of the patch interval.
 Classes (before stimulation, invasion percolation): backbone T_join = T_span; margin within 2 decades; isolated > 2 decades below."""
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import numpy as np, pandas as pd, matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7, "axes.linewidth": 0.6, "axes.edgecolor": "#5a5a5a",
@@ -61,6 +62,6 @@ fig.legend(handles=hv, loc="upper center", bbox_to_anchor=(0.36, -0.15), ncol=6,
 hc = [plt.Line2D([], [], ls="none", marker="o", c=INK, ms=4, label="real clouds"), plt.Line2D([], [], ls="none", marker="o", mfc="white", mec=INK, ms=4, label="rotated clouds")]
 c.legend(handles=hc, loc="upper center", bbox_to_anchor=(0.5, -0.38), ncol=1, fontsize=6, frameon=False)
 for ax_, t in zip((a, b, c), "abc"): ax_.text(-0.3 if t != "c" else -0.42, 1.06, t + ".", transform=ax_.transAxes, fontsize=9, fontweight="bold")
-out = "/home/claude/audited/figures_out/perc_data_v6"; fig.savefig(out + ".png", dpi=300, bbox_inches="tight"); fig.savefig(out + ".pdf", bbox_inches="tight")
+out = str(_ROOT / "figures_out") + "/perc_data_v6"; fig.savefig(out + ".png", dpi=300, bbox_inches="tight"); fig.savefig(out + ".pdf", bbox_inches="tight")
 print(ev.groupby("c").agg(n=("dC", "size"), p_before=(x0, "median"), p_after=(x1, "median"), conn_before=("conn0", "mean"), conn_after=("conn1", "mean"), dC=("dC", "median")).round(2))
 print(rot.groupby("c").dC.median().round(2))

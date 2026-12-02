@@ -1,6 +1,6 @@
 #!/bin/bash
 # v5 protocol (pre-registered 2026-12-01): resumable driver. Usage: ./run_v5.sh   (runs all three ensembles, real and rotated interleaved in blocks of 8 seeds)
-cd /home/claude/audited/dfnhm/examples
+cd "$(dirname "$0")"
 export SITE_L=80 SITE_DX=0.5 SUB=1 R_INT=0.5 SS_M=1e-7 RATE_FAC=2 FIT_WINDOWS=1 NP=2 BC=edge TAPER_R=0 DELTA=80e-6 EV_DIST=1.0 F_CLOSE=0.35 OMP_NUM_THREADS=1
 run() { # TAG ALPHA BG LINE S0 N
   for b in $(seq $5 8 $(($5 + $6 - 1))); do

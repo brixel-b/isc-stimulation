@@ -1,4 +1,5 @@
 """Figure: the four statistical background networks (+ baseline) - example maps and results vs percolation parameter."""
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import os, sys, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 import importlib
@@ -42,5 +43,5 @@ for q, t in ((b, 'b.'), (c, 'c.'), (d, 'd.')):
     q.set_xticks(xs); q.set_xticklabels([f'{s_}\n{r[1]}' for s_, r in zip(short, rows)], fontsize=6.5); q.set_xlabel('network (percolation p)', fontsize=7)
     for s_ in ('top', 'right'): q.spines[s_].set_visible(False)
     q.text(-0.35, 1.03, t, transform=q.transAxes, fontweight='bold', fontsize=9)
-for e in ('png', 'pdf'): fig.savefig(f'/home/claude/audited/figures_out/dfn_network_variants.{e}', dpi=300, bbox_inches='tight')
+for e in ('png', 'pdf'): fig.savefig(str(_ROOT / "figures_out") + f'/dfn_network_variants.{e}', dpi=300, bbox_inches='tight')
 print('ok')

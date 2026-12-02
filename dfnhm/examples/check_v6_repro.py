@@ -1,12 +1,13 @@
 """Check that sitesec/proto_domain with FIT_PROTO unset reproduce a stored v6 calibration run exactly (calib_HL 1e5_1e3_10_1 seed 3),
 and that FIT_PROTO=v13 runs. Usage: python check_v6_repro.py v6|v13"""
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import os, sys, pickle, numpy as np, pandas as pd
 mode = sys.argv[1]
 os.environ.update(SITE_DX='0.5', SUB='1', BC='edge', SITE_L='80', ALPHA='1e5', BG='1e3', R_INT='0.5', SS_M='1e-7', RATE_FAC=str(20 / 10), OPEN_MODE='events',
                   FIT_WINDOWS='1', LINE='1', OMP_NUM_THREADS='1', SAVE_CURVES='1')
 if mode == 'v13': os.environ['FIT_PROTO'] = 'v13'
 import sitesec
-F = pd.read_csv('/home/claude/audited/data/cri_paired_D.csv'); H = 10
+F = pd.read_csv(str(_ROOT / "data") + '/cri_paired_D.csv'); H = 10
 _, o, dt = sitesec.job(3, full=False); L = o['links0']; r, t, s = [], [], []
 for _, x in F.iterrows():
     v = L[(x.source, x.obs)]; r.append(v[0])

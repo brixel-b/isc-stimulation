@@ -1,3 +1,4 @@
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, analyse_v4 as A
 BLK, BLU, GRY, INK, INK2, ORG = '#1a1a1a', '#257de0', '0.6', '#222222', '#6b6b6b', '#d95f02'
 plt.rcParams.update({'font.size': 8, 'font.family': 'DejaVu Sans', 'axes.linewidth': 0.6, 'axes.edgecolor': INK2, 'xtick.color': INK2, 'ytick.color': INK2, 'axes.labelcolor': INK, 'legend.frameon': False})
@@ -15,4 +16,4 @@ for q, fv, lab in ((0, A.fD.mean(), 'Δlog D (field links)'), (1, np.mean(A.fS) 
     for s_ in ('top', 'right'): ax[q].spines[s_].set_visible(False)
 ax[0].text(4.4, A.fD.mean(), 'field', fontsize=6, va='bottom', ha='right', color=INK2)
 for q, t in zip(ax, 'abc'): q.text(-0.3, 1.04, t + '.', transform=q.transAxes, fontweight='bold', fontsize=9)
-for e in ('png', 'pdf'): fig.savefig(f'/home/claude/audited/figures_out/dfn_rules_v6.{e}', dpi=300, bbox_inches='tight')
+for e in ('png', 'pdf'): fig.savefig(str(_ROOT / "figures_out") + f'/dfn_rules_v6.{e}', dpi=300, bbox_inches='tight')

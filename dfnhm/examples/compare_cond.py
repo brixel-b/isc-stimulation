@@ -1,8 +1,9 @@
 """Impact of the interval-conditioning fix: same seeds, v4 (old conditioning) vs fixed conditioning."""
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import glob, re, pickle, numpy as np, pandas as pd
 from scipy.stats import spearmanr
 import analyse_v4 as A
-OLD = '/home/claude/dfnhm/examples/out/concept_campaign/site_v4_parts'; NEW = 'out/concept_campaign/impact_parts'
+OLD = str(_ROOT / "dfnhm/examples") + '/out/concept_campaign/site_v4_parts'; NEW = 'out/concept_campaign/impact_parts'
 ld = lambda d, m: {int(re.findall(r'_(\d+)\.pkl', f)[0]): pickle.load(open(f, 'rb')) for f in glob.glob(f'{d}/{m}_[0-9]*.pkl')}
 rows = []; spread = {}
 for m in ('events', 'events_rot'):

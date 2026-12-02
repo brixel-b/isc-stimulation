@@ -1,10 +1,11 @@
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import os
 """Site-specific section: path figures in the same layout as plot_seq.py (both stimulation rules) + S/T link figure."""
 import glob, pickle, json, numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 import concept_campaign as cc
 ORDER = ['HS2', 'HS4', 'HS5', 'HS3', 'HS8', 'HS1']; DATE = dict(HS2='8 Feb', HS4='9 Feb', HS5='10 Feb', HS3='13 Feb', HS8='14 Feb', HS1='15 Feb')
 R90 = dict(HS4=3.1, HS2=7.2, HS3=9.6, HS5=11.3, HS8=12.1, HS1=15.1)
-P = pd.read_csv('/home/claude/audited/data/cri_paired_D.csv'); KEYS = list(zip(P.source, P.obs))
+P = pd.read_csv(str(_ROOT / "data") + '/cri_paired_D.csv'); KEYS = list(zip(P.source, P.obs))
 FLD = dict(cc.FIELD); FLD.update(resp_pre=0.366, resp_post=0.473, new=0.143, lost=0.036, up=np.nan, down=np.nan); FLD['dS'] = float(np.log10(P.S1 / P.S0).median()); FLD['dT'] = float(np.log10(P.T1 / P.T0).median()); FLD['dD'] = float(np.log10(P.D1 / P.D0).median())
 COL = dict(events_rot='#8a8a8a', events='#d1651f'); NAME = dict(events_rot='rotated event clouds (null)', events='openings at catalogue events')
 def load(mode):

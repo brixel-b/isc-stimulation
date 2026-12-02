@@ -1,6 +1,6 @@
 #!/bin/bash
 # Test 5: semicorrelated background transmissivity (Forsmark form), recalibrated on pre-stimulation data, then 16 + 16. Waits for test 4.
-cd /home/claude/audited/dfnhm/examples
+cd "$(dirname "$0")"
 while pgrep -f run_t4.sh > /dev/null; do sleep 30; done
 python3 calib_net.py 2>&1 | grep -v Warn | tail -1
 C=out/concept_campaign/calib_net_choice.json

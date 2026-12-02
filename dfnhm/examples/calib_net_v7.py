@@ -1,8 +1,9 @@
 """PROTOCOL v7 copy of calib_net.py: FIT_PROTO=v13, targets from link table v12 (usable links), curves saved, outputs _v7.
 Original: Pre-stimulation calibration of the structural variants (v6 sensitivity protocol). Usage: python calib_net.py  -> out/concept_campaign/calib_net_v7_choice.json"""
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import os, json, pickle, itertools, glob, numpy as np, pandas as pd
 from multiprocessing import Pool
-F = pd.read_csv('/home/claude/audited/data/cri_paired_D_v12.csv'); OUT = 'out/concept_campaign/calib_net_v7'; os.makedirs(OUT, exist_ok=True); H = 10
+F = pd.read_csv(str(_ROOT / "data") + '/cri_paired_D_v12.csv'); OUT = 'out/concept_campaign/calib_net_v7'; os.makedirs(OUT, exist_ok=True); H = 10
 VAR = {'sparse': dict(BG_P21='0.4'), 'dense': dict(BG_P21='1.2'), 'long': dict(BG_ALPHA='2.0'), 'short': dict(BG_ALPHA='3.0'), 'semicorr': dict(BG_SEMICORR='1')}
 GRID = list(itertools.product(VAR, (1e4, 1e5, 1e6), (1e2, 1e3, 1e4), range(3, 9)))
 def run(a):

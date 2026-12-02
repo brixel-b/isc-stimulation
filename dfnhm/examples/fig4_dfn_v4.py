@@ -1,3 +1,4 @@
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import os
 """Main-text Figure 4: site-specific DFN mechanism. a-c backbone pre/post/change (seed 20, openings at catalogue events);
 d model vs field dlogD per link (88 networks); e median link dlogS, dlogT, dlogD along the sequence."""
@@ -9,7 +10,7 @@ import sitesec as Z, kinematic as K, concept_campaign as cc
 from plot_backbones import backbone, segs
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 7, 'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'ytick.major.width': 0.6})
 SD = None; OR = '#d1651f'; BL = '#257de0'; GR = '#4a8a3a'
-P = pd.read_csv('/home/claude/audited/data/cri_paired_D.csv'); KEYS = list(zip(P.source, P.obs))
+P = pd.read_csv(str(_ROOT / "data") + '/cri_paired_D.csv'); KEYS = list(zip(P.source, P.obs))
 fD, fS, fT = (np.log10(P[a + '1'] / P[a + '0']).values for a in ('D', 'S', 'T'))
 import re
 R = {int(re.findall(r'_(\d+)\.pkl', f)[0]): pickle.load(open(f, 'rb')) for f in glob.glob(f'{cc.OUT}/site{os.environ.get('SITE_TAG', '_v3')}_parts/events_[0-9]*.pkl')}
@@ -79,5 +80,5 @@ axe.set_ylabel('median log change on field links'); axe.legend(fontsize=5.6, nco
 axe.set_title('e  Path through the six stimulations', loc='left', fontsize=7.5, weight='bold')
 for a in (axd, axe):
     for s_ in ('top', 'right'): a.spines[s_].set_visible(False)
-fig.savefig(f'/home/claude/audited/figures_out/fig4_dfn{os.environ.get('SITE_TAG', '_v3')}.pdf'); fig.savefig(f'/home/claude/audited/figures_out/fig4_dfn{os.environ.get('SITE_TAG', '_v3')}.png', dpi=300)
+fig.savefig(str(_ROOT / "figures_out") + f'/fig4_dfn{os.environ.get('SITE_TAG', '_v3')}.pdf'); fig.savefig(str(_ROOT / "figures_out") + f'/fig4_dfn{os.environ.get('SITE_TAG', '_v3')}.png', dpi=300)
 print('seed', SD, 'rho', round(r, 2), p, 'n', ok.sum())

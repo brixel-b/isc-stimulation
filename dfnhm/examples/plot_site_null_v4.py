@@ -1,3 +1,4 @@
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import os
 import json, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from site_analyse_v4 import load, arr, fD
@@ -26,4 +27,4 @@ a.plot(6.4, S['field']['mean_dlogD'], 'D', color=INK, ms=5, label='field'); a.ax
 a.set_xticks(X); a.set_xticklabels(['pre'] + ORD, fontsize=6.5); a.set_ylabel('mean Δlog D on field links'); a.legend(loc='upper left', fontsize=5.8); a.set_title('c.', loc='left', fontsize=8, weight='bold')
 for q in ax:
     for s_ in ('top', 'right'): q.spines[s_].set_visible(False)
-fig.savefig(f'/home/claude/audited/figures_out/fig5_null{os.environ.get('SITE_TAG', '_v3')}.pdf'); fig.savefig(f'/home/claude/audited/figures_out/fig5_null{os.environ.get('SITE_TAG', '_v3')}.png', dpi=300)
+fig.savefig(str(_ROOT / "figures_out") + f'/fig5_null{os.environ.get('SITE_TAG', '_v3')}.pdf'); fig.savefig(str(_ROOT / "figures_out") + f'/fig5_null{os.environ.get('SITE_TAG', '_v3')}.png', dpi=300)

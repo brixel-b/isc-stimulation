@@ -1,15 +1,20 @@
 """PROTOCOL v7 copy of analyse_v4.py: field values from link table v12 (Theis, protocol v1.3; usable links only, others NaN),
 model link values from FIT_PROTO=v13 runs. Adds dlogD means restricted to the field-usable links. Usage: python analyse_v7.py [TAG ...]"""
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import sys, glob, re, json, pickle, os, numpy as np, pandas as pd
 from scipy.stats import spearmanr, wilcoxon
 OUT = 'out/concept_campaign'
-VARIANTS = {'_v7_main': 'v7 main (line, 1e5/1e4, 5 m)', '_v7_s2': 'v7 point 1e4/1e4, 10 m', '_v7_s3': 'v7 point 1e5/1e3, 5 m', '_v7_s4': 'v7 point 1e4/1e4, 5 m', '_v7_s5': 'v7 line 1e5/1e5, 5 m', '_v7_s6': 'v7 line 1e5/1e4, 10 m', '_v7_v6set': 'v7 fits, v6 setting (line 1e5/1e3, 10 m)'}
+VARIANTS = {'_v7_main': 'v7 main (line, 1e5/1e4, 5 m)', '_v7_s2': 'v7 point 1e4/1e4, 10 m', '_v7_s3': 'v7 point 1e5/1e3, 5 m', '_v7_s4': 'v7 point 1e4/1e4, 5 m', '_v7_s5': 'v7 line 1e5/1e5, 5 m', '_v7_s6': 'v7 line 1e5/1e4, 10 m', '_v7_v6set': 'v7 fits, v6 setting (line 1e5/1e3, 10 m)',
+            '_v7_L120': 'v7 domain 120 m', '_v7_d61': 'v7 delta 61 um', '_v7_d110': 'v7 delta 110 um', '_v7_ev2': 'v7 event distance 2 m', '_v7_noflow': 'v7 no-flow edge',
+            '_v7_match': 'v7 source dp matched', '_v7_A': 'v7 rule A: whole host fracture', '_v7_B': 'v7 rule B: pressure-placed opening (no rotated set)',
+            '_v7_sparse': 'v7 sparse network', '_v7_dense': 'v7 dense network', '_v7_long': 'v7 long fractures', '_v7_short': 'v7 short fractures',
+            '_v7_semicorr': 'v7 semicorrelated T-length', '_v7_above': 'v7 above-threshold network'}
 V4 = {'_v4': 'main (default rule, p0 edge)', '_v4_ev05': 'event distance 0.5 m', '_v4_ev2': 'event distance 2 m', '_v4_d61': 'delta 61 um', '_v4_d110': 'delta 110 um',
             '_v4_fc0': 'closure 0%', '_v4_fc50': 'closure 50%', '_v4_noflow': 'no-flow edge', '_v4_taper25': 'fault taper from 25 m', '_v5': 'v5 main (line, 1e5/1e3, 10 m)', '_v5_a4b4': 'v5 line 1e4/1e4', '_v5_point': 'v5 point 1e4/1e3', '_v6': 'v6 main (segment rules)', '_v6_A': 'v6 rule A: whole host fracture', '_v6_B': 'v6 rule B: pressure-placed opening (no rotated set)', '_v6_L120': 'v6 domain 120 m', '_v6_sparse': 'v6 sparse network', '_v6_dense': 'v6 dense network', '_v6_long': 'v6 long fractures', '_v6_short': 'v6 short fractures', '_v6_d61': 'v6 delta 61 um', '_v6_d110': 'v6 delta 110 um', '_v6_ev2': 'v6 event distance 2 m', '_v6_above': 'v6 above-threshold network', '_v6_semicorr': 'v6 semicorrelated T-length', '_v6_noflow': 'v6 no-flow edge', '_v6_match': 'v6 source dp matched'}
-F = pd.read_csv('/home/claude/audited/data/cri_paired_D_v12.csv'); K = list(zip(F.source, F.obs)); U = F.usable.values.astype(bool)
+F = pd.read_csv(str(_ROOT / "data") + '/cri_paired_D_v12.csv'); K = list(zip(F.source, F.obs)); U = F.usable.values.astype(bool)
 fD, fS, fT = (np.log10(F[a + '1'] / F[a + '0']).values for a in ('D', 'S', 'T'))
-MODE = {'_v6_A': 'events_host', '_v6_B': 'pressure'}                       # opening rule per ensemble (default: event clouds)
-SEEDS = {'_v5': '3-50', '_v6': '3-50'}                                       # expected seeds (default 3-18); checked by site_ensemble_check
+MODE = {'_v6_A': 'events_host', '_v6_B': 'pressure', '_v7_A': 'events_host', '_v7_B': 'pressure'}                       # opening rule per ensemble (default: event clouds)
+SEEDS = {'_v5': '3-50', '_v6': '3-50', '_v7_main': '3-50'}                                       # expected seeds (default 3-18); checked by site_ensemble_check
 ORDER = ['HS2', 'HS4', 'HS5', 'HS3', 'HS8', 'HS1']
 def load(tag, m):
     return {int(re.findall(r'_(\d+)\.pkl', f)[0]): pickle.load(open(f, 'rb')) for f in glob.glob(f'{OUT}/site{tag}_parts/{m}_[0-9]*.pkl')}

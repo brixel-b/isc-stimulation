@@ -2,9 +2,10 @@
 link table v12 (23 usable links), response fraction over all 36 links; curves saved; outputs in calib_HL_v7. Everything else as v6.
 Original: Pre-stimulation calibration after the conditioning fix: fault-zone factor x background factor x slab thickness x source type.
 Thickness H enters only as the rate per metre (RATE_FAC = 20/H); field-equivalent T and S = fitted per-metre values x H. Pre-stimulation data only."""
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import os, sys, pickle, itertools, numpy as np, pandas as pd
 from multiprocessing import Pool
-F = pd.read_csv('/home/claude/audited/data/cri_paired_D_v12.csv'); OUT = 'out/concept_campaign/calib_HL_v7'; os.makedirs(OUT, exist_ok=True)
+F = pd.read_csv(str(_ROOT / "data") + '/cri_paired_D_v12.csv'); OUT = 'out/concept_campaign/calib_HL_v7'; os.makedirs(OUT, exist_ok=True)
 GRID = list(itertools.product((1e4, 1e5, 1e6), (1e3, 1e4, 1e5), (5, 10, 20, 40), (1, 0), range(3, 9)))
 def run(a):
     al, bg, H, line, sd = a; f = f'{OUT}/{al:.0e}_{bg:.0e}_{H}_{line}_{sd}.pkl'

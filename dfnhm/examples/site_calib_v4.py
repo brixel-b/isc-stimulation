@@ -1,6 +1,7 @@
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import os, numpy as np, pandas as pd
 from multiprocessing import Pool
-F = pd.read_csv('/home/claude/audited/data/cri_paired_D.csv')
+F = pd.read_csv(str(_ROOT / "data") + '/cri_paired_D.csv')
 def run(a):
     al, bg, ri, sd = a; ss = 1e-7
     os.environ.update(SITE_DX='0.5', SUB='1', BC='edge', SITE_L='80', ALPHA=str(al), BG=str(bg), R_INT=str(ri), SS_M=str(ss), RATE_FAC='1', OPEN_MODE='events')

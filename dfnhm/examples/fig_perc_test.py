@@ -1,3 +1,4 @@
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from scipy.stats import spearmanr
 BLU, GRY, INK, INK2, BLK = '#257de0', '0.6', '#222222', '#6b6b6b', '#1a1a1a'
@@ -23,4 +24,4 @@ c.axhline(0, color='0.85', lw=0.6); c.set_xlabel('intervals newly linked'); c.se
 for q, lab in zip(ax, 'abc'):
     for s_ in ('top', 'right'): q.spines[s_].set_visible(False)
     q.text(-0.32, 1.04, lab + '.', transform=q.transAxes, fontweight='bold', fontsize=9)
-for ext in ('png', 'pdf'): fig.savefig(f'/home/claude/audited/figures_out/perc_test.{ext}', dpi=300, bbox_inches='tight')
+for ext in ('png', 'pdf'): fig.savefig(str(_ROOT / "figures_out") + f'/perc_test.{ext}', dpi=300, bbox_inches='tight')

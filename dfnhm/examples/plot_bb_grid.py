@@ -1,3 +1,4 @@
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import os, glob, pickle, numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 os.environ.update(ALPHA='1e4', SS_M='1e-7', RATE_FAC='1', OPEN_MODE='events')
@@ -5,7 +6,7 @@ import sitesec as Z, kinematic as K, concept_campaign as cc
 from plot_backbones import segs
 INK, INK2, ORG, BLU = '#222222', '#6b6b6b', '#f47230', '#257de0'
 plt.rcParams.update({'font.size': 7, 'font.family': 'DejaVu Sans', 'axes.linewidth': 0.6, 'axes.edgecolor': INK2})
-P = pd.read_csv('/home/claude/audited/data/cri_paired_D.csv'); KEYS = list(zip(P.source, P.obs)); fD = np.log10(P.D1 / P.D0).values
+P = pd.read_csv(str(_ROOT / "data") + '/cri_paired_D.csv'); KEYS = list(zip(P.source, P.obs)); fD = np.log10(P.D1 / P.D0).values
 R = {}
 for f in glob.glob(f'{cc.OUT}/site_L80_a10000_ss1e-07_f1_events_s*.pkl'): R.update(pickle.load(open(f, 'rb')))
 B = {}
@@ -42,5 +43,5 @@ for row, sd in enumerate(pick):
 cb = fig.colorbar(lc, ax=axs[:, :2], location='bottom', shrink=0.45, pad=0.01, aspect=35); cb.set_ticks([-2, -1, 0]); cb.set_ticklabels(['1%', '10%', '100%']); cb.set_label('share of injected flow', fontsize=6.5); cb.ax.tick_params(labelsize=6)
 h = [plt.Line2D([], [], color='0.4', lw=1), plt.Line2D([], [], color=ORG, lw=1.6), plt.Line2D([], [], color=BLU, lw=1.6), plt.Line2D([], [], color='#f9cfb2', lw=1.3), plt.Line2D([], [], color='#bcd5f1', lw=1.3), plt.Line2D([], [], marker='.', color='0.4', ls='none')]
 axs[-1, 2].legend(h, ['kept', 'joined', 'left', 'opened, off backbone', 'closed, off backbone', 'events'], loc='upper center', bbox_to_anchor=(0.5, -0.03), ncol=2, fontsize=6, frameon=False)
-fig.savefig('/home/claude/audited/figures_out/backbones_6x3.pdf'); fig.savefig('/home/claude/audited/figures_out/backbones_6x3.png', dpi=250)
+fig.savefig(str(_ROOT / "figures_out") + '/backbones_6x3.pdf'); fig.savefig(str(_ROOT / "figures_out") + '/backbones_6x3.png', dpi=250)
 print('picked', pick, [round(sc[s], 2) for s in pick])

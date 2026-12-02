@@ -1,7 +1,8 @@
+import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # project root
 import glob, pickle, json, os, re, numpy as np, pandas as pd
 from scipy.stats import spearmanr, wilcoxon
 TAG = os.environ.get('SITE_TAG', '_v3'); D = f'out/concept_campaign/site{TAG}_parts'
-F = pd.read_csv('/home/claude/audited/data/cri_paired_D.csv'); K = list(zip(F.source, F.obs))
+F = pd.read_csv(str(_ROOT / "data") + '/cri_paired_D.csv'); K = list(zip(F.source, F.obs))
 fD, fS, fT = (np.log10(F[a + '1'] / F[a + '0']).values for a in ('D', 'S', 'T'))
 ORDER = ['HS2', 'HS4', 'HS5', 'HS3', 'HS8', 'HS1']
 def load(m):
