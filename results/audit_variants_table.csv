@@ -1,0 +1,6 @@
+tag,variant,n_paired,real_dlogD,rot_dlogD,real_rhoD,rot_rhoD,delta_rho,swap_p,mag_p,real_slope,real_resp_pre
+_c_base,"v4 settings (16+16, seeds 3-18)",16,0.8907,0.6286,0.2966,-0.0463,0.3429,0.0205,0.0052,-0.3227,0.6597
+_c_bh,field-like interval storage (BH_STORE=field),16,0.8696,0.6267,0.325,-0.0182,0.3432,0.0365,0.0063,-0.3517,0.6632
+_c_area,matrix storage per rock area (SM_DIST=area),16,0.847,0.6168,0.3779,0.0277,0.3501,0.064,0.0063,-0.3557,0.6771
+_c_dt48,4x finer test time steps (DT_PER_DEC=48),16,0.9024,0.6447,0.288,0.0171,0.2709,0.1245,0.0017,-0.3355,0.6684
+_c_match,source pressure matched to field (MATCH_SRC_DP=1),16,0.9428,0.6879,0.2174,0.3731,-0.1557,0.984,0.0004,-0.5219,0.5434

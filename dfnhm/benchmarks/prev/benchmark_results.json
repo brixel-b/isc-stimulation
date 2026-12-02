@@ -1,0 +1,13 @@
+{
+ "F1_1D_transient_max_rel_err_late": 0.011096968472519331,
+ "F2_Theis_lattice_max_rel_err": 0.015015985550655577,
+ "F3_Thiem_max_rel_err": 0.006543397912197778,
+ "F4_pulse_CBP_max_abs_err": 0.009632003230558017,
+ "F5_coupled_steady_max_rel_err": 0.00011281018580726354,
+ "M1_DDM_slip_profile_max_rel_err_inner80pct": 0.01354173303607757,
+ "M1_DDM_mean_slip_rel_err": 0.016666666666665053,
+ "M2_shear_on_extension_max_rel_err": 0.0004738209728320816,
+ "M3_normal_offset3m_max_rel_err": 0.00027455259311500607,
+ "M4_BB_aperture_max_rel_err": 0.0,
+ "M4_BB_compliance_max_rel_err": 0.0006644276579777167
+}
