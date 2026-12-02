@@ -9,7 +9,7 @@ Prepared 2 Dec 2026. The analysis, decision log and history stay in the claude.a
 - No parameter, seed, rule or threshold changes. If anything fails, stop and report; do not "fix".
 
 ## Requirements
-Python 3.10+ with numpy, scipy, pandas (e.g. `conda create -n isc python=3.11 numpy scipy pandas`). Nothing else.
+Python 3.10+ with numpy, scipy, pandas, matplotlib (e.g. `conda create -n isc python=3.11 numpy scipy pandas matplotlib`). Nothing else.
 
 ## Steps (from `dfnhm/examples/`)
 1. Check (≈ 3 min): `python check_portable.py` → must end with `PASS`. If `FAIL`, stop and send the output.
