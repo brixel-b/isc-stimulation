@@ -1,0 +1,17 @@
+interval,group,pressurised_by,peak,pulse_dlogT,changed,category,borderline
+PRP1.P1,monitoring,"HS2, HS4, HS5, HS3, HS8, HS1",546 kPa,-0.18,False,B,False
+PRP1.P2,monitoring,"HS2, HS4, HS5, HS3, HS8, HS1",5661 kPa,-1.12,True,A,False
+PRP1.P3,monitoring,"HS2, HS4, HS5, HS3, HS8, HS1",1227 kPa,0.15,False,B,False
+PRP2.P1,monitoring,"HS2, HS4, HS5, HS3, HS8, HS1",1845 kPa,0.71,True,A,False
+PRP2.P2,monitoring,"HS2, HS4, HS5, HS3, HS8, HS1",6610 kPa,1.6,True,A,False
+PRP3.P1,monitoring,"HS4, HS8, HS1",315 kPa,0.0,False,B,False
+PRP3.P2,monitoring,"HS4, HS5, HS3, HS8, HS1",388 kPa,0.39,True,A,True
+INJ2.P2,not recorded during stimulation,not recorded,-,0.24,False,-,True
+INJ2.P3,not recorded during stimulation,not recorded,-,-0.14,False,-,False
+INJ2.P5,not recorded during stimulation,not recorded,-,-0.76,True,-,False
+INJ1.P1,stimulated,HS2 (injection),-,0.79,True,A (by construction),False
+INJ1.P4,stimulated,HS4 (injection),-,0.79,True,A (by construction),False
+INJ1.P3,stimulated,HS5 (injection),-,1.05,True,A (by construction),False
+INJ1.P2,stimulated,HS3 (injection),-,1.83,True,A (by construction),False
+INJ1.P5,stimulated,HS8 (injection),-,2.31,True,A (by construction),False
+INJ2.P1,stimulated,HS1 (injection),-,1.76,True,A (by construction),False
