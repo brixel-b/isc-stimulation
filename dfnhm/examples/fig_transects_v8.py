@@ -45,6 +45,6 @@ ax[0, 0].set_ylabel('log T (m²/s)'); ax[1, 0].set_ylabel('hydraulic aperture (�
 h = [plt.Line2D([], [], marker='o', ls='none', color='#1f5fc9', ms=3.2), plt.Line2D([], [], marker='s', ls='none', mfc='none', mec='#d9480f', ms=3.6), plt.Line2D([], [], marker='x', ls='none', color='#2f9e5b', ms=3.6),
      plt.Line2D([], [], marker='o', ls='none', mfc='none', mec='0.55', ms=3), plt.Line2D([], [], ls='--', color='k', lw=0.8)]
 fig.legend(h, ['DFN fracture, pre-stimulation (in situ)', 'after v8a, patches only (changed fractures)', 'after λ = 4 m (changed fractures)', 'pulse-test intervals (field)', 'field trend ± 1.9 log'], loc='upper center', ncol=5, fontsize=6.3, frameon=False, bbox_to_anchor=(0.5, 1.02))
-fig.savefig(str(_ROOT / 'figures_out') + f'/transects_v8_seed{SD}.png', dpi=220, bbox_inches='tight')
+fig.savefig(str(_ROOT / 'figures_out') + f"/transects_{os.environ.get('TSTRUCT', 'v7')}_seed{SD}.png", dpi=220, bbox_inches='tight')
 for zn, (x, sid) in T.items():
     nc = x > 0; print(f'{zn}: core logT {Tb(b0[sid][~nc]).round(1).tolist()}; off-fault logT median {np.median(Tb(b0[sid][nc])):.1f}, at x>3 m median {np.median(Tb(b0[sid][nc & (x > 3)])):.1f}; n {nc.sum()}')

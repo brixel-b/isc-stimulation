@@ -29,6 +29,15 @@ LAM = float(os.environ.get('LAM', 0))            # decay length along the stimul
 DSCALE = float(os.environ.get('DSCALE', 1))      # fraction of the pulse-test aperture gain to reproduce (0.5 = halved sensitivity)
 HS1Z = os.environ.get('HS1Z', '')                # sensitivity: zone of the HS1 patch (viewer name, e.g. S1.2); default = STRUCT
 V8_TOL = 2e-6                                    # [m] tolerance on the interval hydraulic aperture
+# ---- PROTOCOL v9 (M14, 3 Dec 2026): fracture T from the field off-fault trend (Bernard's pulse tests), one overall calibrated log shift.
+TSTRUCT = os.environ.get('TSTRUCT', 'v7')                         # 'v7' = ALPHA/BG multipliers; 'm14' = distance-based structure
+M14_A, M14_B = float(os.environ.get('M14_A', -9.4)), float(os.environ.get('M14_B', -2.4))   # log T = A + B log x (x in m, perpendicular, 3D)
+M14_SIG = float(os.environ.get('M14_SIG', 1.9))                  # scatter about the trend (log10), drawn once per fracture segment
+M14_CORE = {'S1': float(os.environ.get('M14_CORE_S1', -8.6)), 'S3': float(os.environ.get('M14_CORE_S3', -7.7))}   # shear-zone intervals, medians
+M14_CORE_SIG = float(os.environ.get('M14_CORE_SIG', 1.41))       # pooled S1+S3 scatter of the shear-zone intervals
+M14_FLOOR, M14_CAP, M14_XMIN = -13.5, -5.4, 0.05                 # lowest / highest measured interval log T; minimum distance (m)
+M14_X2D = {'S1': 1.04, 'S3': 1.01}                               # in-plane distance / perpendicular 3D distance (fault vs model-plane orientation)
+M14_SHIFT = float(os.environ.get('M14_SHIFT', 0.0))              # overall log10 shift (2D connectivity + single-hole/cross-hole scale effect), calibrated
 BH_STORE = os.environ.get('BH_STORE', 'model')   # model (v4: matrix share on borehole segments) | field (interval compliance C_IV)
 C_IV = float(os.environ.get('C_IV', 1e-10))        # [m3/Pa] packed-interval compliance (~20 L, c ~ 5e-9 1/Pa)
 SM_DIST = os.environ.get('SM_DIST', 'length')    # length (v4: per metre of fracture) | area (per unit rock area)
@@ -179,15 +188,27 @@ def setup(sd):
         for h, k in INJ.items():
             w = np.where(score, np.exp(-sdist[k] / LAM_SN), 0.0); ssn = ssn + (PJ2[h] * 1e6 - model.p0 - ssn) * w
         ssn = np.where(sbh, 1e5, np.maximum(ssn, 1e5)); sb = b_amb[sid].copy()
-        sfid = net.seg_fid[sid]; ivcell = {}
+        if TSTRUCT == 'm14':   # v9: target in-situ T per sub-cell from distance to the nearest fault core (field trend), cores from the shear-zone intervals
+            from scipy.spatial import cKDTree
+            rng = np.random.default_rng([sd, 914]); nseg = len(l); eps = rng.normal(0, 1, nseg)
+            cc_ = score & ~sbh; fam = np.array([n[:2] for n in FNAMES])[np.clip(net.fr.zone[net.seg_fid[sid]], 0, None)]
+            dx, ix = cKDTree(smid[cc_]).query(smid); famn = fam[cc_][ix]; x3 = np.maximum(dx / np.where(famn == 'S1', M14_X2D['S1'], M14_X2D['S3']), M14_XMIN)
+            lt = M14_A + M14_B * np.log10(x3) + M14_SIG * eps[sid]
+            lt = np.where(score, np.where(fam == 'S1', M14_CORE['S1'], M14_CORE['S3']) + M14_CORE_SIG * eps[sid], lt)
+            lt = np.clip(lt, M14_FLOOR, M14_CAP) + M14_SHIFT
+            sb = np.where(sbh, sb, K.T_to_b(10 ** lt, fl)); m14_lt = lt
+        sfid = net.seg_fid[sid]; ivcell = {}; m14_iv = {}
         for k, (fids, xn) in ivgeo.items():
             m_ = np.zeros(len(sid), bool); cell_by_f = {}
             for f, nn in xn.items():
                 sel = np.where((sfid == f) & ~sbh)[0]; dd = np.min([np.hypot(*(smid[sel] - net.nodes[q]).T) for q in nn], 0)
                 m_[sel[dd <= R_INT]] = True; cell_by_f[f] = sel[dd <= 0.25]
             ivcell[k] = cell_by_f
+            if TSTRUCT == 'm14' and k in T0_IV and len(fids):   # diagnostic: interval T implied by the trend-generated fractures before conditioning
+                m14_iv[k] = (float(np.log10(np.sum([np.median(10 ** m14_lt[c]) for c in cell_by_f.values() if len(c)]) or np.nan)), float(np.log10(T0_IV[k])))
             if k in T0_IV and len(fids): sb[m_] = K.T_to_b(T0_IV[k] / len(fids), fl)
         sb[sbh] = B_BH
+        S['m14_iv'] = m14_iv or None
         S['sub'] = dict(sid=sid, mid=smid, l=lsub, dist=sdist, core=score, bh=sbh, sn=ssn, fid=net.seg_fid[sid]); S['ivcell'] = ivcell
         def _sd(P, a, b):
             ab = b - a; t = np.clip(((P - a) @ ab) / max(ab @ ab, 1e-12), 0, 1); return np.hypot(*(P - (a + np.outer(t, ab))).T)
@@ -366,6 +387,7 @@ def v8_solve(S):
 def job(sd, full=True):
     t0 = time.time(); PD.FAC = FAC; CURVES.clear(); S = setup(sd); fl = S['model'].fluid
     QC = {'pre': qc(S, S['bz'])}
+    if S.get('m14_iv'): QC['m14_iv'] = S['m14_iv']
     if 'ivcell' in S:
         it = interval_T(S, S['bz']); QC['cond'] = {k: float(abs(np.log10(v / T0_IV[k]))) for k, v in it.items() if k in T0_IV}
         if max(QC['cond'].values()) > 0.01: print(f'QC WARNING seed {sd}: interval conditioning off by {max(QC["cond"].values()):.2f} log', flush=True)
@@ -379,10 +401,10 @@ def job(sd, full=True):
         xk = tests(S, bz, True, h); b, _ = insitu(S, bz)
         snaps[h] = dict(m=metrics(x0, xk), links=fieldlinks(xk), ivT=interval_T(S, bz) if 'ivcell' in S else None, Tint={k: float(np.log10(K.b_to_T(b[S['intv'][k]], fl).mean())) for k in IVS if S['intv'][k].any()})
     if full: QC['post'] = qc(S, bz)
-    worst = max(max(v['mb'], v.get('berr', v['res'])) for key, st in QC.items() if key not in ('cond', 'v8') for v in st.values())   # backward error (audit 2026-12-02)
+    worst = max(max(v['mb'], v.get('berr', v['res'])) for key, st in QC.items() if key not in ('cond', 'v8', 'm14_iv') for v in st.values())   # backward error (audit 2026-12-02)
     if worst > QC_TOL: print(f'QC WARNING seed {sd}: mass balance / backward error {worst:.1e} > {QC_TOL:g}', flush=True)
     b0, _ = insitu(S, S['bz'])
-    return sd, dict(ivT0=interval_T(S, S['bz']) if 'ivcell' in S else None, qc=QC, params=dict(LAM=LAM, DSCALE=DSCALE, HS1Z=HS1Z, OPEN_MODE=OPEN_MODE, FIT_PROTO=PD.FIT_PROTO, DELTA=DELTA, EV_DIST=EV_DIST, F_CLOSE=F_CLOSE, DX=os.environ.get('SITE_DX'), BC=BC, SUB=SUB, MATCH_SRC_DP=PD.MATCH_SRC_DP, T_INJ2P4=T0_IV['inj2p4'], BH_STORE=BH_STORE, SM_DIST=SM_DIST, DT_PER_DEC=DT_PER_DEC), cond=S['cond'], dpw=dict(DPW), drained=0 if S['drained'] is None else len(S['drained']), links0=fieldlinks(x0), m0=dict(resp=np.mean([v['resp'] for v in x0.values()])), snaps=snaps, info=info, snap=S['snap'],
+    return sd, dict(ivT0=interval_T(S, S['bz']) if 'ivcell' in S else None, qc=QC, params=dict(TSTRUCT=TSTRUCT, M14=dict(A=M14_A, B=M14_B, SIG=M14_SIG, CORE=M14_CORE, CORE_SIG=M14_CORE_SIG, SHIFT=M14_SHIFT), LAM=LAM, DSCALE=DSCALE, HS1Z=HS1Z, OPEN_MODE=OPEN_MODE, FIT_PROTO=PD.FIT_PROTO, DELTA=DELTA, EV_DIST=EV_DIST, F_CLOSE=F_CLOSE, DX=os.environ.get('SITE_DX'), BC=BC, SUB=SUB, MATCH_SRC_DP=PD.MATCH_SRC_DP, T_INJ2P4=T0_IV['inj2p4'], BH_STORE=BH_STORE, SM_DIST=SM_DIST, DT_PER_DEC=DT_PER_DEC), cond=S['cond'], dpw=dict(DPW), drained=0 if S['drained'] is None else len(S['drained']), links0=fieldlinks(x0), m0=dict(resp=np.mean([v['resp'] for v in x0.values()])), snaps=snaps, info=info, snap=S['snap'],
                     T0int={k: float(np.log10(K.b_to_T(b0[S['intv'][k]], fl).mean())) for k in IVS if S['intv'][k].any()}, curves=dict(CURVES) if SAVE_CURVES else None), time.time() - t0
 
 if __name__ == '__main__':
