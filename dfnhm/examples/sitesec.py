@@ -24,6 +24,11 @@ SUB = os.environ.get('SUB', '1') == '1'; DS = float(os.environ.get('SUB_DS', 0.0
 R_RING, TUN_BUF = 5.0, float(os.environ.get('TUN_BUF', 1.5)); L = float(os.environ.get('SITE_L', 80))
 F_OPEN, F_CLOSE, CLOSE_LOG = float(os.environ.get('F_OPEN', 0.25)), float(os.environ.get('F_CLOSE', 0.35)), (0.2, 1.1)
 QC_TOL = 1e-4
+# ---- PROTOCOL v8 (rev 1, 3 Dec 2026): patch opening set from the pulse tests; no event opening, no random closure.
+LAM = float(os.environ.get('LAM', 0))            # decay length along the stimulated zone beyond R_NEAR (0 = patch only)
+DSCALE = float(os.environ.get('DSCALE', 1))      # fraction of the pulse-test aperture gain to reproduce (0.5 = halved sensitivity)
+HS1Z = os.environ.get('HS1Z', '')                # sensitivity: zone of the HS1 patch (viewer name, e.g. S1.2); default = STRUCT
+V8_TOL = 2e-6                                    # [m] tolerance on the interval hydraulic aperture
 BH_STORE = os.environ.get('BH_STORE', 'model')   # model (v4: matrix share on borehole segments) | field (interval compliance C_IV)
 C_IV = float(os.environ.get('C_IV', 1e-10))        # [m3/Pa] packed-interval compliance (~20 L, c ~ 5e-9 1/Pa)
 SM_DIST = os.environ.get('SM_DIST', 'length')    # length (v4: per metre of fracture) | area (per unit rock area)
@@ -292,6 +297,72 @@ def fieldlinks(x):
         out[(r.source, r.obs)] = (v['resp'], v['D_theis'], v['S'], v['S'] * v['D_theis']) if v else (False, np.nan, np.nan, np.nan)
     return out
 
+def _v8_zone(h):
+    return FNAMES.index(HS1Z) if (h == 'HS1' and HS1Z) else FNAMES.index(STRUCT[INJ[h]])
+
+def _v8_inc(S, h, delta, placement):
+    """Zero-stress aperture increment of one stimulation on the sub-cells (v8)."""
+    G = S['sub']; DK = 'dseg' if (SEG_RULES and 'dseg' in G) else 'dist'; d = G[DK][INJ[h]]; zn = _v8_zone(h); nb = ~G['bh']
+    if placement == 'misplaced':        # C1: same increments on a randomly chosen other zone, anchored at its point nearest to the interval
+        others = [k for k in range(len(FNAMES)) if k != zn and np.any((G['zone'] == k) & nb)]
+        zn = int(np.random.default_rng([S['sd'], 77, ORDER.index(h)]).choice(others))
+        sel = (G['zone'] == zn) & nb; a = G['mid'][np.where(sel)[0][np.argmin(d[sel])]]; d = np.hypot(*(G['mid'] - a).T)
+    on = (G['zone'] == zn) & nb
+    inc = np.where(on & (d <= R_NEAR), delta, 0.0)
+    if placement != 'misplaced':        # rev 1a (Bernard, 3 Dec 02:30): where the target fault trace misses the interval in the 2D model (HS5),
+        cf = S['ivcell'].get(INJ[h], {})  # the patch also includes the fractures crossing the interval, within R_NEAR
+        cells = np.concatenate([np.asarray(c, int) for c in cf.values()]) if cf else np.zeros(0, int)
+        if len(cells) and not np.any(G['zone'][cells] == zn):
+            fids = list(cf.keys()); inc = np.where(np.isin(G['fid'], fids) & nb & (d <= R_NEAR), delta, inc)
+    if LAM > 0: inc = np.where(on & (d > R_NEAR), delta * np.exp(-(d - R_NEAR) / LAM), inc)
+    if placement == 'proximity':        # C2: same opened length as the real patch, placed by hydraulic proximity to the interval, no zone information
+        from scipy.sparse import coo_matrix
+        from scipy.sparse.csgraph import dijkstra
+        m = S['model']; net = m.net; target = float(np.sum(G['l'][inc > 0]))
+        b_now, _ = insitu(S, S['bz']); T = b_now ** 3 / (12 * m.fluid.mu); n = len(net.nodes)
+        Wg = coo_matrix((net.seg_len / T, (net.seg_i, net.seg_j)), shape=(n, n)); res = dijkstra(Wg, directed=False, indices=net.wells[INJ[h]])
+        rcell = np.minimum(res[net.seg_i], res[net.seg_j])[G['sid']]; cand = np.where(nb & np.isfinite(rcell))[0]; cand = cand[np.argsort(rcell[cand], kind='stable')]
+        inc = np.zeros(len(inc))
+        if target > 0: inc[cand[:int(np.searchsorted(np.cumsum(G['l'][cand]), target)) + 1]] = delta
+    return inc
+
+def v8_apply(S, deltas, placement, upto=None):
+    """bz after the stimulations in ORDER (up to and including `upto`): bz0 + max over stimulations of the increments."""
+    inc = np.zeros(len(S['bz']))
+    for h in ORDER:
+        inc = np.maximum(inc, _v8_inc(S, h, deltas[h], placement))
+        if h == upto: break
+    return S['bz'] + inc
+
+def v8_solve(S):
+    """R2: one zero-stress increment per stimulation so that, after all six, each stimulated interval's model hydraulic aperture
+    (cubic-law equivalent of interval_T) equals the pre-stimulation model aperture plus DSCALE x the pulse-test gain (b1 - b0)."""
+    fl = S['model'].fluid; it0 = interval_T(S, S['bz']); dl = {h: 50e-6 for h in ORDER}; tgt = {}; ok = {}
+    for h in ORDER:
+        k = INJ[h]; b0m = K.T_to_b(it0[k], fl) if k in it0 else np.nan
+        tgt[h] = b0m + DSCALE * (A.loc[k, 'b1_um'] - A.loc[k, 'b0_um']) * 1e-6
+    bh = lambda h, D: K.T_to_b(interval_T(S, v8_apply(S, D, 'real')).get(INJ[h], np.nan), fl)
+    for sweep in range(6):
+        for h in ORDER:
+            if not np.isfinite(tgt[h]): ok[h] = False; continue
+            lo, hi = 0.0, 3e-3; D = dict(dl)
+            D[h] = hi; ok[h] = bh(h, D) >= tgt[h]
+            if not ok[h]: dl[h] = hi; continue
+            for _ in range(30):
+                D[h] = 0.5 * (lo + hi)
+                if bh(h, D) < tgt[h]: lo = D[h]
+                else: hi = D[h]
+                if hi - lo < 1e-7: break
+            dl[h] = 0.5 * (lo + hi)
+        res = {h: (bh(h, dl) - tgt[h]) if ok[h] else np.nan for h in ORDER}
+        if all(abs(v) <= V8_TOL for v in res.values() if np.isfinite(v)): break
+    fail = [h for h in ORDER if not ok[h]]
+    if fail:   # interval not reachable by its patch (no patch-zone fracture in the interval): median increment of the solved ones, flagged
+        med = float(np.median([dl[h] for h in ORDER if ok[h]])) if any(ok.values()) else 50e-6
+        for h in fail: dl[h] = med
+    return dl, dict(delta_um={h: round(v * 1e6, 2) for h, v in dl.items()}, resid_um={h: (round(v * 1e6, 2) if np.isfinite(v) else None) for h, v in res.items()},
+                    unsolved=fail, sweeps=sweep + 1, target_um={h: (round(v * 1e6, 2) if np.isfinite(v) else None) for h, v in tgt.items()})
+
 def job(sd, full=True):
     t0 = time.time(); PD.FAC = FAC; CURVES.clear(); S = setup(sd); fl = S['model'].fluid
     QC = {'pre': qc(S, S['bz'])}
@@ -299,14 +370,19 @@ def job(sd, full=True):
         it = interval_T(S, S['bz']); QC['cond'] = {k: float(abs(np.log10(v / T0_IV[k]))) for k, v in it.items() if k in T0_IV}
         if max(QC['cond'].values()) > 0.01: print(f'QC WARNING seed {sd}: interval conditioning off by {max(QC["cond"].values()):.2f} log', flush=True)
     x0 = tests(S, S['bz'], False, 'pre'); snaps = {}; bz = S['bz']; info = {}
+    V8 = OPEN_MODE.startswith('patch')
+    if V8 and full:
+        deltas, QC['v8'] = v8_solve(S); place = {'patch': 'real', 'patch_mis': 'misplaced', 'patch_prox': 'proximity'}[OPEN_MODE]
     for h in ORDER if full else []:
-        bz, info[h] = stimulate(S, bz, h); xk = tests(S, bz, True, h); b, _ = insitu(S, bz)
+        if V8: bz = v8_apply(S, deltas, place, upto=h); info[h] = dict(n_open=int(np.sum(bz > S['bz'])))
+        else: bz, info[h] = stimulate(S, bz, h)
+        xk = tests(S, bz, True, h); b, _ = insitu(S, bz)
         snaps[h] = dict(m=metrics(x0, xk), links=fieldlinks(xk), ivT=interval_T(S, bz) if 'ivcell' in S else None, Tint={k: float(np.log10(K.b_to_T(b[S['intv'][k]], fl).mean())) for k in IVS if S['intv'][k].any()})
     if full: QC['post'] = qc(S, bz)
-    worst = max(max(v['mb'], v.get('berr', v['res'])) for key, st in QC.items() if key != 'cond' for v in st.values())   # backward error (audit 2026-12-02)
+    worst = max(max(v['mb'], v.get('berr', v['res'])) for key, st in QC.items() if key not in ('cond', 'v8') for v in st.values())   # backward error (audit 2026-12-02)
     if worst > QC_TOL: print(f'QC WARNING seed {sd}: mass balance / backward error {worst:.1e} > {QC_TOL:g}', flush=True)
     b0, _ = insitu(S, S['bz'])
-    return sd, dict(ivT0=interval_T(S, S['bz']) if 'ivcell' in S else None, qc=QC, params=dict(FIT_PROTO=PD.FIT_PROTO, DELTA=DELTA, EV_DIST=EV_DIST, F_CLOSE=F_CLOSE, DX=os.environ.get('SITE_DX'), BC=BC, SUB=SUB, MATCH_SRC_DP=PD.MATCH_SRC_DP, T_INJ2P4=T0_IV['inj2p4'], BH_STORE=BH_STORE, SM_DIST=SM_DIST, DT_PER_DEC=DT_PER_DEC), cond=S['cond'], dpw=dict(DPW), drained=0 if S['drained'] is None else len(S['drained']), links0=fieldlinks(x0), m0=dict(resp=np.mean([v['resp'] for v in x0.values()])), snaps=snaps, info=info, snap=S['snap'],
+    return sd, dict(ivT0=interval_T(S, S['bz']) if 'ivcell' in S else None, qc=QC, params=dict(LAM=LAM, DSCALE=DSCALE, HS1Z=HS1Z, OPEN_MODE=OPEN_MODE, FIT_PROTO=PD.FIT_PROTO, DELTA=DELTA, EV_DIST=EV_DIST, F_CLOSE=F_CLOSE, DX=os.environ.get('SITE_DX'), BC=BC, SUB=SUB, MATCH_SRC_DP=PD.MATCH_SRC_DP, T_INJ2P4=T0_IV['inj2p4'], BH_STORE=BH_STORE, SM_DIST=SM_DIST, DT_PER_DEC=DT_PER_DEC), cond=S['cond'], dpw=dict(DPW), drained=0 if S['drained'] is None else len(S['drained']), links0=fieldlinks(x0), m0=dict(resp=np.mean([v['resp'] for v in x0.values()])), snaps=snaps, info=info, snap=S['snap'],
                     T0int={k: float(np.log10(K.b_to_T(b0[S['intv'][k]], fl).mean())) for k in IVS if S['intv'][k].any()}, curves=dict(CURVES) if SAVE_CURVES else None), time.time() - t0
 
 if __name__ == '__main__':
