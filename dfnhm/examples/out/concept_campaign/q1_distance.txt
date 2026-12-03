@@ -1,0 +1,3 @@
+field: endpoint stimulated median +0.54 (n 16); other links median +0.18 (n 7), Mann-Whitney p 0.055; rho(dlogD, d_link) on other links -0.23 (p 0.61); other links range d 2.0-9.1 m
+v9: endpoint stimulated median +0.38 (n 9); other links median +0.30 (n 7), Mann-Whitney p 0.012; rho(dlogD, d_link) on other links -0.52 (p 0.23); other links range d 2.0-9.1 m
+C1: endpoint stimulated median +0.32 (n 10); other links median +0.12 (n 7), Mann-Whitney p 0.36; rho(dlogD, d_link) on other links -0.32 (p 0.48); other links range d 2.0-9.1 m
