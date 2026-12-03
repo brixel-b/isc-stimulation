@@ -1,0 +1,10 @@
+fam_sparse eps 1e-06 B1 v9 Qin: median dlog +0.12; up 35/48; p 5.8e-11
+fam_sparse eps 1e-06 B1 v9 bb_len: median change % -0.0302; up 9/48; p 0.011
+fam_sparse eps 1e-06 B1 v9 dQ_P21: median change % +6.58; up 30/48; p 1.8e-05
+fam_sparse eps 1e-06 B1 C1 Qin: median dlog +0.0631; up 35/48; p 5.8e-11
+fam_sparse eps 1e-06 B1 C1 bb_len: median change % -0.0539; up 9/48; p 0.00097
+fam_sparse eps 1e-06 B1 C1 dQ_P21: median change % +0; up 19/48; p 0.44
+fam_sparse eps 1e-06 B2 v9 bb_len: median change % +0.695; up 109/146; p 7.9e-14
+fam_sparse eps 1e-06 B2 v9 dQ_P21: median change % +6.63; up 124/146; p 7.5e-18
+fam_sparse eps 1e-06 B2 C1 bb_len: median change % +0.255; up 98/146; p 6.6e-07
+fam_sparse eps 1e-06 B2 C1 dQ_P21: median change % +3.13; up 96/146; p 2.7e-06

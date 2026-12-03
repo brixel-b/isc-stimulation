@@ -6,8 +6,9 @@ CASE = sys.argv[1]
 BASE = dict(SITE_L='80', SITE_DX='0.5', SUB='1', R_INT='0.5', SS_M='1e-7', FIT_WINDOWS='1', TAPER_R='0', SEG_RULES='1', BC='edge', MATCH_SRC_DP='0',
             FIT_PROTO='v13', TSTRUCT='m14', DSCALE='1', HS1Z='', M14_SHIFT='4.0', RATE_FAC='4.0', LINE='1', LAM='5', OPEN_MODE='patch', TAG='_q2c')
 VAR = {'main': {}, 'noND': dict(M14_A='-8.86', M14_B='-1.35', M14_SIG='1.6', M14_SHIFT='3.5', LAM='6'), 'sig10': dict(M14_SIG='1.0', M14_SHIFT='3.5', LAM='6'),
-       'sig25': dict(M14_SIG='2.5', M14_SHIFT='3.5', LAM='6'), 'nocontrast': dict(M14_CORE_S1='-6.28', M14_CORE_S3='-6.28')}
-SEEDS = range(27, 51) if CASE in ('main', 'nocontrast') else range(27, 43)
+       'sig25': dict(M14_SIG='2.5', M14_SHIFT='3.5', LAM='6'), 'nocontrast': dict(M14_CORE_S1='-6.28', M14_CORE_S3='-6.28'),
+       'fam_sparse': dict(BG_P21='0.4'), 'fam_dense': dict(BG_P21='1.2'), 'fam_short': dict(BG_ALPHA='3.0'), 'fam_long': dict(BG_ALPHA='2.0')}   # Q2d families (logged 23:05)
+SEEDS = range(27, 51) if CASE in ('main', 'nocontrast') or CASE.startswith('fam_') else range(27, 43)
 EPSL = (1e-4, 1e-6, 1e-8) if CASE == 'main' else (1e-6,)
 os.environ.update({**BASE, **VAR[CASE]}); sys.argv = ['x']
 import scipy.sparse as sp, scipy.sparse.linalg as spl

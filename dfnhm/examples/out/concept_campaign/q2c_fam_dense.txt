@@ -1,0 +1,10 @@
+fam_dense eps 1e-06 B1 v9 Qin: median dlog +0.134; up 48/48; p 7.1e-15
+fam_dense eps 1e-06 B1 v9 bb_len: median change % -0.429; up 10/48; p 6.2e-07
+fam_dense eps 1e-06 B1 v9 dQ_P21: median change % +7.56; up 40/48; p 8.8e-08
+fam_dense eps 1e-06 B1 C1 Qin: median dlog +0.05; up 48/48; p 7.1e-15
+fam_dense eps 1e-06 B1 C1 bb_len: median change % -0.342; up 12/48; p 5.4e-06
+fam_dense eps 1e-06 B1 C1 dQ_P21: median change % +0.49; up 25/48; p 0.98
+fam_dense eps 1e-06 B2 v9 bb_len: median change % +0.919; up 113/161; p 2e-09
+fam_dense eps 1e-06 B2 v9 dQ_P21: median change % +1.26; up 90/161; p 0.15
+fam_dense eps 1e-06 B2 C1 bb_len: median change % +0.204; up 88/161; p 0.34
+fam_dense eps 1e-06 B2 C1 dQ_P21: median change % +0.675; up 83/161; p 0.27
