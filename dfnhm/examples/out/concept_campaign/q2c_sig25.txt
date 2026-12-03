@@ -1,0 +1,10 @@
+sig25 eps 1e-06 B1 v9 Qin: median dlog +0.177; up 30/32; p 1.9e-09
+sig25 eps 1e-06 B1 v9 bb_len: median change % -0.749; up 2/32; p 4.7e-08
+sig25 eps 1e-06 B1 v9 dQ_P21: median change % +7.85; up 27/32; p 3.9e-07
+sig25 eps 1e-06 B1 C1 Qin: median dlog +0.0704; up 30/32; p 1.9e-09
+sig25 eps 1e-06 B1 C1 bb_len: median change % -0.361; up 4/32; p 8e-06
+sig25 eps 1e-06 B1 C1 dQ_P21: median change % +0; up 15/32; p 0.87
+sig25 eps 1e-06 B2 v9 bb_len: median change % +2.21; up 81/107; p 5.8e-11
+sig25 eps 1e-06 B2 v9 dQ_P21: median change % +8.95; up 101/107; p 4.2e-16
+sig25 eps 1e-06 B2 C1 bb_len: median change % +0.992; up 70/107; p 1.5e-05
+sig25 eps 1e-06 B2 C1 dQ_P21: median change % +2.43; up 71/107; p 0.00052

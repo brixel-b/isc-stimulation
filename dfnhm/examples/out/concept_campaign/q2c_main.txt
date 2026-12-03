@@ -1,0 +1,30 @@
+main eps 0.0001 B1 v9 Qin: median dlog +0.184; up 44/48; p 1.1e-13
+main eps 0.0001 B1 v9 bb_len: median change % -2.51; up 10/48; p 4.5e-05
+main eps 0.0001 B1 v9 dQ_P21: median change % +7.91; up 38/48; p 1.8e-08
+main eps 0.0001 B1 C1 Qin: median dlog +0.0751; up 44/48; p 1.1e-13
+main eps 0.0001 B1 C1 bb_len: median change % -1.57; up 12/48; p 0.00013
+main eps 0.0001 B1 C1 dQ_P21: median change % -0.375; up 20/48; p 0.56
+main eps 0.0001 B2 v9 bb_len: median change % +1.46; up 102/158; p 0.00088
+main eps 0.0001 B2 v9 dQ_P21: median change % +4.29; up 116/158; p 1.2e-09
+main eps 0.0001 B2 C1 bb_len: median change % +0.108; up 82/158; p 0.92
+main eps 0.0001 B2 C1 dQ_P21: median change % +0.999; up 88/158; p 0.18
+main eps 1e-06 B1 v9 Qin: median dlog +0.184; up 44/48; p 1.1e-13
+main eps 1e-06 B1 v9 bb_len: median change % -0.239; up 12/48; p 0.0048
+main eps 1e-06 B1 v9 dQ_P21: median change % +7.91; up 38/48; p 1.8e-08
+main eps 1e-06 B1 C1 Qin: median dlog +0.0751; up 44/48; p 1.1e-13
+main eps 1e-06 B1 C1 bb_len: median change % -0.182; up 15/48; p 0.0063
+main eps 1e-06 B1 C1 dQ_P21: median change % -0.375; up 20/48; p 0.56
+main eps 1e-06 B2 v9 bb_len: median change % +1.29; up 118/158; p 7.7e-13
+main eps 1e-06 B2 v9 dQ_P21: median change % +4.29; up 116/158; p 1.2e-09
+main eps 1e-06 B2 C1 bb_len: median change % +0.47; up 96/158; p 0.00054
+main eps 1e-06 B2 C1 dQ_P21: median change % +0.999; up 88/158; p 0.18
+main eps 1e-08 B1 v9 Qin: median dlog +0.184; up 44/48; p 1.1e-13
+main eps 1e-08 B1 v9 bb_len: median change % -0.4; up 2/48; p 4.9e-12
+main eps 1e-08 B1 v9 dQ_P21: median change % +7.91; up 38/48; p 1.8e-08
+main eps 1e-08 B1 C1 Qin: median dlog +0.0751; up 44/48; p 1.1e-13
+main eps 1e-08 B1 C1 bb_len: median change % -0.305; up 4/48; p 2.4e-11
+main eps 1e-08 B1 C1 dQ_P21: median change % -0.375; up 20/48; p 0.56
+main eps 1e-08 B2 v9 bb_len: median change % +0.117; up 113/158; p 3.3e-09
+main eps 1e-08 B2 v9 dQ_P21: median change % +4.29; up 116/158; p 1.2e-09
+main eps 1e-08 B2 C1 bb_len: median change % +0.0316; up 88/158; p 0.09
+main eps 1e-08 B2 C1 dQ_P21: median change % +0.999; up 88/158; p 0.18
