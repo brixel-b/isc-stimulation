@@ -1,0 +1,14 @@
+v9 backbone length (m): pre 729 -> post 795; median change +6.9 %; post > pre in 19/24; Wilcoxon p 3e-05
+v9 top-10 % flow share: pre 0.973 -> post 0.964; median change -0.8 %; post > pre in 0/24; Wilcoxon p nan
+v9 distinct paths (median over pairs): pre 1 -> post 1; median change +0.0 %; post > pre in 2/24; Wilcoxon p 0.18
+v9 distinct paths (mean over pairs): pre 0.833 -> post 1; median change +13.6 %; post > pre in 23/24; Wilcoxon p 2.7e-05
+v9 flow share through stimulated segments: pre 0.1 -> post 0.157; median change +54.3 %; post > pre in 21/24; Wilcoxon p nan
+C1 backbone length (m): pre 729 -> post 737; median change -0.6 %; post > pre in 10/24; Wilcoxon p 0.64
+C1 top-10 % flow share: pre 0.973 -> post 0.971; median change -0.4 %; post > pre in 5/24; Wilcoxon p nan
+C1 distinct paths (median over pairs): pre 1 -> post 1; median change +0.0 %; post > pre in 0/24; Wilcoxon p 0.16
+C1 distinct paths (mean over pairs): pre 0.833 -> post 0.861; median change +3.5 %; post > pre in 13/24; Wilcoxon p 0.32
+C1 flow share through stimulated segments: pre 0.0773 -> post 0.127; median change +56.0 %; post > pre in 21/24; Wilcoxon p nan
+direct_pre: direct n 203 median dlogD +0.35; indirect n 33 median +0.09 (MWU p 2.4e-09); indirect share of sum dlogD 0.05; share of fitted pair-realisations that are indirect 0.14; all pairs (incl. unfitted): direct fraction 0.94
+  usable pairs only: direct n 111 median +0.37; indirect n 16 median +0.14
+direct_post: direct n 223 median dlogD +0.34; indirect n 13 median +0.07 (MWU p 3.9e-07); indirect share of sum dlogD 0.01; share of fitted pair-realisations that are indirect 0.06; all pairs (incl. unfitted): direct fraction 0.98
+  usable pairs only: direct n 124 median +0.35; indirect n 3 median +0.08
