@@ -32,7 +32,7 @@ for row, sd in enumerate(SEEDS):
         a.plot(*W.T, 'o', ms=2.5, mfc='white', mec='k', mew=0.5); a.plot(*P.T, '*', ms=6, mfc='#ffcc33', mec='k', mew=0.4)
         a.set_xlim(c[0] - half, c[0] + half); a.set_ylim(c[1] - half, c[1] + half); a.set_aspect('equal'); a.set_xticks([]); a.set_yticks([])
         if row == 0: a.set_title(['pre-stimulation', 'post-stimulation (after HS1)', 'change Δlog T'][col], fontsize=8)
-        if col == 0: a.set_ylabel(f'seed {sd}\n{["best", "median", "worst"][row]} link RMS {r[sd]:.2f}', fontsize=7)
+        if col == 0: a.set_ylabel(f'seed {sd}\n{["best", "median", "worst"][row]} interval-pair RMS {r[sd]:.2f}', fontsize=7)
         if col == 2: a.text(0.02, 0.02, f'{np.sum((T1 - T0)[~bh] > 0.01)} of {np.sum(~bh)} segments changed', transform=a.transAxes, fontsize=5.8)
     if row == 0: ax[0, 0].plot([c[0] - half + 2, c[0] - half + 7], [c[1] + half - 2] * 2, 'k-', lw=1.5); ax[0, 0].text(c[0] - half + 4.5, c[1] + half - 3.8, '5 m', ha='center', fontsize=6)
 cb = fig.colorbar(plt.cm.ScalarMappable(nT, cmT), ax=ax[:, :2], orientation='horizontal', fraction=0.025, pad=0.02, aspect=40); cb.set_label('log T (m²/s), after the +4 calibration shift; clipped at −10 and −1')

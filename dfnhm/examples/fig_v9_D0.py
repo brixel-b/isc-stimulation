@@ -17,16 +17,16 @@ def pairs(R):
     return X0, X1
 fig, ax = plt.subplots(1, 2, figsize=(7.2, 3.1), sharey=True, gridspec_kw=dict(wspace=0.12))
 ok = U & np.isfinite(fr); fb = np.polyfit(fD0[ok], fr[ok], 1)
-for a, (tag, mode, nm, c) in zip(ax, ((__import__('os').environ.get('V9TAG', '_v9_test'), 'patch', 'v9 real zones', BLU), (__import__('os').environ.get('V9C1TAG', '_v9_testC1'), 'patch_mis', 'C1 misplaced zone', ORG))):
+for a, (tag, mode, nm, c) in zip(ax, ((__import__('os').environ.get('V9TAG', '_v9_test'), 'patch', 'targeted zones', BLU), (__import__('os').environ.get('V9C1TAG', '_v9_testC1'), 'patch_mis', 'control: other fault zone', ORG))):
     X0, X1 = pairs(load(tag, mode)); m = np.isfinite(X0) & U[None, :]
-    a.scatter(X0[m], X1[m], s=3, color=c, alpha=0.18, lw=0, label='synthetic, each network × link')
+    a.scatter(X0[m], X1[m], s=3, color=c, alpha=0.18, lw=0, label='synthetic, each realisation × interval pair')
     md0, md1 = np.nanmedian(np.where(m, X0, np.nan), 0), np.nanmedian(np.where(m, X1, np.nan), 0); n = np.sum(m, 0); q = U & (n >= 5)
-    a.scatter(md0[q], md1[q], s=22, marker='s', color=c, edgecolor='white', lw=0.4, label='synthetic, median per link (≥ 5 networks)')
+    a.scatter(md0[q], md1[q], s=22, marker='s', color=c, edgecolor='white', lw=0.4, label='synthetic, median per interval pair (≥ 5 realisations)')
     a.scatter(fD0[ok], fr[ok], s=24, facecolor='white', edgecolor=BLK, lw=0.8, label='field (Theis v1.3)', zorder=4)
     xs = np.linspace(-2.5, 1.5, 10); a.plot(xs, np.polyval(fb, xs), color=BLK, lw=0.8, ls='--')
     mb = np.polyfit(X0[m], X1[m], 1); a.plot(xs, np.polyval(mb, xs), color=c, lw=1.0)
     rf, rm = spearmanr(fD0[ok], fr[ok])[0], spearmanr(X0[m], X1[m])[0]
-    a.text(0.03, 0.03, f'{nm}\nfield slope {fb[0]:+.2f} (ρ {rf:+.2f}, {ok.sum()} links)\nsynthetic slope {mb[0]:+.2f} (ρ {rm:+.2f}, {m.sum()} pairs)', transform=a.transAxes, fontsize=6, va='bottom')
+    a.text(0.03, 0.03, f'{nm}\nfield slope {fb[0]:+.2f} (ρ {rf:+.2f}, {ok.sum()} interval pairs)\nsynthetic slope {mb[0]:+.2f} (ρ {rm:+.2f}, {m.sum()} realisation × pair values)', transform=a.transAxes, fontsize=6, va='bottom')
     a.axhline(0, color='0.85', lw=0.5); a.set_xlabel('log D₀ (m²/s), pre-stimulation'); a.set_xlim(-2.6, 1.6)
 ax[0].set_ylabel('log (D / D₀), after HS1'); ax[0].legend(fontsize=5.8, loc='upper right')
 for a, t in zip(ax, 'ab'): a.text(-0.1, 1.03, t, transform=a.transAxes, fontweight='bold', fontsize=9)

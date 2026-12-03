@@ -59,12 +59,12 @@ for i, (src, obs) in enumerate(LINKS):
     if i >= 2: a.set_xlabel('time (s)')
 a = ax[6]; n0 = N[N.camp == 'pre'].set_index(['source', 'obs']); n1 = N[N.camp == 'post'].set_index(['source', 'obs'])
 a.plot([0.5, 3.6], [0.5, 3.6], c='0.85', lw=0.6); a.scatter(n0.n_field, n1.n_field, s=12, facecolor='none', edgecolor='k', lw=0.8, label='field')
-a.scatter(n0.n_dfn, n1.n_dfn, s=12, marker='s', color=MOD, label=f"DFN {os.environ.get('FTAG', '_v8a')[1:]} (median)"); a.set_xlabel('flow dimension n, pre'); a.set_ylabel('n, post')
-a.set_title(f"flow dimension (usable links)\nfield {np.nanmedian(n0.n_field):.1f} → {np.nanmedian(n1.n_field):.1f}; DFN {np.nanmedian(n0.n_dfn):.1f} → {np.nanmedian(n1.n_dfn):.1f}", fontsize=6, loc='left')
+a.scatter(n0.n_dfn, n1.n_dfn, s=12, marker='s', color=MOD, label=('DFN v9, targeted zones (median)' if os.environ.get('FTAG') == '_v9_test' else f"DFN {os.environ.get('FTAG', '_v8a')[1:]} (median)")); a.set_xlabel('flow dimension n, pre'); a.set_ylabel('n, post')
+a.set_title(f"flow dimension (usable interval pairs)\nfield {np.nanmedian(n0.n_field):.1f} → {np.nanmedian(n1.n_field):.1f}; DFN {np.nanmedian(n0.n_dfn):.1f} → {np.nanmedian(n1.n_dfn):.1f}", fontsize=6, loc='left')
 a.legend(fontsize=5.4, frameon=False, loc='upper left', bbox_to_anchor=(-0.05, -0.32), ncol=2)
 a = ax[7]; lim = (-1.6, 1.4); a.plot(lim, lim, c='0.85', lw=0.6); a.scatter(n0.logD_field, n0.logD_dfn, s=12, color=MOD, marker='s')
 ok = np.isfinite(n0.logD_field) & np.isfinite(n0.logD_dfn); bias = np.median(n0.logD_dfn[ok] - n0.logD_field[ok])
-a.set_xlabel('field log D pre (Theis)'); a.set_ylabel('DFN log D pre (median)'); a.set_title(f'calibration check, pre\nmedian bias {bias:+.2f} log, {ok.sum()} links', fontsize=6, loc='left')
+a.set_xlabel('field log D pre (Theis)'); a.set_ylabel('DFN log D pre (median)'); a.set_title(f'calibration check, pre\nmedian bias {bias:+.2f} log, {ok.sum()} interval pairs', fontsize=6, loc='left')
 h = [plt.Line2D([], [], marker='o', ls='none', c=PRE, ms=3), plt.Line2D([], [], marker='o', ls='none', c=POST, ms=3), plt.Line2D([], [], ls='--', c='k', lw=0.9), plt.Line2D([], [], c='k', lw=0.9),
      plt.Line2D([], [], ls=':', c=MOD, lw=1.1), plt.Line2D([], [], c=MOD, lw=1.1), plt.Line2D([], [], ls='--', c='#0b3d91', lw=0.9)]
 fig.legend(h, ['field, pre', 'field, post', 'Theis fit (v1.3)', 'GRF fit (v1.3)', 'DFN pre (median, IQR)', 'DFN post', 'Theis fit to DFN median (v1.3)'], loc='upper center', ncol=7, fontsize=5.6, frameon=False, bbox_to_anchor=(0.5, 1.0))

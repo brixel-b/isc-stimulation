@@ -11,7 +11,7 @@ T0f, T1f = ((A.loc[iv, c] - A.loc[iv, 'dk']).values for c in ('logk0', 'logk1'))
 def model(mode, tag):
     P = [pickle.load(open(f, 'rb')) for f in sorted(glob.glob(f'out/concept_campaign/site{tag}_parts/{mode}_[0-9]*.pkl'))]
     g = lambda d, k: np.log10(d[k]) if k in d else np.nan
-    pre = np.array([[g(p['ivT0'], k) for k in iv] for p in P]); post = np.array([[g(p['snaps']['HS1']['ivT'], k) for k in iv] for p in P]); print(mode, 'networks without a crossing fracture per interval:', dict(zip(iv, np.isnan(pre).sum(0))))
+    pre = np.array([[g(p['ivT0'], k) for k in iv] for p in P]); post = np.array([[g(p['snaps']['HS1']['ivT'], k) for k in iv] for p in P]); print(mode, 'realisations without a crossing fracture per interval:', dict(zip(iv, np.isnan(pre).sum(0))))
     return pre, post, len(P)
 (preR, postR, nR), (preN, postN, nN) = model('patch', __import__('os').environ.get('V9TAG', '_v9_test')), model('patch_mis', __import__('os').environ.get('V9C1TAG', '_v9_testC1'))
 assert np.all(np.abs(preR - T0f)[np.isfinite(preR)] < 0.01) and np.all(np.abs(preN - T0f)[np.isfinite(preN)] < 0.01), 'pre-stimulation conditioning check failed'
@@ -21,7 +21,7 @@ def stat(a):
 for a, off, ylab in ((ax[0], 0 * dk, 'log T (m²/s)'), (ax[1], dk, 'log k (m²)')):
     a.errorbar(x - 0.2, T0f + off, yerr=se0, fmt='o', mfc='white', mec=BLK, ecolor=BLK, ms=4, capsize=1.5, elinewidth=0.6, mew=0.8, label='pulse test, pre (= model pre)')
     a.errorbar(x - 0.07, T1f + off, yerr=se1, fmt='o', color=BLK, ms=4, capsize=1.5, elinewidth=0.6, label='pulse test, post')
-    for xx, (pre, post), c, mk, nm in ((0.07, (preR, postR), BLU, 's', f'DFN post, v9 real zones (n={nR})'), (0.2, (preN, postN), GRY, 'D', f'DFN post, C1 misplaced (n={nN})')):
+    for xx, (pre, post), c, mk, nm in ((0.07, (preR, postR), BLU, 's', f'DFN post, targeted zones (n={nR})'), (0.2, (preN, postN), GRY, 'D', f'DFN post, control: other fault zone (n={nN})')):
         m, lo, hi = stat(post + off); a.errorbar(x + xx, m, yerr=[lo, hi], fmt=mk, color=c, ms=3.5, capsize=1.5, elinewidth=0.6, label=nm)
     for i in x: a.plot([i - 0.2, i - 0.07], [T0f[i] + off[i], T1f[i] + off[i]], color='0.8', lw=0.6, zorder=0)
     a.set_xticks(x); a.set_xticklabels(lab, fontsize=6, rotation=45, ha="right", rotation_mode="anchor"); a.set_ylabel(ylab)

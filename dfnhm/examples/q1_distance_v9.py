@@ -33,7 +33,7 @@ for c in ('field', 'v9', 'C1'):
                f'rho(dlogD, d_link) on other links {r[0]:+.2f} (p {r[1]:.2g}); other links range d {far.d_link.min():.1f}-{far.d_link.max():.1f} m')
 print('\n'.join(out)); open('out/concept_campaign/q1_distance.txt', 'w').write('\n'.join(out) + '\n')
 fig, ax = plt.subplots(1, 3, figsize=(7.4, 2.6), sharey=True, gridspec_kw=dict(wspace=0.1, width_ratios=[1, 0.25, 1]))
-for c, col, mk, nm in (('field', BLK, 'o', 'field (Theis v1.3)'), ('v9', BLU, 's', 'v9 real zones'), ('C1', ORG, '^', 'C1 misplaced zone')):
+for c, col, mk, nm in (('field', BLK, 'o', 'field (Theis v1.3)'), ('v9', BLU, 's', 'targeted zones'), ('C1', ORG, '^', 'control: other fault zone')):
     e = U[U.endpoint_stim].dropna(subset=[c]); f = U[~U.endpoint_stim].dropna(subset=[c]); jit = {'field': -0.2, 'v9': 0, 'C1': 0.2}[c]
     ea = (e[c + '_n'] >= 5).values if c != 'field' else np.ones(len(e), bool)
     ax[1].scatter(np.full(ea.sum(), jit) + 0.0, e[c][ea], s=14, marker=mk, facecolor='white' if c == 'field' else col, edgecolor=col, lw=0.7)
@@ -44,8 +44,8 @@ for c, col, mk, nm in (('field', BLK, 'o', 'field (Theis v1.3)'), ('v9', BLU, 's
     ax[2].scatter(f.d_link[~fa], f[c][~fa], s=10, marker=mk, facecolor='none', edgecolor=col, lw=0.5, alpha=0.6)
     for _, r in f.iterrows():
         if c == 'field': ax[2].annotate(f'{r.source}→{r.obs}', (r.d_link, r[c]), fontsize=4.5, color=INK2, xytext=(2, 2), textcoords='offset points')
-ax[0].axis('off'); ax[0].text(0, 0.5, 'Δlog D per link\n\nfield: 23 usable links (Theis v1.3)\nmodel: median over held-out networks 27–50\n(filled: ≥ 5 fitted networks; open: 1–4)\n\nleft: links with a stimulated source or\nmonitoring interval (d = 0)\nright: other links vs minimum distance of the\nsource–monitoring line to a stimulated interval', fontsize=6, va='center', transform=ax[0].transAxes)
+ax[0].axis('off'); ax[0].text(0, 0.5, 'Δlog D per interval pair\n\nfield: 23 usable interval pairs (Theis v1.3)\nmodel: median over held-out realisations 27–50\n(filled: ≥ 5 fitted realisations; open: 1–4)\n\nleft: links with a stimulated source or\nmonitoring interval (d = 0)\nright: other links vs minimum distance of the\nsource–monitoring line to a stimulated interval', fontsize=6, va='center', transform=ax[0].transAxes)
 ax[1].set_xticks([]); ax[1].set_xlabel('endpoint\nstimulated'); ax[1].set_ylabel('Δlog D'); ax[1].axhline(0, color='0.85', lw=0.5); ax[1].yaxis.set_tick_params(labelleft=True)
-ax[2].axhline(0, color='0.85', lw=0.5); ax[2].set_xlabel('distance of link to nearest stimulated interval (m)'); ax[2].legend(fontsize=6, loc='upper right')
+ax[2].axhline(0, color='0.85', lw=0.5); ax[2].set_xlabel('distance of interval pair to nearest stimulated interval (m)'); ax[2].legend(fontsize=6, loc='upper right')
 for e in ('png', 'pdf'): fig.savefig(str(_ROOT / 'figures_out') + f'/q1_dlogD_vs_distance.{e}', dpi=250, bbox_inches='tight')
 print(L[L.usable][['source', 'obs', 'endpoint_stim', 'd_link', 'field', 'v9', 'v9_n', 'C1', 'C1_n']].round(2).to_string(index=False))

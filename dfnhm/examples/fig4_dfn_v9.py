@@ -55,21 +55,21 @@ for col, a in enumerate(axm):
     a.plot(W[:, 0], W[:, 1], 'o', ms=2.6, mfc='white', mec='k', mew=0.6, zorder=5); a.plot(Pp[:, 0], Pp[:, 1], '*', ms=7, color='#ffd23f', mec='k', mew=0.5, zorder=6)
     a.set_xlim(c[0] - half, c[0] + half); a.set_ylim(c[1] - half, c[1] + half); a.set_aspect('equal'); a.set_xticks([]); a.set_yticks([])
     if col == 0: a.plot([c[0] - half + 1.5, c[0] - half + 6.5], [c[1] + half - 2] * 2, 'k', lw=1.5); a.text(c[0] - half + 4, c[1] + half - 3.3, '5 m', ha='center', va='top', fontsize=6)
-axm[0].set_title(f'a  Before stimulation ({lens[0]:.0f} m)', loc='left', fontsize=7.5, weight='bold')
-axm[1].set_title(f'b  After HS2→HS1 ({lens[1]:.0f} m)', loc='left', fontsize=7.5, weight='bold')
-axm[2].set_title('c  Change', loc='left', fontsize=7.5, weight='bold')
+axm[0].set_title(f'a  Before stimulation ({lens[0]:.0f} m)\n    steady-flow paths, one realisation', loc='left', fontsize=7.5, weight='bold')
+axm[1].set_title(f'b  After HS2→HS1 ({lens[1]:.0f} m)\n    path length is definition-dependent', loc='left', fontsize=7.5, weight='bold')
+axm[2].set_title('c  Change\n    (ensemble: see Q2b)', loc='left', fontsize=7.5, weight='bold')
 cax = axm[1].inset_axes([0.05, -0.07, 0.5, 0.035]); cb = fig.colorbar(lc, cax=cax, orientation='horizontal'); cb.set_ticks([-2, -1, 0]); cb.set_ticklabels(['1%', '10%', '100%'])
 cb.ax.tick_params(labelsize=5.5, length=2); cb.set_label('share of injected flow', fontsize=5.5, labelpad=1)
 # ---- d
-A = np.array([chg(s, 'HS1', 1) for s in seeds])[:, U]; med = np.nanmedian(A, 0); fD_u = fD[U]; lo, hi = np.nanpercentile(A, [25, 75], 0); ok = np.isfinite(med); few = ok & (np.sum(np.isfinite(A), 0) < 10); many = ok & ~few
-r, p = spearmanr(med[ok], fD_u[ok])
-axd.errorbar(fD_u[many], med[many], yerr=[med[many] - lo[many], hi[many] - med[many]], fmt='o', ms=3.5, color=OR, mec='white', mew=0.4, elinewidth=0.6, ecolor='#e9a77b', capsize=0, label='connected in ≥ 10 networks')
-axd.plot(fD_u[few], med[few], 'o', ms=3.5, mfc='white', mec=OR, mew=0.8, label='connected in < 10 networks'); axd.legend(fontsize=5.6, loc='lower right', frameon=False)
+A = np.array([chg(s, 'HS1', 1) for s in seeds])[:, U]; med = np.nanmedian(A, 0); fD_u = fD[U]; lo, hi = np.nanpercentile(A, [25, 75], 0); ok = np.isfinite(med); few = ok & (np.sum(np.isfinite(A), 0) < 5); many = ok & ~few
+r, p = spearmanr(med[ok], fD_u[ok]); r5, p5 = spearmanr(med[many], fD_u[many])
+axd.errorbar(fD_u[many], med[many], yerr=[med[many] - lo[many], hi[many] - med[many]], fmt='o', ms=3.5, color=OR, mec='white', mew=0.4, elinewidth=0.6, ecolor='#e9a77b', capsize=0, label='fitted in ≥ 5 realisations')
+axd.plot(fD_u[few], med[few], 'o', ms=3.5, mfc='white', mec=OR, mew=0.8, label='fitted in 1–4 realisations (not reliable)'); axd.legend(fontsize=5.6, loc='lower right', frameon=False)
 lim = [-0.75, 2.0]; axd.plot(lim, lim, 'k--', lw=0.8); axd.text(1.33, 1.2, '1:1', fontsize=6.5)
 axd.axhline(0, color='0.85', lw=0.6, zorder=0); axd.axvline(0, color='0.85', lw=0.6, zorder=0)
 axd.set_xlim(-0.75, 1.5); axd.set_ylim(-0.5, 2.0); axd.set_xlabel('field Δlog D (Theis, pre → post)'); axd.set_ylabel('model Δlog D (median, IQR)')
-axd.text(0.03, 0.97, f'{ok.sum()} usable field links, {NS} networks\nSpearman ρ = {r:.2f}, p = {p:.3f}\nmean: model {np.nanmean(A):+.2f}, field {np.nanmean(fD_u):+.2f}', transform=axd.transAxes, va='top', fontsize=6.3)
-axd.set_title('d  Diffusivity change per cross-hole link', loc='left', fontsize=7.5, weight='bold')
+axd.text(0.03, 0.97, f'{NS} realisations; Spearman ρ, pairs with ≥ 5 fitted realisations:\n{r5:+.2f} (p = {p5:.2f}, {many.sum()} pairs); all {ok.sum()} pairs: {r:+.2f} (p = {p:.2f})\nmean: model {np.nanmean(A):+.2f}, field {np.nanmean(fD_u):+.2f}', transform=axd.transAxes, va='top', fontsize=6.3)
+axd.set_title('d  Diffusivity change per interval pair', loc='left', fontsize=7.5, weight='bold')
 # ---- e
 x = np.arange(7); lab = ['pre'] + Z.ORDER
 for i, nm, col, fv, mk, fx in ((1, 'Δlog D', OR, np.nanmedian(fD), 'D', 6.4), (3, 'Δlog T', GR, np.nanmedian(fT), '^', 6.68), (2, 'Δlog S_app', BL, np.nanmedian(fS), 'v', 6.54)):
@@ -77,7 +77,7 @@ for i, nm, col, fv, mk, fx in ((1, 'Δlog D', OR, np.nanmedian(fD), 'D', 6.4), (
     axe.fill_between(x, v[:, 0], v[:, 2], color=col, alpha=0.13, lw=0); axe.plot(x, v[:, 1], 'o-', color=col, lw=1.4, ms=3, label=f'model {nm}')
     axe.plot(fx, fv, mk, color=col, mec='k', mew=0.5, ms=6, label=f'field {nm}')
 axe.axhline(0, color='0.75', lw=0.6); axe.set_xticks(x); axe.set_xticklabels(lab); axe.set_xlim(-0.3, 6.95)
-axe.set_ylabel('median log change on usable field links'); axe.legend(fontsize=5.6, ncol=2, loc='upper left', handlelength=1.6, columnspacing=0.8, frameon=False)
+axe.set_ylabel('median log change on usable interval pairs'); axe.legend(fontsize=5.6, ncol=2, loc='upper left', handlelength=1.6, columnspacing=0.8, frameon=False)
 axe.set_title('e  Path through the six stimulations', loc='left', fontsize=7.5, weight='bold')
 for a in (axd, axe):
     for s_ in ('top', 'right'): a.spines[s_].set_visible(False)
