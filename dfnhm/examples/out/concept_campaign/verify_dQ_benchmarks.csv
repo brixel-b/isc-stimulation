@@ -1,0 +1,11 @@
+test,computed,expected,pass
+(a) equal parallel channels,1.0,1.0,True
+(a') unequal channels,0.5636363636363637,0.5636363636363636,True
+(b) one channel + dead ends,0.5000000000000003,0.5,True
+(c) regular grid,0.5000000000000019,0.5,True
+"(d) series, d_Q/P21",1.0000000000000002,1.0,True
+"(d) series, Q_f0 / Q",1.0000000000000009,1.0,True
+"(d) series, Q_f1 / Q",1.0000000000000002,1.0,True
+(e) T x 10,0.09580079564333847,0.0958002110092196,False
+(e) head drop reversed,0.09580725768272808,0.0958002110092196,False
+(e) injection rate x 10,0.07816243799988157,0.07816243800178548,True
