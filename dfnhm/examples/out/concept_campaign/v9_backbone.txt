@@ -1,0 +1,12 @@
+threshold 0.01 of injected rate (backbone = 17.0% of segments, median)
+  backbone share of added aperture: v9 median 0.64 [0.55, 0.69]; C1 0.69 [0.59, 0.79]
+  Spearman share vs dlogD: v9 +0.31 (p 0.14); C1 +0.46 (p 0.023); pooled +0.18 (p 0.21)
+  dlogD ~ share + label: share +0.62 (p 0.034), real-zone label +0.21 (p 0.00085); raw v9-C1 difference +0.15
+threshold 0.001 of injected rate (backbone = 28.5% of segments, median)
+  backbone share of added aperture: v9 median 0.89 [0.86, 0.91]; C1 0.92 [0.87, 0.96]
+  Spearman share vs dlogD: v9 -0.03 (p 0.87); C1 -0.04 (p 0.86); pooled -0.25 (p 0.091)
+  dlogD ~ share + label: share -0.55 (p 0.46), real-zone label +0.16 (p 0.014); raw v9-C1 difference +0.15
+threshold 0.1 of injected rate (backbone = 7.6% of segments, median)
+  backbone share of added aperture: v9 median 0.38 [0.34, 0.44]; C1 0.41 [0.31, 0.55]
+  Spearman share vs dlogD: v9 +0.18 (p 0.39); C1 +0.44 (p 0.033); pooled +0.18 (p 0.21)
+  dlogD ~ share + label: share +0.45 (p 0.14), real-zone label +0.19 (p 0.0022); raw v9-C1 difference +0.15

@@ -12,7 +12,12 @@ U, fD = V.U, V.fD; FIG = str(_ROOT / 'figures_out'); P = pd.read_csv(str(_ROOT /
 fT, fS = np.log10(P.T1 / P.T0).values, np.log10(P.S1 / P.S0).values
 rng = np.random.default_rng(0); boot = lambda v: np.percentile([np.mean(rng.choice(v, len(v))) for _ in range(4000)], [2.5, 97.5])
 fm = fD[U].mean(); flo, fhi = boot(fD[U])
-def load(tag, mode): return {int(re.findall(r'_(\d+)\.pkl', f)[0]): pickle.load(open(f, 'rb')) for f in glob.glob(f'out/concept_campaign/site{tag}_parts/{mode}_[0-9]*.pkl')}
+import os
+TV, TC = os.environ.get('V9TAG', '_v9_test'), os.environ.get('V9C1TAG', '_v9_testC1')
+def load(tag, mode):
+    tag = {'_v9_test': TV, '_v9_testC1': TC}.get(tag, tag)
+    return _load(tag, mode)
+def _load(tag, mode): return {int(re.findall(r'_(\d+)\.pkl', f)[0]): pickle.load(open(f, 'rb')) for f in glob.glob(f'out/concept_campaign/site{tag}_parts/{mode}_[0-9]*.pkl')}
 ENS = [('_v7_main', 'events', 'v7: catalogue clouds (ref.)'), ('_v8a', 'patch', 'v8a: patches, v7 network (ref.)'), ('_v9_test', 'patch', 'v9: held-out, λ = 5 m'), ('_v9_testC1', 'patch_mis', 'v9 C1: misplaced zone'),
        ('_v9s_noND_test', 'patch', 'v9 trend without ND, λ = 6 m'), ('_v9s_noND_testC1', 'patch_mis', '  C1'), ('_v9s_sig10_test', 'patch', 'v9 σ = 1.0, λ = 6 m'), ('_v9s_sig10_testC1', 'patch_mis', '  C1'),
        ('_v9s_sig25_test', 'patch', 'v9 σ = 2.5, λ = 6 m'), ('_v9s_sig25_testC1', 'patch_mis', '  C1')]

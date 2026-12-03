@@ -17,7 +17,7 @@ def pairs(R):
     return X0, X1
 fig, ax = plt.subplots(1, 2, figsize=(7.2, 3.1), sharey=True, gridspec_kw=dict(wspace=0.12))
 ok = U & np.isfinite(fr); fb = np.polyfit(fD0[ok], fr[ok], 1)
-for a, (tag, mode, nm, c) in zip(ax, (('_v9_test', 'patch', 'v9 real zones', BLU), ('_v9_testC1', 'patch_mis', 'C1 misplaced zone', ORG))):
+for a, (tag, mode, nm, c) in zip(ax, ((__import__('os').environ.get('V9TAG', '_v9_test'), 'patch', 'v9 real zones', BLU), (__import__('os').environ.get('V9C1TAG', '_v9_testC1'), 'patch_mis', 'C1 misplaced zone', ORG))):
     X0, X1 = pairs(load(tag, mode)); m = np.isfinite(X0) & U[None, :]
     a.scatter(X0[m], X1[m], s=3, color=c, alpha=0.18, lw=0, label='synthetic, each network × link')
     md0, md1 = np.nanmedian(np.where(m, X0, np.nan), 0), np.nanmedian(np.where(m, X1, np.nan), 0); n = np.sum(m, 0); q = U & (n >= 5)

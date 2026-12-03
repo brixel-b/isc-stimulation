@@ -9,7 +9,7 @@ from dfnhm import derivfit as DF
 plt.rcParams.update({"font.size": 7.2, "axes.linewidth": 0.6, "axes.edgecolor": "#5a5a5a", "axes.spines.top": False, "axes.spines.right": False})
 PRE, POST, MOD = '#8a8a8a', '#222222', '#1f5fc9'
 F = pd.read_csv(str(_ROOT / 'data') + '/cri_paired_D_v12.csv').set_index(['source', 'obs']); U = F.usable.astype(bool)
-DG = pickle.load(open('/home/claude/rawcri/v12_diag.pkl', 'rb')); FC = pd.read_csv('/home/claude/rawcri/v12_curves.csv').set_index(['source', 'obs', 'campaign'])
+RAW = os.environ.get('RAWCRI', str(_ROOT / 'data' / 'rawcri_v12')); DG = pickle.load(open(f'{RAW}/v12_diag.pkl', 'rb')); FC = pd.read_csv(f'{RAW}/v12_curves.csv').set_index(['source', 'obs', 'campaign'])
 R = {int(re.findall(r'_(\d+)\.pkl', f)[0]): pickle.load(open(f, 'rb')) for f in glob.glob(f"out/concept_campaign/site{os.environ.get('FTAG', '_v8a')}_parts/patch_[0-9]*.pkl")}; seeds = sorted(R)
 STG = {'pre': 'pre', 'post': 'HS1'}
 def mcurve(s, camp, src, obs):

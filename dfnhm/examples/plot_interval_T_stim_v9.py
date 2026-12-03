@@ -13,7 +13,7 @@ def model(mode, tag):
     g = lambda d, k: np.log10(d[k]) if k in d else np.nan
     pre = np.array([[g(p['ivT0'], k) for k in iv] for p in P]); post = np.array([[g(p['snaps']['HS1']['ivT'], k) for k in iv] for p in P]); print(mode, 'networks without a crossing fracture per interval:', dict(zip(iv, np.isnan(pre).sum(0))))
     return pre, post, len(P)
-(preR, postR, nR), (preN, postN, nN) = model('patch', '_v9_test'), model('patch_mis', '_v9_testC1')
+(preR, postR, nR), (preN, postN, nN) = model('patch', __import__('os').environ.get('V9TAG', '_v9_test')), model('patch_mis', __import__('os').environ.get('V9C1TAG', '_v9_testC1'))
 assert np.all(np.abs(preR - T0f)[np.isfinite(preR)] < 0.01) and np.all(np.abs(preN - T0f)[np.isfinite(preN)] < 0.01), 'pre-stimulation conditioning check failed'
 x = np.arange(len(iv)); fig, ax = plt.subplots(1, 3, figsize=(7.2, 2.7), gridspec_kw=dict(wspace=0.42))
 def stat(a):

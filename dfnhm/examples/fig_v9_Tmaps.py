@@ -9,7 +9,7 @@ import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 import sitesec as Z, kinematic as K, analyse_v7 as V
 plt.rcParams.update({'font.size': 7, 'axes.linewidth': 0.6})
-R = {int(re.findall(r'_(\d+)\.pkl', f)[0]): pickle.load(open(f, 'rb')) for f in glob.glob('out/concept_campaign/site_v9_test_parts/patch_[0-9]*.pkl')}
+R = {int(re.findall(r'_(\d+)\.pkl', f)[0]): pickle.load(open(f, 'rb')) for f in glob.glob(f"out/concept_campaign/site{os.environ.get('V9TAG', '_v9_test')}_parts/patch_[0-9]*.pkl")}
 def rms(s):
     A = V.arr(R, [s], 'HS1', 1)[0]; ok = V.U & np.isfinite(A); return np.sqrt(np.mean((A[ok] - V.fD[ok]) ** 2)) if ok.sum() >= 8 else np.inf
 r = {s: rms(s) for s in R}; o = sorted((s for s in r if np.isfinite(r[s])), key=r.get); SEEDS = [o[0], o[len(o) // 2], o[-1]]

@@ -50,4 +50,6 @@ def main(tag='_v9_test', ctag='_v9_testC1', out='v9'):
          f'solver QC: max |aperture residual| {max(res) if res else float("nan"):.2f} um']
     print('\n'.join(L)); open(f'{OUT}/{out}_heldout.txt', 'w').write('\n'.join(L) + '\n'); dn.to_csv(f'{OUT}/{out}_heldout_dn.csv', index=False)
     pickle.dump(dict(D=D, T=T, S=S, DC=y, med=med, iv=iv, dn=dn), open(f'{OUT}/{out}_heldout.pkl', 'wb'))
-if __name__ == '__main__': main()
+if __name__ == '__main__':
+    import sys
+    main(*sys.argv[1:4]) if len(sys.argv) >= 4 else main()

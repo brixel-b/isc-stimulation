@@ -1,0 +1,8 @@
+held-out networks: 16 (27-42); C1 networks: 16
+dlogD (reported): median 0.45 [16-84 %: 0.36, 0.58]  field 0.427
+T1 dlogT median 0.27 [0.20, 0.38] in (0.155, 0.309): PASS
+T2 dlogS median -0.12 [-0.24, -0.05] in (-0.315, -0.061): PASS
+T3 links with dn > 0: 4/12 = 0.33 in (0.43, 0.84); median dn -0.03: FAIL  (field 15/23 = 0.65, median +0.17)
+T4 v9 > C1 in 14/16 (88%), Wilcoxon p = 0.0021; C1 dlogD median 0.28: FAIL
+per-link rho +0.55 (permutation p 0.012, 17 links); per-link RMS 0.32
+solver QC: max |aperture residual| 0.77 um
