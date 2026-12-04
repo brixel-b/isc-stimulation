@@ -55,7 +55,7 @@ for _, l in FU.iterrows():
         if f is None: continue
         t, p = f; p = p * (l.Qpre / l.Qpost if camp == 'post' else 1.0); cv.append((t, p, c, 0.9, '-', 0.75))
 two_panel('crosshole_prepost_1_field', cv, 'Δp at monitoring interval (kPa)', f'Field: {len(FU)} usable interval pairs, pre vs post stimulation',
-          'INJ1.P1 post curves scaled to the pre-stimulation rate (×1/4); log axis cut at the 0.05 kPa noise floor', ylog=(0.05, 200))
+          'INJ1.P1 post curves scaled to the pre-stimulation rate (×1/4); log axis from 1 kPa', ylog=(1, 200))
 # 2 v9 realisation 35
 R = load(35); cv = []; n = 0
 for _, l in FU.iterrows():
