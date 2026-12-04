@@ -22,7 +22,8 @@ def pmax(S, bz, src, post):
     p = np.zeros(len(net.nodes)); p[sol.free] = mx
     return np.maximum(p[net.seg_i], p[net.seg_j]) / 1e3, dur, Q
 S = SS.setup(SEED); net = S['model'].net; bh = S['bh']; dl, _ = SS.v8_solve(S); bz1 = SS.v8_apply(S, dl, 'real', upto='HS1')
-W = {k: net.nodes[net.wells[k]] for k in SS.IVS}; c = np.mean(list(W.values()), 0) + np.array([1.5, 0]); half = 20
+W = {k: net.nodes[net.wells[k]] for k in SS.IVS}; c = np.mean(list(W.values()), 0) + np.array([1.5, 0]); half = 20; FULL = os.environ.get('FULL') == '1'; cz = c.copy()
+if FULL: c = np.array([SS.L / 2, SS.L / 2]); half = SS.L / 2
 seg = np.stack([net.nodes[net.seg_i], net.nodes[net.seg_j]], axis=1); norm = LogNorm(0.1, 1000); cm = plt.get_cmap('inferno')
 fig, ax = plt.subplots(2, len(SRCS), figsize=(2.05 * len(SRCS), 4.6), gridspec_kw=dict(wspace=0.04, hspace=0.12))
 for j, src in enumerate(SRCS):
@@ -31,12 +32,13 @@ for j, src in enumerate(SRCS):
         a.add_collection(LineCollection(seg[~bh & ~m], colors='0.88', lw=0.3))
         k = np.argsort(v[m]); lc = LineCollection(seg[m][k], array=v[m][k], cmap=cm, norm=norm, lw=0.5 + 1.3 * np.clip(np.log10(v[m][k] / 0.1) / 4, 0, 1)); a.add_collection(lc)
         a.add_collection(LineCollection(seg[bh], colors='#257de0', lw=0.9))
-        for kk, p in W.items(): a.plot(*p, '*' if kk == src else 'o', ms=7 if kk == src else 2.5, mfc='#ffcc33' if kk == src else 'white', mec='k', mew=0.4, zorder=5)
+        for kk, p in W.items(): a.plot(*p, '*' if kk == src else 'o', ms=(5 if FULL else 7) if kk == src else (1.6 if FULL else 2.5), mfc='#ffcc33' if kk == src else 'white', mec='k', mew=0.4, zorder=5)
+        if FULL: a.add_patch(plt.Rectangle((cz[0] - 20, cz[1] - 20), 40, 40, fill=False, ec='#257de0', lw=0.6, ls='--'))
         a.set_xlim(c[0] - half, c[0] + half); a.set_ylim(c[1] - half, c[1] + half); a.set_aspect('equal'); a.set_xticks([]); a.set_yticks([])
         if i == 0: a.set_title(f"source {src[:4].upper()}.{src[4:].upper()}\n{SS.SRC[src][1]:.0f} → {SS.SRC[src][2]:.0f} mL/min, {dur / 3600:.1f} h" if SS.SRC[src][1] != SS.SRC[src][2] else f"source {src[:4].upper()}.{src[4:].upper()}\n{SS.SRC[src][1]:.0f} mL/min, {dur / 3600:.1f} h", fontsize=6.5)
         if j == 0: a.set_ylabel(['before stimulation', 'after stimulation\n(targeted zones)'][i], fontsize=7)
-ax[0, 0].plot([c[0] - half + 2, c[0] - half + 7], [c[1] + half - 2] * 2, 'k-', lw=1.5); ax[0, 0].text(c[0] - half + 4.5, c[1] + half - 3.8, '5 m', ha='center', fontsize=6)
+sb = 20 if FULL else 5; ax[0, 0].plot([c[0] - half + 2, c[0] - half + 2 + sb], [c[1] + half - 2 * (2 if FULL else 1)] * 2, 'k-', lw=1.5); ax[0, 0].text(c[0] - half + 2 + sb / 2, c[1] + half - (9.5 if FULL else 3.8), f'{sb} m', ha='center', fontsize=6, bbox=dict(fc='white', ec='none', pad=0.5, alpha=0.85))
 cb = fig.colorbar(plt.cm.ScalarMappable(norm, cm), ax=ax, orientation='horizontal', fraction=0.035, pad=0.03, aspect=45); cb.set_label('maximum pressure rise during the test, Δp_max (kPa); grey: < 0.1 kPa')
-fig.text(0.5, 0.005, f'held-out realisation {SEED}; star: source interval; circles: other intervals; blue: borehole intervals (line sources, H = 5 m); 40 × 40 m window of the 80 m section; absolute values follow the +4 log transmissivity shift', ha='center', fontsize=5.6)
-for e in ('png', 'pdf'): fig.savefig(str(_ROOT / 'figures_out') + f'/v9_dpmax_seed{SEED}.{e}', dpi=250, bbox_inches='tight')
+fig.text(0.5, 0.005, f'held-out realisation {SEED}; star: source interval; circles: other intervals; blue: borehole intervals (line sources, H = 5 m); ' + ('full 80 × 80 m section (dashed: the 40 × 40 m zoom); outer edges at constant head;' if FULL else '40 × 40 m window of the 80 m section;') + f' absolute values follow the +4 log transmissivity shift', ha='center', fontsize=5.6)
+for e in ('png', 'pdf'): fig.savefig(str(_ROOT / 'figures_out') + f'/v9_dpmax_seed{SEED}{"_full" if FULL else ""}.{e}', dpi=250, bbox_inches='tight')
 print('done')
