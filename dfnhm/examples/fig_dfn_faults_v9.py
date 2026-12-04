@@ -31,7 +31,6 @@ for j, a in enumerate(ax):
     for k, n in enumerate(Z.FNAMES):
         a.add_collection(LineCollection(segs(net, (zone == k) & ~core & ~bh), colors=COL[n], lw=0.55, alpha=0.55, zorder=1))
         a.add_collection(LineCollection(segs(net, (zone == k) & core), colors=COL[n], lw=1.6, zorder=2))
-    a.add_collection(LineCollection([np.array(Z.IVSEG[k]) for k in Z.IVS], colors='k', lw=1.7 if j else 1.2, zorder=4, capstyle='butt'))
     a.set_aspect('equal'); a.set_xticks([]); a.set_yticks([])
     for s_ in a.spines.values(): s_.set_color('0.6')
 # fault labels: at the point of each core trace closest to a chosen edge of the view
@@ -62,15 +61,15 @@ for k, p in W.items():
     st = k in HS_OF
     b.plot(*p, '*' if st else 'o', ms=8 if st else 3.2, mfc='#ffd23f' if st else 'white', mec='k', mew=0.5, zorder=8)
     t = LAB(k) + (f'\n{HS_OF[k]}' if st else '')
-    off = {'prp2p2': (-30, 4), 'prp1p3': (4, -7)}.get(k, (4, 2))
+    off = {'prp2p2': (-6, 7), 'prp1p3': (4, -7), 'inj2p4': (-36, -2)}.get(k, (4, 2))
     b.annotate(t, p, xytext=off, textcoords='offset points', fontsize=4.8, zorder=9, linespacing=0.9, weight='bold' if st else 'normal',
                path_effects=[pe.withStroke(linewidth=1.6, foreground='white')])
 b.plot([x0 + 1.5, x0 + 6.5], [y1 - 2] * 2, 'k', lw=1.5); b.text(x0 + 4, y1 - 3.3, '5 m', ha='center', va='top', fontsize=6)
-b.set_title('b  Borehole array: fault zones, intervals, stimulations', loc='left', fontsize=7.5, weight='bold')
+b.set_title('b  Zoom: fault zones, intervals, stimulations', loc='left', fontsize=7.5, weight='bold')
 hs = [plt.Line2D([], [], color='0.35', lw=1.0), plt.Line2D([], [], color='0.5', lw=1.6), plt.Line2D([], [], color='0.5', lw=0.6, alpha=0.6), plt.Line2D([], [], color='0.8', lw=0.6),
-      plt.Line2D([], [], color='k', lw=2), plt.Line2D([], [], marker='*', ls='none', mfc='#ffd23f', mec='k', ms=7), plt.Line2D([], [], marker='o', ls='none', mfc='white', mec='k', ms=3.5)]
-fig.legend(hs, ['tunnel', 'fault-zone core (deterministic)', 'fault-zone damage fractures', 'background fractures', 'packed interval', 'injection interval (stimulation)', 'monitoring interval'],
-           loc='lower center', ncol=4, fontsize=6, frameon=False, bbox_to_anchor=(0.5, -0.01), handlelength=1.6, columnspacing=1.2)
+      plt.Line2D([], [], marker='*', ls='none', mfc='#ffd23f', mec='k', ms=7), plt.Line2D([], [], marker='o', ls='none', mfc='white', mec='k', ms=3.5)]
+fig.legend(hs, ['tunnel', 'fault-zone core (deterministic)', 'fault-zone damage fractures', 'background fractures', 'injection interval (stimulation)', 'monitoring interval'],
+           loc='lower center', ncol=3, fontsize=6, frameon=False, bbox_to_anchor=(0.5, -0.01), handlelength=1.6, columnspacing=1.2)
 fig.subplots_adjust(left=0.01, right=0.99, top=0.93, bottom=0.12)
 for e in ('png', 'pdf'): fig.savefig(f'{FIG}/dfn_faults_v9.{e}', dpi=300, bbox_inches='tight', pad_inches=0.03)
 print('seed', SD)
