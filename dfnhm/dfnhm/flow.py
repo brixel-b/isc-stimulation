@@ -30,7 +30,7 @@ class Fluid:
         return self.rho * self.g
 
 
-L_MIN = 0.01   # [m] minimum effective segment length: near-coincident intersections otherwise give conductances ~1e7x the median (ill-conditioned)
+L_MIN = float(__import__('os').environ.get('DFN_LMIN', '0.01'))   # [m] (env DFN_LMIN; default 0.01 = v9) minimum effective segment length: near-coincident intersections otherwise give conductances ~1e7x the median (ill-conditioned)
 
 def laplacian(net, T_seg):
     n = len(net.nodes)

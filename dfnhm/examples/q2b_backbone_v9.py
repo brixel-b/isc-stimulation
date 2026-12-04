@@ -11,6 +11,7 @@ import scipy.sparse as sp, scipy.sparse.linalg as spl
 from scipy.sparse.csgraph import connected_components
 import sitesec as SS
 EPS = 1e-6; OUT = 'out/concept_campaign'
+LFLOOR = float(os.environ.get('Q2B_LMIN', '1e-6')); OSUF = os.environ.get('Q2B_SUFFIX', '')   # archived run: 1e-6, ''
 def steady(net, C, dir_nodes, dir_vals, q):
     """Solve sum_e C_e (p_i - p_j) = q_j with Dirichlet nodes; components without a Dirichlet node are excluded (p = nan, no flow)."""
     n = len(net.nodes); i, j = net.seg_i, net.seg_j
@@ -35,7 +36,7 @@ def indicators(net, qe, Qin, bh):
     dQ = (np.sum(Lf * Qf)) ** 2 / np.sum(Lf * Qf ** 2) / A if np.sum(Lf * Qf ** 2) > 0 else np.nan
     return dict(bb_len=float(L[bb].sum()), bb_frac=int(len(np.unique(fid[bb]))), bb_share=float(L[bb].sum() / L[ok].sum()), dQ_P21=float(dQ / P21), Qin=float(Qin))
 def run(S, bz):
-    m = S['model']; net = m.net; b, _ = SS.insitu(S, bz); C = b ** 3 / (12 * m.fluid.mu) / np.maximum(net.seg_len, 1e-6); bh = S['bh']
+    m = S['model']; net = m.net; b, _ = SS.insitu(S, bz); C = b ** 3 / (12 * m.fluid.mu) / np.maximum(net.seg_len, LFLOOR); bh = S['bh']
     x, y = net.nodes[:, 0], net.nodes[:, 1]; o = np.asarray(net.outer_nodes); tol = 1e-6; res = {}
     for d, (lo, hi) in {'x': (o[x[o] < tol], o[x[o] > SS.L - tol]), 'y': (o[y[o] < tol], o[y[o] > SS.L - tol])}.items():
         dn = np.r_[lo, hi]; p, qe, _ = steady(net, C, dn, np.r_[np.ones(len(lo)), np.zeros(len(hi))], np.zeros(len(net.nodes)))
@@ -55,7 +56,7 @@ for sd in range(27, 51):
             if r0[prob] is None or r1[prob] is None: rows.append(dict(seed=sd, model=key, problem=prob, skipped=True)); continue
             rows.append(dict(seed=sd, model=key, problem=prob, skipped=False, **{f'{k}_pre': v for k, v in r0[prob].items()}, **{f'{k}_post': v for k, v in r1[prob].items()}))
     print(sd, flush=True)
-D = pd.DataFrame(rows); D.to_csv(f'{OUT}/q2b_backbone.csv', index=False)
+D = pd.DataFrame(rows); D.to_csv(f'{OUT}/q2b_backbone{OSUF}.csv', index=False)
 from scipy.stats import wilcoxon
 Lr = [f"B2 skipped (source cluster without boundary): {int(D[(D.model == 'v9') & D.problem.str.startswith('B2')].skipped.sum())} of {int((D.model == 'v9').sum() - 2 * 24)} source-realisations"]
 for grp, sel in (('B1 (x and y pooled)', D.problem.str.startswith('B1')), ('B2 (all sources pooled)', D.problem.str.startswith('B2') & ~D.skipped)):
@@ -67,4 +68,4 @@ for grp, sel in (('B1 (x and y pooled)', D.problem.str.startswith('B1')), ('B2 (
             else: ch = (b - a) / a * 100; txt = f'{a.median():.3g} -> {b.median():.3g}, median change {ch.median():+.1f} %'
             nz = (b != a); p = wilcoxon(a[nz], b[nz])[1] if nz.sum() > 5 else np.nan
             Lr.append(f'{grp} {key} {nm}: {txt}; up in {int((b > a).sum())}/{len(a)}; Wilcoxon p {p:.2g}')
-print('\n'.join(Lr)); open(f'{OUT}/q2b_backbone.txt', 'w').write('\n'.join(Lr) + '\n')
+print('\n'.join(Lr)); open(f'{OUT}/q2b_backbone{OSUF}.txt', 'w').write('\n'.join(Lr) + '\n')
