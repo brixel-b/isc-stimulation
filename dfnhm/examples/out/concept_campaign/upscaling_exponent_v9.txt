@@ -1,0 +1,2 @@
+control: n 48 (24 realisations x 2 directions); R_N median +0.075; f(-1) +0.005, f(0) +0.007, f(+1) +0.001; w* found in 14: median +0.43 [16-84 %: -0.29, +0.68]; no crossing: {'<-1': 26, '': 14, '>1': 8}; f monotone in 2/48; segments changed by > 0.01 log: median 3.1%
+targeted: n 48 (24 realisations x 2 directions); R_N median +0.184; f(-1) +0.009, f(0) +0.012, f(+1) +0.001; w* found in 17: median +0.46 [16-84 %: +0.05, +0.67]; no crossing: {'<-1': 25, '': 17, '>1': 6}; f monotone in 0/48; segments changed by > 0.01 log: median 4.9%
