@@ -1,0 +1,11 @@
+field: 23 usable pairs; v9: 127 realisation x pair values (the D/D0-figure set: pipeline Theis fits passing pre and post); all three methods refitted on the field-window curves
+Theis (n = 2)        field: n  23; median log(D/D0) = log(tc_pre/tc_post) +0.40; median log tc_pre 2.48 s; slope vs log D0 -0.39; Spearman -0.58
+Theis (n = 2)        v9   : n 127; median log(D/D0) = log(tc_pre/tc_post) +0.35; median log tc_pre 1.90 s; slope vs log D0 -0.44; Spearman -0.51
+Cooper–Jacob         field: n  23; median log(D/D0) = log(tc_pre/tc_post) +0.55; median log tc_pre 2.66 s; slope vs log D0 -0.44; Spearman -0.65
+Cooper–Jacob         v9   : n 127; median log(D/D0) = log(tc_pre/tc_post) +0.35; median log tc_pre 1.89 s; slope vs log D0 -0.34; Spearman -0.55
+Barker GRF (n free)  field: n  23; median log(D/D0) = log(tc_pre/tc_post) +0.46; median log tc_pre 1.96 s; slope vs log D0 -0.64; Spearman -0.56
+Barker GRF (n free)  v9   : n 127; median log(D/D0) = log(tc_pre/tc_post) +0.39; median log tc_pre 1.74 s; slope vs log D0 -0.53; Spearman -0.52
+agreement field pre: CJ - Theis median -0.18 log (rho 0.79); GRF - Theis +0.35 (rho 0.80); n_grf median 1.28
+agreement field post: CJ - Theis median -0.17 log (rho 0.68); GRF - Theis +0.30 (rho 0.69); n_grf median 1.47
+agreement v9 pre: CJ - Theis median +0.11 log (rho 0.97); GRF - Theis +0.18 (rho 0.96); n_grf median 1.28
+agreement v9 post: CJ - Theis median +0.04 log (rho 0.95); GRF - Theis +0.23 (rho 0.92); n_grf median 1.33
