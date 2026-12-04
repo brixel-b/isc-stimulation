@@ -399,43 +399,56 @@ class DDM:
         Ds = Ds_hist.copy()
         S = np.zeros(self.N, bool)
         sgn = np.zeros(self.N)
+
+        def sliding_solve(S, sgn, Ds):
+            """Solve the sliding set with the friction branch taken from the CURRENT effective normal stress
+            (audit fix, 4 Dec 2026: previously from sn0 - p); re-assemble until the contact flags are stable."""
+            idx, fr_ = np.flatnonzero(S), np.flatnonzero(~S)
+            if idx.size == 0:
+                return Ds
+            contact = (self.sn0 - self.Cns @ Ds - p)[idx] > 0
+            for _ in range(20):
+                mrow = np.where(contact, mu, 0.0) * sgn[idx]
+                M = self.Css[np.ix_(idx, idx)] + mrow[:, None] * self.Cns[np.ix_(idx, idx)]
+                rhs = sgn[idx] * (self.coh[idx] + np.where(contact, mu * (self.sn0[idx] - p[idx]), 0.0)) - self.tau0[idx]
+                if fr_.size:
+                    rhs -= (self.Css[np.ix_(idx, fr_)] + mrow[:, None] * self.Cns[np.ix_(idx, fr_)]) @ Ds[fr_]
+                Dn = Ds.copy(); Dn[idx] = np.linalg.solve(M, rhs)
+                c_new = (self.sn0 - self.Cns @ Dn - p)[idx] > 0
+                if np.array_equal(c_new, contact):
+                    return Dn
+                contact = c_new
+            self._branch_flip = True
+            return Dn
+
+        self._branch_flip = False
         if warm and getattr(self, '_S_prev', None) is not None:
             # warm start from the previous sliding set (re-validated below)
             S, sgn = self._S_prev.copy(), self._sgn_prev.copy()
-            idx, fr_ = np.flatnonzero(S), np.flatnonzero(~S)
+            idx = np.flatnonzero(S)
             if idx.size:
-                mrow = np.where(self.sn0[idx] - p[idx] > 0, mu, 0.0) * sgn[idx]
-                M = self.Css[np.ix_(idx, idx)] + mrow[:, None] * self.Cns[np.ix_(idx, idx)]
-                rhs = (sgn[idx] * (self.coh[idx] + np.maximum(mu * (self.sn0[idx] - p[idx]), 0.0))
-                       - self.tau0[idx])
-                if fr_.size:
-                    rhs -= (self.Css[np.ix_(idx, fr_)] + mrow[:, None] * self.Cns[np.ix_(idx, fr_)]) @ Ds[fr_]
-                Ds[idx] = np.linalg.solve(M, rhs)
+                Ds = sliding_solve(S, sgn, Ds)
                 inc = (Ds[idx] - Ds_hist[idx]) * (-sgn[idx] * self.diag_sign[idx])
                 bad = inc < -1e-15
                 Ds[idx[bad]] = Ds_hist[idx[bad]]
                 S[idx[bad]] = False
-        for _ in range(max_iter):
+        converged, it = False, 0
+        for it in range(1, max_iter + 1):
             tau = self.tau0 + self.Css @ Ds
             sn = self.sn0 - self.Cns @ Ds
             strength = self.coh + mu * np.maximum(sn - p, 0.0)
             over = (np.abs(tau) > strength + tol) & ~S
             if not over.any():
+                converged = True
                 break
             S |= over
             sgn[over] = np.sign(tau[over])
             changed = True
             while changed:
-                idx, fr_ = np.flatnonzero(S), np.flatnonzero(~S)
+                idx = np.flatnonzero(S)
                 if idx.size == 0:
                     break
-                mrow = np.where(self.sn0[idx] - p[idx] > 0, mu, 0.0) * sgn[idx]
-                M = self.Css[np.ix_(idx, idx)] + mrow[:, None] * self.Cns[np.ix_(idx, idx)]
-                rhs = (sgn[idx] * (self.coh[idx] + np.maximum(mu * (self.sn0[idx] - p[idx]), 0.0))
-                       - self.tau0[idx])
-                if fr_.size:
-                    rhs -= (self.Css[np.ix_(idx, fr_)] + mrow[:, None] * self.Cns[np.ix_(idx, fr_)]) @ Ds[fr_]
-                Ds[idx] = np.linalg.solve(M, rhs)
+                Ds = sliding_solve(S, sgn, Ds)
                 # slip must relieve shear: increment opposite to sgn * diag sign
                 inc = (Ds[idx] - Ds_hist[idx]) * (-sgn[idx] * self.diag_sign[idx])
                 bad = inc < -1e-15
@@ -448,4 +461,12 @@ class DDM:
         excess = np.abs(tau) - (self.coh + mu * np.maximum(sn - p, 0.0))
         self.coh = coh_save
         self._S_prev, self._sgn_prev = S.copy(), sgn.copy()
+        stick_max = float(excess[~S].max()) if (~S).any() else -np.inf
+        slide_res = float(np.abs(excess[S]).max()) if S.any() else 0.0
+        self.last_info = dict(converged=converged and stick_max <= tol and slide_res <= tol and not self._branch_flip,
+                              iterations=it, n_sliding=int(S.sum()), max_excess_sticking=stick_max,
+                              max_residual_sliding=slide_res, branch_unstable=self._branch_flip)
+        if not self.last_info['converged']:
+            import warnings
+            warnings.warn(f"DDM.solve not converged: {self.last_info}")
         return Ds, S, excess

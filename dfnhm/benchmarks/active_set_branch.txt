@@ -1,0 +1,2 @@
+before fix: sliding 111/120; B elements in effective tension 17; max |residual| sliding 1.01e+06 Pa; max excess sticking -1.78e+06 Pa 
+after fix : sliding 111/120; B elements in effective tension 17; max |residual| sliding 2.38e-07 Pa; max excess sticking -1.2e+06 Pa {'converged': True, 'iterations': 5, 'n_sliding': 111, 'max_excess_sticking': -1201598.4314362984, 'max_residual_sliding': 2.3804022930562496e-07, 'branch_unstable': False}
