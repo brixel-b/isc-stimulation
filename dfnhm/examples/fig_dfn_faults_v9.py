@@ -45,9 +45,14 @@ def label_faults(a, x0, x1, y0, y1, inset, fs):
         # prefer the end of the trace nearest the left/right edge, avoiding labels already placed
         cand = ins[np.argsort(np.minimum(ins[:, 0] - x0, x1 - ins[:, 0]))]
         p = next((q for q in cand if all(np.hypot(*(q - u)) > 0.12 * (x1 - x0) for u in used)), cand[0]); used.append(p)
-        a.text(*p, n, color=COL[n], fontsize=fs, weight='bold', ha='center', va='center', zorder=7,
-               path_effects=[pe.withStroke(linewidth=2.2, foreground='white')])
+        a.text(*p, n, color='k', fontsize=fs, weight='bold', ha='center', va='center', zorder=7)
 L = Z.L
+BHL = []
+for bn, g in Z.IC.assign(bh=Z.IC.interval.str.split('.').str[0]).groupby('bh'):
+    r = g.iloc[0]; top = np.array([r.x_top, r.y_top, r.z_top]); bot = np.array([r.x_bot, r.y_bot, r.z_bot]); u = (bot - top) / (r.bottom_m - r.top_m)
+    a3, b3 = top - r.top_m * u, top + (g.bottom_m.max() - r.top_m) * u
+    BHL.append((bn, np.array([Z._pr(a3)[0], Z._pr(b3)[0]]) + Z.SHIFT))
+for a_ in ax: a_.add_collection(LineCollection([q for _, q in BHL], colors='k', lw=0.6, zorder=4))
 ax[0].set_xlim(0, L); ax[0].set_ylim(0, L)
 for t in Z.TUN: ax[0].plot(*np.asarray(t).T, color='0.35', lw=1.0, zorder=3)
 ax[0].add_patch(plt.Rectangle((c[0] - half, c[1] - half), 2 * half, 2 * half, fill=False, ec='k', lw=0.8, zorder=6))
@@ -66,10 +71,10 @@ for k, p in W.items():
                path_effects=[pe.withStroke(linewidth=1.6, foreground='white')])
 b.plot([x0 + 1.5, x0 + 6.5], [y1 - 2] * 2, 'k', lw=1.5); b.text(x0 + 4, y1 - 3.3, '5 m', ha='center', va='top', fontsize=6)
 b.set_title('b  Zoom: fault zones, intervals, stimulations', loc='left', fontsize=7.5, weight='bold')
-hs = [plt.Line2D([], [], color='#e66101', lw=1.6), plt.Line2D([], [], color='#2e8b3a', lw=1.6), plt.Line2D([], [], color='0.5', lw=0.6, alpha=0.6),
+hs = [plt.Line2D([], [], color='k', lw=0.6), plt.Line2D([], [], color='#e66101', lw=1.6), plt.Line2D([], [], color='#2e8b3a', lw=1.6), plt.Line2D([], [], color='0.5', lw=0.6, alpha=0.6),
       plt.Line2D([], [], color='0.8', lw=0.6), plt.Line2D([], [], color='0.35', lw=1.0),
       plt.Line2D([], [], marker='*', ls='none', mfc='#ffd23f', mec='k', ms=7), plt.Line2D([], [], marker='o', ls='none', mfc='white', mec='k', ms=3.5)]
-fig.legend(hs, ['S1 fault-zone core', 'S3 fault-zone core', 'damage fractures (thin, zone colour)', 'background fractures', 'tunnel',
+fig.legend(hs, ['borehole', 'S1 fault-zone core', 'S3 fault-zone core', 'damage fractures (thin, zone colour)', 'background fractures', 'tunnel',
                 'injection interval (stimulation)', 'monitoring interval'],
            loc='lower center', ncol=4, fontsize=6, frameon=False, bbox_to_anchor=(0.5, -0.01), handlelength=1.6, columnspacing=1.2)
 fig.subplots_adjust(left=0.01, right=0.99, top=0.93, bottom=0.12)
