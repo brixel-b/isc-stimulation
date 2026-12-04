@@ -59,14 +59,15 @@ for e in ('png', 'pdf'): fig.savefig(f'{FIG}/radial_vs_linear.{e}', dpi=300, bbo
 plt.close(fig)
 # ---------- figure 2
 def segs(net, m): return np.stack([net.nodes[net.seg_i[m]], net.nodes[net.seg_j[m]]], axis=1)
-fig, ax = plt.subplots(4, 4, figsize=(7.48, 7.9), gridspec_kw=dict(wspace=0.04, hspace=0.1))
+fig, ax = plt.subplots(4, 5, figsize=(7.48, 7.4), gridspec_kw=dict(wspace=0.04, hspace=0.22, width_ratios=[1, 1, 1, 1, 0.62]))
+BINS = [(0, 2, 'r < 2 m'), (2, 10, '2–10 m'), (10, 99, '> 10 m')]; BC = ['#3b0f70', '#de4968', '#fcd17a']
 nW = LogNorm(1e-6, 1e-1); cmW = plt.get_cmap('inferno_r'); nD = TwoSlopeNorm(0, -2, 2); cmD = plt.get_cmap('RdBu_r')
-TIT = ['linear (x): share, pre', 'linear (x): log(post/pre)', 'radial (INJ1.P3, R 20 m): share, pre', 'radial: log(post/pre)']
+TIT = ['linear (x)\nshare, pre', 'linear (x)\nlog(post/pre)', 'radial (INJ1.P3, R 20 m)\nshare, pre', 'radial\nlog(post/pre)']
 for row, sd in enumerate((40, 35, 33, 38)):
     S, dl, net, C0, C1, dn, dv = MAPS[sd]; bh = S['bh']; ch = np.abs(np.log10(C1 / C0)) > 0.01; m = ~bh
     lw0, lw1 = share(net, C0, dn, dv), share(net, C1, dn, dv); rad = MP.get((sd, 'targeted'))
     c0 = net.nodes[net.wells['inj1p3']]; W = np.array([net.nodes[net.wells[k]] for k in SS.IVS]); cen = W.mean(0); half = 24
-    for col, a in enumerate(ax[row]):
+    for col, a in enumerate(ax[row][:4]):
         pair = (lw0, lw1) if col < 2 else ((rad['w0'], rad['w1']) if rad else None)
         if pair is None:
             a.text(0.5, 0.5, 'INJ1.P3 not connected to\nthe circle in this realisation\n(2D isolated cluster)', transform=a.transAxes, ha='center', va='center', fontsize=6.5, color=INK2, zorder=6, bbox=dict(fc='white', ec='none', alpha=0.9))
@@ -83,11 +84,35 @@ for row, sd in enumerate((40, 35, 33, 38)):
         a.set_xlim(cen[0] - half, cen[0] + half); a.set_ylim(cen[1] - half, cen[1] + half); a.set_aspect('equal'); a.set_xticks([]); a.set_yticks([])
         for s in a.spines.values(): s.set_color('#bbbbbb')
         if row == 0: a.set_title(TIT[col], fontsize=6.8)
+    mid = 0.5 * (net.nodes[net.seg_i] + net.nodes[net.seg_j]); rr_ = np.hypot(*(mid - c0).T)
+    if rad:
+        for col in (2, 3):
+            ia = ax[row, col].inset_axes([0.0, 0.0, 0.38, 0.38]); mi = m & (rr_ < 4.5)
+            if col == 2:
+                v = np.maximum(rad['w0'][mi], 1e-12); k = np.argsort(v)
+                ia.add_collection(LineCollection(segs(net, mi)[k], array=v[k], cmap=cmW, norm=nW, lw=0.6 + 2.4 * np.clip((np.log10(v[k]) + 6) / 5, 0, 1)))
+            else:
+                w0, w1 = rad['w0'], rad['w1']; d = np.log10(np.maximum(w1, 1e-14) / np.maximum(w0, 1e-14))[mi]; sig = (w0[mi] > 1e-5) | (w1[mi] > 1e-5); k = np.argsort(np.abs(d) * sig)
+                ia.add_collection(LineCollection(segs(net, mi)[k], array=np.where(sig[k], d[k], 0), cmap=cmD, norm=nD, lw=np.where(sig[k], 2.0, 0.4)))
+            ia.add_collection(LineCollection(segs(net, bh & (rr_ < 4.5)), colors='0.4', lw=0.7, linestyles=':')); ia.plot(*c0, '*', c='#16a34a', ms=5, mec='k', mew=0.3)
+            ia.set_xlim(c0[0] - 3, c0[0] + 3); ia.set_ylim(c0[1] - 3, c0[1] + 3); ia.set_aspect('equal'); ia.set_xticks([]); ia.set_yticks([]); ia.patch.set_facecolor('white')
+            for sp_ in ia.spines.values(): sp_.set_color('0.3'); sp_.set_lw(0.6)
+            if row == 0 and col == 2: ia.text(0.5, 1.02, '±3 m', transform=ia.transAxes, ha='center', va='bottom', fontsize=5.5)
+    a = ax[row, 4]; cols = [('lin\npre', lw0), ('lin\npost', lw1)] + ([('rad\npre', rad['w0']), ('rad\npost', rad['w1'])] if rad else [])
+    for x_, (lab_, w_) in enumerate(cols):
+        bot = 0
+        for (lo_, hi_, _), cc in zip(BINS, BC):
+            v_ = 100 * w_[(rr_ >= lo_) & (rr_ < hi_)].sum(); a.bar(x_, v_, 0.7, bottom=bot, color=cc, lw=0); bot += v_
+    a.set_xticks(range(len(cols))); a.set_xticklabels([c_[0] for c_ in cols], fontsize=5.5); a.set_xlim(-0.6, 3.6); a.set_ylim(0, 100)
+    a.yaxis.tick_right(); a.tick_params(labelsize=5.5); [a.spines[s_].set_visible(False) for s_ in ('top', 'left')]
+    if row == 0: a.set_title('share of dissipation\nby distance from INJ1.P3', fontsize=6.3)
+    if row == 0: a.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=cc) for cc in BC], labels=[b_[2] for b_ in BINS], fontsize=5, frameon=False, loc='upper left', bbox_to_anchor=(-0.05, -0.12), ncol=1) if False else None
     dl_ = L_[(L_.set == 'targeted') & (L_.dir == 'x') & (L_.seed == sd)].iloc[0]; rr = R_[(R_.set == 'targeted') & (R_.seed == sd) & (R_.src == 'inj1p3') & (R_.R == 20)]
     txt = f'realisation {sd}\nlinear Δlog K {dl_.R_N:+.2f}\n' + (f'radial Δlog K {rr.dlogK_rad.iloc[0]:+.2f}' if len(rr) else 'radial: n/a')
     ax[row, 0].text(-0.06, 0.5, txt, transform=ax[row, 0].transAxes, ha='right', va='center', fontsize=6.5)
 sb = ax[3, 0]; x0, y0 = sb.get_xlim()[0] + 2, sb.get_ylim()[0] + 2; sb.plot([x0, x0 + 10], [y0, y0], c='k', lw=1.2); sb.text(x0 + 5, y0 + 1, '10 m', ha='center', fontsize=6.5)
-c1 = fig.add_axes([0.16, 0.085, 0.4, 0.009]); fig.colorbar(plt.cm.ScalarMappable(norm=nW, cmap=cmW), cax=c1, orientation='horizontal').set_label('share of total energy dissipation', fontsize=7)
-c2 = fig.add_axes([0.62, 0.085, 0.26, 0.009]); fig.colorbar(plt.cm.ScalarMappable(norm=nD, cmap=cmD), cax=c2, orientation='horizontal').set_label('log(share post / pre); green: opened', fontsize=7)
+c1 = fig.add_axes([0.16, 0.085, 0.36, 0.009])
+ax[3, 4].legend(handles=[plt.Rectangle((0, 0), 1, 1, color=cc) for cc in BC], labels=[b_[2] for b_ in BINS], fontsize=5.5, frameon=False, loc='upper right', bbox_to_anchor=(1.02, 0.98), handlelength=1)
+c2 = fig.add_axes([0.6, 0.085, 0.2, 0.009]); fig.colorbar(plt.cm.ScalarMappable(norm=nD, cmap=cmD), cax=c2, orientation='horizontal').set_label('log(share post / pre); green: opened', fontsize=7)
 for e in ('png', 'pdf'): fig.savefig(f'{FIG}/radial_vs_linear_maps.{e}', dpi=300, bbox_inches='tight', pad_inches=0.03)
 print('done', IVDT)
