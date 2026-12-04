@@ -1,0 +1,12 @@
+Theis (n = 2)        field pre : t_c ∝ r^2.93 (95% ±1.00), n 23, median t_c 300 s
+Theis (n = 2)        v9    pre : t_c ∝ r^0.23 (95% ±0.64), n 127, median t_c 80 s
+Theis (n = 2)        field post: t_c ∝ r^2.27 (95% ±0.89), n 23, median t_c 74 s
+Theis (n = 2)        v9    post: t_c ∝ r^0.42 (95% ±0.44), n 127, median t_c 35 s
+Cooper–Jacob         field pre : t_c ∝ r^2.18 (95% ±1.00), n 23, median t_c 458 s
+Cooper–Jacob         v9    pre : t_c ∝ r^0.02 (95% ±0.54), n 127, median t_c 77 s
+Cooper–Jacob         field post: t_c ∝ r^1.73 (95% ±0.72), n 23, median t_c 133 s
+Cooper–Jacob         v9    post: t_c ∝ r^0.28 (95% ±0.41), n 127, median t_c 35 s
+Barker GRF (n free)  field pre : t_c ∝ r^3.99 (95% ±1.64), n 23, median t_c 91 s
+Barker GRF (n free)  v9    pre : t_c ∝ r^0.32 (95% ±0.72), n 127, median t_c 55 s
+Barker GRF (n free)  field post: t_c ∝ r^2.78 (95% ±1.55), n 23, median t_c 31 s
+Barker GRF (n free)  v9    post: t_c ∝ r^0.60 (95% ±0.50), n 127, median t_c 21 s
