@@ -1,0 +1,3 @@
+targeted (n 48): R_N +0.184 [+0.002, +0.634]; R_lin (pre shares) +0.100 [+0.002, +0.322]; R_lin (post shares) +0.088 [+0.001, +0.356]; trapezoid +0.106 [+0.001, +0.336]; eta = R_N/R_lin +1.461 [+0.651, +2.165]; dissipation share of changed segments pre 14.2%, post 12.5%; their length share 4.7%
+control (n 48): R_N +0.075 [+0.001, +0.422]; R_lin (pre shares) +0.047 [+0.001, +0.171]; R_lin (post shares) +0.069 [+0.001, +0.358]; trapezoid +0.077 [+0.001, +0.272]; eta = R_N/R_lin +1.306 [+0.909, +2.400]; dissipation share of changed segments pre 8.2%, post 9.3%; their length share 3.0%
+eta targeted vs control (paired, n 44): Wilcoxon p 0.225
