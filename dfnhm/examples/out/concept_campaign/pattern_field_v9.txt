@@ -1,0 +1,31 @@
+field: 23 usable pairs; corridor N median 1237; proxy P median 2.80
+
+== v9 targeted: 127 realisation x pair values; pairs with >= 5 realisations: 9 (PRP1P2-INJ1P3, INJ1P4-INJ1P5, INJ1P4-PRP1P3, INJ1P4-INJ2P5, INJ2P4-INJ2P5, INJ2P4-PRP3P2, INJ2P4-PRP2P2, INJ2P4-INJ1P5, INJ2P4-INJ1P4)
+(2) dS: Spearman field vs v9 median +0.40, permutation p (two-sided) 0.281; median field -0.23, v9 -0.04
+(2) dT: Spearman field vs v9 median -0.10, permutation p (two-sided) 0.810; median field +0.28, v9 +0.30
+(2) dD: Spearman field vs v9 median +0.38, permutation p (two-sided) 0.317; median field +0.29, v9 +0.37
+(4) dS: field percentile within realisations, median 25; outside 5-95 %: 67% (6/9); values [0, 100, 0, 25, 67, 100, 0, 60, 0]
+(4) dT: field percentile within realisations, median 27; outside 5-95 %: 44% (4/9); values [0, 13, 0, 0, 27, 100, 44, 73, 50]
+(4) dD: field percentile within realisations, median 67; outside 5-95 %: 44% (4/9); values [24, 0, 100, 8, 0, 82, 94, 67, 100]
+
+== v9 control: 133 realisation x pair values; pairs with >= 5 realisations: 11 (PRP1P2-INJ1P3, INJ1P4-INJ1P5, INJ1P4-PRP1P3, INJ1P4-INJ2P5, INJ1P4-INJ2P2, INJ2P4-INJ2P5, INJ2P4-PRP3P2, INJ2P4-PRP2P2, INJ2P4-INJ2P2, INJ2P4-INJ1P5, INJ2P4-INJ1P4)
+(2) dS: Spearman field vs v9 median +0.35, permutation p (two-sided) 0.292; median field -0.20, v9 -0.01
+(2) dT: Spearman field vs v9 median +0.29, permutation p (two-sided) 0.387; median field +0.20, v9 +0.22
+(2) dD: Spearman field vs v9 median +0.43, permutation p (two-sided) 0.183; median field +0.18, v9 +0.28
+(4) dS: field percentile within realisations, median 23; outside 5-95 %: 27% (3/11); values [0, 69, 0, 8, 80, 79, 100, 23, 78, 23, 20]
+(4) dT: field percentile within realisations, median 43; outside 5-95 %: 18% (2/11); values [0, 31, 43, 15, 20, 43, 100, 62, 11, 85, 60]
+(4) dD: field percentile within realisations, median 60; outside 5-95 %: 27% (3/11); values [71, 44, 100, 54, 0, 21, 75, 77, 0, 92, 60]
+
+== (5) mechanism (slope, p, n): dlog S_app and dlog T vs log(1+N) [field seismicity corridor] and vs log(1+P) [stimulation-rule proxy]
+field     dS vs lgN: slope -0.22, p 0.139, n 23
+field     dS vs lgP: slope -1.08, p 0.193, n 23
+field     dT vs lgN: slope +0.01, p 0.791, n 23
+field     dT vs lgP: slope -0.12, p 0.645, n 23
+v9 targeted  dS vs lgN: slope +0.05, p 0.397, n 127 (pooled, realisation FE)
+v9 targeted  dS vs lgP: slope -0.58, p 0.181, n 127 (pooled, realisation FE)
+v9 targeted  dT vs lgN: slope +0.04, p 0.243, n 127 (pooled, realisation FE)
+v9 targeted  dT vs lgP: slope +0.23, p 0.34, n 127 (pooled, realisation FE)
+v9 control   dS vs lgN: slope -0.06, p 0.243, n 133 (pooled, realisation FE)
+v9 control   dS vs lgP: slope -0.61, p 0.073, n 133 (pooled, realisation FE)
+v9 control   dT vs lgN: slope -0.03, p 0.384, n 133 (pooled, realisation FE)
+v9 control   dT vs lgP: slope -0.28, p 0.16, n 133 (pooled, realisation FE)
