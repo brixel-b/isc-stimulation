@@ -21,7 +21,7 @@ def _rms(s):
 SD = int(os.environ.get('SD', min(R, key=_rms)))
 S = Z.setup(SD); net = S['model'].net
 zone = net.fr.zone[net.seg_fid]; core = np.asarray(S['core']); bh = np.asarray(S['bh'])
-COL = {'S1.0': '#08306b', 'S1.1': '#2171b5', 'S1.2': '#41b6c4', 'S1.3': '#6a51a3', 'S3.1': '#d94801', 'S3.2': '#e7298a'}
+COL = {n: ('#e66101' if n.startswith('S1') else '#2e8b3a') for n in Z.FNAMES}
 HS_OF = {v: k for k, v in Z.INJ.items()}
 W = {k: net.nodes[net.wells[k]] for k in Z.IVS}; c = np.mean(list(W.values()), 0) + np.array([1.5, 0]); half = 17
 LAB = lambda k: k[:-2].upper() + '.' + k[-2:].upper()
@@ -50,7 +50,7 @@ def label_faults(a, x0, x1, y0, y1, inset, fs):
 L = Z.L
 ax[0].set_xlim(0, L); ax[0].set_ylim(0, L)
 for t in Z.TUN: ax[0].plot(*np.asarray(t).T, color='0.35', lw=1.0, zorder=3)
-ax[0].add_patch(plt.Rectangle((c[0] - half, c[1] - half), 2 * half, 2 * half, fill=False, ec='k', lw=0.8, ls='--', zorder=6))
+ax[0].add_patch(plt.Rectangle((c[0] - half, c[1] - half), 2 * half, 2 * half, fill=False, ec='k', lw=0.8, zorder=6))
 label_faults(ax[0], 0, L, 0, L, 3, 7)
 ax[0].plot([4, 24], [4, 4], 'k', lw=1.5); ax[0].text(14, 5.2, '20 m', ha='center', fontsize=6.5)
 ax[0].set_title(f'a  DFN section, one realisation ({SD})', loc='left', fontsize=7.5, weight='bold')
@@ -66,10 +66,12 @@ for k, p in W.items():
                path_effects=[pe.withStroke(linewidth=1.6, foreground='white')])
 b.plot([x0 + 1.5, x0 + 6.5], [y1 - 2] * 2, 'k', lw=1.5); b.text(x0 + 4, y1 - 3.3, '5 m', ha='center', va='top', fontsize=6)
 b.set_title('b  Zoom: fault zones, intervals, stimulations', loc='left', fontsize=7.5, weight='bold')
-hs = [plt.Line2D([], [], color='0.35', lw=1.0), plt.Line2D([], [], color='0.5', lw=1.6), plt.Line2D([], [], color='0.5', lw=0.6, alpha=0.6), plt.Line2D([], [], color='0.8', lw=0.6),
+hs = [plt.Line2D([], [], color='#e66101', lw=1.6), plt.Line2D([], [], color='#2e8b3a', lw=1.6), plt.Line2D([], [], color='0.5', lw=0.6, alpha=0.6),
+      plt.Line2D([], [], color='0.8', lw=0.6), plt.Line2D([], [], color='0.35', lw=1.0),
       plt.Line2D([], [], marker='*', ls='none', mfc='#ffd23f', mec='k', ms=7), plt.Line2D([], [], marker='o', ls='none', mfc='white', mec='k', ms=3.5)]
-fig.legend(hs, ['tunnel', 'fault-zone core (deterministic)', 'fault-zone damage fractures', 'background fractures', 'injection interval (stimulation)', 'monitoring interval'],
-           loc='lower center', ncol=3, fontsize=6, frameon=False, bbox_to_anchor=(0.5, -0.01), handlelength=1.6, columnspacing=1.2)
+fig.legend(hs, ['S1 fault-zone core', 'S3 fault-zone core', 'damage fractures (thin, zone colour)', 'background fractures', 'tunnel',
+                'injection interval (stimulation)', 'monitoring interval'],
+           loc='lower center', ncol=4, fontsize=6, frameon=False, bbox_to_anchor=(0.5, -0.01), handlelength=1.6, columnspacing=1.2)
 fig.subplots_adjust(left=0.01, right=0.99, top=0.93, bottom=0.12)
 for e in ('png', 'pdf'): fig.savefig(f'{FIG}/dfn_faults_v9.{e}', dpi=300, bbox_inches='tight', pad_inches=0.03)
 print('seed', SD)
