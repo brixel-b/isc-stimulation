@@ -21,23 +21,27 @@ for a, (key, nm) in zip(ax, M):
     for camp, c in (('pre', GREY), ('post', BLUE)):
         fv = FD[FD.camp == camp]; fr, ft = fv.r.values, np.log10(fv.r.values ** 2 / 4) - fv[f'logD_{key}'].values
         mr, mt = MS.r.values, np.log10(MS.r.values ** 2 / 4) - MS[f'logD_{key}_{camp}'].values
-        a.scatter(mr, 10 ** mt, s=6, c=c, alpha=0.3, lw=0, zorder=2)
-        a.scatter(fr, 10 ** ft, s=22, c=c, marker='s', edgecolor='k', lw=0.5, zorder=4)
+        a.scatter(np.log10(mr), mt, s=6, c=c, alpha=0.3, lw=0, zorder=2)
+        a.scatter(np.log10(fr), ft, s=22, c=c, marker='s', edgecolor='k', lw=0.5, zorder=4)
         rr = np.logspace(np.log10(3), np.log10(30), 10)
         for lab, x, y, ls in (('field', fr, ft, '-'), ('v9', mr, mt, '--')):
-            ok = np.isfinite(y); lr = stats.linregress(np.log10(x[ok]), y[ok]); a.plot(rr, 10 ** (lr.intercept + lr.slope * np.log10(rr)), c=c, lw=1.1, ls=ls)
+            ok = np.isfinite(y); lr = stats.linregress(np.log10(x[ok]), y[ok]); a.plot(np.log10(rr), lr.intercept + lr.slope * np.log10(rr), c=c, lw=1.1, ls=ls)
             a.text(0.03, ty, f'{lab} {camp}: m = {lr.slope:.1f}', transform=a.transAxes, fontsize=6, color=c, va='top'); ty -= 0.075
             lines.append(f'{nm:20s} {lab:5s} {camp:4s}: t_c ∝ r^{lr.slope:.2f} (95% ±{1.96 * lr.stderr:.2f}), n {ok.sum()}, median t_c {10 ** np.median(y[ok]):.0f} s')
-    a.set_xscale('log'); a.set_yscale('log'); a.set_xlim(3, 30); a.set_ylim(1, 1e5)
-    a.set_xticks([3, 5, 10, 20, 30]); a.set_xticklabels(['3', '5', '10', '20', '30']); a.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-    a.set_title(nm, fontsize=7.5, loc='left'); a.set_xlabel('source–monitoring distance r (m)')
+    lx = np.linspace(np.log10(3), np.log10(30), 20)
+    for lD in (-2, -1, 0, 1):   # normal (n = 2) diffusion: t_c = r^2 / 4D
+        ly = 2 * lx - np.log10(4) - lD; a.plot(lx, ly, c='#c8a24a', lw=0.7, ls=':', zorder=1)
+        j = np.searchsorted(ly, 4.75) - 1 if ly[-1] > 4.75 else len(lx) - 1
+        a.text(lx[j], ly[j], f'D = 10$^{{{lD}}}$', fontsize=5.5, color='#a8822a', ha='right' if j < len(lx) - 1 else 'left', va='bottom', rotation=0)
+    a.set_xlim(np.log10(3), np.log10(30)); a.set_ylim(0, 5)
+    a.set_title(nm, fontsize=7.5, loc='left'); a.set_xlabel('log r (m)')
     for sp in ('top', 'right'): a.spines[sp].set_visible(False)
     a.grid(True, lw=0.4, color='#e6e6e6', which='major'); a.set_axisbelow(True)
-ax[0].set_ylabel('characteristic time t_c = r²/4D (s)')
+ax[0].set_ylabel('log t_c (s),  t_c = r²/4D')
 for a_, l_ in zip(ax, 'abc'): a_.annotate(l_ + '.', xy=(0, 1), xycoords='axes fraction', xytext=(-24, 6), textcoords='offset points', fontweight='bold', fontsize=9)
 h = [plt.Line2D([], [], c=GREY, lw=0, marker='s', mec='k', mew=.5, ms=5), plt.Line2D([], [], c=BLUE, lw=0, marker='s', mec='k', mew=.5, ms=5),
      plt.Line2D([], [], c=GREY, lw=0, marker='o', ms=3, alpha=.5), plt.Line2D([], [], c=BLUE, lw=0, marker='o', ms=3, alpha=.5),
-     plt.Line2D([], [], c='k', lw=1.1), plt.Line2D([], [], c='k', lw=1.1, ls='--')]
-fig.legend(h, ['field pre', 'field post', 'v9 pre', 'v9 post', 'fit field', 'fit v9'], loc='outside lower center', ncol=6, fontsize=6.5, frameon=False)
+     plt.Line2D([], [], c='k', lw=1.1), plt.Line2D([], [], c='k', lw=1.1, ls='--'), plt.Line2D([], [], c='#c8a24a', lw=0.8, ls=':')]
+fig.legend(h, ['field pre', 'field post', 'v9 pre', 'v9 post', 'fit field', 'fit v9', 'normal diffusion, D in m²/s'], loc='outside lower center', ncol=7, fontsize=6.5, frameon=False)
 for e in ('png', 'pdf'): fig.savefig(str(_ROOT / 'figures_out') + f'/tc_vs_r.{e}', dpi=300, bbox_inches='tight', pad_inches=0.03)
 open(f'{OUT}/tc_vs_r.txt', 'w').write('\n'.join(lines) + '\n'); print('\n'.join(lines))
