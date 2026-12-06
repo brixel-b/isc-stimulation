@@ -21,14 +21,14 @@ S9, S10 = stats('_v9_test'), stats('_v10')
 fig = plt.figure(figsize=(180/25.4, 92/25.4))
 a1 = fig.add_axes([0.13, 0.3, 0.27, 0.6]); a2 = fig.add_axes([0.6, 0.18, 0.38, 0.72])
 cats = ["fitted\nparameters", "field data left\nfor testing"]
-v9 = [8, 33]; v10 = [18, 23]   # v9: 6 interval openings + lambda; targets: 6 interval gains + field mean dlogD; test: 23 pairs + 10 monitoring intervals
+v9 = [10, 33]; v10 = [20, 23]   # v9: 6 interval openings + lambda; targets: 6 interval gains + field mean dlogD; test: 23 pairs + 10 monitoring intervals
 y = np.arange(len(cats)); h = 0.36
 a1.barh(y + h/2, v9, h, color=C9, label="v9"); a1.barh(y - h/2, v10, h, color=C10, label="v10")
 for i in range(len(cats)):
     a1.text(v9[i] + 0.5, y[i] + h/2, str(v9[i]), va="center", fontsize=6.5); a1.text(v10[i] + 0.5, y[i] - h/2, str(v10[i]), va="center", fontsize=6.5)
 a1.set_yticks(y); a1.set_yticklabels(cats); a1.invert_yaxis(); a1.set_xlim(0, 40); a1.set_xlabel("count")
 a1.legend(frameon=False, loc="upper right", fontsize=6.5)
-a1.text(-0.42, -0.28, "v9: 6 interval openings + λ (fitted to the field mean Δlog D) + 1 T shift (pre-stimulation data).\nv10: 16 interval openings/closures + λ and shift inherited from v9.\nTesting data: 23 usable interval pairs (+10 monitoring intervals for v9 only).",
+a1.text(-0.42, -0.28, "v9: 6 interval openings + λ (field mean Δlog D) + T shift, slab height, source type (pre-stimulation data).\nv10: 16 interval openings/closures; λ, shift, slab height, source type inherited from v9.\nTesting data: 23 usable interval pairs (+10 monitoring intervals for v9 only).",
         transform=a1.transAxes, fontsize=5.6, color="0.3", va="top")
 names = list(S9); yy = np.arange(len(names))
 for i, n in enumerate(names):
