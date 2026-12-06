@@ -3,7 +3,7 @@ import glob, re, pickle, numpy as np, pandas as pd, warnings; warnings.filterwar
 from scipy.stats import spearmanr
 import analyse_v7 as V
 OUT = 'out/concept_campaign'; U = V.U; K = V.K; fD = V.F.dlogD_theis.values; fS = V.F.dlogS_theis.values
-RUNS = {'v6': ('_v6', 'events'), 'v7': ('_v7_main', 'events'), 'v8': ('_v8a', 'patch'), 'v9': ('_v9_test', 'patch'), 'v10': ('_v10', 'patch')}
+RUNS = {'v6': ('_v6', 'events'), 'v7': ('_v7_main', 'events'), 'v8': ('_v8a', 'patch'), 'v9': ('_v9_test', 'patch'), 'v10': ('_v10', 'patch'), 'v9Ua': ('_v9Ua', 'patch'), 'v9Ub': ('_v9Ub', 'patch')}
 i58 = [j for j, k in enumerate(K) if U[j] and 'inj1p5' in k]; j45 = K.index(('inj1p4', 'inj1p5')); jc = [K.index(('prp1p2', 'inj1p3')), K.index(('inj2p4', 'prp1p2'))]
 rows = {}
 for nm, (tag, mode) in RUNS.items():
@@ -24,4 +24,4 @@ for nm, (tag, mode) in RUNS.items():
                 'monitoring rho': spearmanr(ivt[okm], A0.loc[MON, 'dlogk'].values[okm])[0] if okm.sum() > 3 else np.nan, 'path': path}
 R = pd.DataFrame(rows).T; pd.set_option('display.width', 250); print(R.drop(columns='path').round(3).to_string()); print(R[['path']].to_string())
 print('field: mean dlogD', round(np.nanmean(fD[U]), 3), 'mean dlogS', round(np.nanmean(fS[U]), 3), 'inj1p5 share', round(np.nansum(fD[i58]) / np.nansum(fD[U]), 3), 'inj1p4-inj1p5', round(fD[j45], 2))
-R.drop(columns='path').to_csv('/home/claude/audited/figures_out/compare_versions.csv')
+R.drop(columns='path').to_csv('/home/claude/audited/figures_out/compare_versions_v9U.csv')
