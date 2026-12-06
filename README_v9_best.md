@@ -118,3 +118,14 @@ All post-hoc, definitions logged before computing; networks rebuilt from seed in
 | Supplementary figure | `fig_q5_robustness.py` | q5_robustness |
 
 The flow-channelling indicator is the 2D form of d_Q (Maillot et al., 2016, WRR 52, 8526–8545): d_Q = (1/A)(Σ L_f Q_f)² / Σ L_f Q_f², normalised by P21.
+
+## Protected outputs and post-processing (6 December 2026)
+
+- Code tag **`v9-postproc-2026-12-06`**: v9 model code unchanged from `v9-best`, plus all post-processing and figure scripts of 4–6 Dec
+  (`dfnhm/examples/*_v9*.py`, `postproc_2026-12-06/`). The v9P scenario wrapper (`sitesec_path.py`) adds a scenario without changing `sitesec.py`.
+- **Outputs**: 446 files (all `site_v9*_parts` runs incl. sensitivities and v9P, all `*v9*` tables in `out/concept_campaign`, v9 figures and
+  tables in `figures_out/`) are listed with SHA-256 checksums in `MANIFEST_v9_outputs.sha256` and made immutable on disk (`chattr +i`).
+- **Check**: `python check_v9_outputs.py` (all files present and unchanged). **Restore**: unpack `v9_outputs_2026-12-06.tar.gz` in the repository root.
+- **Back to v9 in one command**: `git checkout v9-postproc-2026-12-06`, then `cd dfnhm/examples && python run_v9_best.py verify`.
+- New scenarios (v10 onward) run on branch `v10` and write only to new `site_v10*` tags; they never modify v9 files.
+- To edit a protected file deliberately: `chattr -i <file>` first (root).
