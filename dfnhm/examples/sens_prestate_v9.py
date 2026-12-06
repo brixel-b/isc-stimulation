@@ -1,13 +1,14 @@
 """Pre-stimulation sensitivity of v9 coverage and equilibration time (pre-registered in the Docs log, 6 Dec 2026). Descriptive; v9 unchanged.
 One change at a time from the v9 configuration (v9_best_config.json), realisations 27-50, pre-stimulation state only (no stimulation runs):
-  base | coreS1-1 / coreS1-2 (S1 core log T lowered by 1 / 2) | faultnoflow / tunnel (BC) | ss1e-6 / ss1e-5 (matrix Ss).
+  base | shift3 / shift2 / shift3_ss1e-6 (added later) | coreS1-1 / coreS1-2 (S1 core log T lowered by 1 / 2) | faultnoflow / tunnel (BC) | ss1e-6 / ss1e-5 (matrix Ss).
 Per realisation: protocol v1.3 pre tests for all sources; coverage = usable pairs with a D (all, INJ1.1 pairs); pre misfit = RMS and mean of
 log D0 model - field on usable pairs with a D; tau (steady-state time constant) for inj1p1, inj1p4, inj2p4.
 usage: python3 sens_prestate_v9.py <variant> [np]   -> figures_out/sens_prestate_v9_<variant>.csv (never overwrites)"""
 import os, sys, json
 VAR = sys.argv[1]; NPROC = int(sys.argv[2]) if len(sys.argv) > 2 else 4
 VARIANTS = {'base': {}, 'coreS1-1': {'M14_CORE_S1': '-9.6'}, 'coreS1-2': {'M14_CORE_S1': '-10.6'}, 'faultnoflow': {'BC': 'faultnoflow'},
-            'tunnel': {'BC': 'tunnel'}, 'ss1e-6': {'SS_M': '1e-6'}, 'ss1e-5': {'SS_M': '1e-5'}}
+            'tunnel': {'BC': 'tunnel'}, 'ss1e-6': {'SS_M': '1e-6'}, 'ss1e-5': {'SS_M': '1e-5'},
+            'shift3': {'M14_SHIFT': '3.0'}, 'shift2': {'M14_SHIFT': '2.0'}, 'shift3_ss1e-6': {'M14_SHIFT': '3.0', 'SS_M': '1e-6'}}   # added 6 Dec (log rev 330)
 C = json.load(open('v9_best_config.json')); os.environ.update({**C['network_env'], **C['stimulation_env'], **VARIANTS[VAR], 'TAG': '_sens', 'OMP_NUM_THREADS': '1'})
 sys.argv = ['x']
 import numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore')
