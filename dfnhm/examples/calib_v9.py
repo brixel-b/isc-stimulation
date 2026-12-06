@@ -9,8 +9,8 @@ SHIFTS = (-0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0); HS = (5, 10, 20, 4
 def run(a):
     out, extra, sh, H, line, sd = a; f = f'{out}/{sh:+.1f}_{H}_{line}_{sd}.pkl'
     if os.path.exists(f): return
-    os.environ.update(SITE_DX='0.5', SUB='1', BC='edge', SITE_L='80', R_INT='0.5', SS_M='1e-7', RATE_FAC=str(20 / H), OPEN_MODE='patch', FIT_WINDOWS='1', LINE=str(line),
-                      OMP_NUM_THREADS='1', MKL_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', FIT_PROTO='v13', TAPER_R='0', SEG_RULES='1', MATCH_SRC_DP='0', TSTRUCT='m14', M14_SHIFT=str(sh), **extra)
+    os.environ.update({**dict(SITE_DX='0.5', SUB='1', BC='edge', SITE_L='80', R_INT='0.5', SS_M='1e-7', RATE_FAC=str(20 / H), OPEN_MODE='patch', FIT_WINDOWS='1', LINE=str(line),
+                      OMP_NUM_THREADS='1', MKL_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', FIT_PROTO='v13', TAPER_R='0', SEG_RULES='1', MATCH_SRC_DP='0', TSTRUCT='m14', M14_SHIFT=str(sh)), **extra})   # v11: extra may override defaults (e.g. BC=tunnel); unchanged for v9
     import importlib, sitesec; importlib.reload(sitesec)
     _, o, _ = sitesec.job(sd, full=False); L = o['links0']; r, t, s, d = [], [], [], []
     for _, x in F.iterrows():
@@ -30,6 +30,7 @@ if __name__ == '__main__':
     NP = int(args[args.index('--np') + 1]) if '--np' in args else max(2, (os.cpu_count() or 4) // 2)
     fix = (float(args[args.index('--fix') + 1]), int(args[args.index('--fix') + 2])) if '--fix' in args else None
     extra = dict(a.split('=', 1) for a in args if '=' in a)
-    grid = [(out, extra, sh, H, ln, sd) for sh, H, ln, sd in itertools.product(SHIFTS, (fix[0],) if fix else HS, (fix[1],) if fix else LINES, SEEDS)]
+    shifts = tuple(float(x) for x in args[args.index('--shifts') + 1].split(',')) if '--shifts' in args else SHIFTS   # v11 (6 Dec 2026): grid extension; default unchanged
+    grid = [(out, extra, sh, H, ln, sd) for sh, H, ln, sd in itertools.product(shifts, (fix[0],) if fix else HS, (fix[1],) if fix else LINES, SEEDS)]
     with Pool(NP) as p: p.map(run, grid, chunksize=1)
     ch, g = summarise(out); print('choice', ch); print(g.head(6).round(2).to_string(index=False))
