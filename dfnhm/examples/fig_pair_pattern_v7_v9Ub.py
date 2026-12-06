@@ -56,7 +56,7 @@ for a, nm in zip(maps[1:], M): draw(a, np.where(M[nm]['ok'], M[nm]['med'], np.na
 maps[0].plot([c0[0] - half + 1, c0[0] - half + 6], [c0[1] - half + 1] * 2, c='k', lw=1.2); maps[0].text(c0[0] - half + 3.5, c0[1] - half + 1.5, '5 m', ha='center', fontsize=5.5)
 cb = fig.colorbar(plt.cm.ScalarMappable(norm=nrm, cmap=cm), ax=maps, fraction=0.025, pad=0.01, aspect=22); cb.set_label('Δlog D after HS1', fontsize=6.5); cb.ax.tick_params(labelsize=6)
 sc = [fig.add_subplot(gs[1, 1:3]), fig.add_subplot(gs[1, 3:5])]
-maps[2].plot([], [], c='0.6', lw=0.7, ls=(0, (2, 1.5)), label='no model fit\n(no response)'); maps[2].legend(loc='lower left', fontsize=5.5, frameon=False, handlelength=1.8)
+maps[2].plot([], [], c='0.6', lw=0.7, ls=(0, (2, 1.5)), label='no model D\n(not detected or not fitted)'); maps[2].legend(loc='lower left', fontsize=5.5, frameon=False, handlelength=1.8)
 lim = (-1.0, 1.9)
 for a, nm in zip(sc, M):
     m = M[nm]; ok = m['ok']
