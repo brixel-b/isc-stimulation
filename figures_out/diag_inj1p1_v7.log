@@ -1,0 +1,73 @@
+27 inj1p1 tau 3.92e+04 s bottleneck -13.99 path 44.6 m background+borehole+core S1.2+core S3.2+fault zone
+27 inj1p4 tau 2.63e+03 s bottleneck -11.35 path 46.3 m background+borehole+core S3.1+fault zone
+27 inj2p4 not connected to edge
+28 inj1p1 tau 1.89e+03 s bottleneck -11.28 path 43.1 m background+borehole+core S1.2+core S3.2+fault zone
+28 inj1p4 tau 2.49e+03 s bottleneck -11.16 path 56.5 m background+borehole+core S1.2+core S3.1+core S3.2+fault zone
+28 inj2p4 tau 3.21e+03 s bottleneck -12.32 path 53.9 m background+borehole+core S3.1+core S3.2+fault zone
+29 inj1p1 tau 1.18e+05 s bottleneck -13.99 path 55.7 m borehole+core S1.1+core S1.2+core S3.1+core S3.2+fault zone
+29 inj1p4 tau 1.58e+03 s bottleneck -10.57 path 51.9 m background+borehole+core S1.3+core S3.1+core S3.2+fault zone
+29 inj2p4 not connected to edge
+30 inj1p1 tau 3.32e+03 s bottleneck -11.22 path 45.5 m background+borehole+core S1.1+core S1.2+core S3.1+core S3.2+fault zone
+30 inj1p4 tau 4.74e+03 s bottleneck -12.86 path 69.6 m background+borehole+core S3.1+core S3.2+fault zone
+30 inj2p4 tau 1.64e+03 s bottleneck -11.53 path 65.2 m background+borehole+core S3.2+fault zone
+31 inj1p1 tau 8.1e+03 s bottleneck -11.49 path 45.5 m background+borehole+core S3.1+core S3.2+fault zone
+31 inj1p4 tau 8.42e+03 s bottleneck -11.47 path 59.6 m background+borehole+core S1.1+core S1.2+core S3.1+core S3.2+fault zone
+31 inj2p4 tau 8.87e+03 s bottleneck -12.05 path 73.9 m background+borehole+core S1.1+core S3.1+core S3.2+fault zone
+32 inj1p1 tau 2.52e+04 s bottleneck -12.89 path 57.7 m background+borehole+core S1.2+core S3.2+fault zone
+32 inj1p4 tau 452 s bottleneck -11.04 path 52.8 m borehole+core S3.1+core S3.2+fault zone
+32 inj2p4 tau 1.73e+03 s bottleneck -12.14 path 81.9 m background+borehole+core S1.0+core S3.1+core S3.2+fault zone
+33 inj1p1 tau 4.94e+03 s bottleneck -11.33 path 46.0 m background+borehole+core S3.2+fault zone
+33 inj1p4 tau 945 s bottleneck -11.27 path 54.7 m background+borehole+core S3.2+fault zone
+33 inj2p4 tau 495 s bottleneck -10.54 path 50.4 m background+borehole+core S3.1+core S3.2+fault zone
+34 inj1p1 tau 3.64e+04 s bottleneck -11.76 path 71.1 m background+borehole
+34 inj1p4 tau 3.15e+04 s bottleneck -11.76 path 99.1 m background+borehole+core S1.2+core S3.2+fault zone
+34 inj2p4 tau 1.12e+04 s bottleneck -11.38 path 57.2 m background+borehole+core S3.1+core S3.2+fault zone
+35 inj1p1 tau 3.12e+03 s bottleneck -11.49 path 42.7 m background+borehole+core S1.3+core S3.2+fault zone
+35 inj1p4 tau 2.04e+03 s bottleneck -11.17 path 45.6 m borehole+core S3.1
+35 inj2p4 tau 3.25e+03 s bottleneck -12.41 path 46.9 m borehole+core S3.2+fault zone
+36 inj1p1 tau 2.97e+03 s bottleneck -11.33 path 46.5 m background+borehole+core S1.3+core S3.2+fault zone
+36 inj1p4 tau 1.56e+03 s bottleneck -11.27 path 45.7 m borehole+core S3.1+fault zone
+36 inj2p4 tau 1.82e+03 s bottleneck -11.55 path 52.0 m background+borehole+core S1.0+core S3.1+core S3.2+fault zone
+37 inj1p1 tau 6.49e+03 s bottleneck -11.16 path 62.5 m background+borehole+core S1.2+core S3.1+core S3.2+fault zone
+37 inj1p4 tau 4.41e+03 s bottleneck -11.35 path 46.1 m background+borehole+core S1.2+core S3.1+fault zone
+37 inj2p4 tau 7.43e+03 s bottleneck -11.35 path 75.5 m background+borehole+core S1.0+core S1.2+core S3.1+core S3.2+fault zone
+38 inj1p1 tau 1.05e+03 s bottleneck -11.22 path 44.0 m borehole+core S1.2+core S3.2+fault zone
+38 inj1p4 tau 688 s bottleneck -11.04 path 45.6 m background+borehole+core S3.1
+38 inj2p4 not connected to edge
+39 inj1p1 tau 2.92e+03 s bottleneck -11.46 path 46.7 m background+borehole+core S3.2+fault zone
+39 inj1p4 tau 1.05e+03 s bottleneck -11.27 path 46.0 m borehole+core S1.2+core S3.1+fault zone
+39 inj2p4 tau 3.58e+04 s bottleneck -14.99 path 53.3 m background+borehole+core S1.1+core S3.1+fault zone
+40 inj1p1 tau 7.79e+03 s bottleneck -12.17 path 45.2 m background+borehole+core S1.2+core S1.3+core S3.2+fault zone
+40 inj1p4 tau 895 s bottleneck -11.17 path 55.4 m borehole+core S1.3+core S3.1+core S3.2+fault zone
+40 inj2p4 tau 1.4e+03 s bottleneck -11.35 path 50.3 m background+borehole+core S1.0+core S3.1+core S3.2+fault zone
+41 inj1p1 tau 3.72e+03 s bottleneck -11.49 path 47.2 m background+borehole+core S1.3+core S3.1+fault zone
+41 inj1p4 tau 1.01e+03 s bottleneck -11.27 path 46.1 m borehole+core S1.3+core S3.1+fault zone
+41 inj2p4 tau 2.71e+03 s bottleneck -12.08 path 47.1 m background+borehole+core S3.1+core S3.2+fault zone
+42 inj1p1 tau 1.01e+04 s bottleneck -11.56 path 57.7 m background+borehole+core S1.3
+42 inj1p4 tau 3.36e+03 s bottleneck -11.41 path 47.0 m background+borehole+core S1.3+core S3.1+fault zone
+42 inj2p4 tau 1.27e+04 s bottleneck -13.99 path 58.0 m background+borehole+core S1.3+core S3.1+fault zone
+43 inj1p1 tau 9.52e+03 s bottleneck -11.36 path 78.2 m background+borehole+core S1.2+fault zone
+43 inj1p4 tau 6.89e+03 s bottleneck -11.36 path 97.7 m background+borehole+core S1.2+core S3.1+core S3.2+fault zone
+43 inj2p4 tau 4.68e+03 s bottleneck -11.83 path 52.8 m background+borehole+core S3.1+core S3.2+fault zone
+44 inj1p1 tau 2.33e+03 s bottleneck -11.33 path 48.0 m background+borehole+core S1.2+core S3.2+fault zone
+44 inj1p4 tau 1.42e+03 s bottleneck -11.27 path 46.5 m background+borehole+core S1.1+core S3.1+fault zone
+44 inj2p4 not connected to edge
+45 inj1p1 tau 6.01e+04 s bottleneck -13.99 path 64.9 m background+borehole+core S1.2+core S1.3+core S3.2+fault zone
+45 inj1p4 tau 943 s bottleneck -11.35 path 57.0 m background+borehole+core S3.1+core S3.2+fault zone
+45 inj2p4 tau 1.25e+04 s bottleneck -12.74 path 62.6 m background+borehole+core S3.2+fault zone
+46 inj1p1 tau 1.76e+03 s bottleneck -11.28 path 46.1 m background+borehole+core S3.1+core S3.2+fault zone
+46 inj1p4 tau 754 s bottleneck -11.04 path 57.7 m background+borehole+core S3.1+core S3.2+fault zone
+46 inj2p4 not connected to edge
+47 inj1p1 tau 7.67e+03 s bottleneck -11.08 path 51.6 m background+borehole+core S3.1+core S3.2+fault zone
+47 inj1p4 tau 5.65e+03 s bottleneck -10.69 path 62.8 m background+borehole+core S3.1+core S3.2+fault zone
+47 inj2p4 not connected to edge
+48 inj1p1 tau 1.33e+03 s bottleneck -11.38 path 37.9 m borehole+core S1.2+core S3.1
+48 inj1p4 tau 1.73e+03 s bottleneck -11.41 path 65.8 m background+borehole+core S3.1+core S3.2+fault zone
+48 inj2p4 tau 5.5e+03 s bottleneck -11.77 path 62.8 m background+borehole+core S1.2+core S3.1+core S3.2+fault zone
+49 inj1p1 tau 2.96e+03 s bottleneck -10.98 path 68.9 m background+borehole+core S1.2+core S1.3+core S3.1+core S3.2+fault zone
+49 inj1p4 tau 2.44e+03 s bottleneck -11.17 path 55.2 m background+borehole+core S3.1+core S3.2
+49 inj2p4 not connected to edge
+50 inj1p1 tau 4.22e+04 s bottleneck -12.52 path 80.8 m background+borehole+core S3.1+core S3.2+fault zone
+50 inj1p4 tau 2.32e+04 s bottleneck -11.35 path 74.6 m background+borehole+core S1.0+core S3.1+core S3.2+fault zone
+50 inj2p4 tau 1.16e+04 s bottleneck -12.38 path 50.6 m background+borehole+core S3.2+fault zone
+wrote /home/claude/audited/figures_out/diag_inj1p1_v7.csv
