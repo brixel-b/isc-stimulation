@@ -1,0 +1,7 @@
+base {'cov_all': 0.304, 'cov_inj1p1': 0.0, 'rms_logD0': 0.743, 'bias_logD0': -0.192, 'n_D': 7.0, 'tau inj1p1': 730.72, 'tau inj1p4': 683.043, 'tau inj2p4': 1655.099}
+coreS1-1 {'cov_all': 0.37, 'cov_inj1p1': 0.0, 'rms_logD0': 0.733, 'bias_logD0': -0.225, 'n_D': 8.5, 'tau inj1p1': 1257.312, 'tau inj1p4': 1129.446, 'tau inj2p4': 2163.71}
+coreS1-2 {'cov_all': 0.391, 'cov_inj1p1': 0.0, 'rms_logD0': 0.774, 'bias_logD0': -0.324, 'n_D': 9.0, 'tau inj1p1': 2237.507, 'tau inj1p4': 1380.582, 'tau inj2p4': 2285.458}
+faultnoflow {'cov_all': 0.326, 'cov_inj1p1': 0.0, 'rms_logD0': 0.752, 'bias_logD0': -0.254, 'n_D': 7.5, 'tau inj1p1': 960.222, 'tau inj1p4': 883.91, 'tau inj2p4': 1933.221}
+tunnel {'cov_all': 0.826, 'cov_inj1p1': 0.833, 'rms_logD0': 0.723, 'bias_logD0': -0.199, 'n_D': 19.0, 'tau inj1p1': 52578.062, 'tau inj1p4': 51541.831, 'tau inj2p4': 23105.048}
+ss1e-6 {'cov_all': 0.283, 'cov_inj1p1': 0.0, 'rms_logD0': 0.944, 'bias_logD0': -0.733, 'n_D': 6.5, 'tau inj1p1': 4106.484, 'tau inj1p4': 3809.348, 'tau inj2p4': 9702.842}
+ss1e-5 {'cov_all': 0.391, 'cov_inj1p1': 0.25, 'rms_logD0': 1.728, 'bias_logD0': -1.482, 'n_D': 9.0, 'tau inj1p1': 37732.367, 'tau inj1p4': 34882.17, 'tau inj2p4': 90180.272}
