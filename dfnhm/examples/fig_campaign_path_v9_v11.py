@@ -29,7 +29,7 @@ X_ = lambda hs, t: t + OFF[hs]
 # ---- path data (as fig_v9_key panel c)
 def load(tag, mode): return {int(re.findall(r"_(\d+)\.pkl", f)[0]): pickle.load(open(f, "rb")) for f in glob.glob(f"out/concept_campaign/site{tag}_parts/{mode}_[0-9]*.pkl") if 27 <= int(re.findall(r"_(\d+)\.pkl", f)[0]) <= 50}   # realisations 27-50 for every model
 U, fD = V.U, V.fD; fm = fD[U].mean()
-ENS = ((("_v9_test", "patch"), BLU, "v9"), (("_v11_test", "patch"), "#ff7f0e", "v11"), (("_v11Ua", "patch"), "#2ca02c", "v11-U(a)"))
+ENS = ((("_v9_test", "patch"), BLU, "v9"), (("_v11Ua", "patch"), "#d62728", "v11-U(a)"))   # v9 and v11-U(a) only (user, 7 Dec)
 import pandas as _pd
 _P = _pd.read_csv(str(__import__("pathlib").Path(__file__).resolve().parents[2] / "data") + "/cri_paired_D_v12.csv")
 fS = np.log10(_P.S1/_P.S0).values; fsm = np.nanmean(fS[U])                                 # field mean dlog S_app, usable pairs
@@ -114,10 +114,10 @@ for hs, xm in zip(ORDER, xt):
 xe = np.r_[0.0, [X_(hs, WIN[hs][1]) for hs in ORDER]]                  # 'pre' at the start of HS2
 xstep = np.r_[xe, XMAX + 0.03]
 for nm, (c, med, lo, hi) in PATH.items():
-    if nm == "v11": bx.fill_between(xstep, np.r_[lo, lo[-1]], np.r_[hi, hi[-1]], step="post", color=c, alpha=0.13, lw=0)   # band for v9 only (readability)
+    if nm == "v11-U(a)": bx.fill_between(xstep, np.r_[lo, lo[-1]], np.r_[hi, hi[-1]], step="post", color=c, alpha=0.13, lw=0)   # band for v9 only (readability)
     bx.step(xstep, np.r_[med, med[-1]], where="post", c=c, lw=1.1, label=nm); bx.plot(xe, med, "D", c=c, ms=2.6)
 for nm, (c, med, lo, hi) in PATHS.items():                             # storativity: dashed
-    if nm == "v11": bx.fill_between(xstep, np.r_[lo, lo[-1]], np.r_[hi, hi[-1]], step="post", color=c, alpha=0.07, lw=0)
+    if nm == "v11-U(a)": bx.fill_between(xstep, np.r_[lo, lo[-1]], np.r_[hi, hi[-1]], step="post", color=c, alpha=0.07, lw=0)
     bx.step(xstep, np.r_[med, med[-1]], where="post", c=c, lw=1.0, ls=(0, (3, 1.5))); bx.plot(xe, med, "v", c=c, ms=2.6)
 bx.axhline(0, color="0.75", lw=0.6, zorder=0)
 XF = XMAX + 0.3                                                       # field post-stimulation estimates, right of the time axis
