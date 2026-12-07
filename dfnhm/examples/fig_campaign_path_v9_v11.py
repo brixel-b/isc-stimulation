@@ -41,7 +41,7 @@ for (t, m), c, nm in ENS:
     X = load(t, m); PATH[nm] = (c, *path(X, 1))
     PATHS[nm] = (c, *path(X, 2))                            # storativity path (v9 and control)
 # ---- figure
-fig, (sa, ka, bx) = plt.subplots(3, 1, figsize=(104.5/25.4, 112.35/25.4), sharex=True, gridspec_kw=dict(height_ratios=[0.3, 0.3, 1.12], hspace=0.12))
+fig, (ka, sa, bx) = plt.subplots(3, 1, figsize=(104.5/25.4, 117.97/25.4), sharex=True, gridspec_kw=dict(height_ratios=[0.3, 0.3, 1.12], hspace=0.12))
 fa = fig.add_axes([0, 0, 0.001, 0.001]); fa.set_visible(False)   # panel c (strain) removed
 fig.subplots_adjust(left=0.155, right=0.72, top=0.944, bottom=0.245)
 ax = bx.twinx(); ax.set_zorder(bx.get_zorder() - 1); bx.patch.set_visible(False)   # third axis: seismicity (offset right)
@@ -144,7 +144,7 @@ for a in (bx,):
         w = GAP*0.45
         a.add_patch(Rectangle((xb - w/2, -0.04), w, 0.08, transform=tr, fc="white", ec="none", clip_on=False, zorder=10))
         for dx_ in (-w/2, w/2): a.plot([xb + dx_ - 0.012, xb + dx_ + 0.012], [-0.06, 0.06], transform=tr, c=SPC, lw=0.9, clip_on=False, zorder=11)
-for a, l in ((sa, "a."), (ka, "b."), (bx, "c.")): a.text(0.012, {bx: 1.0, sa: 1.12, ka: 1.12}[a], l, transform=mtr.blended_transform_factory(fig.transFigure, a.transAxes), fontweight="bold", fontsize=9, va="top")
+for a, l in ((ka, "a."), (sa, "b."), (bx, "c.")): a.text(0.012, {bx: 1.0, sa: 1.12, ka: 1.12}[a], l, transform=mtr.blended_transform_factory(fig.transFigure, a.transAxes), fontweight="bold", fontsize=9, va="top")
 ax.spines["top"].set_visible(False); ax.spines["left"].set_visible(False); ax.spines["bottom"].set_visible(False)
 bx.spines["top"].set_visible(True); bx.spines["top"].set_color(SPC); bx.spines["top"].set_linewidth(0.8)
 for sp in ax.spines.values(): sp.set_color(SPC); sp.set_linewidth(0.8)
