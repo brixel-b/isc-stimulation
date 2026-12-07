@@ -1,0 +1,37 @@
+start Mon Dec  7 16:50:03 2026 part main1 np 6 python 3.13.18 numpy 2.5.3
+field data: pre 60 fitted / 21 held out; post 61 fitted / 20 held out
+main1_r27_s0_prior_centre: done in 7.7 min, cost 543.6, n data 60, status 2
+main1_r27_s1_prior_draw: done in 9.6 min, cost 642.9, n data 60, status 0
+main1_r27_s2_prior_draw: done in 13.3 min, cost 544.0, n data 60, status 0
+main1_r27_s3_prior_draw: done in 13.9 min, cost 560.1, n data 60, status 2
+main1_r27_s4_prior_draw: done in 12.2 min, cost 548.8, n data 60, status 2
+main1_r27_s5_prior_draw: done in 7.3 min, cost 549.8, n data 60, status 2
+main1_r27_s6_prior_draw: done in 10.8 min, cost 560.2, n data 60, status 2
+main1_r27_s7_prior_draw: done in 7.2 min, cost 551.3, n data 60, status 2
+main1_r31_s0_prior_centre: done in 7.3 min, cost 671.2, n data 60, status 2
+main1_r31_s1_prior_draw: done in 8.1 min, cost 584.8, n data 60, status 2
+main1_r31_s2_prior_draw: done in 7.6 min, cost 671.3, n data 60, status 2
+main1_r31_s3_prior_draw: done in 7.7 min, cost 581.6, n data 60, status 2
+main1_r31_s4_prior_draw: done in 7.7 min, cost 584.9, n data 60, status 2
+main1_r31_s5_prior_draw: done in 6.7 min, cost 581.6, n data 60, status 2
+main1_r31_s6_prior_draw: done in 6.4 min, cost 581.7, n data 60, status 2
+main1_r31_s7_prior_draw: done in 9.5 min, cost 589.3, n data 60, status 2
+main1_r32_s0_prior_centre: done in 11.5 min, cost 554.6, n data 60, status 0
+main1_r32_s1_prior_draw: done in 7.2 min, cost 599.3, n data 60, status 2
+main1_r33_s0_prior_centre: done in 11.6 min, cost 650.7, n data 60, status 0
+main1_r33_s1_prior_draw: done in 9.7 min, cost 646.5, n data 60, status 2
+main1_r34_s0_prior_centre: done in 9.0 min, cost 387.3, n data 60, status 2
+main1_r34_s1_prior_draw: done in 7.6 min, cost 475.4, n data 60, status 2
+main1_r35_s0_prior_centre: done in 9.4 min, cost 288.1, n data 60, status 3
+main1_r35_s1_prior_draw: done in 8.3 min, cost 288.2, n data 60, status 2
+main1_r36_s0_prior_centre: done in 11.3 min, cost 635.8, n data 60, status 2
+main1_r36_s1_prior_draw: done in 7.5 min, cost 636.8, n data 60, status 2
+main1_r39_s0_prior_centre: done in 9.7 min, cost 614.3, n data 60, status 2
+main1_r39_s1_prior_draw: done in 5.9 min, cost 608.4, n data 60, status 2
+main1_r40_s0_prior_centre: done in 7.8 min, cost 585.5, n data 60, status 2
+main1_r40_s1_prior_draw: done in 12.7 min, cost 436.3, n data 60, status 2
+main1_r41_s0_prior_centre: done in 13.2 min, cost 305.2, n data 60, status 0
+main1_r41_s1_prior_draw: done in 8.4 min, cost 376.9, n data 60, status 3
+ALL DONE part main1 Mon Dec  7 21:47:25 2026
+start Mon Dec  7 21:47:29 2026 part main2 np 6 python 3.13.18 numpy 2.5.3
+field data: pre 60 fitted / 21 held out; post 61 fitted / 20 held out
