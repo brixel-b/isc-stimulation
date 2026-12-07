@@ -1,19 +1,21 @@
 """INV1 FIELD RUN (pre-registered in the Docs log on 7 Dec 2026, rev 364). Variant B: the 9 PRP-observed pairs are held out (predicted, never fitted).
 
   python run_inv1_field.py --check                 portability check (~10 s) against out/inv1_field_reference.json
-  python run_inv1_field.py --part main1 --np 6     stage 1, realisations 27-36 (8 starts on 27, 28; 2 on the others)
+  python run_inv1_field.py --part main1 --np 6     stage 1, 10 connected realisations 27, 31-36, 39-41 (8 starts on 27, 31; 2 on the others)
   python run_inv1_field.py --part main2 --np 6     stage 2 from the best stage-1 start of each realisation
   python run_inv1_field.py --part dd --np 6        check c1: double difference (all 10)
   python run_inv1_field.py --part indep --np 6     check c2: independent post-stimulation fit (all 10)
-  python run_inv1_field.py --part priorC --np 6    check c3: stage 2 with the pre state free under N(m_hat, sd^2) (27-31)
-  python run_inv1_field.py --part floor --np 6     check c4: model-error floor 0.05 and 0.2, both stages (27-31)
+  python run_inv1_field.py --part priorC --np 6    check c3: stage 2 with the pre state free under N(m_hat, sd^2) (first 5 connected: 27, 31-34)
+  python run_inv1_field.py --part floor --np 6     check c4: model-error floor 0.05 and 0.2, both stages (first 5 connected: 27, 31-34)
 Resumable: finished inversions (one JSON each in out/inv1_field/) are skipped. Never overwrites a result file."""
 import os, sys, json, time, pickle, argparse, numpy as np, pandas as pd
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); os.chdir(HERE)
 import inv1_core as I
 
-SEEDS = list(range(27, 37)); SEEDS_SENS = list(range(27, 32)); MULTI = {27: 8, 28: 8}; NSTART = 2
+# amendment approved by the user 7 Dec 16:25 (Docs log rev 365-367): only CONNECTED realisations (<= 2 fitted pairs without a v11 response, pre),
+# the first 10 of 27-50; 28, 29, 30, 37, 38 are split networks. Early set for R1 and the sensitivity checks = first 5.
+SEEDS = [27, 31, 32, 33, 34, 35, 36, 39, 40, 41]; SEEDS_SENS = SEEDS[:5]; MULTI = {27: 8, 31: 8}; NSTART = 2; MAX_NORESP = 2
 RNG_START = 20261210; H_FD = 0.05; BOUND = 3.0; MAX_NFEV = 30
 OUT = os.path.join(HERE, 'out', 'inv1_field'); REF = os.path.join(HERE, 'out', 'inv1_field_reference.json')
 DATA = os.path.join(HERE, '..', '..', 'data')
@@ -126,12 +128,15 @@ if __name__ == '__main__':
     seeds = [int(s) for s in a.seeds.split(',')] if a.seeds else (SEEDS_SENS if a.part in ('priorC', 'floor') else SEEDS)
     n1, n2 = len(I.NAMES1), len(I.NAMES2)
     with Pool(a.np) as pool:
-        for sd in seeds:
+        for sd in seeds * (2 if a.part == 'floor' else 1):   # floor: second pass runs stage 2 from the stage-1 result
             # v11 baseline (no inversion): held-out and fitted misfit, stored once per realisation
             fb = os.path.join(OUT, f'baseline_r{sd}.json')
             if not os.path.exists(fb):
                 f1 = pool.map(_job, [(sd, 'pre', np.zeros(n1))])[0]; f2 = pool.map(_job, [(sd, 'post2', np.zeros(n2), np.zeros(n1))])[0]
-                save(fb, dict(seed=sd, pre_fit=evaluate(f1, O1, R1), pre_heldout=evaluate(f1, O1, H1), post_fit=evaluate(f2, O2, R2), post_heldout=evaluate(f2, O2, H2), len_share=fwd(sd).len_share))
+                nr = int(sum(1 for (p, k, _) in R1 if k == 'logdp' and f1[p]['dp_end'] < I.DP_MIN_KPA))
+                save(fb, dict(seed=sd, pre_fit=evaluate(f1, O1, R1), pre_heldout=evaluate(f1, O1, H1), post_fit=evaluate(f2, O2, R2), post_heldout=evaluate(f2, O2, H2), len_share=fwd(sd).len_share,
+                              no_response_pre=nr, admissible=nr <= MAX_NORESP))
+            if not json.load(open(fb)).get('admissible', True): say(f'r{sd}: NOT admissible (split network), skipped'); continue
             jobs = []
             if a.part == 'main1':
                 for sn, x0 in starts(sd, n1, MULTI.get(sd, NSTART)).items(): jobs.append((f'main1_r{sd}_{sn}', 'pre', x0, None, O1, R1, H1, I.SIG_FLOOR_MODEL))

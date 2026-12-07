@@ -3,7 +3,7 @@
 
 Per element: median over realisations of the best-start estimate, median posterior SD, 10-90 % spread. RESOLVED if median SD <= 0.3;
 unresolved elements are reported as "not resolvable", never "no change". dlogD = dlogT - dlogS only where both are resolved.
-R1 adequacy: any resolved dlogT whose median over 27-31 differs from the median over 27-36 by > 0.1 -> EXTEND to 37-50 before interpreting.
+R1 adequacy (amended 7 Dec 16:25): any resolved dlogT whose median over the first 5 connected realisations (27, 31-34) differs from the median over all 10 by > 0.1 -> EXTEND to the remaining connected realisations (43, 45-49) before interpreting.
 R2 robustness (resolved changes): same sign in main and double-difference medians with |difference| <= 0.3, and independent-fit median of the same sign.
 R3 predictive value: median held-out whitened RMS (post) at least 10 % below the v11 baseline. Pre campaign reported too.
 Descriptive: fit chi2 per row; Spearman rho of model vs field dlogD (Theis) on the fitted pairs (not independent); checks c3/c4 medians."""
@@ -43,10 +43,10 @@ if __name__ == '__main__':
         dlogD[e] = round(t['median'] - s_['median'], 3) if (t['resolved'] and s_['resolved']) else ('dlogT only (dlogS not resolvable)' if t['resolved'] else 'not resolvable')
     D['dlogD'] = dlogD
     # R1
-    early = [s for s in seeds if 27 <= s <= 31]; r1 = {}
+    early = [s for s in seeds if s in (27, 31, 32, 33, 34)]   ; r1 = {}   # amendment 7 Dec 16:25: first 5 connected realisations
     for n in N2:
         if n.startswith('dlogT_') and T2[n]['resolved'] and early:
-            m5 = float(np.median([B2[s]['x'][N2.index(n)] for s in early])); r1[n] = dict(median_27_31=round(m5, 3), median_all=T2[n]['median'], shift=round(abs(m5 - T2[n]['median']), 3))
+            m5 = float(np.median([B2[s]['x'][N2.index(n)] for s in early])); r1[n] = dict(median_first5=round(m5, 3), median_all=T2[n]['median'], shift=round(abs(m5 - T2[n]['median']), 3))
     D['R1'] = dict(per_element=r1, EXTEND=bool(any(v['shift'] > R1_TOL for v in r1.values())) or len(seeds) < 10, n_seeds=len(seeds))
     # R2
     DD = {s: best(f'dd_r{s}') for s in seeds}; IN = {s: best(f'indep_r{s}') for s in seeds}; r2 = {}
