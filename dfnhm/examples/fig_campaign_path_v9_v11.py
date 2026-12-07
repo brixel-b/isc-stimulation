@@ -49,7 +49,7 @@ vx = bx.twinx(); vx.set_zorder(bx.get_zorder() - 2)                             
 ax.spines["right"].set_position(("axes", 1.2))
 cat = pd.read_csv(CAT, parse_dates=["time_utc"]).dropna(subset=["MA"])
 cat["dn"] = cat.time_utc.map(pd.Timestamp.toordinal).values + 366 + (cat.time_utc.dt.hour*3600 + cat.time_utc.dt.minute*60 + cat.time_utc.dt.second).values/86400.0
-CV = "#ff7f0e"; V0 = 0.0
+CV = "0.7"; V0 = 0.0   # light gray (7 Dec)
 for hs in ORDER:                                                       # cumulative injected volume (whole test-day log), m3
     d = pd.read_csv(glob.glob(f"{SRC}/{hs}/{hs}/Injection_protocol/*.dat")[0]).iloc[::5]
     t = d.time_datenum.values; q = d.cleaned_flow_lpm.values; V = V0 + np.cumsum(np.clip(q, 0, None)*np.diff(t, prepend=t[0])*1440)/1000.0
