@@ -1,0 +1,39 @@
+"""INV1: field vs modelled pressure responses for one source test (display only).
+  python fig_inv1_curves.py SEED SOURCE [pre|post]  -> figures_out/inv1_curves_{SOURCE}_{camp}_r{SEED}[_k].png/.pdf
+Model: best stage-1 start (pre) or stage 1 + best stage-2 start (post) of that realisation; grey dashed = v11 (no inversion).
+Field: binned curves of protocol v1.3 (data/rawcri_v12/v12_diag.pkl). Shaded: field fit window [ts, te]; vertical line: te (where dp_end is taken)."""
+import os, sys, json, glob, pickle, numpy as np, pandas as pd
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import run_inv1_field as RF, inv1_core as I
+sd, src = int(sys.argv[1]), sys.argv[2]; camp = sys.argv[3] if len(sys.argv) > 3 else 'pre'; post = camp == 'post'
+OUT = os.path.join(HERE, 'out', 'inv1_field'); best = lambda pre: min((json.load(open(f)) for f in glob.glob(os.path.join(OUT, pre + '_*.json'))), key=lambda r: r['cost'])
+b1 = best(f'main1_r{sd}'); fw = RF.fwd(sd); F = fw.F
+pairs = [(s, o) for s, o in zip(F.source, F.obs) if s == src]
+if post:
+    b2 = best(f'main2_r{sd}'); x1 = np.array(b1['x']); d = np.array(b2['x']); mT, mS, tun = x1[:I.NE] + d[:I.NE], x1[I.NE:2 * I.NE] + d[I.NE:], x1[2 * I.NE]
+else: x1 = np.array(b1['x']); mT, mS, tun = x1[:I.NE], x1[I.NE:2 * I.NE], x1[2 * I.NE]
+simI = fw.simulate(mT, mS, tun, post, pairs); simV = fw.simulate(np.zeros(I.NE), np.zeros(I.NE), 0.0, post, pairs)
+diag = pickle.load(open(os.path.join(HERE, '..', '..', 'data', 'rawcri_v12', 'v12_diag.pkl'), 'rb'))
+NM = lambda k: k[:4].upper() + '.' + k[4:].upper()
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+n = len(pairs); nc = 4; nr = int(np.ceil(n / nc)); fig, ax = plt.subplots(nr, nc, figsize=(7.2, 1.75 * nr + 0.4), squeeze=False)
+for i, p in enumerate(sorted(pairs, key=lambda q: (q[1].startswith('prp'), q[1]))):
+    a = ax[i // nc, i % nc]; r = F[(F.source == p[0]) & (F.obs == p[1])].iloc[0]; ts, te = (r.ts_post, r.te_post) if post else (r.ts_pre, r.te_pre)
+    g = diag.get((f'{p[0]}-{p[1]}', camp))
+    if g is not None: a.plot(g['tb'], g['pb'], 'o', ms=1.8, color='k', label='field')
+    t, dp, _, _ = simI[p]; m = (t > 0) & (dp > 1e-4); a.plot(t[m], dp[m], color='#d62728', lw=1.1, label=f'INV1 r{sd}')
+    t, dp, _, _ = simV[p]; m = (t > 0) & (dp > 1e-4); a.plot(t[m], dp[m], color='0.55', lw=0.8, ls='--', label='v11')
+    a.axvspan(ts, te, color='#1f77b4', alpha=0.08, lw=0); a.axvline(te, color='#1f77b4', lw=0.6)
+    a.set_xscale('log'); a.set_yscale('log'); a.set_xlim(1, None); a.set_ylim(1e-2, None)
+    held = p[1].startswith('prp'); a.set_title(NM(p[1]) + ('  (held out)' if held else '') + (f'  r={r.r:.0f} m'), fontsize=6, color='#d62728' if held else 'k')
+    a.tick_params(labelsize=5)
+    if i % nc == 0: a.set_ylabel('$\\Delta$p (kPa)', fontsize=6)
+    if i // nc == nr - 1 or i + nc >= n: a.set_xlabel('time (s)', fontsize=6)
+for j in range(n, nr * nc): ax[j // nc, j % nc].axis('off')
+ax[0, 0].legend(fontsize=5, loc='upper left')
+fig.suptitle(f'{camp}-stimulation constant-rate test from {NM(src)}: field vs model (realisation {sd}, display only); shaded = field fit window', fontsize=7)
+fig.tight_layout(rect=(0, 0, 1, 0.97))
+stem = os.path.join(HERE, 'figures_out', f'inv1_curves_{src}_{camp}_r{sd}'); k = 1
+while os.path.exists(stem + '.png'): stem = os.path.join(HERE, 'figures_out', f'inv1_curves_{src}_{camp}_r{sd}_{k}'); k += 1
+for e in ('png', 'pdf'): fig.savefig(f'{stem}.{e}', dpi=250)
+print('written', stem + '.png', [ (p, F[(F.source==p[0])&(F.obs==p[1])].iloc[0].te_pre) for p in pairs][:2])
