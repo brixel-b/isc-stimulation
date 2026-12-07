@@ -75,7 +75,7 @@ RUNS = {'v11': ('_v11_test', 'patch'), 'v11-U(a)': ('_v11Ua', 'patch'), 'v11-U(b
 res = {'field': dict(mean_dlogD=FD, mean_dlogS=FS, boundary={f'{a} {b}': v for (a, b), v in FB.items()})}
 for nm, (tag, mode) in RUNS.items():
     R = load(tag, mode); q = {s: qcmax(r) for s, r in R.items()}; flag = [s for s, v in q.items() if v > 1e-2]
-    e = evaluate(R, ref_med); e.update(qc_max=float(np.nanmax(list(q.values()))), n_qc_over_1e-4=int(sum(v > 1e-4 for v in q.values())), flagged=flag)
+    e = evaluate(R, ref_med); e.update(qc_max=float(np.nanmax(list(q.values()))), n_qc_over_1em4=int(sum(v > 1e-4 for v in q.values())), flagged=flag)
     if flag:
         e2 = evaluate({s: r for s, r in R.items() if s not in flag}, ref_med); e['without_flagged'] = dict(criteria=e2['criteria'], passes_all=e2['passes_all'])
         e['verdict'] = 'inconclusive' if e2['passes_all'] != e['passes_all'] else ('pass' if e['passes_all'] else 'fail')
