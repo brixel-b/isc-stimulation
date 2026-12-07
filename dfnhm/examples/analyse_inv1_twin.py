@@ -54,6 +54,7 @@ def fig(D):
     for e in ('png', 'pdf'): f.savefig(f'{stem}.{e}', dpi=200)
 
 if __name__ == '__main__':
+    if '--smoke' in sys.argv: OUT = os.path.join(HERE, 'out', 'inv1_twin_smoke'); FIG = os.path.join(HERE, 'inv1_scratch')   # smoke tests only
     D = {}
     for v in ('A_all36', 'B_holdPRP'):
         D[v] = {}

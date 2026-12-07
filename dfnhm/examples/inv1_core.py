@@ -95,7 +95,8 @@ def features(sim, F, post, H, rho_g):
         p = (r.source, r.obs)
         if p not in sim: continue
         t, dp, Q, rr = sim[p]; ts, te = float(getattr(r, ts_c)), float(getattr(r, te_c))
-        dp_end = float(np.interp(np.log(te), np.log(t), dp)); f = dict(logdp=np.log10(max(dp_end, DP_MIN_KPA) / (Q * H)), dp_end=dp_end)
+        pos = t > 0; dp_end = float(np.interp(np.log(te), np.log(t[pos]), dp[pos]));   # grid starts at t = 0
+        f = dict(logdp=np.log10(max(dp_end, DP_MIN_KPA) / (Q * H)), dp_end=dp_end)
         tb, pb = DF.logbin(t, dp, 1.0, te * (1 + 1e-9), model_grid=True)
         th = DF.fit_curve(tb, pb, ts, te, rr, False) if np.sum((tb >= ts) & (tb <= te) & (pb > 0)) >= 6 else None
         if th is not None:
