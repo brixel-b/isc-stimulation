@@ -100,7 +100,7 @@ for hs in ORDER:
     xs = np.r_[X_(hs, a_), x, X_(hs, b_)]; ns = np.r_[N0, N0 + np.arange(1, len(g) + 1), N0 + len(g)]
     ax.step(xs, ns, where="post", c=HSC[hs][0], lw=1.2, alpha=0.8); N0 += len(g)
     ax.text(X_(hs, b_), N0 + 80, f"+{len(g)}", ha="right", va="bottom", fontsize=5.2, color="#7a4b8c")
-B1, A1, B0 = 0.8, 4650, -0.4;   # all S_app medians visible
+B1, A1, B0 = 0.8, 4650, -0.2;   # ylim min -0.2 (user, 7 Dec)
 ax.set_ylim(A1*B0/B1, A1); VT = 8.5; vx.set_ylim(VT*B0/B1, VT); vx.set_yticks([0, 2, 4, 6, 8])
 vx.set_ylabel("cumulative injected volume (m³)", color=CV); vx.tick_params(axis="y", colors=CV)
 for k_ in ("top", "left", "bottom"): vx.spines[k_].set_visible(False)
@@ -123,7 +123,7 @@ bx.axhline(0, color="0.75", lw=0.6, zorder=0)
 XF = XMAX + 0.3                                                       # field post-stimulation estimates, right of the time axis
 bx.plot(XF, fm, "D", c="k", mfc="white", mec="k", mew=0.9, ms=5, clip_on=False, zorder=6)
 bx.plot(XF, fsm, "v", c="k", mfc="white", mec="k", mew=0.9, ms=5.5, clip_on=False, zorder=6)
-bx.text(XF, fm - 0.035, f"{fm:+.2f}", fontsize=5.5, ha="center", va="top", clip_on=False); bx.text(XF, fsm - 0.035, f"{fsm:+.2f}", fontsize=5.5, ha="center", va="top", clip_on=False)
+bx.text(XF, fm - 0.035, f"{fm:+.2f}", fontsize=5.5, ha="center", va="top", clip_on=False); bx.text(XF, fsm + 0.035, f"{fsm:+.2f}", fontsize=5.5, ha="center", va="bottom", clip_on=False)   # label above the marker (ylim -0.2)
 pass                                                                   # "field (post)" note removed
 bx.set_ylabel("mean log change"); bx.set_ylim(B0, B1)   # zero aligned with the right (events) axis; bx.set_yticks([-0.2, 0, 0.2, 0.4, 0.6, 0.8])
 from matplotlib.lines import Line2D as L_
