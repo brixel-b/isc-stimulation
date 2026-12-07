@@ -29,7 +29,7 @@ X_ = lambda hs, t: t + OFF[hs]
 # ---- path data (as fig_v9_key panel c)
 def load(tag, mode): return {int(re.findall(r"_(\d+)\.pkl", f)[0]): pickle.load(open(f, "rb")) for f in glob.glob(f"out/concept_campaign/site{tag}_parts/{mode}_[0-9]*.pkl") if 27 <= int(re.findall(r"_(\d+)\.pkl", f)[0]) <= 50}   # realisations 27-50 for every model
 U, fD = V.U, V.fD; fm = fD[U].mean()
-ENS = ((("_v9_test", "patch"), BLU, "v9"), (("_v11_test", "patch"), "#2ca02c", "v11"), (("_v11Ua", "patch"), "#9467bd", "v11-U(a)"))
+ENS = ((("_v9_test", "patch"), BLU, "v9"), (("_v11_test", "patch"), "#ff7f0e", "v11"), (("_v11Ua", "patch"), "#9467bd", "v11-U(a)"))
 import pandas as _pd
 _P = _pd.read_csv(str(__import__("pathlib").Path(__file__).resolve().parents[2] / "data") + "/cri_paired_D_v12.csv")
 fS = np.log10(_P.S1/_P.S0).values; fsm = np.nanmean(fS[U])                                 # field mean dlog S_app, usable pairs
