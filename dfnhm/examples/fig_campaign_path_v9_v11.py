@@ -41,7 +41,7 @@ for (t, m), c, nm in ENS:
     X = load(t, m); PATH[nm] = (c, *path(X, 1))
     PATHS[nm] = (c, *path(X, 2))                            # storativity path (v9 and control)
 # ---- figure
-fig, (sa, ka, bx) = plt.subplots(3, 1, figsize=(104.5/25.4, 107/25.4), sharex=True, gridspec_kw=dict(height_ratios=[0.3, 0.3, 1.12], hspace=0.12))
+fig, (sa, ka, bx) = plt.subplots(3, 1, figsize=(104.5/25.4, 112.35/25.4), sharex=True, gridspec_kw=dict(height_ratios=[0.3, 0.3, 1.12], hspace=0.12))
 fa = fig.add_axes([0, 0, 0.001, 0.001]); fa.set_visible(False)   # panel c (strain) removed
 fig.subplots_adjust(left=0.155, right=0.72, top=0.944, bottom=0.245)
 ax = bx.twinx(); ax.set_zorder(bx.get_zorder() - 1); bx.patch.set_visible(False)   # third axis: seismicity (offset right)
