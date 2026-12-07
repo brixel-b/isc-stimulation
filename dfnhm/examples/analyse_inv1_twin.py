@@ -55,6 +55,7 @@ def fig(D):
 
 if __name__ == '__main__':
     if '--smoke' in sys.argv: OUT = os.path.join(HERE, 'out', 'inv1_twin_smoke'); FIG = os.path.join(HERE, 'inv1_scratch')   # smoke tests only
+    os.makedirs(FIG, exist_ok=True)   # fix 7 Dec 15:30: folder did not exist in the package (crash before any output)
     D = {}
     for v in ('A_all36', 'B_holdPRP'):
         D[v] = {}
