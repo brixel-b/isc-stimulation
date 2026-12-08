@@ -19,7 +19,8 @@ def run(sd):
     def state(bz):
         b, _ = SS.insitu(S, bz); C = b ** 3 / (12 * m.fluid.mu) / L
         A = coo_matrix((np.r_[C, C, -C, -C], (np.r_[si, sj, si, sj], np.r_[si, sj, sj, si])), shape=(n, n)).tocsr()[free][:, free].tocsc()
-        A = A + coo_matrix((np.full(len(free), 1e-30), (np.arange(len(free)), np.arange(len(free)))), shape=A.shape).tocsc(); lu = splu(A); out = []; cache = {}
+        dg = A.diagonal(); eps = 1e-9 * np.median(dg[dg > 0])   # weak grounding of clusters not connected to a drained node (fix before any result)
+        A = A + coo_matrix((np.full(len(free), eps), (np.arange(len(free)), np.arange(len(free)))), shape=A.shape).tocsc(); lu = splu(A); out = []; cache = {}
         for a, c in pairs:
             if a not in cache: r = np.zeros(len(free)); r[pos[a]] = 1.0; cache[a] = lu.solve(r)
             x = cache[a]; pa, pb = x[pos[a]], x[pos[c]]; out.append((np.log10(pa), np.log10(max(pb, 1e-300)), np.log10(max(pb, 1e-300) / pa)))
