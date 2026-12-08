@@ -23,6 +23,8 @@ Metrics and decision rules:
      BROADENED if the mirror conditions hold; else NO CLEAR CHANGE.
   L4 PRP diagnosis: element share w = sum_E |J_T[:, E]| / sum_e |K_T[e]| (PRE). If the median share of the 6 PRP-observed (held-out)
      pairs is lower than that of the other pairs by > 0.1 -> PRP pairs sample mainly fixed background.
+Pairs whose simulated dp at t_resp is below the INV1 floor DP_MIN_KPA (0.03 kPa) have no defined sensitivity and are excluded
+  (implementation detail fixed 8 Dec 16:55 during verification, before any result).
 Verification before use (task 56): (a) r from this solver equals the INV1 forward feature logdp (|diff| < 1e-6) on realisation 27;
   (b) K_T and K_S agree with central finite differences (step 1e-4 in log10) for 10 random segments within 2 % (or abs 1e-6).
   python adjoint_loc_v1.py verify | run SEED [SEED ...] | evaluate   -> out/adj1/ (never overwritten), figures_out/adj1_*"""
@@ -75,7 +77,10 @@ class Adjoint:
                 for key, tr in t_resp_of((s_, o)).items():
                     lt = np.log(t[1:]); m = int(np.clip(np.searchsorted(lt, np.log(tr)), 1, len(lt) - 1)) + 1   # t[m-1] <= tr <= t[m]
                     w = (np.log(tr) - np.log(t[m - 1])) / (np.log(t[m]) - np.log(t[m - 1])); w = float(np.clip(w, 0, 1))
-                    dp = (1 - w) * X[m - 1, b] + w * X[m, b]; r = np.log10(dp / 1e3)
+                    dp = (1 - w) * X[m - 1, b] + w * X[m, b]
+                    if not dp > self.I.DP_MIN_KPA * 1e3:                       # no response (below the INV1 floor): sensitivity undefined
+                        out[(s_, o)][key] = (np.nan, None, None); continue
+                    r = np.log10(dp / 1e3)
                     g = {m - 1: (1 - w) / (dp * LN10), m: w / (dp * LN10)}        # dr/dx_k[b]
                     KT = np.zeros(len(cond)); KS = np.zeros(len(cond)); mu_next = np.zeros(nfree); dt_next = None
                     for k in range(m, 0, -1):
@@ -105,11 +110,12 @@ def verify(seed=27):
         pairs = A.fw.pairs; R = A.responses(state, pairs, tr)
         ne = I.NE; mT, mS, tun = x1[:ne] + (x2[:ne] if post else 0), x1[ne:2 * ne] + (x2[ne:2 * ne] if post else 0), x1[2 * ne]
         feat = I.features(A.fw.simulate(mT, mS, tun, post), A.fw.F, post, A.fw.H, A.fw.m.fluid.rho_g)
-        d = [abs(R[p]['te'][0] - np.log10(feat[p]['dp_end'])) for p in pairs]
+        d = [abs(R[p]['te'][0] - np.log10(feat[p]['dp_end'])) for p in pairs if np.isfinite(R[p]['te'][0])]
+        res[f'{state}_n_responding'] = len(d)
         res[f'{state}_resp_maxdiff'] = float(max(d))
     # finite differences on segments (pre state, 3 pairs)
-    A.setup('pre', x1, x2); rng = np.random.default_rng(1); pairs = A.fw.pairs[:3]; tr = t_resp_factory(A.fw.F, False)
-    R0 = A.responses('pre', pairs, tr); tot = {p: np.abs(R0[p]['te'][1]) for p in pairs}
+    A.setup('pre', x1, x2); rng = np.random.default_rng(1); tr = t_resp_factory(A.fw.F, False)
+    Rall = A.responses('pre', A.fw.pairs, tr); pairs = [q for q in A.fw.pairs if np.isfinite(Rall[q]['te'][0])][:3]; R0 = {q: Rall[q] for q in pairs}; tot = {p: np.abs(R0[p]['te'][1]) for p in pairs}
     p = pairs[0]; segs = np.r_[np.argsort(-tot[p])[:5], rng.choice(len(tot[p]), 5, replace=False)]; h = 1e-4; rows = []
     b0, s0 = A.b.copy(), A.s.copy()
     for e in segs:
@@ -136,6 +142,7 @@ def run(seed):
         for i, p in enumerate(A.fw.pairs):
             for key in ('te', 'tmid'):
                 r, KT, KS = R[p][key]; D[f'{state}|{p[0]}|{p[1]}|{key}|r'] = np.array([r])
+                if KT is None: continue
                 D[f'{state}|{p[0]}|{p[1]}|{key}|KT'] = KT.astype(np.float32); D[f'{state}|{p[0]}|{p[1]}|{key}|KS'] = KS.astype(np.float32)
     net = A.fw.m.net
     D['seg_len'] = net.seg_len; D['seg_i'] = net.seg_i; D['seg_j'] = net.seg_j; D['nodes'] = net.nodes; D['felem'] = A.f.astype(np.float32)

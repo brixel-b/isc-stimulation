@@ -1,0 +1,148 @@
+{
+ "pre_resp_maxdiff": NaN,
+ "post_resp_maxdiff": NaN,
+ "fd": [
+  {
+   "seg": 16019,
+   "kind": "T",
+   "adjoint": 0.0,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 16019,
+   "kind": "S",
+   "adjoint": 0.0,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 16005,
+   "kind": "T",
+   "adjoint": 0.0,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 16005,
+   "kind": "S",
+   "adjoint": 0.0,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 16006,
+   "kind": "T",
+   "adjoint": 0.0,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 16006,
+   "kind": "S",
+   "adjoint": 0.0,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 16007,
+   "kind": "T",
+   "adjoint": 0.0,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 16007,
+   "kind": "S",
+   "adjoint": 0.0,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 16008,
+   "kind": "T",
+   "adjoint": 0.0,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 16008,
+   "kind": "S",
+   "adjoint": 0.0,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 8871,
+   "kind": "T",
+   "adjoint": 0.0,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 8871,
+   "kind": "S",
+   "adjoint": 0.0,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 604,
+   "kind": "T",
+   "adjoint": NaN,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 604,
+   "kind": "S",
+   "adjoint": NaN,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 13090,
+   "kind": "T",
+   "adjoint": NaN,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 13090,
+   "kind": "S",
+   "adjoint": NaN,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 16476,
+   "kind": "T",
+   "adjoint": NaN,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 16476,
+   "kind": "S",
+   "adjoint": NaN,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 8201,
+   "kind": "T",
+   "adjoint": 0.0,
+   "fd": NaN,
+   "ok": false
+  },
+  {
+   "seg": 8201,
+   "kind": "S",
+   "adjoint": 0.0,
+   "fd": NaN,
+   "ok": false
+  }
+ ],
+ "fd_all_ok": false,
+ "PASS": false
+}
