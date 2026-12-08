@@ -14,7 +14,6 @@ findstr /C:"ALL DONE part floor" run_inv1_field.log >nul || (echo The noise-floo
 for /f "tokens=1-3 delims=:., " %%a in ("%time: =0%") do set T=%%a%%b%%c
 echo started %date% %time% > run_inv1_ext_console_%T%.log
 call run_inv1_ext.bat >> run_inv1_ext_console_%T%.log 2>&1
-type run_inv1_ext_console_%T%.log | more +0 > nul
 echo finished %date% %time% >> run_inv1_ext_console_%T%.log
 echo Extension finished. See run_inv1_ext_console_%T%.log
 pause
