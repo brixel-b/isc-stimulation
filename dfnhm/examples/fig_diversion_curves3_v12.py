@@ -6,6 +6,8 @@ X = pickle.load(open(f'out/concept_campaign/site_v12_test_parts/patch_{sd}.pkl',
 diag = pickle.load(open('../../data/rawcri_v12/v12_diag.pkl', 'rb')); F = pd.read_csv('../../data/cri_paired_D_v12.csv')
 NM = lambda k: k[:4].upper() + '.' + k[4:].upper(); COL = {'pre': '#1f77b4', 'post': '#d62728'}
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+LIGHT = 'light' in sys.argv[6:]   # light: thinner (0.7) and lighter grey spines and ticks
+if LIGHT: plt.rcParams.update({'axes.linewidth': 0.7, 'axes.edgecolor': '#8a8a8a', 'xtick.color': '#8a8a8a', 'ytick.color': '#8a8a8a', 'xtick.labelcolor': 'k', 'ytick.labelcolor': 'k', 'xtick.major.width': 0.7, 'ytick.major.width': 0.7, 'xtick.minor.width': 0.5, 'ytick.minor.width': 0.5})
 NARROW = 'narrow' in sys.argv[6:]; TALL = 'tall' in sys.argv[6:]   # tall: from the narrow version, width x0.8 and height x1.2 (panels no longer square)
 fw, fh = (6.4 * 0.8 * 0.8, 3.6 * 0.8 * 1.2) if TALL else (6.4 * (0.8 if NARROW else 1.0), 3.6 * (0.8 if NARROW else 1.0))
 fig, ax = plt.subplots(1, 2, figsize=(fw, fh)); u = 3600.0 if LIN else 1.0
@@ -27,7 +29,7 @@ for r, (s, o) in enumerate((P1, P2)):
 ax[0].set_ylabel('$\\Delta$p / Q (kPa per mL/min)', fontsize=6.5)
 fig.text(0.5, -0.03, f'blue = pre-stimulation, red = post (after all six stimulations);\ndots = field, lines = model (v12 realisation {sd}); dotted = end of field fit window. Display only.', fontsize=5.5, ha='center')
 fig.tight_layout()
-base = f'figures_out/diversion_curves3_v12_r{sd}' + ('_semilog' if SEMI else '_lin' if LIN else '') + ('_tall' if TALL else '_sq' + ('_narrow' if NARROW else '')); stem = base; k = 1
+base = f'figures_out/diversion_curves3_v12_r{sd}' + ('_semilog' if SEMI else '_lin' if LIN else '') + ('_tall' if TALL else '_sq' + ('_narrow' if NARROW else '')) + ('_light' if LIGHT else ''); stem = base; k = 1
 while os.path.exists(stem + '.png'): stem = f'{base}_{k}'; k += 1
 for e in ('png', 'pdf'): fig.savefig(f'{stem}.{e}', dpi=250, bbox_inches='tight')
 print(stem)
