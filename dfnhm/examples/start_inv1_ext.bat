@@ -4,8 +4,8 @@ REM noise-floor check has finished, then runs run_inv1_ext.bat. Console output i
 cd /d "%~dp0"
 title INV1 extension
 set ACT=
-for %%D in ("%CONDA_PREFIX%" "%USERPROFILE%\miniconda3" "%USERPROFILE%\anaconda3" "%LOCALAPPDATA%\miniconda3" "%LOCALAPPDATA%\anaconda3" "C:\ProgramData\miniconda3" "C:\ProgramData\anaconda3" "%USERPROFILE%\miniforge3" "%USERPROFILE%\mambaforge") do (
-  if not defined ACT if exist "%%~D\Scripts\activate.bat" set "ACT=%%~D\Scripts\activate.bat"
+for %%D in ("%USERPROFILE%\miniforge3" "%USERPROFILE%\miniconda3" "%USERPROFILE%\anaconda3" "%LOCALAPPDATA%\miniconda3" "%LOCALAPPDATA%\anaconda3" "C:\ProgramData\miniconda3" "C:\ProgramData\anaconda3" "%LOCALAPPDATA%\miniforge3" "C:\ProgramData\miniforge3" "%USERPROFILE%\mambaforge") do (
+  if not defined ACT if exist "%%~D\envs\isc13\python.exe" if exist "%%~D\Scripts\activate.bat" set "ACT=%%~D\Scripts\activate.bat"
 )
 if not defined ACT (echo Could not find conda. Start run_inv1_ext.bat from an Anaconda Prompt instead. & pause & exit /b 1)
 call "%ACT%" isc13 || (echo conda env isc13 not found & pause & exit /b 1)
