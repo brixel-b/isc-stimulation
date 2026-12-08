@@ -10,7 +10,8 @@ LIGHT = 'light' in sys.argv[6:]   # light: thinner (0.7) and lighter grey spines
 if LIGHT: plt.rcParams.update({'axes.linewidth': 0.7, 'axes.edgecolor': '#8a8a8a', 'xtick.color': '#8a8a8a', 'ytick.color': '#8a8a8a', 'xtick.labelcolor': 'k', 'ytick.labelcolor': 'k', 'xtick.major.width': 0.7, 'ytick.major.width': 0.7, 'xtick.minor.width': 0.5, 'ytick.minor.width': 0.5})
 NARROW = 'narrow' in sys.argv[6:]; TALL = 'tall' in sys.argv[6:]   # tall: from the narrow version, width x0.8 and height x1.2 (panels no longer square)
 fw, fh = (6.4 * 0.8 * 0.8, 3.6 * 0.8 * 1.2) if TALL else (6.4 * (0.8 if NARROW else 1.0), 3.6 * (0.8 if NARROW else 1.0))
-fig, ax = plt.subplots(1, 2, figsize=(fw, fh)); u = 3600.0 if LIN else 1.0
+SHY = 'sharey' in sys.argv[6:]   # sharey: common y axis (labels on the left panel only)
+fig, ax = plt.subplots(1, 2, figsize=(fw, fh), sharey=SHY); u = 3600.0 if LIN else 1.0
 for r, (s, o) in enumerate((P1, P2)):
     a = ax[r]; row = F[(F.source == s) & (F.obs == o)].iloc[0]
     for camp, key in (('pre', 'pre'), ('post', 'HS1')):
@@ -19,7 +20,8 @@ for r, (s, o) in enumerate((P1, P2)):
         t, d = CV[key][s]; t = np.asarray(t); p = np.asarray(d[o]) / 1e3 / q; mk = (t > 0) & (p > 1e-7); a.plot(t[mk] / u, p[mk], color=c, lw=1.2, label=f'model {camp} (v12 r{sd})')
         a.axvline(te / u, color=c, lw=0.6, ls=':')
     xm = row.te_pre / u   # x limit = end of the pre-stimulation (blue) field fit window
-    if SEMI: a.set_xlim(0, xm); a.set_yscale('log'); a.set_ylim(1e-4, None)
+    if SHY and not LIN: a.set_xscale('log'); a.set_yscale('log'); a.set_xlim(1, xm); a.set_ylim(1e-4, 2.0)
+    elif SEMI: a.set_xlim(0, xm); a.set_yscale('log'); a.set_ylim(1e-4, None)
     elif LIN: a.set_xlim(0, xm); a.set_ylim(0, None)
     else: a.set_xscale('log'); a.set_yscale('log'); a.set_xlim(1, xm); a.set_ylim(1e-4, None)
     if not TALL: a.set_box_aspect(1)
@@ -29,7 +31,7 @@ for r, (s, o) in enumerate((P1, P2)):
 ax[0].set_ylabel('$\\Delta$p / Q (kPa per mL/min)', fontsize=6.5)
 fig.text(0.5, -0.03, f'blue = pre-stimulation, red = post (after all six stimulations);\ndots = field, lines = model (v12 realisation {sd}); dotted = end of field fit window. Display only.', fontsize=5.5, ha='center')
 fig.tight_layout()
-base = f'figures_out/diversion_curves3_v12_r{sd}' + ('_semilog' if SEMI else '_lin' if LIN else '') + ('_tall' if TALL else '_sq' + ('_narrow' if NARROW else '')) + ('_light' if LIGHT else ''); stem = base; k = 1
+base = f'figures_out/diversion_curves3_v12_r{sd}' + ('_semilog' if SEMI else '_lin' if LIN else '') + ('_tall' if TALL else '_sq' + ('_narrow' if NARROW else '')) + ('_light' if LIGHT else '') + ('_sharey' if SHY else ''); stem = base; k = 1
 while os.path.exists(stem + '.png'): stem = f'{base}_{k}'; k += 1
 for e in ('png', 'pdf'): fig.savefig(f'{stem}.{e}', dpi=250, bbox_inches='tight')
 print(stem)
