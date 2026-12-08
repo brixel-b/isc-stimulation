@@ -1,0 +1,51 @@
+started 08.12.2026  8:50:51,55 
+start Tue Dec  8 08:50:52 2026 part main1 np 6 python 3.13.18 numpy 2.5.3
+field data: pre 60 fitted / 21 held out; post 61 fitted / 20 held out
+main1_r43_s0_prior_centre: done in 7.2 min, cost 671.8, n data 60, status 2
+main1_r43_s1_prior_draw: done in 7.6 min, cost 671.7, n data 60, status 2
+main1_r45_s0_prior_centre: done in 7.4 min, cost 635.4, n data 60, status 2
+main1_r45_s1_prior_draw: done in 8.8 min, cost 635.4, n data 60, status 4
+main1_r46_s0_prior_centre: done in 12.1 min, cost 436.3, n data 60, status 2
+main1_r46_s1_prior_draw: done in 10.3 min, cost 436.1, n data 60, status 2
+main1_r47_s0_prior_centre: done in 11.0 min, cost 649.9, n data 60, status 0
+main1_r47_s1_prior_draw: done in 8.1 min, cost 645.0, n data 60, status 2
+main1_r48_s0_prior_centre: done in 10.3 min, cost 611.8, n data 60, status 2
+main1_r48_s1_prior_draw: done in 9.7 min, cost 626.4, n data 60, status 2
+main1_r49_s0_prior_centre: done in 7.3 min, cost 523.4, n data 60, status 2
+main1_r49_s1_prior_draw: done in 8.3 min, cost 511.0, n data 60, status 2
+ALL DONE part main1 Tue Dec  8 10:40:39 2026
+start Tue Dec  8 10:40:41 2026 part main2 np 6 python 3.13.18 numpy 2.5.3
+field data: pre 60 fitted / 21 held out; post 61 fitted / 20 held out
+main2_r43_s0_prior_centre: done in 4.1 min, cost 461.5, n data 61, status 2
+main2_r43_s1_prior_draw: done in 5.3 min, cost 461.5, n data 61, status 3
+main2_r45_s0_prior_centre: done in 5.5 min, cost 515.0, n data 61, status 2
+main2_r45_s1_prior_draw: done in 8.1 min, cost 515.0, n data 61, status 2
+main2_r46_s0_prior_centre: done in 5.0 min, cost 369.3, n data 61, status 2
+main2_r46_s1_prior_draw: done in 5.7 min, cost 369.2, n data 61, status 2
+main2_r47_s0_prior_centre: done in 7.3 min, cost 431.8, n data 61, status 2
+main2_r47_s1_prior_draw: done in 6.5 min, cost 431.0, n data 61, status 2
+main2_r48_s0_prior_centre: done in 5.4 min, cost 530.6, n data 61, status 2
+main2_r48_s1_prior_draw: done in 6.7 min, cost 530.6, n data 61, status 2
+main2_r49_s0_prior_centre: done in 4.3 min, cost 304.0, n data 61, status 2
+main2_r49_s1_prior_draw: done in 5.3 min, cost 305.4, n data 61, status 2
+ALL DONE part main2 Tue Dec  8 11:50:32 2026
+start Tue Dec  8 11:50:33 2026 part dd np 6 python 3.13.18 numpy 2.5.3
+field data: pre 60 fitted / 21 held out; post 61 fitted / 20 held out
+dd_r43_s0: done in 4.0 min, cost 109.7, n data 60, status 2
+dd_r45_s0: done in 7.4 min, cost 205.4, n data 60, status 4
+dd_r46_s0: done in 8.6 min, cost 129.3, n data 60, status 2
+dd_r47_s0: done in 4.4 min, cost 139.3, n data 60, status 2
+dd_r48_s0: done in 7.1 min, cost 118.8, n data 60, status 2
+dd_r49_s0: done in 5.3 min, cost 99.1, n data 60, status 2
+ALL DONE part dd Tue Dec  8 12:27:51 2026
+start Tue Dec  8 12:27:52 2026 part indep np 6 python 3.13.18 numpy 2.5.3
+field data: pre 60 fitted / 21 held out; post 61 fitted / 20 held out
+indep_r43_s0: done in 10.5 min, cost 624.4, n data 61, status 2
+indep_r45_s0: done in 8.5 min, cost 557.6, n data 61, status 2
+indep_r46_s0: done in 6.6 min, cost 426.8, n data 61, status 2
+indep_r47_s0: done in 9.3 min, cost 457.4, n data 61, status 2
+indep_r48_s0: done in 10.3 min, cost 479.8, n data 61, status 0
+indep_r49_s0: done in 9.0 min, cost 328.3, n data 61, status 4
+ALL DONE part indep Tue Dec  8 13:22:31 2026
+EXTENSION FINISHED
+finished 08.12.2026 13:22:31,87 

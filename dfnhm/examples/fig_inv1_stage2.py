@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import run_inv1_field as RF, inv1_core as I
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'out', 'inv1_field'); FIG = os.path.join(HERE, 'figures_out')
 seeds = sorted({int(os.path.basename(f).split('_r')[1].split('_')[0]) for f in glob.glob(os.path.join(SRC, 'main2_r*_*.json'))})
-used = json.load(open(os.path.join(FIG, 'inv1_field_summary.json')))['G1']['used']
+used = json.load(open(os.path.join(FIG, os.environ.get('INV1_SUMMARY', 'inv1_field_summary.json'))))['G1']['used']
 ALL = {s: [json.load(open(f)) for f in sorted(glob.glob(os.path.join(SRC, f'main2_r{s}_*.json')))] for s in seeds}
 B = {s: min(v, key=lambda r: r['cost']) for s, v in ALL.items()}
 B1 = {s: min((json.load(open(f)) for f in glob.glob(os.path.join(SRC, f'main1_r{s}_*.json'))), key=lambda r: r['cost']) for s in seeds}
