@@ -6,8 +6,9 @@ X = pickle.load(open(f'out/concept_campaign/site_v12_test_parts/patch_{sd}.pkl',
 diag = pickle.load(open('../../data/rawcri_v12/v12_diag.pkl', 'rb')); F = pd.read_csv('../../data/cri_paired_D_v12.csv')
 NM = lambda k: k[:4].upper() + '.' + k[4:].upper(); COL = {'pre': '#1f77b4', 'post': '#d62728'}
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-NARROW = 'narrow' in sys.argv[6:]
-fig, ax = plt.subplots(1, 2, figsize=(6.4 * (0.8 if NARROW else 1.0), 3.6 * (0.8 if NARROW else 1.0))); u = 3600.0 if LIN else 1.0
+NARROW = 'narrow' in sys.argv[6:]; TALL = 'tall' in sys.argv[6:]   # tall: from the narrow version, width x0.8 and height x1.2 (panels no longer square)
+fw, fh = (6.4 * 0.8 * 0.8, 3.6 * 0.8 * 1.2) if TALL else (6.4 * (0.8 if NARROW else 1.0), 3.6 * (0.8 if NARROW else 1.0))
+fig, ax = plt.subplots(1, 2, figsize=(fw, fh)); u = 3600.0 if LIN else 1.0
 for r, (s, o) in enumerate((P1, P2)):
     a = ax[r]; row = F[(F.source == s) & (F.obs == o)].iloc[0]
     for camp, key in (('pre', 'pre'), ('post', 'HS1')):
@@ -19,14 +20,14 @@ for r, (s, o) in enumerate((P1, P2)):
     if SEMI: a.set_xlim(0, xm); a.set_yscale('log'); a.set_ylim(1e-4, None)
     elif LIN: a.set_xlim(0, xm); a.set_ylim(0, None)
     else: a.set_xscale('log'); a.set_yscale('log'); a.set_xlim(1, xm); a.set_ylim(1e-4, None)
-    a.set_box_aspect(1)
+    if not TALL: a.set_box_aspect(1)
     lab = 'winner' if r == 0 else 'left behind'
     a.set_title(f'{"ab"[r]}  {NM(s)} $\\rightarrow$ {NM(o)} ({lab})\nfield $\\Delta$log D = {row.dlogD_theis:+.2f}, $\\Delta$log S = {row.dlogS_theis:+.2f}', fontsize=7, loc='left')
     a.set_xlabel('time (h)' if LIN else 'time (s)', fontsize=6.5); a.tick_params(labelsize=5.5); a.legend(fontsize=5, loc='lower right' if (LIN and not SEMI) else 'upper left' if not SEMI else 'lower right')
 ax[0].set_ylabel('$\\Delta$p / Q (kPa per mL/min)', fontsize=6.5)
 fig.text(0.5, -0.03, f'blue = pre-stimulation, red = post (after all six stimulations);\ndots = field, lines = model (v12 realisation {sd}); dotted = end of field fit window. Display only.', fontsize=5.5, ha='center')
 fig.tight_layout()
-base = f'figures_out/diversion_curves3_v12_r{sd}' + ('_semilog' if SEMI else '_lin' if LIN else '') + '_sq' + ('_narrow' if NARROW else ''); stem = base; k = 1
+base = f'figures_out/diversion_curves3_v12_r{sd}' + ('_semilog' if SEMI else '_lin' if LIN else '') + ('_tall' if TALL else '_sq' + ('_narrow' if NARROW else '')); stem = base; k = 1
 while os.path.exists(stem + '.png'): stem = f'{base}_{k}'; k += 1
 for e in ('png', 'pdf'): fig.savefig(f'{stem}.{e}', dpi=250, bbox_inches='tight')
 print(stem)
