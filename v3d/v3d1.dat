@@ -1,0 +1,48 @@
+title: V3D-1 single fracture Theis verification
+pres
+     1    0    0   1.0 50      1
+
+zone
+file
+full_mesh_material.zone
+perm
+file
+perm.dat
+rock
+    1  0  0  2800.  800. 1.0
+
+ppor
+1
+    1  0  0  3.0
+
+cond
+ 1 0 0  0.5 0.5 0.5
+
+time
+ 1.e-7  0.01  100000    1  2001  3
+
+ctrl
+-80  1.e-12   8  200 gmres
+  1  0  0    4
+  0
+  1.0   0  1.
+  80   1.2  1.e-9   1.e-4
+  0  +1
+iter
+  1.e-8 1.e-8 1.e-8 -1.e-12 1.2
+  0 0 0 0  19400.
+zone
+file
+allboundaries.zone
+flow
+-1 0 0 0 -50 1.e2
+10831 10831 1 -1.e-3 -50 0.
+
+node
+3
+10831 13037 5476
+hist
+days 1000000 1.e-9
+pressure
+end
+stop
