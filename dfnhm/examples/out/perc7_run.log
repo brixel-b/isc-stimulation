@@ -1,0 +1,51 @@
+27 done
+31 done
+32 done
+33 done
+35 done
+36 done
+39 done
+40 done
+41 done
+43 done
+45 done
+46 done
+47 done
+49 done
+{
+ "n_cases": 140,
+ "n_pairs": 2147,
+ "S1": {
+  "rho": 0.09505009023089339,
+  "ci": [
+   -0.1265494852189238,
+   0.3281169977805129
+  ],
+  "verdict": "NONE",
+  "frac_censored": 0.03571428571428571
+ },
+ "S2": {
+  "rho": 0.049531824876150155,
+  "ci": [
+   0.005360136777721047,
+   0.09275628263571198
+  ],
+  "verdict": "NONE",
+  "rho_within15m": 0.06481456847026158,
+  "rho_tsep_vs_obs_distance": -0.18954455709043624,
+  "frac_censored": 0.004657661853749418
+ },
+ "S3": {
+  "frac_late_sign_agree": 0.7570093457943925,
+  "tsep_src_median_by_cat": {
+   "moved inward": 1.8181818181818183,
+   "moved outward": 1.0,
+   "moved, similar distance": 2.2272727272727275,
+   "opened in place": 1.0,
+   "tightened in place": 1.0,
+   "unchanged": 32.5
+  },
+  "kruskal_p": 0.006523545213226898
+ }
+}
+written /home/claude/audited/dfnhm/examples/figures_out/perc7_summary
