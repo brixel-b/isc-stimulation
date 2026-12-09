@@ -1,0 +1,109 @@
+"""Figure: critical path in the pre- and post-stimulation DFN and its bottleneck (descriptive; frozen PERC2/PERC6 outputs for d-e).
+Showcase rule (stated before drawing): network whose Delta log T*_LR (PERC2) is closest to the median Delta log T*_LR (+0.12) -> computed below.
+(a, b) PRE / POST: critical cluster = segments with T >= T*_LR in the cluster that first spans left-right (invasion, highest T first);
+        bottleneck = the segment whose addition completes the spanning (T = T*_LR).
+(c) Delta log T (POST - PRE) of segments, with PRE/POST bottlenecks.
+(d) K_eff,LR vs T*_LR across the 14 networks, PRE -> POST (PERC2).
+(e) Radial (R = 20 m) change: Delta log T_app vs Delta log T* for all sources (PERC6, c = 1).  -> figures_out/cp_link_fig.{png,pdf,svg}"""
+import os, sys, json, numpy as np, pandas as pd
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import matplotlib; matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.collections import LineCollection
+from matplotlib.colors import TwoSlopeNorm
+from scipy.stats import spearmanr
+FIG = os.path.join(HERE, "figures_out")
+for e in ("png", "pdf", "svg"): assert not os.path.exists(f"{FIG}/cp_link_fig_2.{e}")
+P2 = json.load(open(f"{FIG}/perc2_summary.json"))["per_realisation"]
+dT = {int(s): r["post"]["logTstar_LR"] - r["pre"]["logTstar_LR"] for s, r in P2.items()}
+med = float(np.median(list(dT.values()))); SEED = min(dT, key=lambda s: abs(dT[s] - med))
+print("showcase", SEED, "dT*", round(dT[SEED], 3), "median", round(med, 3))
+plt.rcParams.update({"font.size": 8, "font.family": "DejaVu Sans"})
+GREY = "#8a8a8a"; SOFT = "#555555"; PRE = "#2a6fb0"; POST = "#d9771c"; RED = "#c8443a"
+
+import inv1_core as I; I.configure(); import adjoint_loc_v1 as J
+fw = I.Forward(SEED); net = fw.m.net; X = np.asarray(net.nodes); si, sj = np.asarray(net.seg_i), np.asarray(net.seg_j); n = len(X)
+segs = np.stack([X[si], X[sj]], 1); x1, x2 = J.load_state(SEED); ne = I.NE; TL = {}
+for st in ("pre", "post"):
+    mT = x1[:ne] + (x2[:ne] if st == "post" else 0); mS = x1[ne:2 * ne] + (x2[ne:2 * ne] if st == "post" else 0)
+    b, _ = fw.properties(mT, mS, x1[2 * ne]); TL[st] = np.log10(fw.m.fluid.rho_g * b ** 3 / (12 * fw.m.fluid.mu))
+
+
+def critical(Tl):
+    order = np.argsort(-Tl); par = np.arange(n + 2); A, B = n, n + 1
+    def f(i):
+        r = i
+        while par[r] != r: r = par[r]
+        while par[i] != r: par[i], i = r, par[i]
+        return r
+    for x in net.side["left"]: par[f(x)] = f(A)
+    for x in net.side["right"]: par[f(x)] = f(B)
+    for k in order:
+        u, v = f(si[k]), f(sj[k])
+        if u == v: continue
+        par[u] = v
+        if f(A) == f(B):
+            on = Tl >= Tl[k]; root = f(A)
+            clus = on & np.array([f(si[q]) == root for q in range(len(si))])
+            return float(Tl[k]), int(k), clus
+    return np.nan, -1, None
+
+
+CR = {st: critical(TL[st]) for st in ("pre", "post")}
+assert abs(CR["pre"][0] - P2[str(SEED)]["pre"]["logTstar_LR"]) < 1e-9 and abs(CR["post"][0] - P2[str(SEED)]["post"]["logTstar_LR"]) < 1e-9
+
+fig = plt.figure(figsize=(7.2, 5.9))
+ax = [fig.add_axes([0.03 + 0.325 * i, 0.50, 0.29, 0.42]) for i in range(3)]
+axd = fig.add_axes([0.09, 0.14, 0.34, 0.25]); axe = fig.add_axes([0.62, 0.14, 0.34, 0.25])
+for a_, st, col, ttl in ((ax[0], "pre", PRE, "a  Before stimulation"), (ax[1], "post", POST, "b  After stimulation")):
+    Ts, kb, cl = CR[st]
+    a_.add_collection(LineCollection(segs, colors="#dddddd", lw=0.35))
+    a_.add_collection(LineCollection(segs[cl], colors=col, lw=1.0))
+    a_.add_collection(LineCollection(segs[[kb]], colors=RED, lw=3.5, zorder=6))
+    a_.plot(*segs[kb].mean(0), "*", ms=12, color=RED, mec="white", mew=0.6, zorder=7)
+    a_.text(0.02, 0.02, f"T* = 10$^{{{Ts:.2f}}}$ m²/s\ncritical cluster: {cl.mean() * 100:.0f} % of segments", transform=a_.transAxes,
+            fontsize=6.3, color=SOFT, bbox=dict(fc="white", ec="none", pad=1), zorder=8)
+    a_.set_title(ttl, loc="left", fontsize=8.5, fontweight="bold")
+for st, col in (("pre", PRE), ("post", POST)):
+    pass
+d = TL["post"] - TL["pre"]; ch = np.abs(d) > 0.05; lim = float(np.percentile(np.abs(d[ch]), 98)) if ch.any() else 1
+ax[2].add_collection(LineCollection(segs[~ch], colors="#e4e4e4", lw=0.35))
+lc = LineCollection(segs[ch], array=d[ch], cmap="RdBu_r", norm=TwoSlopeNorm(0, -lim, lim), lw=1.0); ax[2].add_collection(lc)
+for st, col, mk in (("pre", PRE, "o"), ("post", POST, "s")):
+    ax[2].plot(*segs[CR[st][1]].mean(0), mk, ms=7, mfc="none", mec=col, mew=1.6, zorder=7, label=f"bottleneck {st}")
+ax[2].legend(frameon=False, fontsize=6, loc="lower left", handletextpad=0.3)
+cb = fig.add_axes([0.70, 0.475, 0.25, 0.010]); c_ = fig.colorbar(lc, cax=cb, orientation="horizontal"); c_.ax.set_title("Δ log T (post − pre)", fontsize=6.3, pad=1); c_.ax.tick_params(labelsize=5.5, pad=1); c_.ax.tick_params(labelsize=6)
+ax[2].set_title("c  What stimulation changed", loc="left", fontsize=8.5, fontweight="bold")
+for a_ in ax:
+    a_.set_xlim(0, 80); a_.set_ylim(0, 80); a_.set_aspect("equal"); a_.set_xticks([]); a_.set_yticks([])
+    for sp in a_.spines.values(): sp.set_color(GREY); sp.set_linewidth(0.7)
+ax[0].text(-2, 40, "left face", rotation=90, ha="right", va="center", fontsize=6, color=SOFT)
+ax[1].text(81, 40, "right face", rotation=90, ha="left", va="center", fontsize=6, color=SOFT)
+# d
+T0 = np.array([r["pre"]["logTstar_LR"] for r in P2.values()]); K0 = np.array([r["pre"]["logK_LR"] for r in P2.values()])
+T1 = np.array([r["post"]["logTstar_LR"] for r in P2.values()]); K1 = np.array([r["post"]["logK_LR"] for r in P2.values()])
+for i in range(len(T0)): axd.annotate("", xy=(T1[i], K1[i]), xytext=(T0[i], K0[i]), arrowprops=dict(arrowstyle="-|>", color=GREY, lw=0.6, mutation_scale=6))
+axd.plot(T0, K0, "o", ms=4, color=PRE, label="pre"); axd.plot(T1, K1, "o", ms=4, color=POST, label="post")
+i0 = list(P2).index(str(SEED)); axd.plot([T0[i0], T1[i0]], [K0[i0], K1[i0]], "o", ms=8, mfc="none", mec="black", mew=0.8)
+lo = min(T0.min(), T1.min(), K0.min(), K1.min()) - 0.3; hi = max(T0.max(), T1.max(), K0.max(), K1.max()) + 0.3
+axd.plot([lo, hi], [lo, hi], ls="--", color=GREY, lw=0.7); axd.set_xlim(lo, hi); axd.set_ylim(lo, hi)
+axd.text(lo + 0.1, hi - 0.1, f"ρ(Δ) = {spearmanr(K1 - K0, T1 - T0)[0]:.2f}", va="top", fontsize=6.5, color=SOFT)
+axd.set_xlabel("log T*$_{LR}$ (bottleneck)"); axd.set_ylabel("log K$_{eff,LR}$"); axd.legend(frameon=False, fontsize=6.3, loc="lower right")
+axd.set_title("d  Network scale (left→right)", loc="left", fontsize=8.5, fontweight="bold")
+# e
+A6 = pd.read_csv(f"{FIG}/perc6_summary_rowsAB.csv"); A6 = A6[A6.c == 1.0]
+p = A6.pivot_table(index=["seed", "k"], columns="st", values=["logTapp", "PC"]); dx = (p[("PC", "post")] - p[("PC", "pre")]).values; dy = (p[("logTapp", "post")] - p[("logTapp", "pre")]).values
+ok = np.isfinite(dx) & np.isfinite(dy); axe.scatter(dx[ok], dy[ok], s=3, color="#444444", alpha=0.35, lw=0, rasterized=True)
+q = np.percentile(np.r_[dx[ok], dy[ok]], [1, 99]); axe.set_xlim(q[0] - 0.1, q[1] + 0.1); axe.set_ylim(q[0] - 0.1, q[1] + 0.1)
+axe.plot(q, q, ls="--", color=GREY, lw=0.7); axe.axhline(0, color="#dddddd", lw=0.6, zorder=0); axe.axvline(0, color="#dddddd", lw=0.6, zorder=0)
+axe.text(0.04, 0.95, f"ρ = {spearmanr(dx[ok], dy[ok])[0]:.2f}, n = {ok.sum()}", transform=axe.transAxes, va="top", fontsize=6.5, color=SOFT)
+axe.set_xlabel("Δ log T* (radial bottleneck, 20 m)"); axe.set_ylabel("Δ log T$_{app}$(20 m)")
+axe.set_title("e  Around any point (radial)", loc="left", fontsize=8.5, fontweight="bold")
+for a_ in (axd, axe):
+    for sp in a_.spines.values(): sp.set_color(GREY); sp.set_linewidth(0.7)
+    a_.tick_params(colors=SOFT, width=0.7)
+fig.text(0.03, 0.005, f"a–c: network r{SEED} (chosen by rule: Δlog T*$_{{LR}}$ closest to the median of the 14 networks). Critical cluster = segments with T ≥ T* in the first left–right spanning cluster\n"
+         "(invasion order); star = bottleneck. d: 14 calibrated networks, steady flow between box faces. e: 17 intervals + 100 random points per network, stimulation changes.\n"
+         "Steady connectivity only: no link to the transient cross-hole data (see supplementary).", fontsize=5.6, color=SOFT)
+for e in ("png", "pdf", "svg"): fig.savefig(f"{FIG}/cp_link_fig_2.{e}", dpi=300)
+print("ok")
