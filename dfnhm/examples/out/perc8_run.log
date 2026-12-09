@@ -1,0 +1,104 @@
+done 28
+done 27
+done 29
+done 30
+done 31
+done 32
+done 33
+done 34
+done 35
+done 36
+done 37
+done 38
+done 39
+done 40
+done 41
+done 42
+done 43
+done 44
+done 45
+done 46
+done 47
+done 48
+done 49
+done 50
+{
+ "RC": {
+  "f_INJ": 0.7068965517241379,
+  "f_OBS": 0.7870967741935484,
+  "f_RND_core": 0.6111111111111112,
+  "diff": -0.0802002224694105,
+  "ci": [
+   -0.14558882380234314,
+   -0.016166990011479917
+  ],
+  "verdict": "CONTROL > INJECTION",
+  "categories_INJ": {
+   "moved outward": 122,
+   "unchanged": 41,
+   "moved inward": 30,
+   "opened in place": 27,
+   "moved, similar distance": 12
+  },
+  "median_rb_INJ": [
+   0.24008660541433074,
+   7.2701427404748555
+  ]
+ },
+ "signature": {
+  "S1_rb": {
+   "rho": -0.08032002596675668,
+   "ci": [
+    -0.18147724386955955,
+    0.023457477734972768
+   ],
+   "verdict": "NONE"
+  },
+  "S1_tau": {
+   "rho": -0.0763698393997541,
+   "ci": [
+    -0.178386657750126,
+    0.02348486704840207
+   ],
+   "verdict": "NONE"
+  },
+  "S1_compare": {
+   "diff": 0.003950186567002578,
+   "ci": [
+    -0.04738753911367121,
+    0.059096922706390956
+   ],
+   "verdict": "COMPARABLE"
+  },
+  "S2_rb": {
+   "rho": 0.022273856267138115,
+   "ci": [
+    -0.0059474167503595615,
+    0.0501320132757216
+   ],
+   "verdict": "NONE"
+  },
+  "S2_tau": {
+   "rho": 0.01188350070846965,
+   "ci": [
+    -0.016282223524216436,
+    0.03903464403935724
+   ],
+   "verdict": "NONE"
+  },
+  "S2_compare": {
+   "diff": -0.010390355558668466,
+   "ci": [
+    -0.018423303491527616,
+    0.0004099936056775997
+   ],
+   "verdict": "COMPARABLE"
+  },
+  "first_step_src": 0.7413793103448276,
+  "first_step_obs": 0.9624466571834993,
+  "censored_src": 0.017241379310344827
+ },
+ "n_INJ": 232,
+ "n_pairs": 3515
+}
+written figures_out/perc8_summary
