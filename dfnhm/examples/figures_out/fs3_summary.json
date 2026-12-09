@@ -1,0 +1,69 @@
+{
+ "v12": {
+  "n": 1107,
+  "F1": {
+   "rho": 0.9240680409530981,
+   "ci": [
+    0.9082001094541471,
+    0.9386109253834957
+   ],
+   "verdict": "FIRST ORDER HOLDS"
+  },
+  "F2": {
+   "p": 5.525469847717649e-35,
+   "median_ratio": 3.2754387277917942,
+   "frac_relocated": 0.6305329719963866,
+   "verdict": "REORGANISATION-DRIVEN NONLINEARITY"
+  },
+  "median_lin_over_actual": 1.0189740376835719,
+  "median_local_share5": 0.5730382408489291,
+  "by_class": {
+   "INJ": {
+    "n": 232,
+    "rho": 0.9424243064911999
+   },
+   "OBS": {
+    "n": 155,
+    "rho": 0.8260223647320422
+   },
+   "RND-core": {
+    "n": 720,
+    "rho": 0.9073561152125754
+   }
+  }
+ },
+ "inv1": {
+  "n": 651,
+  "F1": {
+   "rho": 0.9383086334226323,
+   "ci": [
+    0.8978441106282123,
+    0.9721627278161438
+   ],
+   "verdict": "FIRST ORDER HOLDS"
+  },
+  "F2": {
+   "p": 5.93766613448207e-23,
+   "median_ratio": 3.7855237913812507,
+   "frac_relocated": 0.5099846390168971,
+   "verdict": "REORGANISATION-DRIVEN NONLINEARITY"
+  },
+  "median_lin_over_actual": 0.9901727544021628,
+  "median_local_share5": 0.5025163363218392,
+  "by_class": {
+   "INJ": {
+    "n": 140,
+    "rho": 0.8773610898515231
+   },
+   "OBS": {
+    "n": 91,
+    "rho": 0.9668896321070235
+   },
+   "RND-core": {
+    "n": 420,
+    "rho": 0.9467808429628887
+   }
+  },
+  "note": "secondary, no verdict"
+ }
+}
