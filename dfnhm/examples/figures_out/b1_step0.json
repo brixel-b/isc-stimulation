@@ -1,0 +1,155 @@
+{
+ "crossings": [
+  {
+   "hs": "HS2",
+   "zone": "S1.2",
+   "borehole": "FBS1",
+   "log_depth": 36.05,
+   "pick_dipdir": 170.44,
+   "pick_dip": 53.09,
+   "n_dot_b": 0.884,
+   "angle_bh_to_plane_deg": 62.2,
+   "shear_proj_max": 0.467,
+   "dist_to_injection_m": 5.61,
+   "within_cloud": true
+  },
+  {
+   "hs": "HS3",
+   "zone": "S1.1",
+   "borehole": "FBS1",
+   "log_depth": 31.09,
+   "pick_dipdir": 168.02,
+   "pick_dip": 75.22,
+   "n_dot_b": 0.839,
+   "angle_bh_to_plane_deg": 57.0,
+   "shear_proj_max": 0.545,
+   "dist_to_injection_m": 5.31,
+   "within_cloud": true
+  },
+  {
+   "hs": "HS3",
+   "zone": "S1.1",
+   "borehole": "FBS3",
+   "log_depth": 19.42,
+   "pick_dipdir": 157.49,
+   "pick_dip": 74.12,
+   "n_dot_b": 0.188,
+   "angle_bh_to_plane_deg": 10.8,
+   "shear_proj_max": 0.982,
+   "dist_to_injection_m": 20.32,
+   "within_cloud": false
+  },
+  {
+   "hs": "HS5",
+   "zone": "S3.2",
+   "borehole": "FBS1",
+   "log_depth": 28.77,
+   "pick_dipdir": 183.79,
+   "pick_dip": 42.47,
+   "n_dot_b": 0.783,
+   "angle_bh_to_plane_deg": 51.5,
+   "shear_proj_max": 0.622,
+   "dist_to_injection_m": 5.04,
+   "within_cloud": true
+  },
+  {
+   "hs": "HS5",
+   "zone": "S3.2",
+   "borehole": "FBS3",
+   "log_depth": 33.39,
+   "pick_dipdir": 185.09,
+   "pick_dip": 70.3,
+   "n_dot_b": 0.41,
+   "angle_bh_to_plane_deg": 24.2,
+   "shear_proj_max": 0.912,
+   "dist_to_injection_m": 8.96,
+   "within_cloud": true
+  },
+  {
+   "hs": "HS4",
+   "zone": "S3.1",
+   "borehole": "FBS1",
+   "log_depth": 23.34,
+   "pick_dipdir": 140.51,
+   "pick_dip": 26.14,
+   "n_dot_b": 0.848,
+   "angle_bh_to_plane_deg": 58.0,
+   "shear_proj_max": 0.53,
+   "dist_to_injection_m": 5.16,
+   "within_cloud": false
+  },
+  {
+   "hs": "HS8",
+   "zone": "S1.0",
+   "borehole": "FBS1",
+   "log_depth": 20.6,
+   "pick_dipdir": 177.02,
+   "pick_dip": 50.14,
+   "n_dot_b": 0.838,
+   "angle_bh_to_plane_deg": 57.0,
+   "shear_proj_max": 0.545,
+   "dist_to_injection_m": 3.35,
+   "within_cloud": true
+  },
+  {
+   "hs": "HS1",
+   "zone": "S1.3",
+   "borehole": "FBS1",
+   "log_depth": 42.44,
+   "pick_dipdir": 164.13,
+   "pick_dip": 74.91,
+   "n_dot_b": 0.867,
+   "angle_bh_to_plane_deg": 60.1,
+   "shear_proj_max": 0.498,
+   "dist_to_injection_m": 12.4,
+   "within_cloud": false
+  }
+ ],
+ "per_hs": {
+  "HS2": {
+   "zone": "S1.2",
+   "n_crossings": 1,
+   "n_within_cloud": 1,
+   "best_condition_number": null,
+   "identifiable": false
+  },
+  "HS3": {
+   "zone": "S1.1",
+   "n_crossings": 2,
+   "n_within_cloud": 1,
+   "best_condition_number": null,
+   "identifiable": false
+  },
+  "HS5": {
+   "zone": "S3.2",
+   "n_crossings": 2,
+   "n_within_cloud": 2,
+   "best_condition_number": 4.113049914048453,
+   "identifiable": true
+  },
+  "HS4": {
+   "zone": "S3.1",
+   "n_crossings": 1,
+   "n_within_cloud": 0,
+   "best_condition_number": null,
+   "identifiable": false
+  },
+  "HS8": {
+   "zone": "S1.0",
+   "n_crossings": 1,
+   "n_within_cloud": 1,
+   "best_condition_number": null,
+   "identifiable": false
+  },
+  "HS1": {
+   "zone": "S1.3",
+   "n_crossings": 1,
+   "n_within_cloud": 0,
+   "best_condition_number": null,
+   "identifiable": false
+  }
+ },
+ "n_identifiable": 1,
+ "reading": "NOT RESOLVED",
+ "note": "FBS2 crossing of S1.0 rejected (pick 10 m from model). Cloud radius: upper value (favourable)."
+}
