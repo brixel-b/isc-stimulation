@@ -1,0 +1,103 @@
+{
+ "rows": [
+  {
+   "hs": "HS8",
+   "interval": "INJ1.P5",
+   "slip_mm": 0.5,
+   "sigma_n_eff_MPa": 4.9,
+   "delta_over_u": 0.162,
+   "delta_over_u_range": [
+    0.122,
+    0.22
+   ],
+   "psi_deg": 9.2,
+   "retained_um": 36.6,
+   "retained_over_u": 0.0732,
+   "retained_over_u_range": [
+    0.0515,
+    0.1077
+   ]
+  },
+  {
+   "hs": "HS3",
+   "interval": "INJ1.P2",
+   "slip_mm": 1.25,
+   "sigma_n_eff_MPa": 4.4,
+   "delta_over_u": 0.0648,
+   "delta_over_u_range": [
+    0.0488,
+    0.088
+   ],
+   "psi_deg": 3.71,
+   "retained_um": 40.5,
+   "retained_over_u": 0.0324,
+   "retained_over_u_range": [
+    0.023,
+    0.0472
+   ]
+  },
+  {
+   "hs": "HS1",
+   "interval": "INJ2.P1",
+   "slip_mm": 0.755,
+   "sigma_n_eff_MPa": 3.6,
+   "delta_over_u": 0.1073,
+   "delta_over_u_range": [
+    0.0808,
+    0.1457
+   ],
+   "psi_deg": 6.12,
+   "retained_um": 49.3,
+   "retained_over_u": 0.0652,
+   "retained_over_u_range": [
+    0.0472,
+    0.093
+   ]
+  },
+  {
+   "hs": "HS2",
+   "interval": "INJ1.P1",
+   "slip_mm": 0.975,
+   "sigma_n_eff_MPa": 4.6,
+   "delta_over_u": 0.0831,
+   "delta_over_u_range": [
+    0.0626,
+    0.1128
+   ],
+   "psi_deg": 4.75,
+   "retained_um": 58.6,
+   "retained_over_u": 0.0601,
+   "retained_over_u_range": [
+    0.0446,
+    0.0834
+   ]
+  },
+  {
+   "hs": "HS4",
+   "interval": "INJ1.P4",
+   "slip_mm": 1.1,
+   "sigma_n_eff_MPa": 6.5,
+   "delta_over_u": 0.0736,
+   "delta_over_u_range": [
+    0.0555,
+    0.1
+   ],
+   "psi_deg": 4.21,
+   "retained_um": 50.7,
+   "retained_over_u": 0.0461,
+   "retained_over_u_range": [
+    0.034,
+    0.0643
+   ]
+  }
+ ],
+ "sigma_range_MPa": [
+  3.6,
+  6.5
+ ],
+ "lab_sigma_window_MPa": [
+  1.8,
+  15.0
+ ],
+ "note": "HS5 excluded: no slip given in Krietsch Table 1 (final_fit.py SLIP)."
+}

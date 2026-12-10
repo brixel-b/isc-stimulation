@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-11",
+ "rules": "b6_isc.py header (tag b6-prereg-2026-12-11): crystalline rough/natural joints, sigma_n 1.8-15 MPa, dilation over the first 0.5-2.5 mm (or peak if at <= 2.5 mm), numbers from text/tables only",
+ "queries": ["Esaki 1999 shear flow coupling granite joint dilation normal stress", "granite rough joint direct shear test dilation angle normal stress 5 MPa 10 MPa", "Lee Cho 2002 hydraulic characteristics rough fractures linear flow granite shear dilation", "Vogler Grimsel granodiorite fracture shear dilation permeability normal stress experiment", "tensile granite joint shear displacement 1 mm normal dilation 0.1 mm normal stress MPa experiment table", "Olsson Barton 2001 Aspo granite joint shear dilation hydraulic aperture normal stress", "Olsson 1998 Chalmers thesis dilation angle granite", "tension fractured granite joint dilation angle decreases normal stress values degrees shear-flow test"],
+ "sources_examined": [
+  {"source": "Esaki et al. 1999 IJRMMS 36:641-650", "status": "not accessible (abstract/catalogue only)", "qualifies": false},
+  {"source": "Lee & Cho 2002 RMRE 35:299-318", "status": "abstract only; no dilation numbers", "qualifies": false},
+  {"source": "Meng et al. (HKU) rough tension granite joints 1-30 MPa", "status": "full text read via fetch; no dilation values reported", "qualifies": false},
+  {"source": "Han, Pyrak-Nolte, Bobet 2022 Purdue report, Sierra White granite tension joints, 2 MPa", "status": "dilation only in a figure; contraction before peak", "qualifies": false},
+  {"source": "Ye & Ghassemi 2018 JGR", "status": "abstract page only; no numbers", "qualifies": false},
+  {"source": "Esaki et al. 1991 via Ahola et al. NRC chapter 15", "status": "artificial granite joints 0.2-20 MPa; no dilation numbers in text", "qualifies": false},
+  {"source": "Guo et al. 2025 Sci Rep, granite true-triaxial shear", "status": "intact rock sheared to failure (peak dilation 0.313 mm at 6 MPa, 0.19 mm at 18 MPa)", "qualifies": false, "reason": "intact rock, not a joint"},
+  {"source": "Zhang et al. 2024 GJI 238:199", "status": "fitted dilation angles 0.6-12.9 deg at 1-7 MPa", "qualifies": false, "reason": "sandstone, engraved fractures"},
+  {"source": "SKB R-06-94", "status": "peak dilation angle 16-19 deg at 2-4 MPa for granite (sigma_c 150 MPa)", "qualifies": false, "reason": "equation estimate, not a measurement"},
+  {"source": "Olsson 1998 Chalmers thesis (Aspo granite)", "status": "abstract only (dilation angle independent of CNL/CNS); full text not reached", "qualifies": false},
+  {"source": "Vogler et al. 2016 RMRE (Grimsel granodiorite)", "status": "normal-load cycling and offset, not shear dilation", "qualifies": false}
+ ],
+ "n_qualifying_values": 0,
+ "reading": "NOT DETERMINABLE: no lab value meeting the pre-registered matching rules was found in accessible text or tables"
+}
