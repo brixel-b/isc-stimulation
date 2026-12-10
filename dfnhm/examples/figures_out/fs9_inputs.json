@@ -1,0 +1,54 @@
+{
+ "sigma": {
+  "value": 0.1585114912463537,
+  "definition": "RMS of the per-interval standard errors of the campaign means, repeat-based values only (n >= 2 tests; n = 1 values carry a curve-fit error only and are excluded from the estimate)",
+  "n_values": 28,
+  "single_test_sd": 0.30091430617329584,
+  "single_test_dof": 44,
+  "source": "aperture_all_intervals.csv se0/se1 (Bernard workbook, Jan/Mar 2017 repeats); single-test SD from per-test workbook log T in refit_pulse_tests.csv"
+ },
+ "limits": {
+  "rule_upper": "at upper limit if >= half of the used tests of that interval-campaign have H/H0 < 0.5 at the first sample (refit flag \"decay faster than sampling\"), or a non-analysable test of that interval-campaign is noted as too permeable / no dP / barely any dP",
+  "rule_lower": "at lower limit if >= half of the used tests have H/H0 > 0.97 at the end of the record (< 3 % decay, no fit window)",
+  "nominal_logT_upper": {
+   "median": -6.3244827093519795,
+   "p10": -7.316055857221675,
+   "p90": -5.057922566247626
+  },
+  "nominal_logT_lower": {
+   "median": -10.909052751940738,
+   "p10": -12.86716677069843,
+   "p90": -9.645780304162086
+  },
+  "nominal_def": "CBP pulse solution, S = 1e-6, per-test Cs and rs: upper = T that halves H/H0 within one sampling step; lower = T that decays H/H0 by only 3 % at the end of the record (refit convention of T; the workbook T differs from the refit by a test-dependent offset)",
+  "sampling_s": {
+   "median": 1.0,
+   "max": 2.0
+  },
+  "record_s": {
+   "median": 549.0,
+   "min": 36.0
+  }
+ },
+ "n_intervals": 16,
+ "at_limit": [
+  "inj1p1",
+  "inj2p1",
+  "inj2p3",
+  "prp2p1",
+  "prp2p2",
+  "prp3p2"
+ ],
+ "not_at_limit": [
+  "inj1p2",
+  "inj1p3",
+  "inj1p4",
+  "inj1p5",
+  "inj2p2",
+  "inj2p5",
+  "prp1p1",
+  "prp1p2",
+  "prp1p3",
+  "prp3p1"
+ ]
+}
