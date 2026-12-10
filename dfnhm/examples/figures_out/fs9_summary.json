@@ -1,0 +1,696 @@
+{
+ "choices": {
+  "data": "log10 T (m2/s) pre/post = workbook campaign means (aperture_all_intervals.csv log k, converted back with the workbook rho g/mu and L); 16 intervals, same packer interval pre and post (inj2p4 absent)",
+  "sigma": "0.1585 = RMS repeat-based s.e. of a campaign mean (fs9_inputs); same sigma on both campaigns (error ratio 1); sensitivity (not part of the reading): single-test repeat SD 0.301",
+  "variance": "sample variance (ddof = 1) throughout",
+  "main_case": "pooled 16 intervals; injection (6) and monitoring (10) reported separately with the same statistics",
+  "bootstrap": "10000 resamples of intervals with replacement, seed 1, percentile 95 % CI; R undefined if a resample has Var log T0 <= sigma^2 (count reported, excluded from the CI)",
+  "deming": "orthogonal (Deming, lambda = 1) slope of log T1 on log T0; OLS alongside with the same bootstrap",
+  "null": "as 8 Dec D/D0 null: x_t = mean + (x - mean) sqrt((Var x - sigma^2)/Var x); y_t = x_t + mean(dlogT) + u, u ~ N(0, s_u^2), s_u^2 = max(Var(dlogT) - 2 sigma^2, 1e-4); observed = true + N(0, sigma) on each campaign independently; 20000 draws, rng 20261210; null computed separately for each group; \"outside the 95 % range\" = below the 2.5 % quantile of the null; one-sided p = fraction of null values <= observed",
+  "limits": "step 5 excludes the intervals flagged at either limit in fs9_inputs (any campaign): inj1p1, inj2p1, inj2p3, prp2p1, prp2p2, prp3p2; no value is at the lower limit, so nothing is censored",
+  "fixed_effects": "structure = S1 or S3 domain (8 + 8 intervals); FE slope = Deming slope on within-structure deviations of log T0 and log T1; bootstrap resamples intervals within structure; R also reported within structure (pooled within-structure variances)",
+  "reading": "convergence supported only if, in the main case: R < 1 with its 95 % CI upper bound < 1, Deming CI upper bound < 1, observed R and Deming slope both below the 2.5 % quantile of their null, and all of this again in step 5. Otherwise: \"no convergence\" if the R CI contains 1 and the slope CI contains 1; \"divergence\" if the R CI lower bound > 1; \"inconclusive / partial\" for any other combination",
+  "descriptive_k": "k = T mu/(rho g L), L = packer interval length (workbook rho = 1000, g = 9.82, mu = 0.00089), i.e. the workbook log k; level = mean log k1 of the injection intervals (and of all 16); Ingebritsen & Manning (2010) at z = 0.48 km"
+ },
+ "sigma": 0.1585114912463537,
+ "step2_4_pooled": {
+  "n": 16,
+  "intervals": [
+   "inj1p1",
+   "inj1p2",
+   "inj1p3",
+   "inj1p4",
+   "inj1p5",
+   "inj2p1",
+   "inj2p2",
+   "inj2p3",
+   "inj2p5",
+   "prp1p1",
+   "prp1p2",
+   "prp1p3",
+   "prp2p1",
+   "prp2p2",
+   "prp3p1",
+   "prp3p2"
+  ],
+  "var_logT0": 1.7223769857210398,
+  "var_logT1": 1.6473940800340208,
+  "sd_logT0": 1.312393609296022,
+  "sd_logT1": 1.2835085040754584,
+  "mean_dlogT": 0.5884374999999997,
+  "R": 0.9558209707436424,
+  "R_raw": 0.9564654507644684,
+  "deming": 0.9698996942424652,
+  "ols": 0.7121079832090716,
+  "R_ci": [
+   0.44099226040621947,
+   1.4850986769590597
+  ],
+  "R_undefined": 0,
+  "deming_ci": [
+   0.4782968059974169,
+   1.3077752743039968
+  ],
+  "ols_ci": [
+   0.2785735835101908,
+   1.0286584410685722
+  ],
+  "null": {
+   "s_u": 0.9308504051595592,
+   "R_q025": 0.7760067156354539,
+   "R_median": 1.4765549980363377,
+   "R_q975": 2.4636202121921933,
+   "p_R": 0.08615,
+   "deming_q025": 0.8470379263760447,
+   "deming_median": 1.2676945649912659,
+   "deming_q975": 1.7100330765226304,
+   "p_deming": 0.0846,
+   "R_below_q025": false,
+   "deming_below_q025": false
+  }
+ },
+ "step5_pooled": {
+  "n": 10,
+  "intervals": [
+   "inj1p2",
+   "inj1p3",
+   "inj1p4",
+   "inj1p5",
+   "inj2p2",
+   "inj2p5",
+   "prp1p1",
+   "prp1p2",
+   "prp1p3",
+   "prp3p1"
+  ],
+  "var_logT0": 2.030495707413938,
+  "var_logT1": 1.600941989664272,
+  "sd_logT0": 1.4249546334581806,
+  "sd_logT1": 1.2652833633871394,
+  "mean_dlogT": 0.43029999999999957,
+  "R": 0.7857982529548541,
+  "R_raw": 0.7884488422303783,
+  "deming": 0.8408966139321763,
+  "ols": 0.607364198819108,
+  "R_ci": [
+   0.24071236588419806,
+   1.4667529734921778
+  ],
+  "R_undefined": 0,
+  "deming_ci": [
+   0.040601873867735803,
+   1.3070686852993807
+  ],
+  "ols_ci": [
+   0.020696442631997696,
+   1.0027269934004348
+  ],
+  "null": {
+   "s_u": 1.0557864908615358,
+   "R_q025": 0.6109220934000542,
+   "R_median": 1.494349914758208,
+   "R_q975": 2.8916831688836724,
+   "p_R": 0.0678,
+   "deming_q025": 0.7150640983605302,
+   "deming_median": 1.2794027678928295,
+   "deming_q975": 1.8780634520025496,
+   "p_deming": 0.0632,
+   "R_below_q025": false,
+   "deming_below_q025": false
+  }
+ },
+ "step6_FE_pooled": {
+  "deming_FE": 0.9933265122627524,
+  "deming_FE_ci": [
+   0.5290554951803247,
+   1.677269391403018
+  ],
+  "ols_FE": 0.7559246026594091,
+  "ols_FE_ci": [
+   0.38363914800862314,
+   1.0835443042997317
+  ],
+  "R_within": 0.9897313082445496,
+  "R_within_ci": [
+   0.41343513828316003,
+   2.050789502989576
+  ],
+  "per_structure": {
+   "S1": {
+    "n": 8,
+    "mean_logT1": -6.810587287792524,
+    "sd_logT1": 1.6279711148033176,
+    "mean_logT0": -7.742087287792524,
+    "start_below_level": {
+     "inj1p1": -0.42240680894881777,
+     "inj1p2": 2.1295699763457776,
+     "inj1p5": 2.5235399806817966,
+     "inj2p1": 1.5407812180573828,
+     "inj2p2": 1.4236612354014575,
+     "prp1p1": -1.3844600193182046,
+     "prp2p1": -1.4352787732705785,
+     "prp3p1": 3.0765931910511792
+    }
+   },
+   "S3": {
+    "n": 8,
+    "mean_logT1": -6.994528649013397,
+    "sd_logT1": 0.9276347686918183,
+    "mean_logT0": -7.239903649013396,
+    "start_below_level": {
+     "inj1p3": 0.4736286151249036,
+     "inj1p4": -0.4172801258194152,
+     "inj2p3": 1.3166898785166037,
+     "inj2p5": -0.11422013449145219,
+     "prp1p2": -0.12246264393077766,
+     "prp1p3": -0.39728012581941385,
+     "prp2p2": 0.9713871803503231,
+     "prp3p2": 0.25253735606922234
+    }
+   }
+  }
+ },
+ "step6_FE_pooled_excl_limits": {
+  "deming_FE": 1.0314784580773575,
+  "deming_FE_ci": [
+   -4.488590783302789,
+   6.400031193915311
+  ],
+  "ols_FE": 0.6755259384516213,
+  "ols_FE_ci": [
+   -0.5792190644728495,
+   2.2467283626397747
+  ],
+  "R_within": 1.0425504448093237,
+  "R_within_ci": [
+   0.2853490697824942,
+   15.347058699846688
+  ],
+  "per_structure": {
+   "S1": {
+    "n": 5,
+    "mean_logT1": -7.525368160624926,
+    "sd_logT1": 1.5724467360379508,
+    "mean_logT0": -8.364368160624924,
+    "start_below_level": {
+     "inj1p2": 1.4147891035133755,
+     "inj1p5": 1.8087591078493945,
+     "inj2p2": 0.7088803625690554,
+     "prp1p1": -2.0992408921506067,
+     "prp3p1": 2.361812318218777
+    }
+   },
+   "S3": {
+    "n": 5,
+    "mean_logT1": -6.857405766026166,
+    "sd_logT1": 0.9223188920836374,
+    "mean_logT0": -6.879005766026165,
+    "start_below_level": {
+     "inj1p3": 0.6107514981121343,
+     "inj1p4": -0.28015724283218457,
+     "inj2p5": 0.022902748495778447,
+     "prp1p2": 0.014660239056452973,
+     "prp1p3": -0.2601572428321832
+    }
+   }
+  }
+ },
+ "step2_4_injection": {
+  "n": 6,
+  "intervals": [
+   "inj1p1",
+   "inj1p2",
+   "inj1p3",
+   "inj1p4",
+   "inj1p5",
+   "inj2p1"
+  ],
+  "var_logT0": 1.5089573183204392,
+  "var_logT1": 0.3874756694651508,
+  "sd_logT0": 1.2283962383206972,
+  "sd_logT1": 0.6224754368367886,
+  "mean_dlogT": 1.4200000000000002,
+  "R": 0.24419874817981535,
+  "R_raw": 0.25678371731311433,
+  "deming": 0.4997645524445009,
+  "ols": 0.49508881717365355,
+  "R_ci": [
+   0.10671814660900192,
+   0.3479315869988426
+  ],
+  "R_undefined": 13,
+  "deming_ci": [
+   0.36197803171970666,
+   0.6030126269007839
+  ],
+  "ols_ci": [
+   0.3565121218549232,
+   0.599532535792715
+  ],
+  "null": {
+   "s_u": 0.5933341506147403,
+   "R_q025": 0.4392651250698959,
+   "R_median": 1.191447099802868,
+   "R_q975": 2.425352516400919,
+   "p_R": 0.00315,
+   "deming_q025": 0.6201814636673064,
+   "deming_median": 1.100120275216083,
+   "deming_q975": 1.6109697021802707,
+   "p_deming": 0.00705,
+   "R_below_q025": true,
+   "deming_below_q025": true
+  }
+ },
+ "step5_injection": {
+  "n": 4,
+  "intervals": [
+   "inj1p2",
+   "inj1p3",
+   "inj1p4",
+   "inj1p5"
+  ],
+  "var_logT0": 1.6484397450249046,
+  "var_logT1": 0.3761576627792487,
+  "sd_logT0": 1.2839157857994055,
+  "sd_logT1": 0.6133169350174905,
+  "mean_dlogT": 1.4930000000000003,
+  "R": 0.21624393179010984,
+  "R_raw": 0.2281901197265574,
+  "deming": 0.4698331989951175,
+  "ols": 0.46534328772639083,
+  "R_ci": [
+   -1.7229009495232537,
+   0.4237731362709669
+  ],
+  "R_undefined": 172,
+  "deming_ci": [
+   -0.20059901716927858,
+   0.7047958024059422
+  ],
+  "ols_ci": [
+   -0.20059901716927828,
+   0.7047958024059422
+  ],
+  "null": {
+   "s_u": 0.6634492301241914,
+   "R_q025": 0.2586584640467725,
+   "R_median": 1.1881866072560126,
+   "R_q975": 2.9895039932351937,
+   "p_R": 0.0172,
+   "deming_q025": 0.4380141878731317,
+   "deming_median": 1.0975934490322612,
+   "deming_q975": 1.795459619952814,
+   "p_deming": 0.0312,
+   "R_below_q025": true,
+   "deming_below_q025": false
+  }
+ },
+ "step6_FE_injection": {
+  "deming_FE": 0.5386435607696044,
+  "deming_FE_ci": [
+   -0.2005990171692781,
+   0.8811118605533674
+  ],
+  "ols_FE": 0.5343913757608184,
+  "ols_FE_ci": [
+   -0.20059901716927828,
+   0.8811118605533674
+  ],
+  "R_within": 0.2826926579056005,
+  "R_within_ci": [
+   -1.7229009495232537,
+   0.6354381932329296
+  ],
+  "per_structure": {
+   "S1": {
+    "n": 4,
+    "mean_logT1": -6.582208379326557,
+    "sd_logT1": 0.6920656703060388,
+    "mean_logT0": -8.253458379326558,
+    "start_below_level": {
+     "inj1p1": -0.19402790048285112,
+     "inj1p2": 2.3579488848117443,
+     "inj1p5": 2.7519188891477633,
+     "inj2p1": 1.7691601265233494
+    }
+   },
+   "S3": {
+    "n": 2,
+    "mean_logT1": -6.105202893666141,
+    "sd_logT1": 0.4439985286880351,
+    "mean_logT0": -7.022702893666141,
+    "start_below_level": {
+     "inj1p3": 1.362954370472159,
+     "inj1p4": 0.4720456295278401
+    }
+   }
+  }
+ },
+ "step6_FE_injection_excl_limits": {
+  "deming_FE": 0.6076248802473182,
+  "deming_FE_ci": [
+   -0.2005990171692781,
+   0.7047958024059423
+  ],
+  "ols_FE": 0.5567044156180443,
+  "ols_FE_ci": [
+   -0.2005990171692783,
+   0.7047958024059423
+  ],
+  "R_within": 0.3536090823922745,
+  "R_within_ci": [
+   -1.7229009495232537,
+   0.42377313627096685
+  ],
+  "per_structure": {
+   "S1": {
+    "n": 2,
+    "mean_logT1": -7.06864226630631,
+    "sd_logT1": 0.05588264585114493,
+    "mean_logT0": -9.137142266306311,
+    "start_below_level": {
+     "inj1p2": 1.8715149978319916,
+     "inj1p5": 2.2654850021680106
+    }
+   },
+   "S3": {
+    "n": 2,
+    "mean_logT1": -6.105202893666141,
+    "sd_logT1": 0.4439985286880351,
+    "mean_logT0": -7.022702893666141,
+    "start_below_level": {
+     "inj1p3": 1.362954370472159,
+     "inj1p4": 0.4720456295278401
+    }
+   }
+  }
+ },
+ "step2_4_monitoring": {
+  "n": 10,
+  "intervals": [
+   "inj2p2",
+   "inj2p3",
+   "inj2p5",
+   "prp1p1",
+   "prp1p2",
+   "prp1p3",
+   "prp2p1",
+   "prp2p2",
+   "prp3p1",
+   "prp3p2"
+  ],
+  "var_logT0": 1.8999958652653082,
+  "var_logT1": 2.285296238886707,
+  "sd_logT0": 1.3784033753822964,
+  "sd_logT1": 1.5117196297219624,
+  "mean_dlogT": 0.08949999999999943,
+  "R": 1.205507784161961,
+  "R_raw": 1.2027901116340571,
+  "deming": 1.1121339075864118,
+  "ols": 0.9522378744995811,
+  "R_ci": [
+   0.8061554525078808,
+   1.930415464809196
+  ],
+  "R_undefined": 0,
+  "deming_ci": [
+   0.8624958482252504,
+   1.61277450459356
+  ],
+  "ols_ci": [
+   0.4525784595766821,
+   1.193353202156141
+  ],
+  "null": {
+   "s_u": 0.7187101431323134,
+   "R_q025": 0.6069036692614704,
+   "R_median": 1.2496320677951573,
+   "R_q975": 2.1645489481961167,
+   "p_R": 0.45535,
+   "deming_q025": 0.7500789564224258,
+   "deming_median": 1.1319808643493126,
+   "deming_q975": 1.5248778850745124,
+   "p_deming": 0.4598,
+   "R_below_q025": false,
+   "deming_below_q025": false
+  }
+ },
+ "step5_monitoring": {
+  "n": 6,
+  "intervals": [
+   "inj2p2",
+   "inj2p5",
+   "prp1p1",
+   "prp1p2",
+   "prp1p3",
+   "prp3p1"
+  ],
+  "var_logT0": 2.385855252494953,
+  "var_logT1": 2.168831396093761,
+  "sd_logT0": 1.5446213945478526,
+  "sd_logT1": 1.4726952828381576,
+  "mean_dlogT": -0.2781666666666676,
+  "R": 0.9080691501060129,
+  "R_raw": 0.9090372912714448,
+  "deming": 0.9503275702192873,
+  "ols": 0.8923058675645821,
+  "R_ci": [
+   0.4508198636102233,
+   2.601171640618786
+  ],
+  "R_undefined": 151,
+  "deming_ci": [
+   0.6572692369002032,
+   1.7855259452816752
+  ],
+  "ols_ci": [
+   0.48459642142014364,
+   1.5440627374126994
+  ],
+  "null": {
+   "s_u": 0.4965980073987214,
+   "R_q025": 0.5467551943629789,
+   "R_median": 1.084922113783089,
+   "R_q975": 1.85848889162648,
+   "p_R": 0.28025,
+   "deming_q025": 0.7279538573971808,
+   "deming_median": 1.0431807176597352,
+   "deming_q975": 1.3785164756731174,
+   "p_deming": 0.2795,
+   "R_below_q025": false,
+   "deming_below_q025": false
+  }
+ },
+ "step6_FE_monitoring": {
+  "deming_FE": 1.1078519961190991,
+  "deming_FE_ci": [
+   0.3829148060732794,
+   2.0335492447238934
+  ],
+  "ols_FE": 0.9502399564616842,
+  "ols_FE_ci": [
+   0.01921099089873827,
+   1.1450648391782259
+  ],
+  "R_within": 1.1973149420409235,
+  "R_within_ci": [
+   0.8571626310995516,
+   2.2945712104002216
+  ],
+  "per_structure": {
+   "S1": {
+    "n": 4,
+    "mean_logT1": -7.038966196258489,
+    "sd_logT1": 2.3592307765973506,
+    "mean_logT0": -7.230716196258488,
+    "start_below_level": {
+     "inj2p2": 1.1952823269354926,
+     "prp1p1": -1.6128389277841695,
+     "prp2p1": -1.6636576817365434,
+     "prp3p1": 2.8482142825852144
+    }
+   },
+   "S3": {
+    "n": 6,
+    "mean_logT1": -7.290970567462481,
+    "sd_logT1": 0.8622461006921108,
+    "mean_logT0": -7.312303900795814,
+    "start_below_level": {
+     "inj2p3": 1.0202479600675192,
+     "inj2p5": -0.4106620529405367,
+     "prp1p2": -0.4189045623798622,
+     "prp1p3": -0.6937220442684984,
+     "prp2p2": 0.6749452619012386,
+     "prp3p2": -0.04390456237986218
+    }
+   }
+  }
+ },
+ "step6_FE_monitoring_excl_limits": {
+  "deming_FE": 1.0145928329576013,
+  "deming_FE_ci": [
+   0.8500776989980697,
+   5.646720402297687
+  ],
+  "ols_FE": 0.9674000973857723,
+  "ols_FE_ci": [
+   0.0,
+   5.646720402297687
+  ],
+  "R_within": 1.0283094346356654,
+  "R_within_ci": [
+   0.7172260393910569,
+   2.195373817960374
+  ],
+  "per_structure": {
+   "S1": {
+    "n": 3,
+    "mean_logT1": -7.829852090170671,
+    "sd_logT1": 2.143817110373593,
+    "mean_logT0": -7.849185423504001,
+    "start_below_level": {
+     "inj2p2": 0.40439643302331074,
+     "prp1p1": -2.4037248216963514,
+     "prp3p1": 2.0573283886730325
+    }
+   },
+   "S3": {
+    "n": 3,
+    "mean_logT1": -7.358874347599515,
+    "sd_logT1": 0.812257140323035,
+    "mean_logT0": -6.78320768093285,
+    "start_below_level": {
+     "inj2p5": -0.47856583307757017,
+     "prp1p2": -0.48680834251689564,
+     "prp1p3": -0.7616258244055318
+    }
+   }
+  }
+ },
+ "sensitivity_sigma_single_test": {
+  "pooled": {
+   "n": 16,
+   "intervals": [
+    "inj1p1",
+    "inj1p2",
+    "inj1p3",
+    "inj1p4",
+    "inj1p5",
+    "inj2p1",
+    "inj2p2",
+    "inj2p3",
+    "inj2p5",
+    "prp1p1",
+    "prp1p2",
+    "prp1p3",
+    "prp2p1",
+    "prp2p2",
+    "prp3p1",
+    "prp3p2"
+   ],
+   "var_logT0": 1.7223769857210398,
+   "var_logT1": 1.6473940800340208,
+   "sd_logT0": 1.312393609296022,
+   "sd_logT1": 1.2835085040754584,
+   "mean_dlogT": 0.5884374999999997,
+   "R": 0.9540497370883346,
+   "R_raw": 0.9564654507644684,
+   "deming": 0.9698996942424652,
+   "ols": 0.7121079832090716,
+   "R_ci": [
+    0.4136080635688195,
+    1.5172043316127923
+   ],
+   "R_undefined": 0,
+   "deming_ci": [
+    0.4782968059974169,
+    1.3077752743039968
+   ],
+   "ols_ci": [
+    0.2785735835101908,
+    1.0286584410685722
+   ],
+   "null": {
+    "s_u": 0.8576919162382779,
+    "R_q025": 0.7113726723075536,
+    "R_median": 1.4218233704850194,
+    "R_q975": 2.506942017920982,
+    "p_R": 0.11885,
+    "deming_q025": 0.8053926868787779,
+    "deming_median": 1.2327306328750325,
+    "deming_q975": 1.7153262069698871,
+    "p_deming": 0.11695,
+    "R_below_q025": false,
+    "deming_below_q025": false
+   }
+  },
+  "pooled_excl_limits": {
+   "n": 10,
+   "intervals": [
+    "inj1p2",
+    "inj1p3",
+    "inj1p4",
+    "inj1p5",
+    "inj2p2",
+    "inj2p5",
+    "prp1p1",
+    "prp1p2",
+    "prp1p3",
+    "prp3p1"
+   ],
+   "var_logT0": 2.030495707413938,
+   "var_logT1": 1.600941989664272,
+   "sd_logT0": 1.4249546334581806,
+   "sd_logT1": 1.2652833633871394,
+   "mean_dlogT": 0.43029999999999957,
+   "R": 0.7785744273121359,
+   "R_raw": 0.7884488422303783,
+   "deming": 0.8408966139321763,
+   "ols": 0.607364198819108,
+   "R_ci": [
+    0.21193863832445803,
+    1.4961256134026277
+   ],
+   "R_undefined": 5,
+   "deming_ci": [
+    0.040601873867735803,
+    1.3070686852993807
+   ],
+   "ols_ci": [
+    0.020696442631997696,
+    1.0027269934004348
+   ],
+   "null": {
+    "s_u": 0.9918861127571499,
+    "R_q025": 0.5679475041130121,
+    "R_median": 1.4540522849601076,
+    "R_q975": 2.980190887563191,
+    "p_R": 0.08285,
+    "deming_q025": 0.6883373889278422,
+    "deming_median": 1.2513623061405275,
+    "deming_q975": 1.8995852516882126,
+    "p_deming": 0.0766,
+    "R_below_q025": false,
+    "deming_below_q025": false
+   }
+  }
+ },
+ "reading_main": "NO CONVERGENCE (R and slope consistent with 1)",
+ "reading_injection": "INCONCLUSIVE / PARTIAL",
+ "reading_monitoring": "NO CONVERGENCE (R and slope consistent with 1)",
+ "step8": {
+  "L": "packer interval length per interval (2-12.5 m; flowing thickness may be smaller, so k is a lower bound for the conducting zone)",
+  "logk1_injection_mean": -14.1285,
+  "logk1_injection_range": [
+   -14.85,
+   -13.135
+  ],
+  "logk1_all_mean": -14.58575,
+  "logk0_injection_mean": -15.548500000000002,
+  "talwani_window": [
+   -15.3,
+   -13.3
+  ],
+  "ingebritsen_manning_logk_at_0p48km": -10.47997195960188
+ }
+}
