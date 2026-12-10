@@ -1,0 +1,155 @@
+{
+ "lab": [
+  {
+   "src": "Esaki et al. 1999 Fig 7b",
+   "rock": "Nangen granite, split (tensile) joint, 100x80 mm",
+   "bc": "CNL",
+   "sn": 5.0,
+   "d25": 0.59,
+   "d10": 0.21,
+   "note": "curve starts at 0; peak shear at 0.6 mm",
+   "secant_25": 0.236,
+   "at_1mm": 0.21
+  },
+  {
+   "src": "Esaki et al. 1999 Fig 7b",
+   "rock": "Nangen granite, split (tensile) joint, 100x80 mm",
+   "bc": "CNL",
+   "sn": 10.0,
+   "d25": 0.39,
+   "d10": 0.06,
+   "note": "curve starts at -0.08 mm; peak shear at 1.0 mm",
+   "secant_25": 0.156,
+   "at_1mm": 0.06
+  },
+  {
+   "src": "Lee & Cho 2002 Fig 8a (GH21)",
+   "rock": "Hwangdeung granite, tension fracture, 100x100 mm",
+   "bc": "CNL",
+   "sn": 2.0,
+   "d25": 0.51,
+   "d10": 0.0,
+   "note": "dilation onset about 1.5 mm",
+   "secant_25": 0.204,
+   "at_1mm": 0.0
+  },
+  {
+   "src": "Lee & Cho 2002 Fig 8a (GH41)",
+   "rock": "Hwangdeung granite, tension fracture, 100x100 mm",
+   "bc": "CNL",
+   "sn": 3.0,
+   "d25": 0.11,
+   "d10": 0.0,
+   "note": "step of dilation at 4.7 mm",
+   "secant_25": 0.044,
+   "at_1mm": 0.0
+  },
+  {
+   "src": "Olsson & Barton 2001 Fig 8 (krm 0)",
+   "rock": "Aspo granite, natural joint, ~190 mm",
+   "bc": "CNL",
+   "sn": 2.0,
+   "d25": 0.4,
+   "d10": 0.0,
+   "note": "slight contraction to 1 mm",
+   "secant_25": 0.16,
+   "at_1mm": 0.0
+  },
+  {
+   "src": "Olsson & Barton 2001 Fig 8 (CNS cluster, 3 curves)",
+   "rock": "Aspo granite, natural joints, ~190 mm",
+   "bc": "CNS 37-75 kN/mm, start 2-4 MPa",
+   "sn": 3.0,
+   "d25": 0.29,
+   "d10": 0.0,
+   "note": "lowest of the 3 CNS curves; curves not individually attributable",
+   "secant_25": 0.116,
+   "at_1mm": 0.0
+  },
+  {
+   "src": "Olsson & Barton 2001 Fig 8 (CNS cluster, 3 curves)",
+   "rock": "Aspo granite, natural joints, ~190 mm",
+   "bc": "CNS",
+   "sn": 3.0,
+   "d25": 0.31,
+   "d10": 0.0,
+   "note": "middle CNS curve",
+   "secant_25": 0.124,
+   "at_1mm": 0.0
+  },
+  {
+   "src": "Olsson & Barton 2001 Fig 8 (CNS cluster, 3 curves)",
+   "rock": "Aspo granite, natural joints, ~190 mm",
+   "bc": "CNS",
+   "sn": 3.0,
+   "d25": 0.34,
+   "d10": 0.0,
+   "note": "highest CNS curve",
+   "secant_25": 0.136,
+   "at_1mm": 0.0
+  }
+ ],
+ "lab_secant_range": [
+  0.044,
+  0.236
+ ],
+ "lab_median": 0.14600000000000002,
+ "lab_q75": 0.17099999999999999,
+ "lab_at_1mm_range": [
+  0.0,
+  0.21
+ ],
+ "isc": [
+  {
+   "hs": "HS8",
+   "delta_over_u": 0.162,
+   "pct_unloaded": 75.0,
+   "pos_unloaded": "within",
+   "rough_end_unloaded": false,
+   "retained_over_u": 0.0732,
+   "pct_retained": 12.0,
+   "pos_retained": "within"
+  },
+  {
+   "hs": "HS3",
+   "delta_over_u": 0.0648,
+   "pct_unloaded": 12.0,
+   "pos_unloaded": "within",
+   "rough_end_unloaded": false,
+   "retained_over_u": 0.0324,
+   "pct_retained": 0.0,
+   "pos_retained": "below"
+  },
+  {
+   "hs": "HS1",
+   "delta_over_u": 0.1073,
+   "pct_unloaded": 12.0,
+   "pos_unloaded": "within",
+   "rough_end_unloaded": false,
+   "retained_over_u": 0.0652,
+   "pct_retained": 12.0,
+   "pos_retained": "within"
+  },
+  {
+   "hs": "HS2",
+   "delta_over_u": 0.0831,
+   "pct_unloaded": 12.0,
+   "pos_unloaded": "within",
+   "rough_end_unloaded": false,
+   "retained_over_u": 0.0601,
+   "pct_retained": 12.0,
+   "pos_retained": "within"
+  },
+  {
+   "hs": "HS4",
+   "delta_over_u": 0.0736,
+   "pct_unloaded": 12.0,
+   "pos_unloaded": "within",
+   "rough_end_unloaded": false,
+   "retained_over_u": 0.0461,
+   "pct_retained": 12.0,
+   "pos_retained": "within"
+  }
+ ],
+ "reading": "WITHIN THE LAB RANGE (lower half); no interval above the 75th percentile, so not at the rough end"
+}
