@@ -1,0 +1,279 @@
+{
+ "checks": {
+  "mesh_halving_near": 0.002677582774347489,
+  "mesh_halving_edge": 0.002927514125281593,
+  "farfield_vs_point": 0.018629949030136254,
+  "equilibrium_rel": 8.457213097050867e-07,
+  "loop_centre_rel_err": 0.0008137306501786615
+ },
+ "patches": {
+  "HS2": {
+   "centre": [
+    41.17,
+    109.11,
+    11.28
+   ],
+   "normal": [
+    0.062,
+    -0.927,
+    0.369
+   ],
+   "radius_m": 13.65,
+   "slip_mm": 1.4625,
+   "pick": "INJ1 S1 Shear-zone 39.11 m, 176.16/68.35"
+  },
+  "HS3": {
+   "centre": [
+    43.87,
+    106.88,
+    13.6
+   ],
+   "normal": [
+    0.183,
+    -0.906,
+    0.383
+   ],
+   "radius_m": 13.65,
+   "slip_mm": 1.875,
+   "pick": "INJ1 S1 Shear-zone 34.92 m, 168.58/67.5"
+  },
+  "HS5": {
+   "centre": [
+    45.86,
+    105.23,
+    15.31
+   ],
+   "normal": [
+    -0.092,
+    -0.941,
+    0.325
+   ],
+   "radius_m": 13.65,
+   "slip_mm": 1.875,
+   "pick": "INJ1 S3 Shear-zone 32.16 m, 185.58/71.04"
+  },
+  "HS4": {
+   "centre": [
+    48.43,
+    103.11,
+    17.52
+   ],
+   "normal": [
+    -0.091,
+    -0.961,
+    0.263
+   ],
+   "radius_m": 4.03,
+   "slip_mm": 1.6500000000000001,
+   "pick": "INJ1 S3 Shear-zone 28.2 m, 185.4/74.76"
+  },
+  "HS8": {
+   "centre": [
+    51.77,
+    100.35,
+    20.39
+   ],
+   "normal": [
+    0.453,
+    -0.89,
+    0.047
+   ],
+   "radius_m": 13.65,
+   "slip_mm": 0.75,
+   "pick": "INJ1 S1 Shear-zone 22.42 m, 153.01/87.29"
+  },
+  "HS1": {
+   "centre": [
+    53.24,
+    116.0,
+    5.1
+   ],
+   "normal": [
+    0.205,
+    -0.918,
+    0.34
+   ],
+   "radius_m": 13.65,
+   "slip_mm": 1.1325,
+   "pick": "INJ2 S3 Shear-zone 41.11 m, 167.41/70.14"
+  }
+ },
+ "rows": [
+  {
+   "interval": "inj2p2",
+   "clamp_bound_MPa": 376.0073,
+   "per_hs_MPa": {
+    "HS2": 5.596,
+    "HS3": 366.7214,
+    "HS5": 1.7749,
+    "HS4": 0.6154,
+    "HS8": 0.7002,
+    "HS1": 0.5993
+   },
+   "dlogT_bound_exp": -163.2979,
+   "dlogT_bound_bb": -1.5157,
+   "dlogT_bound": -163.2979,
+   "observed_dlogT": 0.239,
+   "sig_decrease": false
+  },
+  {
+   "interval": "inj2p3",
+   "clamp_bound_MPa": 25.7378,
+   "per_hs_MPa": {
+    "HS2": 3.2907,
+    "HS3": 12.9989,
+    "HS5": 6.8771,
+    "HS4": 0.7738,
+    "HS8": 1.4109,
+    "HS1": 0.3864
+   },
+   "dlogT_bound_exp": -11.1778,
+   "dlogT_bound_bb": -1.1825,
+   "dlogT_bound": -11.1778,
+   "observed_dlogT": -0.137,
+   "sig_decrease": false
+  },
+  {
+   "interval": "inj2p5",
+   "clamp_bound_MPa": 12.738,
+   "per_hs_MPa": {
+    "HS2": 0.9808,
+    "HS3": 1.7798,
+    "HS5": 8.0832,
+    "HS4": 0.2784,
+    "HS8": 1.3256,
+    "HS1": 0.2902
+   },
+   "dlogT_bound_exp": -5.532,
+   "dlogT_bound_bb": -1.076,
+   "dlogT_bound": -5.532,
+   "observed_dlogT": -0.756,
+   "sig_decrease": true
+  },
+  {
+   "interval": "prp1p1",
+   "clamp_bound_MPa": 5.7664,
+   "per_hs_MPa": {
+    "HS2": 1.349,
+    "HS3": 1.0663,
+    "HS5": 0.8439,
+    "HS4": 0.2021,
+    "HS8": 0.3642,
+    "HS1": 1.9409
+   },
+   "dlogT_bound_exp": -2.5043,
+   "dlogT_bound_bb": -0.5955,
+   "dlogT_bound": -2.5043,
+   "observed_dlogT": -0.182,
+   "sig_decrease": true
+  },
+  {
+   "interval": "prp1p2",
+   "clamp_bound_MPa": 13.5524,
+   "per_hs_MPa": {
+    "HS2": 3.0243,
+    "HS3": 3.2013,
+    "HS5": 3.0099,
+    "HS4": 2.9026,
+    "HS8": 1.0088,
+    "HS1": 0.4055
+   },
+   "dlogT_bound_exp": -5.8857,
+   "dlogT_bound_bb": -1.1055,
+   "dlogT_bound": -5.8857,
+   "observed_dlogT": -1.124,
+   "sig_decrease": true
+  },
+  {
+   "interval": "prp1p3",
+   "clamp_bound_MPa": 10.2011,
+   "per_hs_MPa": {
+    "HS2": 1.3639,
+    "HS3": 1.5933,
+    "HS5": 3.7284,
+    "HS4": 2.2791,
+    "HS8": 1.0241,
+    "HS1": 0.2124
+   },
+   "dlogT_bound_exp": -4.4303,
+   "dlogT_bound_bb": -0.9657,
+   "dlogT_bound": -4.4303,
+   "observed_dlogT": 0.153,
+   "sig_decrease": false
+  },
+  {
+   "interval": "prp2p1",
+   "clamp_bound_MPa": 5.4408,
+   "per_hs_MPa": {
+    "HS2": 1.1653,
+    "HS3": 0.8473,
+    "HS5": 0.362,
+    "HS4": 0.1886,
+    "HS8": 0.1798,
+    "HS1": 2.6978
+   },
+   "dlogT_bound_exp": -2.3629,
+   "dlogT_bound_bb": -0.565,
+   "dlogT_bound": -2.3629,
+   "observed_dlogT": 0.709,
+   "sig_decrease": false
+  },
+  {
+   "interval": "prp2p2",
+   "clamp_bound_MPa": 13.3564,
+   "per_hs_MPa": {
+    "HS2": 1.8032,
+    "HS3": 2.9495,
+    "HS5": 3.8195,
+    "HS4": 3.3461,
+    "HS8": 0.9097,
+    "HS1": 0.5282
+   },
+   "dlogT_bound_exp": -5.8006,
+   "dlogT_bound_bb": -1.0275,
+   "dlogT_bound": -5.8006,
+   "observed_dlogT": 1.599,
+   "sig_decrease": false
+  },
+  {
+   "interval": "prp3p1",
+   "clamp_bound_MPa": 9.8079,
+   "per_hs_MPa": {
+    "HS2": 1.2954,
+    "HS3": 2.3805,
+    "HS5": 2.2637,
+    "HS4": 0.2759,
+    "HS8": 0.6273,
+    "HS1": 2.965
+   },
+   "dlogT_bound_exp": -4.2595,
+   "dlogT_bound_bb": -0.6551,
+   "dlogT_bound": -4.2595,
+   "observed_dlogT": 0.001,
+   "sig_decrease": false
+  },
+  {
+   "interval": "prp3p2",
+   "clamp_bound_MPa": 9.3436,
+   "per_hs_MPa": {
+    "HS2": 0.6741,
+    "HS3": 1.561,
+    "HS5": 2.4661,
+    "HS4": 0.2185,
+    "HS8": 3.8949,
+    "HS1": 0.529
+   },
+   "dlogT_bound_exp": -4.0579,
+   "dlogT_bound_bb": -0.9262,
+   "dlogT_bound": -4.0579,
+   "observed_dlogT": 0.393,
+   "sig_decrease": false
+  }
+ ],
+ "reading_per_decrease": {
+  "inj2p5": "MARGINAL",
+  "prp1p1": "MARGINAL",
+  "prp1p2": "MARGINAL"
+ },
+ "overall": "RUN FULL B3 (at least one marginal)"
+}
