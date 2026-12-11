@@ -46,10 +46,9 @@ def run(seed):
     import inv1_core as I, run_inv1_field as RF   # sitesec must be imported only after inv1_core.configure() (via Forward): it reads BC etc. at import
     from adjoint_loc_v1 import load_state
     from ch1c_channeling import boundary_nodes
-    from dfnhm.mechanics import barton_bandis
     os.makedirs(OUT, exist_ok=True); fn = os.path.join(OUT, f'ch1e_r{seed}.json')
     assert not os.path.exists(fn), f'{fn} exists'
-    fw = RF.fwd(seed); Z = fw.Z; assert Z.BC == 'tunnel', Z.BC; net = fw.m.net; u = fw.u; S = fw.S; x1, x2 = load_state(seed); NE = I.NE; mu = fw.m.fluid.mu
+    fw = RF.fwd(seed); from dfnhm.mechanics import barton_bandis; Z = fw.Z; assert Z.BC == 'tunnel', Z.BC; net = fw.m.net; u = fw.u; S = fw.S; x1, x2 = load_state(seed); NE = I.NE; mu = fw.m.fluid.mu
     l = net.seg_len; fid = net.seg_fid; nf = int(fid.max()) + 1; b0_inv1 = fw.b0.copy()
     mS1, tun1 = x1[NE:2 * NE], x1[2 * NE]; pre_mT = x1[:NE]; post_mT = pre_mT + x2[:NE]
     # ---- patched in-situ apertures (v8 rule on zero-stress apertures, solved in the v11 frame)
