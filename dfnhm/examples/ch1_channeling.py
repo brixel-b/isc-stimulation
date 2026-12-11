@@ -9,7 +9,7 @@ Reading exactly as pre-registered (median over networks of the per-network media
   python ch1_channeling.py -> out/ch1/ch1_r{seed}.json (never overwritten), figures_out/ch1_summary.json"""
 import os, sys, json, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); os.chdir(HERE)
-OUT = os.path.join(HERE, 'out', 'ch1'); SUM = 'figures_out/ch1_summary.json'
+OUT = os.path.join(HERE, 'out', 'ch1'); SUM = 'figures_out/ch1_summary_1.json'  # v1: NaN-safe medians (sources with no flow excluded), correction logged 11 Dec after the first run
 SEEDS = [27, 31, 32, 33, 35, 36, 39, 40, 41, 43, 45, 46, 47, 49]
 SOURCES = ['inj1p1', 'inj1p4', 'inj2p4', 'inj2p5', 'prp1p1', 'prp1p2', 'prp1p3']
 NPERM, DP = 100, 1e4
@@ -72,19 +72,20 @@ if __name__ == '__main__':
     Rs = [run(s) for s in SEEDS]
     S = {}
     for state in ('POST', 'POST_S31'):
-        M = dlogC(Rs, state, SOURCES); per = np.median(M, axis=1)
+        M = dlogC(Rs, state, SOURCES); per = np.nanmedian(M, axis=1)
         S[state] = dict(per_network_median_dlogC=dict(zip(map(str, SEEDS), np.round(per, 4).tolist())), median=float(np.median(per)),
                         n_pos=int(np.sum(per > 0)), n_neg=int(np.sum(per < 0)), reading=reading(per),
-                        per_source_median=dict(zip(SOURCES, np.round(np.median(M, axis=0), 4).tolist())))
+                        per_source_median=dict(zip(SOURCES, np.round(np.nanmedian(M, axis=0), 4).tolist())))
         Mp = dlogC(Rs, state, ['perm_LR', 'perm_TB'])
         S[state]['secondary'] = {k: dict(median=float(np.median(Mp[:, i])), n_pos=int(np.sum(Mp[:, i] > 0)), reading=reading(Mp[:, i])) for i, k in enumerate(['perm_LR', 'perm_TB'])}
         L = np.array([[np.log10(r[state][k][1] / r['PRE'][k][1]) for k in SOURCES] for r in Rs])
-        S[state]['L90_median_dlog'] = float(np.median(np.median(L, axis=1)))
+        S[state]['L90_median_dlog'] = float(np.nanmedian(np.nanmedian(L, axis=1)))
     # permutation null: per network, |median over sources of dlogC_perm| >= |real|
     frac = []
-    for r, real in zip(Rs, np.median(dlogC(Rs, 'POST', SOURCES), axis=1)):
-        pv = [np.median([np.log10(r['PRE'][k][0] / pp[k]) for k in SOURCES]) for pp in r['PERM_dQ']]
+    for r, real in zip(Rs, np.nanmedian(dlogC(Rs, 'POST', SOURCES), axis=1)):
+        pv = [np.nanmedian([np.log10(r['PRE'][k][0] / pp[k]) if pp[k] == pp[k] and pp[k] > 0 else np.nan for k in SOURCES]) for pp in r['PERM_dQ']]
         frac.append(float(np.mean(np.abs(pv) >= abs(real))))
     S['permutation_null'] = dict(per_network_fraction_ge_real=dict(zip(map(str, SEEDS), np.round(frac, 3).tolist())), median_fraction=float(np.median(frac)))
+    S['n_undefined_source_network'] = int(sum(np.isnan(r[st][k][0]) for r in Rs for st in ('PRE','POST','POST_S31') for k in SOURCES))
     S['dQ_values'] = {str(r['seed']): {st: {k: round(v[0], 4) for k, v in r[st].items()} for st in ('PRE', 'POST', 'POST_S31')} for r in Rs}
     json.dump(S, open(SUM, 'w'), indent=1); print(json.dumps({k: v for k, v in S.items() if k != 'dQ_values'}, indent=1))
