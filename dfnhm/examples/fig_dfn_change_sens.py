@@ -50,7 +50,7 @@ for i, seed in enumerate(SEEDS):
         a.set_title(ttl, fontsize=6.3, loc='left')
         cb = fig.colorbar(lc, ax=a, fraction=0.045, pad=0.02); cb.set_label(lab, fontsize=5.8); cb.ax.tick_params(labelsize=5.2)
 fig.text(0.5, 0.015, 'INV1 calibrated states (tunnel BC). Left: length-weighted stage-2 element change; background not inverted (grey). Right: summed |sensitivity| over the 36 pairs at the field '
-         'window end.\nTriangles: stimulated intervals; circles: monitoring intervals. Across the 14 networks, S3.1 increases in 12 (median +0.40) and S1.0 in 11 (median +0.79, wider spread); the other elements change sign between networks.',
+         'window end.\nTriangles: stimulated intervals; circles: monitoring intervals. Across the 14 networks, S3.1 increases in 12 (median +0.40, posterior SD 0.14: resolved). S1.0 increases in 11 (median +0.79) but is not resolved\n(posterior SD 0.52, 10–90 % −0.63 to +1.82); the other elements change sign between networks.',
          ha='center', fontsize=5.4, color='#555555')
 for e in ('.png', '.pdf'): fig.savefig(st + e, dpi=300, bbox_inches='tight')
 print('written', st)
