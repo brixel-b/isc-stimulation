@@ -23,6 +23,9 @@ Implementation choices fixed here before any result (not in the pre-registration
   - admissibility: whitened RMS on the INV1 fitted pairs (variant B: PRP-observed pairs held out), post campaign, boundary iii,
     computed exactly as run_inv1_field.evaluate; ratio to POST_INV1; admissible if <= 1.10.
   - null: the CH1c permutation distributions (out/ch1c/ch1c_r{seed}.json, PERM) for the same boundary variant.
+  - AMENDMENT 3 (after one network's patch/admissibility diagnostics, before any channeling metric was read): in POST_LOCAL and
+    POST_LOCAL_EXT the INV1 stage-2 change of the 'interval' element is set to 0 (pre value), so that the stimulated intervals rise by
+    the measured gain (the pre-registered target) rather than measured + the INV1 interval change (network 27: +1.17 on all intervals).
   - ensemble admissibility of a local state: admissible in >= 11/14 networks (the >= 11/14 convention of the other readings);
     per-network ratios are reported, and readings restricted to the admissible networks are reported beside the main ones.
 Readings (fixed in the pre-registration)
@@ -35,7 +38,7 @@ Readings (fixed in the pre-registration)
   python ch1e_channeling.py              -> figures_out/ch1e_summary.json (refuses to overwrite)"""
 import os, sys, json, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); os.chdir(HERE)
-OUT = os.path.join(HERE, 'out', 'ch1e'); SUM = 'figures_out/ch1e_summary.json'; CH1C = os.path.join(HERE, 'out', 'ch1c')
+OUT = os.path.join(HERE, 'out', 'ch1e_a3'); SUM = 'figures_out/ch1e_summary.json'   # amendment 3: out/ch1e/ch1e_r27.json (pre-amendment, superseded) kept; CH1C = os.path.join(HERE, 'out', 'ch1c')
 SEEDS = [27, 31, 32, 33, 35, 36, 39, 40, 41, 43, 45, 46, 47, 49]
 SOURCES = ['inj1p1', 'inj1p4', 'inj2p4', 'inj2p5', 'prp1p1', 'prp1p2', 'prp1p3']
 FREG = 0.01; ADMIT = 1.10; PC_DLOG = 2.0; PC1_LEN = 0.10; PC1_SHARE = 0.01
@@ -51,6 +54,7 @@ def run(seed):
     fw = RF.fwd(seed); from dfnhm.mechanics import barton_bandis; Z = fw.Z; assert Z.BC == 'tunnel', Z.BC; net = fw.m.net; u = fw.u; S = fw.S; x1, x2 = load_state(seed); NE = I.NE; mu = fw.m.fluid.mu
     l = net.seg_len; fid = net.seg_fid; nf = int(fid.max()) + 1; b0_inv1 = fw.b0.copy()
     mS1, tun1 = x1[NE:2 * NE], x1[2 * NE]; pre_mT = x1[:NE]; post_mT = pre_mT + x2[:NE]
+    IEL = I.ELEM.index('interval'); loc_mT = post_mT.copy(); loc_mT[IEL] = pre_mT[IEL]   # amendment 3: local states drop the INV1 interval change
     # ---- patched in-situ apertures (v8 rule on zero-stress apertures, solved in the v11 frame)
     b0_patch, patch_info = {}, {}
     for st, lam in (('POST_LOCAL', 0.0), ('POST_LOCAL_EXT', 5.0)):
@@ -66,14 +70,14 @@ def run(seed):
         return {kk: float(np.sum([np.median(T[c]) for c in cf.values() if len(c)])) for kk, cf in S['ivcell'].items() if cf}
     it_pre = ivT(b0_inv1, pre_mT)
     for st in STATES_LOCAL:
-        it = ivT(b0_patch[st], post_mT); patch_info[st]['model_interval_dlogT_vs_INV1_PRE'] = {k: float(np.log10(it[k] / it_pre[k])) for k in sorted(it) if k in it_pre}
+        it = ivT(b0_patch[st], loc_mT); patch_info[st]['model_interval_dlogT_vs_INV1_PRE'] = {k: float(np.log10(it[k] / it_pre[k])) for k in sorted(it) if k in it_pre}
     it = ivT(b0_inv1, post_mT); patch_info['POST_INV1'] = dict(model_interval_dlogT_vs_INV1_PRE={k: float(np.log10(it[k] / it_pre[k])) for k in sorted(it) if k in it_pre})
     patch_info['measured_dlogT'] = {k: float(Z.A.loc[k, 'dlogk']) for k in sorted(it_pre) if k in Z.A.index}   # dlog k = dlog T (same packer length)
 
     # ---- admissibility (boundary iii, as fitted)
     obs = RF.field_obs(True); rows = RF.rows_of(obs, RF.KEEP); adm = {}
     for st, b0 in (('POST_INV1', b0_inv1), ('POST_LOCAL', b0_patch['POST_LOCAL']), ('POST_LOCAL_EXT', b0_patch['POST_LOCAL_EXT'])):
-        fw.b0 = b0; f = I.features(fw.simulate(post_mT, mS1 + x2[NE:2 * NE], tun1, True), fw.F, True, fw.H, fw.m.fluid.rho_g); fw.b0 = b0_inv1
+        fw.b0 = b0; f = I.features(fw.simulate(post_mT if st == 'POST_INV1' else loc_mT, mS1 + x2[NE:2 * NE], tun1, True), fw.F, True, fw.H, fw.m.fluid.rho_g); fw.b0 = b0_inv1
         adm[st] = RF.evaluate(f, obs, rows)
     for st in STATES_LOCAL:
         adm[st]['ratio'] = adm[st]['rms_whitened'] / adm['POST_INV1']['rms_whitened']; adm[st]['admissible'] = bool(adm[st]['ratio'] <= ADMIT)
@@ -108,7 +112,7 @@ def run(seed):
             reg = (pre['pe'][net.seg_i] >= FREG * pre['ps']) & (pre['pe'][net.seg_j] >= FREG * pre['ps'])
             mp, wp = met(pre['V'], reg); res['PRE'][src] = dict(mp, bshare=pre['bshare'], region_segments=int(reg.sum()))
             def score(st, b0, st_src=src):
-                r = test(b0, post_mT, True, st_src)
+                r = test(b0, loc_mT if st in STATES_LOCAL else post_mT, True, st_src)
                 m, w = met(r['V'], reg); O = J = np.nan
                 if wp is not None and w is not None:
                     O = float(np.minimum(wp[0], w[0]).sum()); J = float((wp[1] & w[1]).sum() / max((wp[1] | w[1]).sum(), 1))
