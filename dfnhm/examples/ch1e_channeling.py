@@ -38,7 +38,8 @@ Readings (fixed in the pre-registration)
   python ch1e_channeling.py              -> figures_out/ch1e_summary.json (refuses to overwrite)"""
 import os, sys, json, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); os.chdir(HERE)
-OUT = os.path.join(HERE, 'out', 'ch1e_a3'); SUM = 'figures_out/ch1e_summary.json'   # amendment 3: out/ch1e/ch1e_r27.json (pre-amendment, superseded) kept; CH1C = os.path.join(HERE, 'out', 'ch1c')
+OUT = os.path.join(HERE, 'out', 'ch1e_a3'); SUM = 'figures_out/ch1e_summary.json'   # amendment 3: out/ch1e/ch1e_r27.json (pre-amendment, superseded) kept
+CH1C = os.path.join(HERE, 'out', 'ch1c'); CH1C = os.path.join(HERE, 'out', 'ch1c')
 SEEDS = [27, 31, 32, 33, 35, 36, 39, 40, 41, 43, 45, 46, 47, 49]
 SOURCES = ['inj1p1', 'inj1p4', 'inj2p4', 'inj2p5', 'prp1p1', 'prp1p2', 'prp1p3']
 FREG = 0.01; ADMIT = 1.10; PC_DLOG = 2.0; PC1_LEN = 0.10; PC1_SHARE = 0.01
