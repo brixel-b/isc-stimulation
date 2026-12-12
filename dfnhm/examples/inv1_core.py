@@ -37,7 +37,8 @@ class Forward:
     def __init__(self, seed):
         self.cal = configure()
         if str(_HERE) not in sys.path: sys.path.insert(0, str(_HERE))
-        import sitesec as Z, proto_domain as PD, concept_campaign as cc
+        import importlib; Z = importlib.import_module(os.environ.get('SITESEC', 'sitesec'))   # 12 Dec: SITESEC=sitesec_v13 for M14_EPS_LAMBDA
+        import proto_domain as PD, concept_campaign as cc
         from dfnhm.mechanics import barton_bandis
         from dfnhm.model import LinearTransient, fast_crosshole, decade_grid
         from scipy.spatial import cKDTree
