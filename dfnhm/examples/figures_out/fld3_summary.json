@@ -1,0 +1,403 @@
+{
+ "plan": {
+  "inj1p1": {
+   "post_test": "inj1p1_d",
+   "Qpre": 50.0,
+   "Qpost": 200.0
+  },
+  "inj1p2": {
+   "post_test": "inj1p2_b",
+   "Qpre": 1.0,
+   "Qpost": 16.67
+  },
+  "inj1p3": {
+   "post_test": "inj1p3_b",
+   "Qpre": 17.0,
+   "Qpost": 16.67
+  },
+  "inj1p4": {
+   "post_test": "inj1p4_b",
+   "Qpre": 200.0,
+   "Qpost": 200.0
+  },
+  "inj1p5": {
+   "post_test": "inj1p5_g",
+   "Qpre": 1.67,
+   "Qpost": 1.67
+  },
+  "inj2p3": {
+   "post_test": "inj2p3_a",
+   "Qpre": 1.67,
+   "Qpost": 1.67
+  },
+  "inj2p4": {
+   "post_test": "inj2p4_b",
+   "Qpre": 666.67,
+   "Qpost": 666.67
+  },
+  "inj2p5": {
+   "post_test": "inj2p5_a",
+   "Qpre": 50.0,
+   "Qpost": 50.0
+  },
+  "prp1p1": {
+   "post_test": "prp1p1_a",
+   "Qpre": 400.0,
+   "Qpost": 400.0
+  },
+  "prp1p2": {
+   "post_test": "prp1p2_a",
+   "Qpre": 50.0,
+   "Qpost": 50.0
+  },
+  "prp1p3": {
+   "post_test": "prp1p3_a",
+   "Qpre": 50.0,
+   "Qpost": 50.0
+  },
+  "prp2p2": {
+   "post_test": "prp2p2_a",
+   "Qpre": 10.0,
+   "Qpost": 50.0
+  }
+ },
+ "gate": {
+  "n": 23,
+  "n_both": 23,
+  "PASS": true,
+  "failed": []
+ },
+ "counts": {
+  "2": {
+   "neither": 80,
+   "both": 60,
+   "not determinable": 34,
+   "gained": 26,
+   "lost": 4
+  },
+  "3": {
+   "neither": 80,
+   "both": 57,
+   "not determinable": 46,
+   "gained": 19,
+   "lost": 2
+  },
+  "5": {
+   "neither": 80,
+   "not determinable": 60,
+   "both": 51,
+   "gained": 13
+  }
+ },
+ "n_pairs": 204,
+ "step2": {
+  "power": {
+   "0.0": 0.25,
+   "0.1": 0.25,
+   "0.3": 0.25,
+   "0.5": 0.3
+  },
+  "n_gained": 19,
+  "n_determinable": 18,
+  "weak_existing": 3,
+  "new_consistent": 15,
+  "READING": "UNDERPOWERED",
+  "lost": {
+   "WEAK EXISTING": 2
+  },
+  "pairs": [
+   {
+    "source": "inj1p1",
+    "obs": "inj2p2",
+    "cls": "gained",
+    "a": -0.924853964125337,
+    "lo": -1.178944257129884,
+    "hi": -0.6689171888150142,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj1p2",
+    "obs": "inj1p1",
+    "cls": "gained",
+    "a": -49.89989022354413,
+    "lo": -55.201341750427666,
+    "hi": -44.71858836732471,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj1p2",
+    "obs": "inj1p3",
+    "cls": "gained",
+    "a": -7.731471425164089,
+    "lo": -8.281023399594336,
+    "hi": -7.140473511425329,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj1p2",
+    "obs": "inj1p4",
+    "cls": "gained",
+    "a": -10.912377036351778,
+    "lo": -11.828370730976289,
+    "hi": -9.870771277970842,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj1p2",
+    "obs": "inj2p1",
+    "cls": "gained",
+    "a": -3.073062677682044,
+    "lo": -3.5455450175596663,
+    "hi": -2.6042670191677852,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj1p2",
+    "obs": "inj2p2",
+    "cls": "gained",
+    "a": -50.20174742622562,
+    "lo": -52.44975230609284,
+    "hi": -47.72565161477711,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj1p2",
+    "obs": "inj2p3",
+    "cls": "gained",
+    "a": -5.668694869042507,
+    "lo": -6.236279716590618,
+    "hi": -5.065193603605672,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj1p4",
+    "obs": "inj1p1",
+    "cls": "gained",
+    "a": -0.4367822268216059,
+    "lo": -0.4451935678071361,
+    "hi": -0.4284488798929666,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj1p4",
+    "obs": "inj2p1",
+    "cls": "gained",
+    "a": -0.8877080276508048,
+    "lo": -0.9526562332226239,
+    "hi": -0.8242571987666514,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj2p4",
+    "obs": "inj1p2",
+    "cls": "gained",
+    "a": -0.9705976852825221,
+    "lo": -1.0187010819955928,
+    "hi": -0.9236198687348698,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj2p4",
+    "obs": "prp1p1",
+    "cls": "gained",
+    "a": 0.2072084316708108,
+    "lo": 0.182353640355123,
+    "hi": 0.229310122580831,
+    "step2": "WEAK EXISTING"
+   },
+   {
+    "source": "inj2p5",
+    "obs": "inj1p1",
+    "cls": "gained",
+    "a": -0.0859586860790458,
+    "lo": -0.15196445353170016,
+    "hi": -0.013645872610772387,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj2p5",
+    "obs": "inj1p2",
+    "cls": "gained",
+    "a": -9.431787738344006,
+    "lo": -10.386351254647696,
+    "hi": -8.465700889597043,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj2p5",
+    "obs": "inj1p5",
+    "cls": "gained",
+    "a": -0.35707418079032616,
+    "lo": -0.4389511018258687,
+    "hi": -0.2924365054023781,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "prp1p1",
+    "obs": "inj1p2",
+    "cls": "gained",
+    "a": 0.02905323188396677,
+    "lo": 0.006652723695690034,
+    "hi": 0.05858254836326279,
+    "step2": "WEAK EXISTING"
+   },
+   {
+    "source": "prp1p2",
+    "obs": "inj1p2",
+    "cls": "gained",
+    "a": 0.160977290152541,
+    "lo": 0.06862849832323076,
+    "hi": 0.25785087170668247,
+    "step2": "WEAK EXISTING"
+   },
+   {
+    "source": "prp1p2",
+    "obs": "inj1p5",
+    "cls": "gained",
+    "a": -4.933744246366427,
+    "lo": -5.518508541554755,
+    "hi": -4.420504382611675,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "prp1p3",
+    "obs": "inj1p1",
+    "cls": "gained",
+    "a": -0.7221469440088394,
+    "lo": -0.786185822305865,
+    "hi": -0.6798167650609196,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "prp1p3",
+    "obs": "inj1p2",
+    "cls": "gained",
+    "a": 0.10841866921536719,
+    "lo": -0.06886435936315978,
+    "hi": 0.27996097366979084,
+    "step2": "ND"
+   },
+   {
+    "source": "inj1p4",
+    "obs": "prp3p1",
+    "cls": "lost",
+    "a": 0.11040158864006211,
+    "lo": 0.10113331618019526,
+    "hi": 0.11970668805067096,
+    "step2": "WEAK EXISTING"
+   },
+   {
+    "source": "prp1p1",
+    "obs": "inj1p3",
+    "cls": "lost",
+    "a": 0.21360375076757718,
+    "lo": 0.12586651632447357,
+    "hi": 0.28328574570625936,
+    "step2": "WEAK EXISTING"
+   }
+  ]
+ },
+ "S2": {
+  "gained_median_share": 0.05208091141594978,
+  "both_median_share": 0.0374331550802139,
+  "null_p95": 0.039258312020460345,
+  "n_gained": 19,
+  "SEISMICALLY_MARKED": true,
+  "descriptive_only": false,
+  "cluster_share": {
+   "gained": 0.7368421052631579,
+   "lost": 1.0,
+   "both": 0.5964912280701754,
+   "neither": 0.3125
+  }
+ },
+ "C4": {
+  "n_events": 145,
+  "share_adjacent": {
+   "gained": 0.2631578947368421,
+   "lost": 0.5,
+   "both": 0.42105263157894735,
+   "neither": 0.175
+  },
+  "table_gained_vs_both": [
+   [
+    5,
+    14
+   ],
+   [
+    24,
+    33
+   ]
+  ],
+  "fisher_p": 0.280991996326978,
+  "gained_adjacent": [
+   "inj1p2>inj1p4",
+   "inj1p4>inj1p1",
+   "inj1p4>inj2p1",
+   "prp1p3>inj1p1",
+   "prp1p3>inj1p2"
+  ]
+ },
+ "raw_files_sha256": {
+  "postcri/postCri/01_raw files/inj1p1/cri_inj1p1_inj_d_bu.txt": "0e75ad4a51077d8ecd8fb5df0b20a0682d3433407375bc602c6d27f35a1b7b47",
+  "postcri/postCri/01_raw files/inj1p1/cri_inj1p1_mon_d_bu.txt": "edcc89a23456b05103f922f733ab5d51c73afbde182e4cf3abb6475659119fb5",
+  "postcri/postCri/01_raw files/inj1p2/cri_inj1p2_inj_b_bu.txt": "82b0be99c66cd3255fa489eba70d4eec257957c3c8c8171d15cd7c420063b05a",
+  "postcri/postCri/01_raw files/inj1p2/cri_inj1p2_mon_b_bu.txt": "0f3e4be169953268aaa23e77b00409a7b90f9e8b092ffe5f0c384de5b2f5658b",
+  "postcri/postCri/01_raw files/inj1p3/cri_inj1p3_inj_a_bu.txt": "9227759b8ab60310e543631fb7be79a9345615a14120fd713571000902858e4b",
+  "postcri/postCri/01_raw files/inj1p3/cri_inj1p3_inj_b_bu.txt": "e28d567c8d962557d0946a26d6fb968e1cdf6f1e04eabfc5e725d5c2a03a3e76",
+  "postcri/postCri/01_raw files/inj1p3/cri_inj1p3_mon_a_bu.txt": "8de90db87c8ac7328a6d0c8c371066bd67b0c9b298557a70d6a537ce007f24bc",
+  "postcri/postCri/01_raw files/inj1p3/cri_inj1p3_mon_b_bu.txt": "a727b789dfa814432bfa99f5ee856f069d1c3dfb720210e8060ae352a9d26058",
+  "postcri/postCri/01_raw files/inj1p4/cri_inj1p4_inj_b_bu.txt": "0a5b89d996cdf323ddd9754cace45e2eed81078b52e63ceddb4628817e7752fc",
+  "postcri/postCri/01_raw files/inj1p4/cri_inj1p4_mon_b_bu.txt": "818808f1cd199f74d54dd1ce3003946f2e1d8430c3e124178ebcd31b3f9863f7",
+  "postcri/postCri/01_raw files/inj1p5/cri_inj1p5_inj_e_bu.txt": "867db1dabe183d3f527a900a8e33d9cdd9b16414065305b673315fb1df496bca",
+  "postcri/postCri/01_raw files/inj1p5/cri_inj1p5_inj_g_bu.txt": "87c4ccd427b0e088d4a9313d5720d971597a6cd29073fcb5fd47e6e5080a772f",
+  "postcri/postCri/01_raw files/inj1p5/cri_inj1p5_inj_h_bu.txt": "813893e5577b9a43724ff3ea2091c9bfbb8df20bcc8c88362b8c50b7516b12e7",
+  "postcri/postCri/01_raw files/inj1p5/cri_inj1p5_inj_i_bu.txt": "08e48580db31cd5aa14dc36c701beba76bf9da15ea3ce0265395e1769a7cf714",
+  "postcri/postCri/01_raw files/inj1p5/cri_inj1p5_inj_j_bu.txt": "1dfca9529211b36fd7a2bdb350a81de4457ad5f9a904d6601dc9847096355120",
+  "postcri/postCri/01_raw files/inj1p5/cri_inj1p5_mon_e_bu.txt": "08550357bd0e31791dca229a1d2a84a73ec83d165bf3d4df4fc5d92478302e17",
+  "postcri/postCri/01_raw files/inj1p5/cri_inj1p5_mon_g_bu.txt": "4cd60a9b905f713af2b33488e149cdd2bb447fbee47c1dab147b66145b5c014b",
+  "postcri/postCri/01_raw files/inj1p5/cri_inj1p5_mon_h_bu.txt": "f3f8c33e4494ac7940bcc7d9b2660c226ad1bdfd2b58d47552ebf73ec066546a",
+  "postcri/postCri/01_raw files/inj1p5/cri_inj1p5_mon_i_bu.txt": "468e13771ed5d0c35e64e4bc1f037cdb8f24afeb89d8f636c7140a9cc0937c4f",
+  "postcri/postCri/01_raw files/inj1p5/cri_inj1p5_mon_j_bu.txt": "d30be4eb8dfc100d8285e5749e3cb882a8b699cf1843ec90e278a3444d916a33",
+  "postcri/postCri/01_raw files/inj2p3/cri_inj2p3_inj_a_bu.txt": "95c6e76076b231f56a165e1791dd53d02691e63bdcf0df6ac262e8ce4016480d",
+  "postcri/postCri/01_raw files/inj2p3/cri_inj2p3_inj_b_bu.txt": "bc76779858d1bb20da5cd159af4b18d11818e931ef918e364a48e39ced08a08d",
+  "postcri/postCri/01_raw files/inj2p3/cri_inj2p3_mon_a_bu.txt": "f0d88095ac9f7e082f13b662bd360ad8565d06ffb3ada3c0f819c8087b9296ba",
+  "postcri/postCri/01_raw files/inj2p3/cri_inj2p3_mon_b_bu.txt": "7fe13ea658c24360e08b16b7d0649d30bd441354a1f7ba01c917885df2d316b2",
+  "postcri/postCri/01_raw files/inj2p4/cri_inj2p4_inj_b_bu.txt": "e86cf0d082884938e7e3a40db4fc0a420abd4438e86030921579cfe2b3e024f2",
+  "postcri/postCri/01_raw files/inj2p4/cri_inj2p4_mon_b_bu.txt": "c5c19cc77e17dfdf3d2979f86f5112eef77d13c5dc3b84b89bbf7d62546f31d4",
+  "postcri/postCri/01_raw files/inj2p5/cri_inj2p5_inj_a_bu.txt": "9eba66f074af40e0d941c2c843b84c52cb22c8d6fec3043aa351aac5aeb044a2",
+  "postcri/postCri/01_raw files/inj2p5/cri_inj2p5_mon_a_bu.txt": "02753539d38703698f0f2867d78ce0cbf90e0c3bff8f92255518cfcc8484799c",
+  "postcri/postCri/01_raw files/prp1p1/cri_prp1p1_inj_a_bu.txt": "ad67d64246034ad98cb72fc214184551ec053fab0707319ecf46f5507765862f",
+  "postcri/postCri/01_raw files/prp1p1/cri_prp1p1_mon_a_bu.txt": "0ab6073546aea58fb237461c8c0e289b8b0afa75790a99ecce5328f0fe82f2e9",
+  "postcri/postCri/01_raw files/prp1p2/cri_prp1p2_inj_a_bu.txt": "5fe72d0273e63546a70e7353666067e29ef53cda875f59f6a8224546da03bbec",
+  "postcri/postCri/01_raw files/prp1p2/cri_prp1p2_mon_a_bu.txt": "eecb01216428f76ecac743b0aa96e6321c6ff4f2a99a7ee716e8011f6a428daf",
+  "postcri/postCri/01_raw files/prp1p3/cri_prp1p3_inj_a_bu.txt": "7ea721fff2079311080b9504947a1d0f9dfdb8c2019fc79d0e6cf37269bea696",
+  "postcri/postCri/01_raw files/prp1p3/cri_prp1p3_mon_a_bu.txt": "c51d879f5f5135f516ff016f027bf50ffa9f12b054baaf708ddc04b3521b59c5",
+  "postcri/postCri/01_raw files/prp2p2/cri_prp2p2_inj_a_bu.txt": "431800277d1b3c8566c58f0486ff8e9188b0ca4368ed22c557991c2060300ce2",
+  "postcri/postCri/01_raw files/prp2p2/cri_prp2p2_mon_a_bu.txt": "dbaa6888270bf8170a6d0c462dcdd37fbd1ee9dfb5de6744e4d9f8756d380153",
+  "precri/preCri/01_raw files/inj1p1/cri_inj1p1_inj_bu.txt": "c6c1de2e6506a1739ae7b51dc60603b3eef93f0b607973ffaefb31d16f7d6401",
+  "precri/preCri/01_raw files/inj1p1/cri_inj1p1_mon_bu.txt": "44d685671a84684bea83b66e3a904226016851ab74798a1a016edd34f85d91af",
+  "precri/preCri/01_raw files/inj1p2/cri_inj1p2_inj_bu.txt": "080fb20114119a03985bb0682a6022b32e4128177aec448eef63fc34b1075b19",
+  "precri/preCri/01_raw files/inj1p2/cri_inj1p2_mon_bu.txt": "3d7117b801a5c7ec595c5bccb02c1ab163735c1ce81be7ae79bb93686fff5f8a",
+  "precri/preCri/01_raw files/inj1p3/cri_inj1p3_inj_bu.txt": "197a08f19e02e763122ff46be92a5ba6b04be726b75b629896e40a3a831c80a7",
+  "precri/preCri/01_raw files/inj1p3/cri_inj1p3_mon_bu.txt": "71c34840072dd38cc14f8cb27f92d468bc5c4f2250d3c890715f0baffcbb983d",
+  "precri/preCri/01_raw files/inj1p4/cri_inj1p4_inj_bu.txt": "232d8d5bd2ea013b50caaf2be63ea2677e0e26cb8d9d17096121d96c86a699bd",
+  "precri/preCri/01_raw files/inj1p4/cri_inj1p4_mon_bu.txt": "0bab63a63334c3187d28b5448e8e3348cf42437ae0bd2bfa255f939291c0c923",
+  "precri/preCri/01_raw files/inj1p5/cri_inj1p5_inj_bu.txt": "1dda62d24cd774d6289f8f5ba6c8782cf2bbc0ef03dad500a459ebce02eabfff",
+  "precri/preCri/01_raw files/inj1p5/cri_inj1p5_mon_bu.txt": "0407d8a9223e078fc6421a72b3e9b3dd76912f56c282e1aa8715dce5a3d244a5",
+  "precri/preCri/01_raw files/inj2p3/cri_inj2p3_inj_bu.txt": "1fa95fd23212ff5670010b0dae8884e500f36c4f4b78bd48c20758691b8e999b",
+  "precri/preCri/01_raw files/inj2p3/cri_inj2p3_mon_bu.txt": "01356faf9ed98b40e586a7a3f82f7711feed15d3c68e9eedaebeec02226709f4",
+  "precri/preCri/01_raw files/inj2p4/cri_inj2p4_inj_bu.txt": "82cfac5acfed4006122ae742d27b74cf0aeb9f85119de23060ecb15a6f683434",
+  "precri/preCri/01_raw files/inj2p4/cri_inj2p4_mon_bu.txt": "82cebbfbf3ad6970a36a356df81253488c129d4754bc083e0df790b7233fa147",
+  "precri/preCri/01_raw files/inj2p5/cri_inj2p5_inj_bu.txt": "b769ba91f1e05de669a28d37e1b9aa03ec846310d0274017ac587ea532bb518f",
+  "precri/preCri/01_raw files/inj2p5/cri_inj2p5_mon_bu.txt": "04912ba94d5a4284d07f0de9287e10e4e4ee9a2e13b7a3a614d0a0c18738e155",
+  "precri/preCri/01_raw files/prp1p1/cri_prp1p1_inj_bu.txt": "dd3d203418f6b448a08bdd1a030ee8d7325286dede43fe92137001726674dcff",
+  "precri/preCri/01_raw files/prp1p1/cri_prp1p1_mon_bu.txt": "dcfead324f17cee2a2f150729cc5e1a0405be9abe9eaf5381047e7be216f257f",
+  "precri/preCri/01_raw files/prp1p2/cri_prp1p2_inj_bu.txt": "b9cabcb94f66047ecba5946788b1dda686af55306ccd40138258d8a92794bd93",
+  "precri/preCri/01_raw files/prp1p2/cri_prp1p2_mon_bu.txt": "aaaa436f51ce6e8385187dd72abe5e0440fcc93969ca66a78ad423d7c25907e6",
+  "precri/preCri/01_raw files/prp1p3/cri_prp1p3_inj_bu.txt": "f1ea0c73ce029405d0233f7d6e8a181c0840b58b3c8492172c6e67ad352924c4",
+  "precri/preCri/01_raw files/prp1p3/cri_prp1p3_mon_bu.txt": "a0af671e94a00fecc683d6f0b19705ba8a00b78ca20a4f8ef01714ba499efa99",
+  "precri/preCri/01_raw files/prp2p2/cri_prp2p2_inj_bu.txt": "6d9eb68fe14ff9b222d4c1eca9f6494d18456358678fc15ffaa200a85ead0150",
+  "precri/preCri/01_raw files/prp2p2/cri_prp2p2_mon_bu.txt": "0de847bca428cd0571ab58665ebe9d021b350b2ec93625f648bdd55ab3a43df9"
+ }
+}
