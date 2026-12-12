@@ -22,7 +22,7 @@ COND = os.environ.get('COND', '0') == '1'
 SEG_RULES = os.environ.get('SEG_RULES', '0') == '1'   # v6: stimulation-rule distances from the whole interval segment (not its midpoint)
 LINE = os.environ.get('LINE', '1') == '1'   # packed intervals as line sources along the projected borehole (real interval length)   # condition the 2-5 m ring around each field source on the measured source overpressure
 SUB = os.environ.get('SUB', '1') == '1'; DS = float(os.environ.get('SUB_DS', 0.05))   # sub-cell length for mesh-independent rules
-R_RING, TUN_BUF = 5.0, float(os.environ.get('TUN_BUF', 1.5)); L = float(os.environ.get('SITE_L', 80))
+R_RING, TUN_BUF = 5.0, float(os.environ.get('TUN_BUF', 1.5)); TUN_SKIN = float(os.environ.get('TUN_SKIN', 0.0)); SKIN_W = float(os.environ.get('SKIN_W', 0.5)); L = float(os.environ.get('SITE_L', 80))
 F_OPEN, F_CLOSE, CLOSE_LOG = float(os.environ.get('F_OPEN', 0.25)), float(os.environ.get('F_CLOSE', 0.35)), (0.2, 1.1)
 QC_TOL = 1e-4
 # ---- PROTOCOL v8 (rev 1, 3 Dec 2026): patch opening set from the pulse tests; no event opening, no random closure.
@@ -240,6 +240,13 @@ def insitu(S, bz):
     m = S['model']
     if 'sub' in S:   # series transmissivity and summed storage of the sub-cells of each segment
         u = S['sub']; b, comp = barton_bandis(bz, u['sn'], m.mech); b = np.where(u['bh'], S['B_BH'], b); comp = np.where(u['bh'], 0.0, comp)
+        if TUN_SKIN != 0.0 and BC == 'tunnel':   # BC1 (12 Dec): skin band of width SKIN_W outside the drained buffer, on sub-cells (mesh-independent)
+            if 'tun_d' not in u:
+                segsT = np.vstack([np.c_[sg[:-1], sg[1:]] for sg in [t + SHIFT for t in TUN]]).reshape(-1, 2, 2); a_, b2 = segsT[:, 0], segsT[:, 1]; ab = b2 - a_; d = np.empty(len(u['mid']))
+                for k0 in range(0, len(d), 4000):
+                    P_ = u['mid'][k0:k0 + 4000, None, :]; tt = np.clip(np.sum((P_ - a_) * ab, -1) / np.sum(ab * ab, -1), 0, 1); d[k0:k0 + 4000] = np.min(np.linalg.norm(P_ - (a_ + tt[..., None] * ab), axis=-1), 1)
+                u['tun_d'] = d
+            band = (u['tun_d'] > TUN_BUF) & (u['tun_d'] <= TUN_BUF + SKIN_W) & ~u['bh']; b = np.where(band, b * 10.0 ** (TUN_SKIN / 3), b)
         ls = m.net.seg_len; nseg = len(ls)
         inv3 = np.bincount(u['sid'], u['l'] * b ** -3.0, nseg) / ls; st = np.bincount(u['sid'], u['l'] * (comp + b * m.fluid.c_w), nseg) / ls
         return inv3 ** (-1 / 3), st + S['s_m']
