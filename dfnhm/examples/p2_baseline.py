@@ -60,7 +60,7 @@ def main():
             cur = {f'{p[0]}>{p[1]}|{k}': v for p, d in f.items() for k, v in d.items()}
             if not os.path.exists(ref_f): json.dump(cur, open(ref_f, 'w'), indent=1); print('reference written'); return
             ref = json.load(open(ref_f)); bad = sum(np.isfinite(ref[k]) != np.isfinite(cur[k]) for k in ref)
-            worst = max(abs(cur[k] - ref[k]) / (abs(ref[k]) if k.endswith('dp_end') else 1) for k in ref if np.isfinite(ref[k]) and np.isfinite(cur[k]))
+            worst = max(abs(cur[k] - ref[k]) / (max(abs(ref[k]), 1e-12) if k.endswith('dp_end') else 1) for k in ref if np.isfinite(ref[k]) and np.isfinite(cur[k]))
             print('max diff', worst, 'mismatches', bad); print('PASS' if worst < 1e-3 and bad == 0 else 'FAIL: do not start; report these lines'); return
         if a.part == 'select':
             adm = []
