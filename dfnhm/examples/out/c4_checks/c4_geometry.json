@@ -1,0 +1,207 @@
+{
+ "n_C4": 145,
+ "C4_bbox_min": [
+  48.51,
+  98.9,
+  14.06
+ ],
+ "C4_bbox_max": [
+  55.87,
+  102.42,
+  18.02
+ ],
+ "intervals": [
+  {
+   "interval": "INJ1.P1",
+   "d_top": -3.5267187519908703,
+   "d_bot": -6.3725262260522015,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 14.40072871151575,
+   "nearest_C4_event_to_interval": 11.097100122584909
+  },
+  {
+   "interval": "INJ1.P2",
+   "d_top": -1.8172193525347353,
+   "d_bot": -3.0986522969130306,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 8.629985949737925,
+   "nearest_C4_event_to_interval": 7.16116872156173
+  },
+  {
+   "interval": "INJ1.P3",
+   "d_top": -0.10819418978853435,
+   "d_bot": -1.3899515329669612,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 4.755521975522144,
+   "nearest_C4_event_to_interval": 3.378678596533569
+  },
+  {
+   "interval": "INJ1.P4",
+   "d_top": 1.1736668757747708,
+   "d_bot": 0.3187031154541984,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 1.8476387503172818,
+   "nearest_C4_event_to_interval": 1.3109806225394771
+  },
+  {
+   "interval": "INJ1.P5",
+   "d_top": 4.164599219609201,
+   "d_bot": 1.6009346953425592,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 2.7494774115024083,
+   "nearest_C4_event_to_interval": 1.4222544141868547
+  },
+  {
+   "interval": "INJ2.P1",
+   "d_top": 1.7330266829899301,
+   "d_bot": -2.8444365510919596,
+   "crosses_plane": true,
+   "dist_crossing_or_mid_to_nearest_C4_event": 14.092404766610818,
+   "nearest_C4_event_to_interval": 10.155731825726104
+  },
+  {
+   "interval": "INJ2.P2",
+   "d_top": 2.850211572807453,
+   "d_bot": 2.105437018104084,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 8.655473501060587,
+   "nearest_C4_event_to_interval": 7.978223821977042
+  },
+  {
+   "interval": "INJ2.P3",
+   "d_top": 4.710898145108345,
+   "d_bot": 3.2221476712116583,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 6.469643170960975,
+   "nearest_C4_event_to_interval": 6.109661483385305
+  },
+  {
+   "interval": "INJ2.P4",
+   "d_top": 5.827608798215934,
+   "d_bot": 5.082834243512565,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 6.180548156264708,
+   "nearest_C4_event_to_interval": 6.152916022230719
+  },
+  {
+   "interval": "INJ2.P5",
+   "d_top": 8.060335191305953,
+   "d_bot": 6.199648619005032,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 7.557835831108464,
+   "nearest_C4_event_to_interval": 6.642047398730835
+  },
+  {
+   "interval": "PRP1.P1",
+   "d_top": -6.416192049671494,
+   "d_bot": -9.16261750448561,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 18.88437660153858,
+   "nearest_C4_event_to_interval": 15.979259309140014
+  },
+  {
+   "interval": "PRP1.P2",
+   "d_top": 0.3232401657075883,
+   "d_bot": -1.7683314308499973,
+   "crosses_plane": true,
+   "dist_crossing_or_mid_to_nearest_C4_event": 3.282035469393168,
+   "nearest_C4_event_to_interval": 2.725606256608974
+  },
+  {
+   "interval": "PRP1.P3",
+   "d_top": 2.414708039880253,
+   "d_bot": 1.485286420112999,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 2.0070916015237086,
+   "nearest_C4_event_to_interval": 1.761951815649059
+  },
+  {
+   "interval": "PRP2.P1",
+   "d_top": 1.499843812558467,
+   "d_bot": 0.007595348292028348,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 17.396066429351823,
+   "nearest_C4_event_to_interval": 15.10088730695721
+  },
+  {
+   "interval": "PRP2.P2",
+   "d_top": 7.044191410128434,
+   "d_bot": 5.395774023735811,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 6.18752072778823,
+   "nearest_C4_event_to_interval": 6.062717677636944
+  },
+  {
+   "interval": "PRP3.P1",
+   "d_top": 13.512335641831271,
+   "d_bot": 12.88305585860303,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 15.987257020505242,
+   "nearest_C4_event_to_interval": 14.758158560967868
+  },
+  {
+   "interval": "PRP3.P2",
+   "d_top": 14.410214085778051,
+   "d_bot": 13.91568481185655,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 14.031742492360207,
+   "nearest_C4_event_to_interval": 13.924667888032053
+  },
+  {
+   "interval": "SBH4.P1",
+   "d_top": 20.46876535413604,
+   "d_bot": 21.226455606699332,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 20.905788762948703,
+   "nearest_C4_event_to_interval": 20.49340617480076
+  },
+  {
+   "interval": "HS2 (INJ1)",
+   "d_top": -3.5267187519908703,
+   "d_bot": -4.380883876801406,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 12.087399861660648,
+   "nearest_C4_event_to_interval": 11.097100122584909
+  },
+  {
+   "interval": "HS4 (INJ1)",
+   "d_top": 1.0878615918082204,
+   "d_bot": 0.6605937722404462,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 1.6413910240018934,
+   "nearest_C4_event_to_interval": 1.3770569003036803
+  },
+  {
+   "interval": "HS5 (INJ1)",
+   "d_top": -0.6211635709379806,
+   "d_bot": -1.0480608761807275,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 4.944973175728463,
+   "nearest_C4_event_to_interval": 4.474603800636878
+  },
+  {
+   "interval": "HS3 (INJ1)",
+   "d_top": -1.9450998395445396,
+   "d_bot": -2.373166294622365,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 7.9430645043757515,
+   "nearest_C4_event_to_interval": 7.453598186022236
+  },
+  {
+   "interval": "HS8 (INJ1)",
+   "d_top": 3.3104340947986657,
+   "d_bot": 2.8831662752309057,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 2.942713126752587,
+   "nearest_C4_event_to_interval": 2.749858430058172
+  },
+  {
+   "interval": "HS1 (INJ2)",
+   "d_top": -0.9650450814565943,
+   "d_bot": -1.3378835377557579,
+   "crosses_plane": false,
+   "dist_crossing_or_mid_to_nearest_C4_event": 16.91051009245628,
+   "nearest_C4_event_to_interval": 16.448282515207048
+  }
+ ]
+}
