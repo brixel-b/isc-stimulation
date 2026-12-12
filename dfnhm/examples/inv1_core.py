@@ -98,7 +98,12 @@ def features(sim, F, post, H, rho_g):
         t, dp, Q, rr = sim[p]; ts, te = float(getattr(r, ts_c)), float(getattr(r, te_c))
         pos = t > 0; dp_end = float(np.interp(np.log(te), np.log(t[pos]), dp[pos]));   # grid starts at t = 0
         f = dict(logdp=np.log10(max(dp_end, DP_MIN_KPA) / (Q * H)), dp_end=dp_end)
-        tb, pb = DF.logbin(t, dp, 1.0, te * (1 + 1e-9), model_grid=True)
+        if os.environ.get('FEAT_GRID', 'bins') == 'fixed':   # 12 Dec (NUM1c): curve evaluated at fixed log-time points (NBIN per decade,
+            from scipy.interpolate import PchipInterpolator    # bin centres), PCHIP in log t, independent of the solver's time steps
+            k0, k1 = 0, int(np.floor(np.log10(te) * DF.NBIN)); tb = 10 ** ((np.arange(k0, k1 + 1) + 0.5) / DF.NBIN); tb = tb[(tb >= 1.0) & (tb <= te)]
+            pb = PchipInterpolator(np.log(t[pos]), dp[pos])(np.log(tb))
+        else:
+            tb, pb = DF.logbin(t, dp, 1.0, te * (1 + 1e-9), model_grid=True)
         th = DF.fit_curve(tb, pb, ts, te, rr, False) if np.sum((tb >= ts) & (tb <= te) & (pb > 0)) >= 6 else None
         if th is not None:
             T = Q * rho_g / (4 * np.pi * th['C_kPa'] * 1e3) * H; S = T / (th['D'])
