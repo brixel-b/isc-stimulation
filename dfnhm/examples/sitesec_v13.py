@@ -7,7 +7,7 @@ import pathlib as _pl; _ROOT = _pl.Path(__file__).resolve().parents[2]  # projec
 import os, sys, copy, json, pickle, time, numpy as np, pandas as pd
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 from multiprocessing import Pool
-import concept_campaign as cc, kinematic as K, concept_model as CM, proto_domain as PD
+import concept_campaign as cc, kinematic as K, concept_model as CM, importlib as _il; PD = _il.import_module(os.environ.get('PROTO_DOMAIN', 'proto_domain'))   # v13: PROTO_DOMAIN=proto_domain_v13
 from dfnhm.model import HMModel
 from dfnhm.mechanics import barton_bandis, bb_invert
 G = json.load(open(str(_ROOT / "dfnhm") + '/field/site_geom.json'))
