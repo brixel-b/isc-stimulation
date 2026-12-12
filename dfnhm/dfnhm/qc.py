@@ -9,13 +9,15 @@ settings()                                  numerical settings and library versi
 range_check(name, values, lo, hi)           physically bounded quantities (shares, fractions) must lie in [lo, hi]
 
 Thresholds (hard): steady componentwise nodal backward error <= 1e-8 (measured 6e-10); inflow/outflow balance over fixed-pressure nodes <= 1e-4
-(floating-point flux cancellation on floored segments, measured ~1e-5); transient relative mass-balance error <= 1e-6;
+(floating-point flux cancellation on floored segments, measured ~1e-5); transient relative mass-balance error <= 1e-5 (amended 12 Dec from 1e-6: the per-step linear residual of
+LinearTransient stalls at ~1e-6 of the rhs on the site networks - float64 limit for conductance ratios ~4e6, not improved by
+refinement even with extended-precision residuals);
 range checks exact (tolerance 1e-9).
 """
 import os, sys, numpy as np
 from .flow import conductance, segment_flux, laplacian, L_MIN
 
-TOL_STEADY, TOL_BAL, TOL_MASS, TOL_RANGE = 1e-8, 1e-4, 1e-6, 1e-9
+TOL_STEADY, TOL_BAL, TOL_MASS, TOL_RANGE = 1e-8, 1e-4, 1e-5, 1e-9   # TOL_MASS 1e-6 -> 1e-5: NUM1 amendment 1 (12 Dec, approved)
 
 
 def settings():

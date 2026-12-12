@@ -11,6 +11,7 @@ Variants (each in its own process; environment set before import):
   V5 dx025_dt48                V6 lmin1mm_dt48
   (time steps: Forward.grid is replaced by decade_grid(a, b, n) with n = DT; the mesh variant rebuilds the network, so element
    assignment follows the new sub-cells.)
+Also reported: max transient mass error per variant.
 Measure: |feature(variant) - feature(V0)| over all pairs, both states, and for the change; rows where either fit is NaN are counted
 separately (n_status_mismatch).
 Readings (pre-registered):
@@ -20,6 +21,11 @@ Readings (pre-registered):
   - QC gate: every simulated source in every variant has transient relative mass-balance error <= 1e-6 (dfnhm.qc.transient_qc);
     any failure stops the run.
 Also reported (descriptive): max |delta|, medians, V5/V6 combined variants, run times.
+
+AMENDMENT 1 (12 Dec 12:42, approved by Bernard, before any NUM1 delta was computed): the run stopped at the QC gate on V0_base r46
+(inj2p4 pre, mass error 1.08e-6 > 1e-6). Diagnosis: float64 linear-residual floor (~1e-6 of rhs), not a model error. Transient
+mass-balance threshold raised to 1e-5 (dfnhm/qc.py TOL_MASS); the run resumes, keeping the two completed outputs (V0_base r27, r36,
+which passed the stricter gate). All readings unchanged.
 
   python num1.py run    -> out/num1/{variant}_r{seed}.json   (refuses to overwrite)
   python num1.py        -> figures_out/num1_summary.json     (refuses to overwrite)"""
@@ -59,7 +65,8 @@ def run():
     os.makedirs(OUT, exist_ok=True)
     for var in VAR:
         for sd in SEEDS:
-            fn = os.path.join(OUT, f'{var}_r{sd}.json'); assert not os.path.exists(fn), fn
+            fn = os.path.join(OUT, f'{var}_r{sd}.json')
+            if os.path.exists(fn): print('kept', var, sd); continue      # amendment 1: resume
             env = {**os.environ, **{k: v for k, v in VAR[var].items() if k in ('DFN_LMIN', 'DT_PER_DEC')}}
             subprocess.run([sys.executable, __file__, 'child', var, str(sd), fn], check=True, env=env); print(var, sd, flush=True)
 
