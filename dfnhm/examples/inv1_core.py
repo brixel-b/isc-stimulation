@@ -27,9 +27,10 @@ SIG_FLOOR_MODEL = 0.1; SIG_MIN_THEIS = 0.05; DP_NOISE_KPA = 0.5; DP_MIN_KPA = 0.
 
 def configure():
     """v11 environment (must run before sitesec is imported)."""
-    C = json.load(open(_HERE / 'v9_best_config.json')); cal = json.load(open(_HERE / 'out' / 'concept_campaign' / 'v11_calibration.json'))
+    C = json.load(open(_HERE / 'v9_best_config.json')); cal = json.load(open(os.environ.get('CAL_FILE', str(_HERE / 'out' / 'concept_campaign' / 'v11_calibration.json'))))   # 12 Dec: CAL_FILE
     os.environ.update({**C['network_env'], 'BC': 'tunnel', 'TUN_BUF': '1.5', 'M14_SHIFT': str(cal['M14_SHIFT']), 'RATE_FAC': str(20 / cal['H']),
                        'LINE': str(cal['LINE']), 'SAVE_CURVES': '0', 'TAG': '_inv1', 'OMP_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1'})
+    if os.environ.get('ENV_OVERRIDE'): os.environ.update(json.loads(os.environ['ENV_OVERRIDE']))   # 12 Dec (v13): e.g. {"SITE_DX": "0.25", "TUN_SKIN": "-2"}
     return cal
 
 
