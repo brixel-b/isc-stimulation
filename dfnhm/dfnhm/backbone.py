@@ -12,7 +12,7 @@ channeling()          Maillot et al. (2016) indicator
                       = fraction of network length that effectively carries flow
 """
 import numpy as np
-from .flow import solve, components
+from .flow import solve, components, segment_flux
 
 
 def steady_field(model, b, mode='radial', well='INJ', dp=1e4):
@@ -29,9 +29,7 @@ def steady_field(model, b, mode='radial', well='INJ', dp=1e4):
         dv = np.r_[np.full(len(Lft), p0 + dp), np.full(len(R), p0)]
         terminals = dn
     p, out = solve(net, T, dn, dv)
-    pp = np.where(np.isnan(p), p0, p)
-    q = T / net.seg_len * (pp[net.seg_i] - pp[net.seg_j])
-    q[np.isnan(p[net.seg_i]) | np.isnan(p[net.seg_j])] = 0.0
+    q = segment_flux(net, T, p)          # 12 Dec: shared conductance (L_MIN floor); was T/l*dp without the floor (audit 11 Dec)
     Q = out[net.wells[well]] if mode == 'radial' else out[net.side['left']].sum()
     return dict(p=p, q=q, Q=Q, terminals=terminals, mode=mode,
                 live=~(np.isnan(p[net.seg_i]) | np.isnan(p[net.seg_j])))

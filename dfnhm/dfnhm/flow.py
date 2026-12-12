@@ -32,9 +32,25 @@ class Fluid:
 
 L_MIN = float(__import__('os').environ.get('DFN_LMIN', '0.01'))   # [m] (env DFN_LMIN; default 0.01 = v9) minimum effective segment length: near-coincident intersections otherwise give conductances ~1e7x the median (ill-conditioned)
 
+def conductance(net, T_seg):
+    """Segment conductance [m^3/(s Pa)] = T / max(l, L_MIN). The ONE definition used by the solver (laplacian) and by every
+    flux evaluation (segment_flux); computing q = T/l*dp elsewhere omits the floor and breaks nodal conservation (audit 11 Dec)."""
+    return T_seg / np.maximum(net.seg_len, L_MIN)
+
+
+def segment_flux(net, T_seg, p, fill=None):
+    """Signed segment flow i->j [m^3/s per m] consistent with the solver: conductance(net, T) * (p_i - p_j).
+    NaN nodes (dropped clusters): if fill is None the segment flux is 0, otherwise p is filled with `fill` first."""
+    p = np.asarray(p, float); bad = np.isnan(p[net.seg_i]) | np.isnan(p[net.seg_j])
+    pp = np.where(np.isnan(p), 0.0 if fill is None else fill, p)
+    q = conductance(net, T_seg) * (pp[net.seg_i] - pp[net.seg_j])
+    if fill is None: q[bad] = 0.0
+    return q
+
+
 def laplacian(net, T_seg):
     n = len(net.nodes)
-    C = T_seg / np.maximum(net.seg_len, L_MIN)
+    C = conductance(net, T_seg)
     i, j = net.seg_i, net.seg_j
     return coo_matrix((np.concatenate([C, C, -C, -C]),
                        (np.concatenate([i, j, i, j]), np.concatenate([i, j, j, i]))),
