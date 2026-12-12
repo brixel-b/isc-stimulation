@@ -442,6 +442,16 @@ class LinearTransient:
         self.pos = {nd: i for i, nd in enumerate(self.free)}
         self._lu = {}
 
+    # time scheme (12 Dec 2026, NUM1c follow-up): 'be' = backward Euler (first order, legacy default);
+    # 'trbdf2' = TR-BDF2 with gamma = 2 - sqrt(2) (second order, L-stable, one-step -> robust to the x10 step jumps of decade_grid;
+    # both stages use the same matrix Aff + kappa*Cf/dt with kappa = 2/gamma, so one LU per distinct dt). Env TIME_SCHEME.
+    GAMMA = 2.0 - np.sqrt(2.0)
+
+    @property
+    def scheme(self):
+        import os
+        return os.environ.get('TIME_SCHEME', 'be')
+
     def _factor(self, dt):
         from scipy.sparse import diags
         from scipy.sparse.linalg import splu
@@ -449,6 +459,32 @@ class LinearTransient:
         if key not in self._lu:
             self._lu[key] = splu((self.Aff + diags(self.Cf / dt)).tocsc())
         return self._lu[key]
+
+    def _step(self, dt, x, qv, Aff_x=None):
+        """one step; returns x_new and (for TR-BDF2) the stage vector x_g (None for BE)"""
+        if self.scheme == 'be':
+            return self.solve(dt, self.Cf / dt * x + qv), None
+        g = self.GAMMA; h = g * dt / 2.0                       # Aff + Cf/h with h = gamma*dt/2  (= Aff + kappa Cf/dt)
+        Ax = self.Aff @ x if Aff_x is None else Aff_x
+        xg = self.solve(h, self.Cf / h * x + 2.0 * qv - Ax)   # trapezoid stage: (2C/(g dt) + A) xg = 2C/(g dt) x + 2q - A x
+        c1 = 1.0 / (g * (2.0 - g)); c2 = (1.0 - g) ** 2 / (g * (2.0 - g))   # BDF2 stage: (C/(d dt) + A) x1 = q + C/(d dt)(c1 xg - c2 x)
+        d = (1.0 - g) / (2.0 - g)                                           # d dt == h  (same matrix)
+        x1 = self.solve(h, self.Cf / h * (c1 * xg - c2 * x) + qv)
+        return x1, xg
+
+    def run_mass(self, times, q):
+        """constant-rate run that also returns the scheme-consistent discrete mass balance (all free nodes)."""
+        x = np.zeros(len(self.free)); qv = np.zeros(len(self.free))
+        for nd, v in q.items(): qv[self.pos[nd]] = v
+        Qtot = float(qv.sum()); colsum = np.asarray(self.Aff.sum(axis=0)).ravel()   # conductance of each free node to the drained nodes
+        out = lambda y: float(y @ colsum); Vin = 0.0; Vout = 0.0; g = self.GAMMA; d = (1 - g) / (2 - g); c1 = 1 / (g * (2 - g))
+        for k in range(1, len(times)):
+            dt = times[k] - times[k - 1]; x1, xg = self._step(dt, x, qv)
+            Vin += Qtot * dt
+            Vout += dt * out(x1) if xg is None else dt * (d * out(x1) + c1 * g * 0.5 * (out(xg) + out(x)))
+            x = x1
+        stored = float(self.Cf @ x)
+        return dict(V_in=Vin, V_stored=stored, V_out=Vout, rel_mass_error=abs(Vin - stored - Vout) / max(abs(Vin), 1e-300), scheme=self.scheme)
 
     def solve(self, dt, rhs, refine=3):
         """(Aff + Cf/dt) x = rhs by cached LU + iterative refinement. With little storage at
@@ -475,7 +511,7 @@ class LinearTransient:
         rec = [x[idx].copy()]
         for k in range(1, len(times)):
             dt = times[k] - times[k - 1]
-            x = self.solve(dt, self.Cf / dt * x + qv)
+            x, _ = self._step(dt, x, qv)
             rec.append(x[idx].copy())
         return np.asarray(times), np.array(rec)
 

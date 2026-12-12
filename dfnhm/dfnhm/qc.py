@@ -45,18 +45,9 @@ def steady_qc(net, T, p, dir_nodes, out=None):
 
 
 def transient_qc(lt, times, q):
-    """Re-runs a LinearTransient constant-rate test recording all free nodes. q: dict node -> rate [m^3/s per m]."""
-    t, X = lt.run(times, q=q, record=list(lt.free))
-    Qtot = sum(q.values()); Vin = Qtot * (t[-1] - t[0])
-    stored = float(lt.Cf @ X[-1])
-    # outflow to outer nodes: -sum over free rows of A_fo x_o is zero (x_o = 0); flux to outer = column sums of A_ff restricted
-    colsum = np.asarray(lt.Aff.sum(axis=0)).ravel()                            # = -(sum of A_outer,j) = conductance to outer nodes
-    flux_out = X @ colsum                                                      # [m^3/s per m] at each time
-    out_vol = float(np.sum(0.5 * (flux_out[1:] + flux_out[:-1]) * np.diff(t))) # trapezoid (diagnostic)
-    out_be = float(np.sum(flux_out[1:] * np.diff(t)))                          # backward Euler consistent
-    err = abs(Vin - stored - out_be) / max(abs(Vin), 1e-300)
-    return dict(kind='transient', V_in=Vin, V_stored=stored, V_out=out_be, V_out_trap=out_vol, rel_mass_error=float(err),
-                ok=bool(err <= TOL_MASS))
+    """Scheme-consistent discrete mass balance of a LinearTransient constant-rate run (LinearTransient.run_mass; BE or TR-BDF2):
+    injected volume = storage change + outflow to the drained (outer) nodes. q: dict node -> rate [m^3/s per m]."""
+    r = lt.run_mass(np.asarray(times, float), q); r.update(kind='transient', ok=bool(r['rel_mass_error'] <= TOL_MASS)); return r
 
 
 def range_check(name, values, lo=0.0, hi=1.0):
