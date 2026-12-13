@@ -20,6 +20,9 @@ Source: INJ1, INJ2, PRP1-3 structure logs (197 open, 39 quartz-filled; 187 m). T
   Orientation: resampled from open fractures <= 2 m from an S1 pick (n = 80) or an S3 pick (n = 68), jitter 5 deg.
 - Lengths unchanged: power law, background alpha 2.3, 1-40 m; damage zones alpha 2.5, 0.5-8 m. No terminations (limitation).
 - Transmissivity unchanged (M14 off-fault trend + scatter, cores from shear-zone intervals), times the 2D scaling factor.
+- (1b) Sealed fractures (quartz-filled in the logs) get log T = -15 (impermeable). CHANGE from v13: there the M14 trend overwrote every
+  sub-cell, so the 30 % flagged sealed carried the same T as open ones (descriptive check fe5cb00, network 27: median log T -6.61 sealed
+  vs -6.69 open). v13 was therefore effectively an all-open network.
 - Interval conditioning in scaled units (as v14): interval cells = measured pulse T x 10^F / n fractures, R_INT = 2 m.
 
 ## 2. Checks before any result (implementation verification, pass/fail; reported)
@@ -27,8 +30,8 @@ Over 16 networks: (i) in-section angle distribution of generated open background
 (ii) generated P21 (background, near-fault profile) within +-15 % of the specified values (median over networks);
 (iii) model fracture frequency along the five projected boreholes (p10_check method) vs logged frequency x truncation factor:
 reported, no pass/fail (sampling the logged depth ranges only); (iv) IV_COND=raw with the v13 generator reproduces v13 exactly.
-(v) CONNECTIVITY STOP RULE (added 16:16, Bernard "yes"; sealed fractures carry log T = -15 as in v13, the open intensity comes
-directly from the logged open fractures, but the sub-parallel log orientations may disconnect the 2D section): over 16 networks
+(v) CONNECTIVITY STOP RULE (added 16:16, Bernard "yes"; the open intensity comes directly from the logged open fractures, but the
+sealed fractures are now impermeable (see 1b) and the sub-parallel log orientations may disconnect the 2D section): over 16 networks
 (seeds 3-18), with the v13 calibrated settings (F +3.5, H 5 m, point source) and prior-centre multipliers, report p/p_c of the open
 network (v13 vs v15) and the share of field-responding cross-hole pairs (link table v12) that respond in the model (dp_end >= 0.03 kPa).
 If the median share is < 0.5, STOP before Phase 2a and report to Bernard (options: 3D check; wider orientation scatter justified by
@@ -53,7 +56,7 @@ model aperture / 10^(F/3); H-db 46 um, the C4 bound 0.1 mm and the replay act on
 
 ## 6. Sensitivities (descriptive, no verdicts): Phase 2a + P2M at the calibrated settings with the prior-centre multipliers
 S-a: no truncation correction (all logged intensity to model-size fractures). S-b: length exponents -0.3 (bg 2.0, dz 2.2; factors 1.0,
-0.786). S-c: +0.3 (bg 2.6, dz 2.8; factors 0.32, 0.382). Reported: calibrated F, p/p_c, R3 and R5 directions.
+0.786). S-c: +0.3 (bg 2.6, dz 2.8; factors 0.32, 0.382). S-d: sealed fractures conducting (v13 behaviour; upper bound on connectivity). Reported: calibrated F, p/p_c, R3 and R5 directions.
 
 ## 7. Reporting
 v15 is the primary chain for the paper; v13 reported as superseded (interval choke; unconditioned generator). Tags: v15-prereg-<date>
