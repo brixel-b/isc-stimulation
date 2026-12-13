@@ -27,6 +27,12 @@ Over 16 networks: (i) in-section angle distribution of generated open background
 (ii) generated P21 (background, near-fault profile) within +-15 % of the specified values (median over networks);
 (iii) model fracture frequency along the five projected boreholes (p10_check method) vs logged frequency x truncation factor:
 reported, no pass/fail (sampling the logged depth ranges only); (iv) IV_COND=raw with the v13 generator reproduces v13 exactly.
+(v) CONNECTIVITY STOP RULE (added 16:16, Bernard "yes"; sealed fractures carry log T = -15 as in v13, the open intensity comes
+directly from the logged open fractures, but the sub-parallel log orientations may disconnect the 2D section): over 16 networks
+(seeds 3-18), with the v13 calibrated settings (F +3.5, H 5 m, point source) and prior-centre multipliers, report p/p_c of the open
+network (v13 vs v15) and the share of field-responding cross-hole pairs (link table v12) that respond in the model (dp_end >= 0.03 kPa).
+If the median share is < 0.5, STOP before Phase 2a and report to Bernard (options: 3D check; wider orientation scatter justified by
+pick uncertainty; state that the 2D section cannot represent this network). Otherwise continue.
 
 ## 3. Phase 2a: global calibration (run_v15_calib.py = run_v13_calib.py protocol)
 Objective unchanged: median over seeds 3-8 of dlogT^2 + dlogS^2 + logdp^2 + 4 (1 - resp)^2 (link table v12). Free: 2D scaling factor F
