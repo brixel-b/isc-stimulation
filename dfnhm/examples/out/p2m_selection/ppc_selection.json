@@ -1,0 +1,79 @@
+{
+ "per_seed": {
+  "27": {
+   "p_pc": 1.0283404333093482,
+   "admissible": true
+  },
+  "28": {
+   "p_pc": 1.0432225780107731,
+   "admissible": false
+  },
+  "29": {
+   "p_pc": 0.9884158987578286,
+   "admissible": false
+  },
+  "30": {
+   "p_pc": 1.0302362734654749,
+   "admissible": false
+  },
+  "31": {
+   "p_pc": 0.973918136114505,
+   "admissible": true
+  },
+  "32": {
+   "p_pc": 0.9181845684585662,
+   "admissible": true
+  },
+  "33": {
+   "p_pc": 0.9588920656888297,
+   "admissible": true
+  },
+  "34": {
+   "p_pc": 1.0739813686253008,
+   "admissible": true
+  },
+  "35": {
+   "p_pc": 1.2239107917993888,
+   "admissible": true
+  },
+  "36": {
+   "p_pc": 1.1023967208943177,
+   "admissible": true
+  },
+  "37": {
+   "p_pc": 0.8647766702642996,
+   "admissible": false
+  },
+  "38": {
+   "p_pc": 1.0889090687935128,
+   "admissible": false
+  },
+  "39": {
+   "p_pc": 1.0090413345353244,
+   "admissible": true
+  },
+  "40": {
+   "p_pc": 1.0994575654867207,
+   "admissible": true
+  },
+  "41": {
+   "p_pc": 1.0162435696064125,
+   "admissible": true
+  }
+ },
+ "summary": {
+  "admissible_median": 1.0222920014578802,
+  "admissible_range": [
+   0.9181845684585662,
+   1.2239107917993888
+  ],
+  "rejected_median": 1.0302362734654749,
+  "rejected_range": [
+   0.8647766702642996,
+   1.0889090687935128
+  ],
+  "all_median": 1.0283404333093482,
+  "n_adm": 10,
+  "n_rej": 5
+ }
+}
