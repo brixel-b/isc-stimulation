@@ -1,0 +1,13 @@
+{
+ "admissible": [
+  27,
+  31,
+  34,
+  35,
+  36,
+  37,
+  43,
+  45
+ ],
+ "rule": "<= 2 fitted pairs without response at the prior centre (INV1 rule), first 10 of 27-50"
+}
