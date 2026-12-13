@@ -1,4 +1,4 @@
-# Pre-registration v15 (DRAFT 13 Dec 2026, awaiting Bernard's approval; nothing implemented or run)
+# Pre-registration v15 (APPROVED by Bernard 13 Dec 2026 16:18; tagged v15-prereg-20261213 before any v15 code or result)
 
 Route B (Bernard 14:30): v15 = log-conditioned fracture generator + interval conditioning in scaled units + recalibration, then
 Phase 2a (global calibration), Phase 2b (baseline inversion), P2M and Phase 3. Choices approved by Bernard 16:07 ("yes"): Phase 2a/2b
