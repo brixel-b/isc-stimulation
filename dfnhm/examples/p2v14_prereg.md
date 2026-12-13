@@ -33,6 +33,12 @@ network 27 with the interval multiplier 0 reproduces the descriptive shiftcond m
   model in the same way as the field T does: H-db 46 um -> 675 um; C4 bound 0.1 mm -> 1.47 mm; the measured-db replay likewise.
   Equivalent at the interval cells to imposing the field change in log T. Verdict rules, ensemble, extents A/B, order, metric C,
   attribution rule and field tests (i)-(iii), predictions P1-P4 unchanged. Outputs out/p3_v14.
+  Exact at the interval cells (reproduces the field (b0+db)/b0); off the intervals (extent B, 4.7-9.5 m) it assumes M14_SHIFT acts
+  as a uniform aperture scaling, which the data cannot test (the shift also stands in for missing 3D connectivity).
+- Phase 3 SECONDARY variant (sensitivity only, no verdicts; added 11:41, Bernard: "Defensible"): every cell of a patch gets the measured
+  interval dlogT of that stimulation as a uniform T multiplier (no aperture mapping; assumes uniform gain over the patch), same
+  extents, order, ensemble and metrics. Reported beside the primary: if both agree, extent-B conclusions are robust; if not, they are
+  stated as convention-dependent. The primary variant is the scaled-db one, fixed now, before any run.
 
 ## Reporting
 v14 is the primary baseline for the paper; v13 results stay frozen and are reported as superseded, with the reason above.
