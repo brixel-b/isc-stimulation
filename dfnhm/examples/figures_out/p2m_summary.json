@@ -1,0 +1,49 @@
+{
+ "admissible": [
+  27,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  39,
+  40,
+  41
+ ],
+ "R1": {
+  "p_pc_median": 1.0222920014578802,
+  "pair_d_spread_median": 2.141189538838077,
+  "verdict": "MIXED"
+ },
+ "R2": {
+  "n_networks_above_p95": 9,
+  "verdict": "MODEL REPRODUCES"
+ },
+ "R3": {
+  "n_networks": 10,
+  "verdict": "SUPPORTED"
+ },
+ "R4": {
+  "median_rho": -0.05487725099389802,
+  "median_rho_dp": 0.39766613044331467,
+  "verdict": "WEAK"
+ },
+ "R5": {
+  "n_networks": 10,
+  "verdict": "SUPPORTED"
+ },
+ "R6": {
+  "rho": -0.2,
+  "next_constriction": {
+   "HS2": -7.216119663920358,
+   "HS3": -6.506965564697054,
+   "HS5": -6.466605373993589,
+   "HS4": -6.43362936953918,
+   "HS8": -7.279968493819361,
+   "HS1": -7.811431857906378
+  },
+  "direction_expected": "rho > 0",
+  "n": 6
+ }
+}
