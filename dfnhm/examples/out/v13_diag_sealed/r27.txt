@@ -1,0 +1,4 @@
+n fractures 1843 sealed frac (by count) 0.32
+sub-cells sealed 33039 open 68977
+logT sealed cells p10/50/90 [-9.92 -6.61 -3.26]
+logT open non-core cells p10/50/90 [-10.    -6.69  -3.18]
