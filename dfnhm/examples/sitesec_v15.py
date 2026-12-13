@@ -1,5 +1,6 @@
 """sitesec_v15 = sitesec_v14 + (a) generator concept_model_v15 (GEN, default v15) and (b) SEALED_IMP (default 1 with GEN=v15): sealed
-fractures impermeable (log T -15) and excluded from the interval conditioning. GEN=v13 SEALED_IMP=0 reproduces sitesec_v14.
+fractures impermeable (log T -15) and excluded from the interval conditioning. GEN=v13 SEALED_IMP=0 IV_NEAREST=0 reproduces sitesec_v14. (c) IV_NEAREST (default 1): overlapping interval
+conditioning zones split by nearest interval.
 Pre-registration v15_prereg.md (tag v15-prereg-20261213). Original docstring follows.
 """
 """sitesec_v14 = sitesec_v13 with ONE change (13 Dec 2026, Bernard 11:35 option 2): interval conditioning in shifted units (IV_COND).
@@ -230,11 +231,21 @@ def setup(sd):
             lt = np.clip(lt, M14_FLOOR, M14_CAP) + M14_SHIFT
             sb = np.where(sbh, sb, K.T_to_b(10 ** lt, fl)); m14_lt = lt
         sfid = net.seg_fid[sid]; ivcell = {}; m14_iv = {}
-        for k, (fids, xn) in ivgeo.items():
+        # v15 (13 Dec 2026): a cell within R_INT of several intervals belongs to the NEAREST one (v13: the last interval in IVS order won,
+        # e.g. prp2p2 overwrote prp1p3 on S3.1, 1.4 m apart, with R_INT 2 m -> prp1p3 conditioned 1.37 log too low). IV_NEAREST=0 restores v13.
+        IV_NEAREST = os.environ.get('IV_NEAREST', '1') == '1'; best = np.full(len(sid), np.inf); owner = np.full(len(sid), -1)
+        if IV_NEAREST:
+            for ik, (k, (fids, xn)) in enumerate(ivgeo.items()):
+                if not (k in T0_IV and len(fids)): continue
+                for f, nn in xn.items():
+                    sel = np.where((sfid == f) & ~sbh)[0]; dd = np.min([np.hypot(*(smid[sel] - net.nodes[q]).T) for q in nn], 0)
+                    upd = (dd <= R_INT) & (dd < best[sel]); best[sel[upd]] = dd[upd]; owner[sel[upd]] = ik
+        for ik, (k, (fids, xn)) in enumerate(ivgeo.items()):
             m_ = np.zeros(len(sid), bool); cell_by_f = {}
             for f, nn in xn.items():
                 sel = np.where((sfid == f) & ~sbh)[0]; dd = np.min([np.hypot(*(smid[sel] - net.nodes[q]).T) for q in nn], 0)
                 m_[sel[dd <= R_INT]] = True; cell_by_f[f] = sel[dd <= 0.25]
+            if IV_NEAREST: m_ &= (owner == ik)
             ivcell[k] = cell_by_f
             if TSTRUCT == 'm14' and k in T0_IV and len(fids):   # diagnostic: interval T implied by the trend-generated fractures before conditioning
                 m14_iv[k] = (float(np.log10(np.sum([np.median(10 ** m14_lt[c]) for c in cell_by_f.values() if len(c)]) or np.nan)), float(np.log10(T0_IV[k])))
@@ -429,7 +440,8 @@ def job(sd, full=True):
     QC = {'pre': qc(S, S['bz'])}
     if S.get('m14_iv'): QC['m14_iv'] = S['m14_iv']
     if 'ivcell' in S:
-        it = interval_T(S, S['bz']); QC['cond'] = {k: float(abs(np.log10(v / T0_IV[k]))) for k, v in it.items() if k in T0_IV}
+        it = interval_T(S, S['bz']); _sc = 10 ** M14_SHIFT if (TSTRUCT == 'm14' and IV_COND == 'shifted') else 1.0   # v15: target in scaled units
+        QC['cond'] = {k: float(abs(np.log10(v / (T0_IV[k] * _sc)))) for k, v in it.items() if k in T0_IV}
         if max(QC['cond'].values()) > 0.01: print(f'QC WARNING seed {sd}: interval conditioning off by {max(QC["cond"].values()):.2f} log', flush=True)
     x0 = tests(S, S['bz'], False, 'pre'); snaps = {}; bz = S['bz']; info = {}
     V8 = OPEN_MODE.startswith('patch')
