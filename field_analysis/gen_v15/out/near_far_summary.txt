@@ -1,0 +1,7 @@
+d<1 m S1   n= 63 frac 90-150 0.94  frac 0-45 0.02  median 117
+d<1 m S3   n= 56 frac 90-150 0.67  frac 0-45 0.29  median 122
+d>3 m      n= 41 frac 90-150 0.68  frac 0-45 0.16  median 106
+d<1 m sealed frac (count) 0.06 n 126
+d>3 m sealed frac (count) 0.32 n 60
+S1 d<1 sealed 0.09 69
+S3 d<1 sealed 0.02 57
