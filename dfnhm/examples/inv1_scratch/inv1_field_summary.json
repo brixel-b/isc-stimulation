@@ -1,0 +1,465 @@
+{
+ "seeds": [
+  29,
+  31
+ ],
+ "stage1": {
+  "logT_S1.0": {
+   "median": 0.04,
+   "p10": 0.008,
+   "p90": 0.073,
+   "median_sd": 0.533,
+   "resolved": false,
+   "n": 2
+  },
+  "logT_S1.1": {
+   "median": -0.053,
+   "p10": -0.095,
+   "p90": -0.011,
+   "median_sd": 0.422,
+   "resolved": false,
+   "n": 2
+  },
+  "logT_S1.2": {
+   "median": 1.0,
+   "p10": 0.2,
+   "p90": 1.8,
+   "median_sd": 0.987,
+   "resolved": false,
+   "n": 2
+  },
+  "logT_S1.3": {
+   "median": 0.712,
+   "p10": 0.142,
+   "p90": 1.281,
+   "median_sd": 0.998,
+   "resolved": false,
+   "n": 2
+  },
+  "logT_S3.1": {
+   "median": 0.206,
+   "p10": 0.041,
+   "p90": 0.37,
+   "median_sd": 0.427,
+   "resolved": false,
+   "n": 2
+  },
+  "logT_S3.2": {
+   "median": -0.077,
+   "p10": -0.139,
+   "p90": -0.015,
+   "median_sd": 0.355,
+   "resolved": false,
+   "n": 2
+  },
+  "logT_dmg_S1": {
+   "median": 0.277,
+   "p10": 0.055,
+   "p90": 0.498,
+   "median_sd": 0.753,
+   "resolved": false,
+   "n": 2
+  },
+  "logT_dmg_S3": {
+   "median": 0.126,
+   "p10": 0.025,
+   "p90": 0.227,
+   "median_sd": 0.371,
+   "resolved": false,
+   "n": 2
+  },
+  "logT_interval": {
+   "median": -0.452,
+   "p10": -0.814,
+   "p90": -0.09,
+   "median_sd": 0.108,
+   "resolved": true,
+   "n": 2
+  },
+  "logS_S1.0": {
+   "median": 0.371,
+   "p10": 0.074,
+   "p90": 0.668,
+   "median_sd": 0.856,
+   "resolved": false,
+   "n": 2
+  },
+  "logS_S1.1": {
+   "median": 0.693,
+   "p10": 0.139,
+   "p90": 1.248,
+   "median_sd": 0.687,
+   "resolved": false,
+   "n": 2
+  },
+  "logS_S1.2": {
+   "median": -0.029,
+   "p10": -0.051,
+   "p90": -0.006,
+   "median_sd": 0.989,
+   "resolved": false,
+   "n": 2
+  },
+  "logS_S1.3": {
+   "median": 0.286,
+   "p10": 0.057,
+   "p90": 0.514,
+   "median_sd": 0.958,
+   "resolved": false,
+   "n": 2
+  },
+  "logS_S3.1": {
+   "median": 0.581,
+   "p10": 0.116,
+   "p90": 1.045,
+   "median_sd": 0.687,
+   "resolved": false,
+   "n": 2
+  },
+  "logS_S3.2": {
+   "median": 0.381,
+   "p10": 0.076,
+   "p90": 0.685,
+   "median_sd": 0.755,
+   "resolved": false,
+   "n": 2
+  },
+  "logS_dmg_S1": {
+   "median": 0.05,
+   "p10": 0.01,
+   "p90": 0.09,
+   "median_sd": 0.746,
+   "resolved": false,
+   "n": 2
+  },
+  "logS_dmg_S3": {
+   "median": 0.557,
+   "p10": 0.111,
+   "p90": 1.002,
+   "median_sd": 0.304,
+   "resolved": false,
+   "n": 2
+  },
+  "logS_interval": {
+   "median": -0.388,
+   "p10": -0.699,
+   "p90": -0.078,
+   "median_sd": 0.996,
+   "resolved": false,
+   "n": 2
+  },
+  "logT_tunnel": {
+   "median": -0.07,
+   "p10": -0.126,
+   "p90": -0.014,
+   "median_sd": 1.0,
+   "resolved": false,
+   "n": 2
+  }
+ },
+ "stage2": {
+  "dlogT_S1.0": {
+   "median": 1.0,
+   "p10": 0.2,
+   "p90": 1.8,
+   "median_sd": 0.636,
+   "resolved": false,
+   "n": 2
+  },
+  "dlogT_S1.1": {
+   "median": 0.084,
+   "p10": 0.017,
+   "p90": 0.15,
+   "median_sd": 0.401,
+   "resolved": false,
+   "n": 2
+  },
+  "dlogT_S1.2": {
+   "median": -0.231,
+   "p10": -0.416,
+   "p90": -0.046,
+   "median_sd": 0.859,
+   "resolved": false,
+   "n": 2
+  },
+  "dlogT_S1.3": {
+   "median": -0.276,
+   "p10": -0.498,
+   "p90": -0.055,
+   "median_sd": 0.989,
+   "resolved": false,
+   "n": 2
+  },
+  "dlogT_S3.1": {
+   "median": 0.189,
+   "p10": 0.038,
+   "p90": 0.34,
+   "median_sd": 0.376,
+   "resolved": false,
+   "n": 2
+  },
+  "dlogT_S3.2": {
+   "median": -0.38,
+   "p10": -0.683,
+   "p90": -0.076,
+   "median_sd": 0.224,
+   "resolved": true,
+   "n": 2
+  },
+  "dlogT_dmg_S1": {
+   "median": 0.174,
+   "p10": 0.035,
+   "p90": 0.314,
+   "median_sd": 0.717,
+   "resolved": false,
+   "n": 2
+  },
+  "dlogT_dmg_S3": {
+   "median": -0.156,
+   "p10": -0.281,
+   "p90": -0.031,
+   "median_sd": 0.254,
+   "resolved": true,
+   "n": 2
+  },
+  "dlogT_interval": {
+   "median": 1.0,
+   "p10": 0.2,
+   "p90": 1.8,
+   "median_sd": 0.292,
+   "resolved": true,
+   "n": 2
+  },
+  "dlogS_S1.0": {
+   "median": -0.347,
+   "p10": -0.625,
+   "p90": -0.069,
+   "median_sd": 0.93,
+   "resolved": false,
+   "n": 2
+  },
+  "dlogS_S1.1": {
+   "median": -0.02,
+   "p10": -0.035,
+   "p90": -0.004,
+   "median_sd": 0.735,
+   "resolved": false,
+   "n": 2
+  },
+  "dlogS_S1.2": {
+   "median": -1.0,
+   "p10": -1.8,
+   "p90": -0.2,
+   "median_sd": 0.994,
+   "resolved": false,
+   "n": 2
+  },
+  "dlogS_S1.3": {
+   "median": -0.452,
+   "p10": -0.813,
+   "p90": -0.09,
+   "median_sd": 0.964,
+   "resolved": false,
+   "n": 2
+  },
+  "dlogS_S3.1": {
+   "median": 0.236,
+   "p10": 0.047,
+   "p90": 0.424,
+   "median_sd": 0.672,
+   "resolved": false,
+   "n": 2
+  },
+  "dlogS_S3.2": {
+   "median": -0.496,
+   "p10": -0.892,
+   "p90": -0.099,
+   "median_sd": 0.824,
+   "resolved": false,
+   "n": 2
+  },
+  "dlogS_dmg_S1": {
+   "median": 0.412,
+   "p10": 0.082,
+   "p90": 0.742,
+   "median_sd": 0.581,
+   "resolved": false,
+   "n": 2
+  },
+  "dlogS_dmg_S3": {
+   "median": 0.605,
+   "p10": 0.121,
+   "p90": 1.089,
+   "median_sd": 0.151,
+   "resolved": true,
+   "n": 2
+  },
+  "dlogS_interval": {
+   "median": 0.193,
+   "p10": 0.039,
+   "p90": 0.347,
+   "median_sd": 0.995,
+   "resolved": false,
+   "n": 2
+  }
+ },
+ "start_cost_spread": {
+  "29": {
+   "main1": 116.554,
+   "main2": 1025.326
+  },
+  "31": {
+   "main1": 52.459,
+   "main2": 4953.224
+  }
+ },
+ "dlogD": {
+  "S1.0": "not resolvable",
+  "S1.1": "not resolvable",
+  "S1.2": "not resolvable",
+  "S1.3": "not resolvable",
+  "S3.1": "not resolvable",
+  "S3.2": "dlogT only (dlogS not resolvable)",
+  "dmg_S1": "not resolvable",
+  "dmg_S3": -0.761,
+  "interval": "dlogT only (dlogS not resolvable)"
+ },
+ "R1": {
+  "per_element": {
+   "dlogT_S3.2": {
+    "median_first5": 0.0,
+    "median_all": -0.38,
+    "shift": 0.38
+   },
+   "dlogT_dmg_S3": {
+    "median_first5": 0.0,
+    "median_all": -0.156,
+    "shift": 0.156
+   },
+   "dlogT_interval": {
+    "median_first5": 0.0,
+    "median_all": 1.0,
+    "shift": 1.0
+   }
+  },
+  "EXTEND": true,
+  "n_seeds": 2
+ },
+ "R2": {
+  "dlogT_S3.2": {
+   "main": -0.38,
+   "double_difference": 0.0,
+   "independent": 0.154,
+   "n_dd": 1,
+   "n_indep": 1,
+   "ROBUST": false
+  },
+  "dlogT_dmg_S3": {
+   "main": -0.156,
+   "double_difference": 0.0,
+   "independent": -0.253,
+   "n_dd": 1,
+   "n_indep": 1,
+   "ROBUST": false
+  },
+  "dlogT_interval": {
+   "main": 1.0,
+   "double_difference": 0.0,
+   "independent": 0.904,
+   "n_dd": 1,
+   "n_indep": 1,
+   "ROBUST": false
+  },
+  "dlogS_dmg_S3": {
+   "main": 0.605,
+   "double_difference": 0.0,
+   "independent": -1.114,
+   "n_dd": 1,
+   "n_indep": 1,
+   "ROBUST": false
+  }
+ },
+ "R3": {
+  "post_heldout_rms_baseline": 13.314,
+  "post_heldout_rms_inv1": 11.977,
+  "gain_post": 0.1,
+  "PREDICTIVE": true,
+  "pre_heldout_rms_baseline": 13.745,
+  "pre_heldout_rms_inv1": 13.44,
+  "gain_pre": 0.022
+ },
+ "fit": {
+  "stage1_chi2_per_row": 152.715,
+  "stage2_chi2_per_row": 118.183,
+  "baseline_pre_chi2_per_row": 153.269,
+  "baseline_post_chi2_per_row": 131.465
+ },
+ "pair_rho_fitted_pairs": {
+  "rho": 0.826,
+  "n": 17,
+  "note": "fitted pairs: not an independent test"
+ },
+ "c3_priorC": {
+  "dlogT_S1.0": 0.0,
+  "dlogT_S1.1": 0.0,
+  "dlogT_S1.2": 0.0,
+  "dlogT_S1.3": 0.0,
+  "dlogT_S3.1": 0.0,
+  "dlogT_S3.2": 0.0,
+  "dlogT_dmg_S1": 0.0,
+  "dlogT_dmg_S3": 0.0,
+  "dlogT_interval": 0.0,
+  "dlogS_S1.0": 0.0,
+  "dlogS_S1.1": 0.0,
+  "dlogS_S1.2": 0.0,
+  "dlogS_S1.3": 0.0,
+  "dlogS_S3.1": 0.0,
+  "dlogS_S3.2": 0.0,
+  "dlogS_dmg_S1": 0.0,
+  "dlogS_dmg_S3": 0.0,
+  "dlogS_interval": 0.0,
+  "n": 1
+ },
+ "c4_floor0p05": {
+  "dlogT_S1.0": 0.0,
+  "dlogT_S1.1": 0.0,
+  "dlogT_S1.2": 0.0,
+  "dlogT_S1.3": 0.0,
+  "dlogT_S3.1": 0.0,
+  "dlogT_S3.2": 0.0,
+  "dlogT_dmg_S1": 0.0,
+  "dlogT_dmg_S3": 0.0,
+  "dlogT_interval": 0.0,
+  "dlogS_S1.0": 0.0,
+  "dlogS_S1.1": 0.0,
+  "dlogS_S1.2": 0.0,
+  "dlogS_S1.3": 0.0,
+  "dlogS_S3.1": 0.0,
+  "dlogS_S3.2": 0.0,
+  "dlogS_dmg_S1": 0.0,
+  "dlogS_dmg_S3": 0.0,
+  "dlogS_interval": 0.0,
+  "n": 1
+ },
+ "c4_floor0p2": {
+  "dlogT_S1.0": 0.0,
+  "dlogT_S1.1": 0.0,
+  "dlogT_S1.2": 0.0,
+  "dlogT_S1.3": 0.0,
+  "dlogT_S3.1": 0.0,
+  "dlogT_S3.2": 0.0,
+  "dlogT_dmg_S1": 0.0,
+  "dlogT_dmg_S3": 0.0,
+  "dlogT_interval": 0.0,
+  "dlogS_S1.0": 0.0,
+  "dlogS_S1.1": 0.0,
+  "dlogS_S1.2": 0.0,
+  "dlogS_S1.3": 0.0,
+  "dlogS_S3.1": 0.0,
+  "dlogS_S3.2": 0.0,
+  "dlogS_dmg_S1": 0.0,
+  "dlogS_dmg_S3": 0.0,
+  "dlogS_interval": 0.0,
+  "n": 1
+ }
+}

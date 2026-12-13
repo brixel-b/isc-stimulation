@@ -1,0 +1,1 @@
+{"scenario": "v11U", "LAM": 3.0, "MODE": "a", "DFIX_um": null, "BC": "tunnel", "TUN_BUF": 1.5, "calibration": {"M14_SHIFT": 3.0, "H": 10.0, "LINE": 0, "score": 0.43205661360253117, "grid_extensions": [], "edge": false}}

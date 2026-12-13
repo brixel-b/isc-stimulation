@@ -1,0 +1,70 @@
+{
+ "n_seeds": 24,
+ "n_pair_states": 2525,
+ "SC1_within_dVacc": 0.19469939164984063,
+ "SC1_pooled_dVacc": 0.217477630775935,
+ "SC1_within_dVbb": 0.1366316641364386,
+ "SC1_pooled_dVbb": 0.2007596961212986,
+ "SC1_within_dVde": 0.2631684302218158,
+ "SC1_pooled_dVde": 0.262456059219291,
+ "SC1_bootstrap_5_50_95": {
+  "dVacc": [
+   0.158,
+   0.218,
+   0.269
+  ],
+  "dVbb": [
+   0.118,
+   0.2,
+   0.266
+  ],
+  "dVde": [
+   0.207,
+   0.262,
+   0.323
+  ]
+ },
+ "SC1_supported": true,
+ "SC2_share_dVde_up_given_dD_neg": 0.2029520295202952,
+ "SC2_share_dVde_up_otherwise": 0.17480035492457852,
+ "SC3_model_dVde_HS1_on_field_dS_pos_pairs": {
+  "inj1p4-inj1p5": -1.019,
+  "inj1p4-inj2p2": -0.038,
+  "inj2p4-inj1p3": -0.182,
+  "inj2p4-inj2p2": -0.018,
+  "inj2p4-inj2p5": -0.005,
+  "inj2p4-prp1p2": -0.148,
+  "inj2p4-prp3p2": 0.017
+ },
+ "SC3_model_dVde_HS1_other_pairs_median": -0.182,
+ "item4_union_backbone": {
+  "HS1": {
+   "storage_share": 0.174,
+   "length_share": 0.127
+  },
+  "HS2": {
+   "storage_share": 0.226,
+   "length_share": 0.173
+  },
+  "HS3": {
+   "storage_share": 0.206,
+   "length_share": 0.158
+  },
+  "HS4": {
+   "storage_share": 0.214,
+   "length_share": 0.163
+  },
+  "HS5": {
+   "storage_share": 0.213,
+   "length_share": 0.162
+  },
+  "HS8": {
+   "storage_share": 0.185,
+   "length_share": 0.136
+  },
+  "pre": {
+   "storage_share": 0.234,
+   "length_share": 0.185
+  }
+ }
+}

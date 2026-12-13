@@ -1,0 +1,44 @@
+start Mon Dec  7 16:10:54 2026 part main1 np 2 python 3.13.18 numpy 2.5.3
+field data: pre 60 fitted / 21 held out; post 61 fitted / 20 held out
+main1_r29_s0_prior_centre: done in 0.7 min, cost 15667.8, n data 60, status 0
+main1_r29_s1_prior_draw: done in 0.8 min, cost 15784.3, n data 60, status 0
+ALL DONE part main1 Mon Dec  7 16:12:36 2026
+start Mon Dec  7 16:12:36 2026 part main2 np 2 python 3.13.18 numpy 2.5.3
+field data: pre 60 fitted / 21 held out; post 61 fitted / 20 held out
+main2_r29_s0_prior_centre: done in 0.8 min, cost 13172.1, n data 61, status 0
+main2_r29_s1_prior_draw: done in 0.8 min, cost 12146.7, n data 61, status 0
+ALL DONE part main2 Mon Dec  7 16:14:19 2026
+start Mon Dec  7 16:16:40 2026 part main1 np 2 python 3.13.18 numpy 2.5.3
+field data: pre 60 fitted / 21 held out; post 61 fitted / 20 held out
+main1_r31_s0_prior_centre: done in 0.9 min, cost 2724.5, n data 60, status 0
+main1_r31_s1_prior_draw: done in 0.9 min, cost 2672.1, n data 60, status 0
+ALL DONE part main1 Mon Dec  7 16:18:45 2026
+start Mon Dec  7 16:18:45 2026 part main2 np 2 python 3.13.18 numpy 2.5.3
+field data: pre 60 fitted / 21 held out; post 61 fitted / 20 held out
+main2_r31_s0_prior_centre: done in 0.9 min, cost 2289.9, n data 61, status 0
+main2_r31_s1_prior_draw: done in 1.0 min, cost 7243.1, n data 61, status 0
+ALL DONE part main2 Mon Dec  7 16:20:44 2026
+start Mon Dec  7 16:20:45 2026 part dd np 2 python 3.13.18 numpy 2.5.3
+field data: pre 60 fitted / 21 held out; post 61 fitted / 20 held out
+dd_r31_s0: done in 0.9 min, cost 550.7, n data 60, status 0
+ALL DONE part dd Mon Dec  7 16:21:46 2026
+start Mon Dec  7 16:21:46 2026 part indep np 2 python 3.13.18 numpy 2.5.3
+field data: pre 60 fitted / 21 held out; post 61 fitted / 20 held out
+indep_r31_s0: done in 1.0 min, cost 2866.6, n data 61, status 0
+ALL DONE part indep Mon Dec  7 16:22:46 2026
+start Mon Dec  7 16:25:45 2026 part priorC np 2 python 3.13.18 numpy 2.5.3
+field data: pre 60 fitted / 21 held out; post 61 fitted / 20 held out
+priorC_r31_s0: done in 1.8 min, cost 2289.9, n data 61, status 0
+ALL DONE part priorC Mon Dec  7 16:27:33 2026
+start Mon Dec  7 16:27:33 2026 part floor np 2 python 3.13.18 numpy 2.5.3
+field data: pre 60 fitted / 21 held out; post 61 fitted / 20 held out
+floor0p051_r31_s0: done in 0.9 min, cost 7259.9, n data 60, status 0
+floor0p21_r31_s0: done in 0.9 min, cost 815.6, n data 60, status 0
+ALL DONE part floor Mon Dec  7 16:29:28 2026
+start Mon Dec  7 16:29:38 2026 part floor np 2 python 3.13.18 numpy 2.5.3
+field data: pre 60 fitted / 21 held out; post 61 fitted / 20 held out
+floor0p052_r31_s0: done in 1.0 min, cost 7905.2, n data 61, status 0
+floor0p22_r31_s0: done in 0.9 min, cost 858.8, n data 61, status 0
+floor0p052_r31_s0: exists, skipped
+floor0p22_r31_s0: exists, skipped
+ALL DONE part floor Mon Dec  7 16:31:34 2026

@@ -1,0 +1,7 @@
+start Mon Dec  7 14:54:38 2026 stage 1 np 2 python 3.13.18 numpy 2.5.3
+synthetic stage 1: 82 observations, dropped (no Theis fit on the truth) 0
+B_holdPRP stage 1 s0_prior_centre: 61 data, 19 unknowns ...
+B_holdPRP stage 1 s0_prior_centre: done in 0.9 min, cost 53.8, data chi2 53.8 / 61
+B_holdPRP stage 1 s1_prior_draw: 61 data, 19 unknowns ...
+B_holdPRP stage 1 s1_prior_draw: done in 0.9 min, cost 2146.7, data chi2 2129.5 / 61
+ALL DONE stage 1 Mon Dec  7 14:56:32 2026

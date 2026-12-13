@@ -1,0 +1,7 @@
+start Mon Dec  7 14:51:42 2026 stage 2 np 2 python 3.13.18 numpy 2.5.3
+synthetic stage 2: 82 observations, dropped (no Theis fit on the truth) 0
+A_all36 stage 2 s0_prior_centre: 82 data, 18 unknowns ...
+A_all36 stage 2 s0_prior_centre: done in 1.3 min, cost 34.5, data chi2 33.7 / 82
+A_all36 stage 2 s1_prior_draw: 82 data, 18 unknowns ...
+A_all36 stage 2 s1_prior_draw: done in 1.4 min, cost 104.1, data chi2 97.9 / 82
+ALL DONE stage 2 Mon Dec  7 14:54:30 2026

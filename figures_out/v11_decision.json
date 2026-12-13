@@ -1,0 +1,503 @@
+{
+ "field": {
+  "mean_dlogD": 0.427,
+  "mean_dlogS": -0.19049473849951684,
+  "boundary": {
+   "inj1p1 pre": {
+    "cut_share": 0.0,
+    "te_cut": null,
+    "window": 104799.0
+   },
+   "inj1p4 pre": {
+    "cut_share": 0.0,
+    "te_cut": null,
+    "window": 12050.0
+   },
+   "inj2p4 pre": {
+    "cut_share": 0.9,
+    "te_cut": 33532.976199238125,
+    "window": 223936.0
+   },
+   "inj1p1 post": {
+    "cut_share": 1.0,
+    "te_cut": 21158.52680279661,
+    "window": 104799.0
+   },
+   "inj1p4 post": {
+    "cut_share": 0.0,
+    "te_cut": null,
+    "window": 12050.0
+   },
+   "inj2p4 post": {
+    "cut_share": 0.9,
+    "te_cut": 18856.05274352849,
+    "window": 223936.0
+   }
+  }
+ },
+ "v11": {
+  "n": 24,
+  "coverage": 0.7572463768115942,
+  "cov_inj1p1": 0.9333333333333333,
+  "mean_dlogD": 0.27885530786679713,
+  "mean_dlogS": -0.08193149039096537,
+  "rho_own": 0.27272727272727276,
+  "n_own": 22,
+  "rho_common": -0.24642857142857136,
+  "rho_v9_common": 0.5285714285714286,
+  "n_common": 15,
+  "inj1p1_pair_dlogD": 0.4597245854073798,
+  "boundary": {
+   "inj1p1 pre": {
+    "model_median_te": 104799.0,
+    "n_curves": 120,
+    "field": {
+     "cut_share": 0.0,
+     "te_cut": null,
+     "window": 104799.0
+    },
+    "rule": "no cut before 0.5 window",
+    "passed": true
+   },
+   "inj1p4 pre": {
+    "model_median_te": 12050.0,
+    "n_curves": 136,
+    "field": {
+     "cut_share": 0.0,
+     "te_cut": null,
+     "window": 12050.0
+    },
+    "rule": "no cut before 0.5 window",
+    "passed": true
+   },
+   "inj2p4 pre": {
+    "model_median_te": 32500.000000000007,
+    "n_curves": 160,
+    "field": {
+     "cut_share": 0.9,
+     "te_cut": 33532.976199238125,
+     "window": 223936.0
+    },
+    "rule": "factor 3 of field cut",
+    "passed": true
+   },
+   "inj1p1 post": {
+    "model_median_te": 17500.000000000015,
+    "n_curves": 120,
+    "field": {
+     "cut_share": 1.0,
+     "te_cut": 21158.52680279661,
+     "window": 104799.0
+    },
+    "rule": "factor 3 of field cut",
+    "passed": true
+   },
+   "inj1p4 post": {
+    "model_median_te": 12050.0,
+    "n_curves": 136,
+    "field": {
+     "cut_share": 0.0,
+     "te_cut": null,
+     "window": 12050.0
+    },
+    "rule": "no cut before 0.5 window",
+    "passed": true
+   },
+   "inj2p4 post": {
+    "model_median_te": 17500.000000000015,
+    "n_curves": 160,
+    "field": {
+     "cut_share": 0.9,
+     "te_cut": 18856.05274352849,
+     "window": 223936.0
+    },
+    "rule": "factor 3 of field cut",
+    "passed": true
+   }
+  },
+  "criteria": {
+   "1 coverage >= 0.5": true,
+   "2 rho_common >= rho_v9 - 0.10": false,
+   "3 |dD| and |dS| <= 0.10": false,
+   "4 INJ1.1 coverage >= 0.5": true,
+   "5 boundary timing": true
+  },
+  "passes_all": false,
+  "qc_max": 3.370169802256943e-07,
+  "n_qc_over_1em4": 0,
+  "flagged": [],
+  "verdict": "fail"
+ },
+ "v11-U(a)": {
+  "n": 24,
+  "coverage": 0.7590579710144928,
+  "cov_inj1p1": 0.95,
+  "mean_dlogD": 0.3457360746011606,
+  "mean_dlogS": -0.07953333872790472,
+  "rho_own": 0.163184641445511,
+  "n_own": 22,
+  "rho_common": -0.3321428571428571,
+  "rho_v9_common": 0.5285714285714286,
+  "n_common": 15,
+  "inj1p1_pair_dlogD": 0.535331806283994,
+  "boundary": {
+   "inj1p1 pre": {
+    "model_median_te": 104799.0,
+    "n_curves": 120,
+    "field": {
+     "cut_share": 0.0,
+     "te_cut": null,
+     "window": 104799.0
+    },
+    "rule": "no cut before 0.5 window",
+    "passed": true
+   },
+   "inj1p4 pre": {
+    "model_median_te": 12050.0,
+    "n_curves": 136,
+    "field": {
+     "cut_share": 0.0,
+     "te_cut": null,
+     "window": 12050.0
+    },
+    "rule": "no cut before 0.5 window",
+    "passed": true
+   },
+   "inj2p4 pre": {
+    "model_median_te": 32500.000000000007,
+    "n_curves": 160,
+    "field": {
+     "cut_share": 0.9,
+     "te_cut": 33532.976199238125,
+     "window": 223936.0
+    },
+    "rule": "factor 3 of field cut",
+    "passed": true
+   },
+   "inj1p1 post": {
+    "model_median_te": 13750.000000000011,
+    "n_curves": 120,
+    "field": {
+     "cut_share": 1.0,
+     "te_cut": 21158.52680279661,
+     "window": 104799.0
+    },
+    "rule": "factor 3 of field cut",
+    "passed": true
+   },
+   "inj1p4 post": {
+    "model_median_te": 12050.0,
+    "n_curves": 136,
+    "field": {
+     "cut_share": 0.0,
+     "te_cut": null,
+     "window": 12050.0
+    },
+    "rule": "no cut before 0.5 window",
+    "passed": true
+   },
+   "inj2p4 post": {
+    "model_median_te": 10000.00000000001,
+    "n_curves": 160,
+    "field": {
+     "cut_share": 0.9,
+     "te_cut": 18856.05274352849,
+     "window": 223936.0
+    },
+    "rule": "factor 3 of field cut",
+    "passed": true
+   }
+  },
+  "criteria": {
+   "1 coverage >= 0.5": true,
+   "2 rho_common >= rho_v9 - 0.10": false,
+   "3 |dD| and |dS| <= 0.10": false,
+   "4 INJ1.1 coverage >= 0.5": true,
+   "5 boundary timing": true
+  },
+  "passes_all": false,
+  "qc_max": 3.370169802256943e-07,
+  "n_qc_over_1em4": 0,
+  "flagged": [],
+  "verdict": "fail"
+ },
+ "v11-U(b) [sensitivity]": {
+  "n": 24,
+  "coverage": 0.7572463768115942,
+  "cov_inj1p1": 0.9333333333333333,
+  "mean_dlogD": 0.3165658486367833,
+  "mean_dlogS": -0.07728910928846017,
+  "rho_own": 0.1575381140598532,
+  "n_own": 22,
+  "rho_common": -0.3571428571428571,
+  "rho_v9_common": 0.5285714285714286,
+  "n_common": 15,
+  "inj1p1_pair_dlogD": 0.5071817737378486,
+  "boundary": {
+   "inj1p1 pre": {
+    "model_median_te": 104799.0,
+    "n_curves": 120,
+    "field": {
+     "cut_share": 0.0,
+     "te_cut": null,
+     "window": 104799.0
+    },
+    "rule": "no cut before 0.5 window",
+    "passed": true
+   },
+   "inj1p4 pre": {
+    "model_median_te": 12050.0,
+    "n_curves": 136,
+    "field": {
+     "cut_share": 0.0,
+     "te_cut": null,
+     "window": 12050.0
+    },
+    "rule": "no cut before 0.5 window",
+    "passed": true
+   },
+   "inj2p4 pre": {
+    "model_median_te": 32500.000000000007,
+    "n_curves": 160,
+    "field": {
+     "cut_share": 0.9,
+     "te_cut": 33532.976199238125,
+     "window": 223936.0
+    },
+    "rule": "factor 3 of field cut",
+    "passed": true
+   },
+   "inj1p1 post": {
+    "model_median_te": 17500.000000000015,
+    "n_curves": 120,
+    "field": {
+     "cut_share": 1.0,
+     "te_cut": 21158.52680279661,
+     "window": 104799.0
+    },
+    "rule": "factor 3 of field cut",
+    "passed": true
+   },
+   "inj1p4 post": {
+    "model_median_te": 12050.0,
+    "n_curves": 136,
+    "field": {
+     "cut_share": 0.0,
+     "te_cut": null,
+     "window": 12050.0
+    },
+    "rule": "no cut before 0.5 window",
+    "passed": true
+   },
+   "inj2p4 post": {
+    "model_median_te": 13750.000000000011,
+    "n_curves": 160,
+    "field": {
+     "cut_share": 0.9,
+     "te_cut": 18856.05274352849,
+     "window": 223936.0
+    },
+    "rule": "factor 3 of field cut",
+    "passed": true
+   }
+  },
+  "criteria": {
+   "1 coverage >= 0.5": true,
+   "2 rho_common >= rho_v9 - 0.10": false,
+   "3 |dD| and |dS| <= 0.10": false,
+   "4 INJ1.1 coverage >= 0.5": true,
+   "5 boundary timing": true
+  },
+  "passes_all": false,
+  "qc_max": 3.370169802256943e-07,
+  "n_qc_over_1em4": 0,
+  "flagged": [],
+  "verdict": "fail"
+ },
+ "v11 C1 control": {
+  "n": 24,
+  "coverage": 0.7554347826086957,
+  "cov_inj1p1": 0.9333333333333333,
+  "mean_dlogD": 0.19459101235914283,
+  "mean_dlogS": -0.037461008708145234,
+  "rho_own": 0.24449463579898364,
+  "n_own": 22,
+  "rho_common": -0.28928571428571426,
+  "rho_v9_common": 0.5285714285714286,
+  "n_common": 15,
+  "inj1p1_pair_dlogD": 0.28902428049104434,
+  "boundary": {
+   "inj1p1 pre": {
+    "model_median_te": 104799.0,
+    "n_curves": 120,
+    "field": {
+     "cut_share": 0.0,
+     "te_cut": null,
+     "window": 104799.0
+    },
+    "rule": "no cut before 0.5 window",
+    "passed": true
+   },
+   "inj1p4 pre": {
+    "model_median_te": 12050.0,
+    "n_curves": 136,
+    "field": {
+     "cut_share": 0.0,
+     "te_cut": null,
+     "window": 12050.0
+    },
+    "rule": "no cut before 0.5 window",
+    "passed": true
+   },
+   "inj2p4 pre": {
+    "model_median_te": 32500.000000000007,
+    "n_curves": 160,
+    "field": {
+     "cut_share": 0.9,
+     "te_cut": 33532.976199238125,
+     "window": 223936.0
+    },
+    "rule": "factor 3 of field cut",
+    "passed": true
+   },
+   "inj1p1 post": {
+    "model_median_te": 25000.0,
+    "n_curves": 120,
+    "field": {
+     "cut_share": 1.0,
+     "te_cut": 21158.52680279661,
+     "window": 104799.0
+    },
+    "rule": "factor 3 of field cut",
+    "passed": true
+   },
+   "inj1p4 post": {
+    "model_median_te": 12050.0,
+    "n_curves": 136,
+    "field": {
+     "cut_share": 0.0,
+     "te_cut": null,
+     "window": 12050.0
+    },
+    "rule": "no cut before 0.5 window",
+    "passed": true
+   },
+   "inj2p4 post": {
+    "model_median_te": 17500.000000000015,
+    "n_curves": 160,
+    "field": {
+     "cut_share": 0.9,
+     "te_cut": 18856.05274352849,
+     "window": 223936.0
+    },
+    "rule": "factor 3 of field cut",
+    "passed": true
+   }
+  },
+  "criteria": {
+   "1 coverage >= 0.5": true,
+   "2 rho_common >= rho_v9 - 0.10": false,
+   "3 |dD| and |dS| <= 0.10": false,
+   "4 INJ1.1 coverage >= 0.5": true,
+   "5 boundary timing": true
+  },
+  "passes_all": false,
+  "qc_max": 3.370169802256943e-07,
+  "n_qc_over_1em4": 0,
+  "flagged": [],
+  "verdict": "fail"
+ },
+ "v9 (reference)": {
+  "n": 24,
+  "coverage": 0.23007246376811594,
+  "cov_inj1p1": 0.0,
+  "mean_dlogD": 0.4846167762747903,
+  "mean_dlogS": -0.17427328258128902,
+  "rho_own": 0.5117647058823529,
+  "n_own": 16,
+  "rho_common": 0.5117647058823529,
+  "rho_v9_common": 0.5117647058823529,
+  "n_common": 16,
+  "inj1p1_pair_dlogD": null,
+  "boundary": {
+   "inj1p1 pre": {
+    "model_median_te": 1749.9999999999995,
+    "n_curves": 112,
+    "field": {
+     "cut_share": 0.0,
+     "te_cut": null,
+     "window": 104799.0
+    },
+    "rule": "no cut before 0.5 window",
+    "passed": false
+   },
+   "inj1p4 pre": {
+    "model_median_te": 1749.9999999999995,
+    "n_curves": 136,
+    "field": {
+     "cut_share": 0.0,
+     "te_cut": null,
+     "window": 12050.0
+    },
+    "rule": "no cut before 0.5 window",
+    "passed": false
+   },
+   "inj2p4 pre": {
+    "model_median_te": 1749.9999999999995,
+    "n_curves": 169,
+    "field": {
+     "cut_share": 0.9,
+     "te_cut": 33532.976199238125,
+     "window": 223936.0
+    },
+    "rule": "factor 3 of field cut",
+    "passed": false
+   },
+   "inj1p1 post": {
+    "model_median_te": 850.0000000000003,
+    "n_curves": 117,
+    "field": {
+     "cut_share": 1.0,
+     "te_cut": 21158.52680279661,
+     "window": 104799.0
+    },
+    "rule": "factor 3 of field cut",
+    "passed": false
+   },
+   "inj1p4 post": {
+    "model_median_te": 999.9999999999998,
+    "n_curves": 136,
+    "field": {
+     "cut_share": 0.0,
+     "te_cut": null,
+     "window": 12050.0
+    },
+    "rule": "no cut before 0.5 window",
+    "passed": false
+   },
+   "inj2p4 post": {
+    "model_median_te": 999.9999999999998,
+    "n_curves": 169,
+    "field": {
+     "cut_share": 0.9,
+     "te_cut": 18856.05274352849,
+     "window": 223936.0
+    },
+    "rule": "factor 3 of field cut",
+    "passed": false
+   }
+  },
+  "criteria": {
+   "1 coverage >= 0.5": false,
+   "2 rho_common >= rho_v9 - 0.10": true,
+   "3 |dD| and |dS| <= 0.10": true,
+   "4 INJ1.1 coverage >= 0.5": false,
+   "5 boundary timing": false
+  },
+  "passes_all": false,
+  "qc_max": 3.355616661517555e-05,
+  "n_qc_over_1em4": 0,
+  "flagged": [],
+  "verdict": "fail"
+ }
+}
