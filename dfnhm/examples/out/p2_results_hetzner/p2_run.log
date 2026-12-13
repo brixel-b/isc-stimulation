@@ -1,0 +1,101 @@
+fit r27 s0_prior_centre: cost 79.4 heldout rms 1.6825283405755442
+fit r27 s1_prior_draw: cost 79.4 heldout rms 1.6819881240596122
+fit r27 s2_prior_draw: cost 79.4 heldout rms 1.682011693658159
+fit r27 s3_prior_draw: cost 79.4 heldout rms 1.6823157971231752
+fit r27 s4_prior_draw: cost 79.4 heldout rms 1.682138280294477
+fit r27 s5_prior_draw: cost 79.3 heldout rms 1.6668232405286922
+fit r27 s6_prior_draw: cost 79.4 heldout rms 1.6833140928098975
+fit r27 s7_prior_draw: cost 79.4 heldout rms 1.6834911577072107
+fit r31 s0_prior_centre: cost 83.3 heldout rms 1.7874948884336608
+fit r31 s1_prior_draw: cost 83.6 heldout rms 1.920480746230426
+fit r31 s2_prior_draw: cost 603.9 heldout rms 3.541794019659565
+fit r31 s3_prior_draw: cost 83.3 heldout rms 1.7868795589227267
+fit r31 s4_prior_draw: cost 83.6 heldout rms 1.9186061225790028
+fit r31 s5_prior_draw: cost 83.3 heldout rms 1.787883696110026
+fit r31 s6_prior_draw: cost 83.6 heldout rms 1.9145904392864685
+fit r31 s7_prior_draw: cost 83.3 heldout rms 1.7868337681815998
+fit r32 s0_prior_centre: cost 96.1 heldout rms 1.8042597727223686
+fit r32 s1_prior_draw: cost 110.3 heldout rms 1.9078369077271708
+fit r33 s0_prior_centre: cost 64.4 heldout rms 1.7002709932766016
+fit r33 s1_prior_draw: cost 58.5 heldout rms 1.077219235566139
+fit r34 s0_prior_centre: cost 52.8 heldout rms 1.1466902604354468
+fit r34 s1_prior_draw: cost 52.0 heldout rms 1.2394417325843776
+fit r35 s0_prior_centre: cost 51.0 heldout rms 2.462881961801085
+fit r35 s1_prior_draw: cost 49.8 heldout rms 2.500711217150662
+fit r36 s0_prior_centre: cost 82.2 heldout rms 0.8170557887852912
+fit r36 s1_prior_draw: cost 82.2 heldout rms 0.812671687252767
+fit r39 s0_prior_centre: cost 91.4 heldout rms 1.0232744726940746
+fit r39 s1_prior_draw: cost 92.1 heldout rms 0.7558598096717267
+fit r40 s0_prior_centre: cost 68.1 heldout rms 1.274125208660093
+fit r40 s1_prior_draw: cost 76.1 heldout rms 1.0241413304372429
+fit r41 s0_prior_centre: cost 76.4 heldout rms 1.4233906485693888
+fit r41 s1_prior_draw: cost 81.1 heldout rms 0.8799102949691632
+rml r27 k0: cost 137.3 10.3 min
+rml r27 k1: cost 152.5 9.4 min
+rml r27 k2: cost 190.6 7.9 min
+rml r27 k3: cost 116.3 10.4 min
+rml r27 k4: cost 152.7 8.7 min
+rml r27 k5: cost 139.8 6.4 min
+rml r27 k6: cost 161.4 8.0 min
+rml r27 k7: cost 138.8 10.4 min
+rml r27 k8: cost 124.2 7.2 min
+rml r27 k9: cost 134.4 10.1 min
+rml r31 k0: cost 152.1 16.9 min
+rml r31 k1: cost 161.9 15.6 min
+rml r31 k2: cost 109.1 13.9 min
+rml r31 k3: cost 191.3 10.2 min
+rml r31 k4: cost 198.0 5.4 min
+rml r31 k5: cost 159.6 17.0 min
+rml r31 k6: cost 174.6 7.0 min
+rml r31 k7: cost 149.9 10.0 min
+rml r31 k8: cost 155.2 11.6 min
+rml r31 k9: cost 159.4 7.7 min
+rml r32 k0: cost 168.4 13.9 min
+rml r32 k1: cost 185.6 6.7 min
+rml r32 k2: cost 115.3 6.6 min
+rml r32 k3: cost 149.2 11.0 min
+rml r32 k4: cost 177.6 17.5 min
+rml r32 k5: cost 121.6 12.1 min
+rml r32 k6: cost 158.2 9.6 min
+rml r32 k7: cost 202.1 19.8 min
+rml r32 k8: cost 144.2 16.8 min
+rml r32 k9: cost 205.2 8.0 min
+rml r33 k0: cost 96.8 10.9 min
+rml r33 k1: cost 102.9 9.1 min
+rml r33 k2: cost 96.6 11.4 min
+rml r33 k3: cost 116.1 13.0 min
+rml r33 k4: cost 91.8 14.8 min
+rml r33 k5: cost 126.9 8.8 min
+rml r33 k6: cost 134.2 6.9 min
+rml r33 k7: cost 96.7 7.6 min
+rml r33 k8: cost 80.5 19.0 min
+rml r33 k9: cost 91.2 7.9 min
+twin r47 k0: cost 273.6 7.0 min
+twin r47 k1: cost 149.2 12.9 min
+twin r47 k2: cost 188.9 7.7 min
+twin r47 k3: cost 126.9 8.5 min
+twin r47 k4: cost 129.1 6.0 min
+twin r47 k5: cost 129.9 5.9 min
+twin r47 k6: cost 122.4 6.8 min
+twin r47 k7: cost 136.4 6.7 min
+twin r47 k8: cost 113.0 8.4 min
+twin r47 k9: cost 106.0 8.4 min
+{
+ "n_resolved": 0,
+ "twin": {
+  "coverage_80": 0.7368421052631579,
+  "VALID": true
+ },
+ "admissible": [
+  27,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  39,
+  40,
+  41
+ ]
+}
