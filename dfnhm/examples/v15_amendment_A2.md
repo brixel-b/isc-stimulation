@@ -1,5 +1,5 @@
-# Amendment A2 to v15_prereg.md: two baseline conceptual models (DRAFT 13 Dec 2026 22:00; agreed in principle by Bernard 21:57
-"ok sounds good"; criteria below to be confirmed before tagging; nothing run)
+# Amendment A2 to v15_prereg.md: two baseline conceptual models (APPROVED by Bernard 13 Dec 2026: plan 21:57 "ok sounds good",
+acceptance criteria 22:05 "yes"; tagged v15-A2-prereg-20261213 before any M-B run)
 
 ## Why
 The calibrated v15 baseline (Phase 2a + A1: 2D scaling factor +2.0, H 40 m, point source) reproduces the borehole-log fracture
@@ -22,7 +22,7 @@ Standard treatment: conceptual-model (structural) uncertainty, bracketed by two 
 Phase 2b (p2_baseline protocol: selection rule on pool 27-50, 19 unknowns, prior N(0,1), floor 0.35, variant B hold-out, 8/8/2 starts,
 RML first 4 admissible x 10, twin network 47 x 10), P2M (R1-R6) and Phase 3 (p3_prereg + the v15 unit amendment + secondary variant).
 
-## Acceptance criteria per model after Phase 2b (to be confirmed by Bernard)
+## Acceptance criteria per model after Phase 2b (confirmed 22:05)
 (a) the selection finds 10 admissible networks in the pool 27-50; (b) twin coverage VALID by the existing rule; (c) median held-out
 whitened RMS over the 10 best fits <= 1.5 (v13 frozen: 1.35). A model failing any criterion is reported as a sensitivity case, not as
 evidence.
