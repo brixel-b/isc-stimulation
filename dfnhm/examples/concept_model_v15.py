@@ -58,6 +58,10 @@ def T_to_b(T, fluid):
 GEN = os.environ.get('GEN', 'v15')
 V15 = dict(bg=dict(p21=0.681, sealed=0.32), dz=dict(peak={'S1': 1.037, 'S3': 1.541}, beta={'S1': 0.638, 'S3': 1.023}, sealed={'S1': 0.09, 'S3': 0.02}),
            jitter=5.0, l0=0.15)
+# pre-registered sensitivities (v15_prereg.md section 6) via environment; defaults = primary
+if os.environ.get('V15_BG_P21'): V15['bg']['p21'] = float(os.environ['V15_BG_P21'])
+if os.environ.get('V15_DZ_PEAK_S1'): V15['dz']['peak']['S1'] = float(os.environ['V15_DZ_PEAK_S1'])
+if os.environ.get('V15_DZ_PEAK_S3'): V15['dz']['peak']['S3'] = float(os.environ['V15_DZ_PEAK_S3'])
 _ANG = None
 def _angles():
     """weighted in-section angles of OPEN logged fractures: background (> 2 m from the nearest S1/S3 pick), S1 and S3 (<= 2 m)."""
@@ -111,7 +115,8 @@ def build(cfg=CFG, wells=None, verbose=True):
         add(np.r_[p1, p2][None], -99, False, True, dip, 1, zi, 0.0, 0.0, 'core')
 
     # ---- damage zones
-    dz = cfg['dz']
+    dz = dict(cfg['dz'])
+    if os.environ.get('DZ_ALPHA'): dz['alpha'] = float(os.environ['DZ_ALPHA'])   # v15 sensitivity S-b / S-c
     lz_mean = _sample_lengths(rng_dz, 50000, dz['lmin'], dz['lmax'], dz['alpha']).mean()
     for zi, (zn, kind, p1, p2, st, dip) in enumerate(cores):
         t = (p2 - p1) / np.linalg.norm(p2 - p1); nrm = np.array([-t[1], t[0]])
