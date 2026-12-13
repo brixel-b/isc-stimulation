@@ -1,4 +1,4 @@
-# Phase 3 pre-registration (DRAFT, 13 Dec 2026, not tagged until Bernard approves)
+# Phase 3 pre-registration (APPROVED by Bernard 13 Dec 2026 10:28; tagged p3-prereg-20261213 before any Phase 3 output)
 
 **Name:** kinematic reconstruction of the stimulation sequence.
 **Question:** how did network connectivity build up through HS2 → HS4 → HS5 → HS3 → HS8 → HS1, and which stimulation contributed most?
