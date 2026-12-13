@@ -1,0 +1,13 @@
+r27: choke contrast +2.67  trend-measured +1.94  fitted interval mult +1.76
+r31: choke contrast +2.97  trend-measured +3.73  fitted interval mult +1.57
+r32: choke contrast +2.75  trend-measured +2.82  fitted interval mult +1.71
+r33: choke contrast +2.63  trend-measured +2.67  fitted interval mult +1.97
+r34: choke contrast +2.65  trend-measured +3.28  fitted interval mult +2.09
+r35: choke contrast +3.02  trend-measured +2.21  fitted interval mult +1.96
+r36: choke contrast +2.72  trend-measured +3.50  fitted interval mult -0.34
+r39: choke contrast +2.96  trend-measured +2.43  fitted interval mult +1.50
+r40: choke contrast +2.52  trend-measured +3.48  fitted interval mult +1.26
+r41: choke contrast +2.83  trend-measured +2.95  fitted interval mult +1.80
+pooled median contrast 2.73  rho(contrast,mult) SignificanceResult(statistic=np.float64(-0.05454545454545454), pvalue=np.float64(0.8810361811618526))
+
+[exited with code 0]
