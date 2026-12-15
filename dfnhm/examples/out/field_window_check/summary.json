@@ -1,0 +1,15 @@
+{
+ "validation_max_abs_dlogD": 0.01847400492994211,
+ "validation_ok": false,
+ "n_usable": 23,
+ "n_common": 23,
+ "excluded": [],
+ "median_dlogD_orig_usable": 0.40144693375981094,
+ "median_dlogD_orig_same_pairs": 0.40144693375981094,
+ "median_dlogD_common": 0.3225216824854866,
+ "median_dlogD_common_changed_design": 0.3397645131735323,
+ "median_dlogD_orig_changed_design": 0.5210739558917297,
+ "n_changed_design": 15,
+ "median_dlogT_common": 0.15660127967451434,
+ "verdict": "VALIDATION FAILED"
+}
