@@ -1,0 +1,233 @@
+{
+ "prereg_tag": "dkconn-prereg-20261215",
+ "power": {
+  "0.5": 0.4077808379811576,
+  "0.7": 0.720362479169448,
+  "0.9": 0.9837589815215924
+ },
+ "underpowered_rule": false,
+ "table": [
+  {
+   "interval": "inj1p1",
+   "stim": true,
+   "dlogk": 0.786,
+   "absdk": 0.786,
+   "Dmin": 2.5019,
+   "Dmean": 11.2217,
+   "C": 0.5556,
+   "nC": 9,
+   "C2": NaN
+  },
+  {
+   "interval": "inj1p2",
+   "stim": true,
+   "dlogk": 1.833,
+   "absdk": 1.833,
+   "Dmin": 0.7024,
+   "Dmean": 7.3756,
+   "C": 0.25,
+   "nC": 8,
+   "C2": NaN
+  },
+  {
+   "interval": "inj1p3",
+   "stim": true,
+   "dlogk": 1.049,
+   "absdk": 1.049,
+   "Dmin": 0.1983,
+   "Dmean": 6.7407,
+   "C": 0.4444,
+   "nC": 9,
+   "C2": NaN
+  },
+  {
+   "interval": "inj1p4",
+   "stim": true,
+   "dlogk": 0.785,
+   "absdk": 0.785,
+   "Dmin": 0.2996,
+   "Dmean": 7.6094,
+   "C": 0.5556,
+   "nC": 9,
+   "C2": NaN
+  },
+  {
+   "interval": "inj1p5",
+   "stim": true,
+   "dlogk": 2.305,
+   "absdk": 2.305,
+   "Dmin": 0.4972,
+   "Dmean": 10.544,
+   "C": 0.375,
+   "nC": 8,
+   "C2": NaN
+  },
+  {
+   "interval": "inj2p1",
+   "stim": true,
+   "dlogk": 1.761,
+   "absdk": 1.761,
+   "Dmin": 1.5005,
+   "Dmean": 14.1019,
+   "C": 0.2,
+   "nC": 5,
+   "C2": NaN
+  },
+  {
+   "interval": "inj2p2",
+   "stim": false,
+   "dlogk": 0.238,
+   "absdk": 0.238,
+   "Dmin": 9.75,
+   "Dmean": 12.6344,
+   "C": 0.2,
+   "nC": 5,
+   "C2": NaN
+  },
+  {
+   "interval": "inj2p3",
+   "stim": false,
+   "dlogk": -0.137,
+   "absdk": 0.137,
+   "Dmin": 10.6921,
+   "Dmean": 13.1072,
+   "C": 0.2727,
+   "nC": 11,
+   "C2": NaN
+  },
+  {
+   "interval": "inj2p5",
+   "stim": false,
+   "dlogk": -0.756,
+   "absdk": 0.756,
+   "Dmin": 9.0674,
+   "Dmean": 16.981,
+   "C": 0.4545,
+   "nC": 11,
+   "C2": NaN
+  },
+  {
+   "interval": "prp1p1",
+   "stim": false,
+   "dlogk": -0.181,
+   "absdk": 0.181,
+   "Dmin": 8.6156,
+   "Dmean": 15.8978,
+   "C": 0.3636,
+   "nC": 11,
+   "C2": 0.0739
+  },
+  {
+   "interval": "prp1p2",
+   "stim": false,
+   "dlogk": -1.124,
+   "absdk": 1.124,
+   "Dmin": 7.4956,
+   "Dmean": 9.7973,
+   "C": 0.4,
+   "nC": 10,
+   "C2": 0.6792
+  },
+  {
+   "interval": "prp1p3",
+   "stim": false,
+   "dlogk": 0.152,
+   "absdk": 0.152,
+   "Dmin": 6.1319,
+   "Dmean": 11.6046,
+   "C": 0.4,
+   "nC": 10,
+   "C2": 0.1253
+  },
+  {
+   "interval": "prp2p1",
+   "stim": false,
+   "dlogk": 0.709,
+   "absdk": 0.709,
+   "Dmin": 9.1821,
+   "Dmean": 13.7388,
+   "C": 0.0,
+   "nC": 3,
+   "C2": 0.167
+  },
+  {
+   "interval": "prp2p2",
+   "stim": false,
+   "dlogk": 1.599,
+   "absdk": 1.599,
+   "Dmin": 5.5675,
+   "Dmean": 11.3317,
+   "C": 0.375,
+   "nC": 8,
+   "C2": 0.7897
+  },
+  {
+   "interval": "prp3p1",
+   "stim": false,
+   "dlogk": 0.001,
+   "absdk": 0.001,
+   "Dmin": 16.198,
+   "Dmean": 17.4376,
+   "C": 0.2,
+   "nC": 5,
+   "C2": 0.0284
+  },
+  {
+   "interval": "prp3p2",
+   "stim": false,
+   "dlogk": 0.394,
+   "absdk": 0.394,
+   "Dmin": 13.0817,
+   "Dmean": 19.7004,
+   "C": 0.0,
+   "nC": 3,
+   "C2": 0.0395
+  }
+ ],
+ "primary": {
+  "n": 10,
+  "rho_C": 0.2935903373670295,
+  "p_exact": 0.2036552028218695,
+  "n_permutations": 3628800,
+  "rho_negD": 0.5636363636363636,
+  "delta": -0.2700460262693341,
+  "jackknife_se": 0.2872339368397796,
+  "ci95": [
+   -0.9198143338901688,
+   0.3797222813515005
+  ],
+  "williams_t": -1.1243662083299926,
+  "williams_p_one_sided": 0.851034818752596,
+  "P1": "NOT SUPPORTED",
+  "P2": "NOT SUPPORTED"
+ },
+ "S1_signed": {
+  "rho_C": -0.5810642093722459,
+  "rho_negD": -0.01818181818181818
+ },
+ "S2_C2_PRP": {
+  "n": 7,
+  "rho_absdk_C2": 0.8571428571428573,
+  "rho_absdk_negD": 0.5357142857142858
+ },
+ "S3_mean_distance": {
+  "rho_absdk_negDmean": 0.38181818181818183
+ },
+ "S4_leave_one_out_rho_C": {
+  "inj2p2": 0.3697609549990479,
+  "inj2p3": 0.27006383122231103,
+  "inj2p5": 0.10127393670836665,
+  "prp1p1": 0.3122613048507972,
+  "prp1p2": 0.14286218715872304,
+  "prp1p3": 0.45379753568064973,
+  "prp2p1": 0.3949719292035284,
+  "prp2p2": 0.19410837869103612,
+  "prp3p1": 0.2437060839766452,
+  "prp3p2": 0.3949719292035284
+ },
+ "S5_all16": {
+  "n": 16,
+  "rho_absdk_C": 0.22781463913436636,
+  "rho_absdk_negD": 0.75
+ }
+}
