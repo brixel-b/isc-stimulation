@@ -1,4 +1,4 @@
-# Amendment A4: after Phase 2b — P2M and Phase 3 on both conceptual models (DRAFT 15 Dec 2026, awaiting Bernard's approval)
+# Amendment A4: after Phase 2b — P2M and Phase 3 on both conceptual models (APPROVED by Bernard 15 Dec 2026 11:01 "approved"; tagged v15-A4-prereg-20261215 before any P2M or Phase 3 output for either model)
 
 Written after the Phase 2b results (tags p2b-mb-results-20261214, p2b-v15-results-20261215) and the descriptive diagnostics of 15 Dec
 (running log), BEFORE any P2M or Phase 3 output for either model. Amends v15_amendment_A2.md; everything not changed here stands as
@@ -56,7 +56,7 @@ Reason: the field data carry the tunnel signature, but both models couple the in
   same-borehole pairs; storativity bias; baseline parameters not individually resolved.
 
 ## 8. Compute and rules
-- Server (CCX33, 8 vCPU): one package running P2M (both models), the tunnel sensitivity and Phase 3 (both models). Portability gate
+- Scope confirmed with the approval: tunnel sensitivity on best fits only (Phase 3: variant A only). Server (CCX33, 8 vCPU): one package running P2M (both models), the tunnel sensitivity and Phase 3 (both models). Portability gate
   first (A3 tolerances). Estimated 6-10 h in total; estimate to be refined with a timing test before upload.
 - Tags: v15-A4-prereg-<date> before running; p2m-{mb,v15}-results-<date> and p3-{mb,v15}-results-<date> after. Results frozen
   (chattr +i, SHA-256 manifests). Nothing tuned against post-stimulation data.
