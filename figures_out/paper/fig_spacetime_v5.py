@@ -1,0 +1,103 @@
+"""Seismicity and deformation in space and time, per stimulation (draft v5, 15 Dec 2026; v5: rows in stimulation order HS2, HS4, HS5, HS3, HS8, HS1 (Bernard), S1/S3 group labels and group gap removed (fault zone named in each row label); v4: injection-pressure axis label moved above the axis (overlapped the strain label); v3: panel c narrower so the right axis label is not clipped; v2: taller page and shorter rows so the legend and colour bar clear the last row, wider gap between b and c, row labels in ink). FIELD DATA. Style of Fig. 1 (v24).
+Rows: one stimulation each, S3 then S1 fault zones. Time is hours since the start of that stimulation's injection log.
+a (map): borehole-plane section, +-12 m around the injection interval. Events of that stimulation (all located events, projected),
+   coloured by time; fault-zone traces; test intervals; cross-hole couplings at the injection interval before (grey) and gained (red, FLD3 class_3).
+b (r-t): 3D distance of each event from the injection point vs time, size by magnitude; injection pressure (thin red, right axis).
+c (strain vs seismicity): FBG strain change at the three sensors nearest to the injection point (30 s running median) and cumulative
+   events (black step, right axis, fraction of that stimulation's total). Dotted: first time |strain change| > 20 microstrain at the nearest
+   sensor; dashed: first located event.
+usage (from isc_in/src): python3 scripts/fig_spacetime_v1.py <hs_x root> <out stem> <FLD3 pairs.csv>"""
+import sys, os, glob, numpy as np, pandas as pd, h5py, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+from matplotlib.collections import LineCollection
+from matplotlib.colors import LinearSegmentedColormap, Normalize
+from matplotlib.lines import Line2D as L
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from gts_geom import load; from fault_traces import traces
+SRC, OUT, FLD = sys.argv[1], sys.argv[2], sys.argv[3]
+for e in (".png", ".pdf"): assert not os.path.exists(OUT + e), OUT + e
+INK, INK2, SPC = "#222222", "#6b6b6b", "#8a8a8a"
+plt.rcParams.update({"font.size": 7, "font.family": "DejaVu Sans", "axes.linewidth": 0.9, "axes.edgecolor": SPC,
+                     "xtick.major.width": 0.7, "ytick.major.width": 0.7, "xtick.major.size": 2.5, "ytick.major.size": 2.5})
+HSC = {"HS4": ("#8073ac", "S3.1"), "HS5": ("#542788", "S3.2"), "HS1": ("#f1b6da", "S1.3"), "HS2": ("#de77ae", "S1.2"), "HS3": ("#c51b7d", "S1.1"), "HS8": ("#8e0152", "S1.0")}
+ROWS = ["HS2", "HS4", "HS5", "HS3", "HS8", "HS1"]; TMAX = 8.0; R_MAP = 12.0; THR = 20.0   # rows in stimulation order
+TCM = LinearSegmentedColormap.from_list("t", ["#fde0c5", "#f59e72", "#d6604d", "#8c2d04", "#3d1302"]); TN = Normalize(0, TMAX)
+CP, CG, CB = "#c0392b", "#d7301f", "#b8b8b8"
+bh, tun, pk = load(); M = pd.read_csv("data/interval_midpoints.csv", index_col=0); HSI = pd.read_csv("data/hs_injection_points.csv").set_index("hs")
+P0 = np.vstack([v for k, v in bh.items() if k in ("INJ1", "INJ2", "PRP1", "PRP2", "PRP3")]); c0 = P0.mean(0); _, _, Vt = np.linalg.svd(P0 - c0, full_matrices=False)
+pr = lambda X: np.c_[(np.atleast_2d(X) - c0) @ Vt[1], -(np.atleast_2d(X) - c0) @ Vt[0]]; FT = traces(c0, Vt)
+cat = pd.read_csv("data/seismic_catalogue_viewer.csv", parse_dates=["time_utc"])
+def dnum(ts): return ts.map(pd.Timestamp.toordinal).values + 366 + (ts.dt.hour.values*3600 + ts.dt.minute.values*60 + ts.dt.second.values)/86400.0
+cat["dn"] = dnum(cat.time_utc)
+F = pd.read_csv(FLD); IVP = {k: pr(M.loc[k, ["x", "y", "z"]].values.astype(float))[0] for k in M.index}
+# FBG sensors
+SEN = []
+for b in (1, 2, 3):
+    with h5py.File(f"{SRC}/HS4/HS4/FBG_strain_data/FBG_FBS{b}_strain_all_experiments.mat", "r") as h:
+        tt = h["time"][:, 0]; S = h[f"STRAIN{b}"][:]; DD = h[f"DD{b}"][:, 0]
+    P = bh[f"FBS{b}"]; sb = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    for j, d in enumerate(DD): SEN.append((f"FBS{b} {d:.1f} m", np.array([np.interp(d, sb, P[:, k]) for k in range(3)]), tt, S[:, j]))
+FH = 222.0; fig = plt.figure(figsize=(180/25.4, FH/25.4))
+top, rh, gap = 1 - 11/FH, 27.0/FH, 3.4/FH; xa, wa = 0.085, 0.17; xb, wb = 0.33, 0.25; xc, wc = 0.70, 0.205
+ONS = []
+for i, hs in enumerate(ROWS):
+    y0 = top - (i + 1)*rh - i*gap - 1.75/FH
+    f = glob.glob(f"{SRC}/{hs}/{hs}/Injection_protocol/*.dat")[0]; d = pd.read_csv(f); t0 = d.time_datenum.values[0]
+    th = (d.time_datenum.values - t0)*24; xi = HSI.loc[hs, ["x", "y", "z"]].values.astype(float); pi = pr(xi)[0]; iv = HSI.loc[hs, "interval"]
+    g = cat[cat.hs == hs].copy(); g["th"] = (g.dn - t0)*24; g = g[(g.th >= 0) & (g.th <= TMAX)].sort_values("th")
+    g["r"] = np.linalg.norm(g[["x", "y", "z"]].values.astype(float) - xi, axis=1); q = pr(g[["x", "y", "z"]].values.astype(float))
+    # a. map
+    ax = fig.add_axes([xa, y0, wa, rh]); ax.set_aspect("equal")
+    for z, Ls in FT.items():
+        for Lq in Ls: ax.plot(Lq[:, 0], Lq[:, 1], c="#9a9a9a", lw=0.7, ls=(0, (3, 2)), zorder=1)
+    G0 = F[((F.source == iv) | (F.obs == iv)) & F.class_3.isin(["both", "lost"])]; G1 = F[((F.source == iv) | (F.obs == iv)) & (F.class_3 == "gained")]
+    seg = lambda D: [np.vstack([IVP[a], IVP[b]]) for a, b in zip(D.source, D.obs) if a in IVP and b in IVP]
+    ax.add_collection(LineCollection(seg(G0), colors=CB, lw=0.7, zorder=2)); ax.add_collection(LineCollection(seg(G1), colors=CG, lw=1.3, zorder=3))
+    ax.scatter(q[:, 0], q[:, 1], s=2.2, c=TCM(TN(g.th.values)), lw=0, alpha=0.85, zorder=4, rasterized=True)
+    for k, p in IVP.items(): ax.plot(*p, "o", ms=2.6, mfc="white", mec="#333333", mew=0.6, zorder=5)
+    ax.plot(*pi, "o", ms=7, mfc="none", mec=HSC[hs][0], mew=1.4, zorder=6)
+    ax.set_xlim(pi[0] - R_MAP, pi[0] + R_MAP); ax.set_ylim(pi[1] - R_MAP, pi[1] + R_MAP); ax.set_xticks([]); ax.set_yticks([])
+    for s_ in ax.spines.values(): s_.set_color(SPC); s_.set_linewidth(0.7)
+    ax.text(-0.36, 0.5, f"{hs}\n{HSC[hs][1]}\n{iv[:-2].upper()}-{iv[-1]}", transform=ax.transAxes, ha="center", va="center", fontsize=7, fontweight="bold", color=INK, linespacing=1.2)
+    ax.plot(-0.36, 0.86, "o", ms=6, mfc=HSC[hs][0], mec="none", transform=ax.transAxes, clip_on=False)
+    ax.text(0.03, 0.04, f"{len(g)} ev.  +{len(G1)} / {len(G0)}", transform=ax.transAxes, fontsize=5.4, color=INK, bbox=dict(fc="white", ec="none", alpha=0.8, pad=0.3), zorder=7)
+    if i == len(ROWS) - 1: ax.plot([pi[0] + R_MAP - 6.5, pi[0] + R_MAP - 1.5], [pi[1] - R_MAP + 1.5]*2, c="k", lw=1); ax.text(pi[0] + R_MAP - 4, pi[1] - R_MAP + 2.2, "5 m", ha="center", fontsize=5.5)
+    # b. r-t
+    bx = fig.add_axes([xb, y0, wb, rh]); bp = bx.twinx()
+    bp.plot(th, d.Injection_Pressure_MPa.values, c=CP, lw=0.5, alpha=0.6, zorder=1); bp.set_ylim(0, 12); bp.set_yticks([0, 5, 10])
+    MA = g.MA.fillna(g.MA.min() if g.MA.notna().any() else -5).values
+    bx.scatter(g.th, g.r, s=1.5 + 6*np.clip(MA + 5.5, 0, 3), c=TCM(TN(g.th.values)), lw=0, alpha=0.85, zorder=3, rasterized=True)
+    bx.set_xlim(0, TMAX); bx.set_ylim(0, 22); bx.set_yticks([0, 10, 20]); bx.set_zorder(bp.get_zorder() + 1); bx.patch.set_visible(False)
+    bx.set_ylabel("r (m)"); bp.tick_params(axis="y", colors=CP, labelsize=6); bp.spines["right"].set_color(CP)
+    if i == 0: bp.text(1.04, 1.02, "p_inj\n(MPa)", transform=bp.transAxes, ha="center", va="bottom", fontsize=6, color=CP)
+    # c. strain + cumulative events
+    cx = fig.add_axes([xc, y0, wc, rh]); cc = cx.twinx()
+    dist = np.array([np.linalg.norm(s[1] - xi) for s in SEN]); near = np.argsort(dist)[:3]; tsx = None
+    for rank, j in enumerate(near):
+        name, _, tt, ss = SEN[j]; m = (tt >= t0) & (tt <= t0 + TMAX/24)
+        sm = pd.Series(ss[m]).rolling(31, center=True, min_periods=1).median().values; sm = sm - sm[0]; tth = (tt[m] - t0)*24
+        cx.plot(tth[::5], sm[::5], c=["#0e7c86", "#4fb3bf", "#a6dbe0"][rank], lw=0.8, zorder=3 - rank*0.1, label=f"{name} ({dist[j]:.1f} m)")
+        if rank == 0:
+            k_ = np.where(np.abs(sm) > THR)[0]; tsx = tth[k_[0]] if len(k_) else np.nan
+    cc.step(np.r_[0, g.th.values, TMAX], np.r_[0, np.arange(1, len(g) + 1), len(g)]/max(len(g), 1), where="post", c=INK, lw=0.9)
+    te = g.th.values[0] if len(g) else np.nan
+    if np.isfinite(tsx): cx.axvline(tsx, c="#0e7c86", ls=":", lw=0.9)
+    if np.isfinite(te): cx.axvline(te, c=INK, ls="--", lw=0.8)
+    ONS.append((hs, round(tsx, 3) if np.isfinite(tsx) else None, round(te, 3) if np.isfinite(te) else None, SEN[near[0]][0], round(dist[near[0]], 1)))
+    cx.set_xlim(0, TMAX); cx.set_ylim(-250, 250); cx.set_yticks([-200, 0, 200]); cx.axhline(0, c=SPC, lw=0.5, zorder=1); cx.set_ylabel("Δε (µε)")
+    cc.set_ylim(0, 1.05); cc.set_yticks([0, 0.5, 1]); cc.tick_params(labelsize=6)
+    if i == 0: cc.set_ylabel("cum. events\n(fraction)")
+    cx.legend(fontsize=4.8, frameon=False, loc="lower right", handlelength=1.0, borderaxespad=0.2)
+    for a in (bx, cx): a.spines["top"].set_visible(False)
+    for a in (bp, cc): a.spines["top"].set_visible(False); a.spines["left"].set_visible(False)
+    if i < len(ROWS) - 1:
+        plt.setp(bx.get_xticklabels(), visible=False); plt.setp(cx.get_xticklabels(), visible=False)
+    else: bx.set_xlabel("time since injection start (h)"); cx.set_xlabel("time since injection start (h)")
+    if i == 0:
+        ax.set_title("a. Events and couplings", loc="left", fontsize=7, fontweight="bold"); bx.set_title("b. Event distance vs time", loc="left", fontsize=7, fontweight="bold")
+        cx.set_title("c. Strain (FBG) vs cumulative events", loc="left", fontsize=7, fontweight="bold")
+cax = fig.add_axes([0.62, 0.058, 0.30, 0.007]); cb = fig.colorbar(plt.cm.ScalarMappable(cmap=TCM, norm=TN), cax=cax, orientation="horizontal"); cb.set_label("event time since injection start (h)", fontsize=6); cb.ax.tick_params(labelsize=6, length=2); cb.outline.set_linewidth(0.6)
+fig.legend(handles=[L([], [], c=CB, lw=0.9, label="coupled before"), L([], [], c=CG, lw=1.3, label="coupling gained"), L([], [], c="#9a9a9a", lw=0.8, ls=(0, (3, 2)), label="fault-zone trace"),
+                    L([], [], c=CP, lw=0.8, alpha=0.7, label="injection pressure"), L([], [], c=INK, lw=0.9, label="cumulative events"),
+                    L([], [], c="#0e7c86", ls=":", lw=0.9, label=f"strain > {THR:.0f} µε (nearest)"), L([], [], c=INK, ls="--", lw=0.8, label="first event")],
+           loc="lower left", ncol=4, fontsize=5.6, frameon=False, bbox_to_anchor=(0.01, 0.005))
+fig.savefig(OUT + ".png", dpi=300); fig.savefig(OUT + ".pdf", dpi=300); print("saved", OUT)
+print(pd.DataFrame(ONS, columns=["hs", "t_strain20_h", "t_first_event_h", "nearest_sensor", "dist_m"]).to_string())
