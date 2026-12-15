@@ -1,4 +1,6 @@
-# Permeability change at unstimulated intervals: distance vs connectivity (PRE-REGISTRATION DRAFT, 15 Dec 2026)
+# Permeability change at unstimulated intervals: distance vs connectivity (PRE-REGISTRATION DRAFT v2, 15 Dec 2026)
+
+v2 (Bernard: no randomisation): every random step replaced by a deterministic one; the result does not depend on a seed.
 
 Status: DRAFT for Bernard's approval; nothing below has been computed. On approval: commit + annotated tag `dkconn-prereg-20261215`;
 results: commit + tag `dkconn-results-<date>`, outputs `chattr +i` with a SHA-256 manifest.
@@ -28,13 +30,16 @@ fracture-network picture predicts that they follow connectivity, independent of 
 - Connectivity C2 (secondary): maximum over the six stimulations of the normalised pressure response during stimulation,
   dpmax / dp_inj (data/xhole_during_stim.csv). Available only for the 7 PRP intervals (INJ2 was monitored as one passive interval).
 
-## Primary readings
-P1 Connectivity. Spearman rho(|dlog k|, C), one-sided rho > 0; permutation p (100 000 permutations of C, seed 20261215).
-   SUPPORTED if p < 0.05.
-P2 Connectivity vs distance. Difference rho(|dlog k|, C) - rho(|dlog k|, -D); paired bootstrap over intervals (10 000 resamples, same
-   seed), 95 % percentile interval. SUPPORTED if the interval excludes 0 (connectivity the better predictor).
-Power (computed before the test, reported with it): for n = 10, simulated power of P1 at true rho = 0.5, 0.7, 0.9 (Gaussian copula,
-10 000 simulations). If power at rho = 0.7 is below 0.5, a non-significant P1 is reported as UNDERPOWERED, not as evidence against.
+## Primary readings (all deterministic; no random numbers, no seed)
+P1 Connectivity. Spearman rho(|dlog k|, C), one-sided rho > 0. Exact permutation p: rho recomputed for all 10! = 3 628 800 orderings of C
+   (average ranks for ties); p = share of orderings with rho >= observed. SUPPORTED if p < 0.05.
+P2 Connectivity vs distance. Difference delta = rho(|dlog k|, C) - rho(|dlog k|, -D). Deterministic jackknife: the 10 leave-one-out values
+   of delta give a standard error; 95 % interval delta +- t(0.975, 9) x SE. SUPPORTED if the interval excludes 0 (connectivity the
+   better predictor). Reported alongside, also deterministic: Williams' test for two dependent correlations sharing |dlog k|
+   (on Fisher-z values, n = 10).
+Power (computed before the test, analytic, no simulation): power of a one-sided Spearman test at alpha 0.05 with n = 10 for true rho =
+   0.5, 0.7, 0.9, from the Fisher-z approximation (z = atanh(rho), SE = sqrt(1.06/(n - 3))). If power at rho = 0.7 is below 0.5, a
+   non-significant P1 is reported as UNDERPOWERED, not as evidence against.
 
 ## Secondary (descriptive, no verdict)
 S1 Signed dlog k with C and D. S2 C2 on the 7 PRP intervals. S3 Mean distance instead of minimum distance. S4 Leave-one-out: P1 rho with
