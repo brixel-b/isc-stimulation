@@ -1,0 +1,4283 @@
+{
+ "prereg_tag": "pairs-prereg-20261215",
+ "models": {
+  "mb": {
+   "27": {
+    "excluded_receivers": [
+     "sbh4p1"
+    ],
+    "n_pairs": 192,
+    "P1": {
+     "n": 134,
+     "kappa": 0.5671540292417545,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 18,
+      "field R / model N": 6,
+      "field N / model R": 13,
+      "field N / model N": 97
+     },
+     "reading": "SUPPORTED"
+    },
+    "P1_all_pairs": {
+     "n": 170,
+     "kappa": 0.7345724907063197,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 52,
+      "field R / model N": 8,
+      "field N / model R": 13,
+      "field N / model N": 97
+     }
+    },
+    "P2_A": {
+     "n_field_gained": 19,
+     "n_model_gained": 11,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       9
+      ],
+      "inj1p3": [
+       1,
+       2
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       1
+      ],
+      "prp1p3": [
+       2,
+       1
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       2
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.3476116057914167,
+     "p": 0.0827917208279172,
+     "reading": "NOT SUPPORTED",
+     "recall": 0.2631578947368421,
+     "precision": 0.45454545454545453,
+     "tp": 5,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       9,
+       3
+      ]
+     }
+    },
+    "P2_B": {
+     "n_field_gained": 19,
+     "n_model_gained": 11,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       9
+      ],
+      "inj1p3": [
+       1,
+       2
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       2
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       1
+      ],
+      "prp1p3": [
+       2,
+       0
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       2
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.3220421473224205,
+     "p": 0.10698930106989302,
+     "reading": "NOT SUPPORTED",
+     "recall": 0.2631578947368421,
+     "precision": 0.45454545454545453,
+     "tp": 5,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       9,
+       3
+      ]
+     }
+    },
+    "model_classes_A": {
+     "neither": 106,
+     "both": 69,
+     "gained": 17
+    }
+   },
+   "31": {
+    "excluded_receivers": [
+     "sbh4p1"
+    ],
+    "n_pairs": 192,
+    "P1": {
+     "n": 129,
+     "kappa": 0.5565486421450668,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 19,
+      "field R / model N": 7,
+      "field N / model R": 13,
+      "field N / model N": 90
+     },
+     "reading": "SUPPORTED"
+    },
+    "P1_all_pairs": {
+     "n": 165,
+     "kappa": 0.7193877551020409,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 53,
+      "field R / model N": 9,
+      "field N / model R": 13,
+      "field N / model N": 90
+     }
+    },
+    "P2_A": {
+     "n_field_gained": 19,
+     "n_model_gained": 7,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       0
+      ],
+      "inj1p2": [
+       11,
+       6
+      ],
+      "inj1p3": [
+       1,
+       1
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       0
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       0
+      ],
+      "prp1p3": [
+       2,
+       0
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       2
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.19768024542370585,
+     "p": 0.23267673232676733,
+     "reading": "NOT SUPPORTED",
+     "recall": 0.10526315789473684,
+     "precision": 0.2857142857142857,
+     "tp": 2,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       6,
+       2
+      ]
+     }
+    },
+    "P2_B": {
+     "n_field_gained": 19,
+     "n_model_gained": 8,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       6
+      ],
+      "inj1p3": [
+       1,
+       1
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       0
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       1
+      ],
+      "prp1p3": [
+       2,
+       0
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       2
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.36844879831020816,
+     "p": 0.0638936106389361,
+     "reading": "NOT SUPPORTED",
+     "recall": 0.10526315789473684,
+     "precision": 0.25,
+     "tp": 2,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       7,
+       2
+      ]
+     }
+    },
+    "model_classes_A": {
+     "neither": 108,
+     "both": 69,
+     "gained": 14,
+     "lost": 1
+    }
+   },
+   "32": {
+    "excluded_receivers": [
+     "sbh4p1"
+    ],
+    "n_pairs": 192,
+    "P1": {
+     "n": 132,
+     "kappa": 0.5757780784844386,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 19,
+      "field R / model N": 7,
+      "field N / model R": 12,
+      "field N / model N": 94
+     },
+     "reading": "SUPPORTED"
+    },
+    "P1_all_pairs": {
+     "n": 168,
+     "kappa": 0.7342573064175957,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 53,
+      "field R / model N": 9,
+      "field N / model R": 12,
+      "field N / model N": 94
+     }
+    },
+    "P2_A": {
+     "n_field_gained": 19,
+     "n_model_gained": 12,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       2
+      ],
+      "inj1p2": [
+       11,
+       9
+      ],
+      "inj1p3": [
+       1,
+       2
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       1
+      ],
+      "prp1p3": [
+       2,
+       1
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       3
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.408630392477585,
+     "p": 0.05909409059094091,
+     "reading": "NOT SUPPORTED",
+     "recall": 0.2631578947368421,
+     "precision": 0.4166666666666667,
+     "tp": 5,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       10,
+       3
+      ]
+     }
+    },
+    "P2_B": {
+     "n_field_gained": 19,
+     "n_model_gained": 17,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       5
+      ],
+      "inj1p2": [
+       11,
+       9
+      ],
+      "inj1p3": [
+       1,
+       2
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       2
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       4
+      ],
+      "prp1p3": [
+       2,
+       2
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       4
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       1
+      ]
+     },
+     "rho": 0.43728321765884215,
+     "p": 0.03849615038496151,
+     "reading": "SUPPORTED",
+     "recall": 0.3684210526315789,
+     "precision": 0.4117647058823529,
+     "tp": 7,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       13,
+       3
+      ]
+     }
+    },
+    "model_classes_A": {
+     "neither": 105,
+     "both": 69,
+     "gained": 18
+    }
+   },
+   "33": {
+    "excluded_receivers": [
+     "sbh4p1"
+    ],
+    "n_pairs": 192,
+    "P1": {
+     "n": 130,
+     "kappa": 0.5258620689655173,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 19,
+      "field R / model N": 7,
+      "field N / model R": 15,
+      "field N / model N": 89
+     },
+     "reading": "SUPPORTED"
+    },
+    "P1_all_pairs": {
+     "n": 166,
+     "kappa": 0.7240024183796857,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 55,
+      "field R / model N": 7,
+      "field N / model R": 15,
+      "field N / model N": 89
+     }
+    },
+    "P2_A": {
+     "n_field_gained": 19,
+     "n_model_gained": 9,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       8
+      ],
+      "inj1p3": [
+       1,
+       1
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       1
+      ],
+      "inj2p2": [
+       2,
+       0
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       0
+      ],
+      "prp1p3": [
+       2,
+       0
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       2
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.36844879831020816,
+     "p": 0.050294970502949704,
+     "reading": "NOT SUPPORTED",
+     "recall": 0.21052631578947367,
+     "precision": 0.4444444444444444,
+     "tp": 4,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       8,
+       2
+      ]
+     }
+    },
+    "P2_B": {
+     "n_field_gained": 19,
+     "n_model_gained": 15,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       5
+      ],
+      "inj1p2": [
+       11,
+       8
+      ],
+      "inj1p3": [
+       1,
+       1
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       1
+      ],
+      "inj2p2": [
+       2,
+       0
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       2
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       3
+      ],
+      "prp1p3": [
+       2,
+       2
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       4
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.5464363993465471,
+     "p": 0.0032996700329967,
+     "reading": "SUPPORTED",
+     "recall": 0.3157894736842105,
+     "precision": 0.4,
+     "tp": 6,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       12,
+       2
+      ]
+     }
+    },
+    "model_classes_A": {
+     "neither": 101,
+     "both": 75,
+     "gained": 16
+    }
+   },
+   "34": {
+    "excluded_receivers": [
+     "sbh4p1"
+    ],
+    "n_pairs": 192,
+    "P1": {
+     "n": 130,
+     "kappa": 0.5473537604456825,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 18,
+      "field R / model N": 6,
+      "field N / model R": 14,
+      "field N / model N": 92
+     },
+     "reading": "SUPPORTED"
+    },
+    "P1_all_pairs": {
+     "n": 165,
+     "kappa": 0.730077120822622,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 52,
+      "field R / model N": 7,
+      "field N / model R": 14,
+      "field N / model N": 92
+     }
+    },
+    "P2_A": {
+     "n_field_gained": 19,
+     "n_model_gained": 9,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       8
+      ],
+      "inj1p3": [
+       1,
+       1
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       0
+      ],
+      "prp1p3": [
+       2,
+       0
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       2
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.36844879831020816,
+     "p": 0.071992800719928,
+     "reading": "NOT SUPPORTED",
+     "recall": 0.21052631578947367,
+     "precision": 0.4444444444444444,
+     "tp": 4,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       8,
+       2
+      ]
+     }
+    },
+    "P2_B": {
+     "n_field_gained": 19,
+     "n_model_gained": 11,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       9
+      ],
+      "inj1p3": [
+       1,
+       1
+      ],
+      "inj1p4": [
+       3,
+       2
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       2
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       0
+      ],
+      "prp1p3": [
+       2,
+       0
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       2
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.44459518435843676,
+     "p": 0.033596640335966405,
+     "reading": "SUPPORTED",
+     "recall": 0.3157894736842105,
+     "precision": 0.5454545454545454,
+     "tp": 6,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       10,
+       3
+      ]
+     }
+    },
+    "model_classes_A": {
+     "neither": 105,
+     "both": 69,
+     "gained": 18
+    }
+   },
+   "35": {
+    "excluded_receivers": [
+     "sbh4p1"
+    ],
+    "n_pairs": 192,
+    "P1": {
+     "n": 126,
+     "kappa": 0.5007923930269415,
+     "p": 0.0005999400059994001,
+     "confusion": {
+      "field R / model R": 21,
+      "field R / model N": 5,
+      "field N / model R": 20,
+      "field N / model N": 80
+     },
+     "reading": "SUPPORTED"
+    },
+    "P1_all_pairs": {
+     "n": 161,
+     "kappa": 0.6851779429018382,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 56,
+      "field R / model N": 5,
+      "field N / model R": 20,
+      "field N / model N": 80
+     }
+    },
+    "P2_A": {
+     "n_field_gained": 19,
+     "n_model_gained": 11,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       0
+      ],
+      "inj1p2": [
+       11,
+       7
+      ],
+      "inj1p3": [
+       1,
+       0
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       1
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       3
+      ],
+      "prp1p3": [
+       2,
+       2
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       2
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       1
+      ]
+     },
+     "rho": 0.2584792918859891,
+     "p": 0.14338566143385661,
+     "reading": "NOT SUPPORTED",
+     "recall": 0.21052631578947367,
+     "precision": 0.36363636363636365,
+     "tp": 4,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       7,
+       1
+      ]
+     }
+    },
+    "P2_B": {
+     "n_field_gained": 19,
+     "n_model_gained": 10,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       0
+      ],
+      "inj1p2": [
+       11,
+       7
+      ],
+      "inj1p3": [
+       1,
+       0
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       1
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       3
+      ],
+      "prp1p3": [
+       2,
+       1
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       1
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       1
+      ]
+     },
+     "rho": 0.35297688355242346,
+     "p": 0.06819318068193181,
+     "reading": "NOT SUPPORTED",
+     "recall": 0.21052631578947367,
+     "precision": 0.4,
+     "tp": 4,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       7,
+       1
+      ]
+     }
+    },
+    "model_classes_A": {
+     "neither": 91,
+     "both": 78,
+     "gained": 22,
+     "lost": 1
+    }
+   },
+   "36": {
+    "excluded_receivers": [
+     "sbh4p1"
+    ],
+    "n_pairs": 192,
+    "P1": {
+     "n": 134,
+     "kappa": 0.5313195548489664,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 19,
+      "field R / model N": 6,
+      "field N / model R": 16,
+      "field N / model N": 93
+     },
+     "reading": "SUPPORTED"
+    },
+    "P1_all_pairs": {
+     "n": 169,
+     "kappa": 0.712521263220176,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 53,
+      "field R / model N": 7,
+      "field N / model R": 16,
+      "field N / model N": 93
+     }
+    },
+    "P2_A": {
+     "n_field_gained": 19,
+     "n_model_gained": 13,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       2
+      ],
+      "inj1p2": [
+       11,
+       10
+      ],
+      "inj1p3": [
+       1,
+       3
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       2
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       1
+      ],
+      "prp1p3": [
+       2,
+       0
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       2
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.40971689944266343,
+     "p": 0.030496950304969503,
+     "reading": "SUPPORTED",
+     "recall": 0.3157894736842105,
+     "precision": 0.46153846153846156,
+     "tp": 6,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       12,
+       4
+      ]
+     }
+    },
+    "P2_B": {
+     "n_field_gained": 19,
+     "n_model_gained": 15,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       5
+      ],
+      "inj1p2": [
+       11,
+       10
+      ],
+      "inj1p3": [
+       1,
+       2
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       1
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       2
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       1
+      ],
+      "prp1p3": [
+       2,
+       1
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       3
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.5426376139872497,
+     "p": 0.0034996500349965005,
+     "reading": "SUPPORTED",
+     "recall": 0.42105263157894735,
+     "precision": 0.5333333333333333,
+     "tp": 8,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       14,
+       3
+      ]
+     }
+    },
+    "model_classes_A": {
+     "neither": 96,
+     "both": 75,
+     "gained": 20,
+     "lost": 1
+    },
+    "sens": {
+     "2sigma": {
+      "P1": {
+       "n": 140,
+       "kappa": 0.5683646112600537,
+       "p": 9.999000099990002e-05,
+       "confusion": {
+        "field R / model R": 24,
+        "field R / model N": 7,
+        "field N / model R": 16,
+        "field N / model N": 93
+       }
+      },
+      "P2_A": {
+       "n_field_gained": 26,
+       "n_model_gained": 14,
+       "per_interval": {
+        "inj1p1": [
+         5,
+         2
+        ],
+        "inj1p2": [
+         13,
+         10
+        ],
+        "inj1p3": [
+         1,
+         3
+        ],
+        "inj1p4": [
+         3,
+         1
+        ],
+        "inj1p5": [
+         3,
+         1
+        ],
+        "inj2p1": [
+         2,
+         2
+        ],
+        "inj2p2": [
+         2,
+         1
+        ],
+        "inj2p3": [
+         1,
+         1
+        ],
+        "inj2p4": [
+         3,
+         1
+        ],
+        "inj2p5": [
+         4,
+         1
+        ],
+        "prp1p1": [
+         4,
+         0
+        ],
+        "prp1p2": [
+         4,
+         1
+        ],
+        "prp1p3": [
+         4,
+         1
+        ],
+        "prp2p1": [
+         1,
+         0
+        ],
+        "prp2p2": [
+         2,
+         3
+        ],
+        "prp3p1": [
+         0,
+         0
+        ],
+        "prp3p2": [
+         0,
+         0
+        ]
+       },
+       "rho": 0.3626166329257788,
+       "p": 0.18888111188881113,
+       "reading": "NOT SUPPORTED",
+       "recall": 0.2692307692307692,
+       "precision": 0.5,
+       "tp": 7,
+       "touch_S1_S3": {
+        "field": [
+         21,
+         4
+        ],
+        "model": [
+         12,
+         4
+        ]
+       }
+      }
+     },
+     "5sigma": {
+      "P1": {
+       "n": 124,
+       "kappa": 0.5445116681071738,
+       "p": 9.999000099990002e-05,
+       "confusion": {
+        "field R / model R": 14,
+        "field R / model N": 3,
+        "field N / model R": 14,
+        "field N / model N": 93
+       }
+      },
+      "P2_A": {
+       "n_field_gained": 13,
+       "n_model_gained": 10,
+       "per_interval": {
+        "inj1p1": [
+         3,
+         2
+        ],
+        "inj1p2": [
+         8,
+         9
+        ],
+        "inj1p3": [
+         1,
+         1
+        ],
+        "inj1p4": [
+         3,
+         1
+        ],
+        "inj1p5": [
+         2,
+         1
+        ],
+        "inj2p1": [
+         2,
+         1
+        ],
+        "inj2p2": [
+         2,
+         1
+        ],
+        "inj2p3": [
+         1,
+         1
+        ],
+        "inj2p4": [
+         1,
+         1
+        ],
+        "inj2p5": [
+         1,
+         1
+        ],
+        "prp1p1": [
+         1,
+         0
+        ],
+        "prp1p2": [
+         1,
+         1
+        ],
+        "prp1p3": [
+         0,
+         0
+        ],
+        "prp2p1": [
+         0,
+         0
+        ],
+        "prp2p2": [
+         0,
+         0
+        ],
+        "prp3p1": [
+         0,
+         0
+        ],
+        "prp3p2": [
+         0,
+         0
+        ]
+       },
+       "rho": 0.8749396064705858,
+       "p": 9.999000099990002e-05,
+       "reading": "SUPPORTED",
+       "recall": 0.46153846153846156,
+       "precision": 0.6,
+       "tp": 6,
+       "touch_S1_S3": {
+        "field": [
+         13,
+         4
+        ],
+        "model": [
+         10,
+         2
+        ]
+       }
+      }
+     }
+    }
+   },
+   "39": {
+    "excluded_receivers": [
+     "sbh4p1"
+    ],
+    "n_pairs": 192,
+    "P1": {
+     "n": 125,
+     "kappa": 0.5202372644801116,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 19,
+      "field R / model N": 7,
+      "field N / model R": 15,
+      "field N / model N": 84
+     },
+     "reading": "SUPPORTED"
+    },
+    "P1_all_pairs": {
+     "n": 161,
+     "kappa": 0.6630714745653574,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 51,
+      "field R / model N": 11,
+      "field N / model R": 15,
+      "field N / model N": 84
+     }
+    },
+    "P2_A": {
+     "n_field_gained": 19,
+     "n_model_gained": 8,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       5
+      ],
+      "inj1p3": [
+       1,
+       0
+      ],
+      "inj1p4": [
+       3,
+       0
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       0
+      ],
+      "inj2p3": [
+       1,
+       0
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       2
+      ],
+      "prp1p3": [
+       2,
+       2
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       3
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.38488015474702264,
+     "p": 0.0428957104289571,
+     "reading": "SUPPORTED",
+     "recall": 0.05263157894736842,
+     "precision": 0.125,
+     "tp": 1,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       5,
+       0
+      ]
+     }
+    },
+    "P2_B": {
+     "n_field_gained": 19,
+     "n_model_gained": 10,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       5
+      ],
+      "inj1p3": [
+       1,
+       0
+      ],
+      "inj1p4": [
+       3,
+       0
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       0
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       3
+      ],
+      "prp1p3": [
+       2,
+       2
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       5
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.38051991245815375,
+     "p": 0.04459554044595541,
+     "reading": "SUPPORTED",
+     "recall": 0.05263157894736842,
+     "precision": 0.1,
+     "tp": 1,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       5,
+       0
+      ]
+     }
+    },
+    "model_classes_A": {
+     "neither": 100,
+     "both": 74,
+     "gained": 16,
+     "lost": 2
+    }
+   },
+   "40": {
+    "excluded_receivers": [
+     "sbh4p1"
+    ],
+    "n_pairs": 192,
+    "P1": {
+     "n": 125,
+     "kappa": 0.5089285714285714,
+     "p": 0.00029997000299970003,
+     "confusion": {
+      "field R / model R": 18,
+      "field R / model N": 7,
+      "field N / model R": 15,
+      "field N / model N": 85
+     },
+     "reading": "SUPPORTED"
+    },
+    "P1_all_pairs": {
+     "n": 161,
+     "kappa": 0.7031187364707768,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 53,
+      "field R / model N": 8,
+      "field N / model R": 15,
+      "field N / model N": 85
+     }
+    },
+    "P2_A": {
+     "n_field_gained": 19,
+     "n_model_gained": 6,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       0
+      ],
+      "inj1p2": [
+       11,
+       5
+      ],
+      "inj1p3": [
+       1,
+       0
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       0
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       0
+      ],
+      "prp1p3": [
+       2,
+       1
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       1
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.36999783205030423,
+     "p": 0.039196080391960805,
+     "reading": "SUPPORTED",
+     "recall": 0.10526315789473684,
+     "precision": 0.3333333333333333,
+     "tp": 2,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       5,
+       1
+      ]
+     }
+    },
+    "P2_B": {
+     "n_field_gained": 19,
+     "n_model_gained": 6,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       5
+      ],
+      "inj1p3": [
+       1,
+       0
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       0
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       1
+      ],
+      "prp1p3": [
+       2,
+       0
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       0
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.6821835028427484,
+     "p": 0.0006999300069993001,
+     "reading": "SUPPORTED",
+     "recall": 0.10526315789473684,
+     "precision": 0.3333333333333333,
+     "tp": 2,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       6,
+       1
+      ]
+     }
+    },
+    "model_classes_A": {
+     "neither": 104,
+     "both": 72,
+     "gained": 14,
+     "lost": 2
+    }
+   },
+   "41": {
+    "excluded_receivers": [
+     "sbh4p1"
+    ],
+    "n_pairs": 192,
+    "P1": {
+     "n": 129,
+     "kappa": 0.5166893732970029,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 18,
+      "field R / model N": 5,
+      "field N / model R": 17,
+      "field N / model N": 89
+     },
+     "reading": "SUPPORTED"
+    },
+    "P1_all_pairs": {
+     "n": 165,
+     "kappa": 0.708637236084453,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 53,
+      "field R / model N": 6,
+      "field N / model R": 17,
+      "field N / model N": 89
+     }
+    },
+    "P2_A": {
+     "n_field_gained": 19,
+     "n_model_gained": 12,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       9
+      ],
+      "inj1p3": [
+       1,
+       1
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       1
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       2
+      ],
+      "prp1p3": [
+       2,
+       2
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       2
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.4403293797563587,
+     "p": 0.0321967803219678,
+     "reading": "SUPPORTED",
+     "recall": 0.3157894736842105,
+     "precision": 0.5,
+     "tp": 6,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       9,
+       2
+      ]
+     }
+    },
+    "P2_B": {
+     "n_field_gained": 19,
+     "n_model_gained": 13,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       2
+      ],
+      "inj1p2": [
+       11,
+       9
+      ],
+      "inj1p3": [
+       1,
+       1
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       1
+      ],
+      "inj2p2": [
+       2,
+       4
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       2
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       1
+      ],
+      "prp1p3": [
+       2,
+       1
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       1
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.7264525606840354,
+     "p": 0.00039996000399960006,
+     "reading": "SUPPORTED",
+     "recall": 0.3157894736842105,
+     "precision": 0.46153846153846156,
+     "tp": 6,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       10,
+       2
+      ]
+     }
+    },
+    "model_classes_A": {
+     "neither": 97,
+     "both": 74,
+     "gained": 21
+    }
+   }
+  },
+  "v15": {
+   "27": {
+    "excluded_receivers": [
+     "sbh4p1"
+    ],
+    "n_pairs": 192,
+    "P1": {
+     "n": 128,
+     "kappa": 0.568215892053973,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 17,
+      "field R / model N": 5,
+      "field N / model R": 13,
+      "field N / model N": 93
+     },
+     "reading": "SUPPORTED"
+    },
+    "P1_all_pairs": {
+     "n": 164,
+     "kappa": 0.7393515575333757,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 51,
+      "field R / model N": 7,
+      "field N / model R": 13,
+      "field N / model N": 93
+     }
+    },
+    "P2_A": {
+     "n_field_gained": 19,
+     "n_model_gained": 10,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       8
+      ],
+      "inj1p3": [
+       1,
+       1
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       2
+      ],
+      "prp1p3": [
+       2,
+       1
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       1
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.549479478519752,
+     "p": 0.010298970102989701,
+     "reading": "SUPPORTED",
+     "recall": 0.2631578947368421,
+     "precision": 0.5,
+     "tp": 5,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       8,
+       2
+      ]
+     }
+    },
+    "P2_B": {
+     "n_field_gained": 19,
+     "n_model_gained": 9,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       8
+      ],
+      "inj1p3": [
+       1,
+       1
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       2
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       1
+      ],
+      "prp1p3": [
+       2,
+       0
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       0
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.6215815605080611,
+     "p": 0.0037996200379962005,
+     "reading": "SUPPORTED",
+     "recall": 0.2631578947368421,
+     "precision": 0.5555555555555556,
+     "tp": 5,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       8,
+       2
+      ]
+     }
+    },
+    "model_classes_A": {
+     "neither": 106,
+     "both": 67,
+     "gained": 19
+    }
+   },
+   "31": {
+    "excluded_receivers": [
+     "sbh4p1"
+    ],
+    "n_pairs": 192,
+    "P1": {
+     "n": 129,
+     "kappa": 0.5679196129512466,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 17,
+      "field R / model N": 6,
+      "field N / model R": 12,
+      "field N / model N": 94
+     },
+     "reading": "SUPPORTED"
+    },
+    "P1_all_pairs": {
+     "n": 164,
+     "kappa": 0.7373478539397822,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 50,
+      "field R / model N": 8,
+      "field N / model R": 12,
+      "field N / model N": 94
+     }
+    },
+    "P2_A": {
+     "n_field_gained": 19,
+     "n_model_gained": 6,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       0
+      ],
+      "inj1p2": [
+       11,
+       6
+      ],
+      "inj1p3": [
+       1,
+       0
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       0
+      ],
+      "prp1p3": [
+       2,
+       0
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       0
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.5185629788417315,
+     "p": 0.0122987701229877,
+     "reading": "SUPPORTED",
+     "recall": 0.15789473684210525,
+     "precision": 0.5,
+     "tp": 3,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       6,
+       1
+      ]
+     }
+    },
+    "P2_B": {
+     "n_field_gained": 19,
+     "n_model_gained": 14,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       4
+      ],
+      "inj1p2": [
+       11,
+       8
+      ],
+      "inj1p3": [
+       1,
+       1
+      ],
+      "inj1p4": [
+       3,
+       2
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       2
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       2
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       1
+      ],
+      "prp1p3": [
+       2,
+       1
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       3
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.6539497158200036,
+     "p": 0.0007999200079992001,
+     "reading": "SUPPORTED",
+     "recall": 0.3684210526315789,
+     "precision": 0.5,
+     "tp": 7,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       13,
+       3
+      ]
+     }
+    },
+    "model_classes_A": {
+     "neither": 111,
+     "both": 65,
+     "gained": 16
+    }
+   },
+   "34": {
+    "excluded_receivers": [
+     "sbh4p1"
+    ],
+    "n_pairs": 192,
+    "P1": {
+     "n": 129,
+     "kappa": 0.6088817549491706,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 19,
+      "field R / model N": 5,
+      "field N / model R": 12,
+      "field N / model N": 93
+     },
+     "reading": "SUPPORTED"
+    },
+    "P1_all_pairs": {
+     "n": 165,
+     "kappa": 0.7555555555555556,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 53,
+      "field R / model N": 7,
+      "field N / model R": 12,
+      "field N / model N": 93
+     }
+    },
+    "P2_A": {
+     "n_field_gained": 19,
+     "n_model_gained": 10,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       8
+      ],
+      "inj1p3": [
+       1,
+       1
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       2
+      ],
+      "prp1p3": [
+       2,
+       1
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       1
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.549479478519752,
+     "p": 0.011898810118988102,
+     "reading": "SUPPORTED",
+     "recall": 0.2631578947368421,
+     "precision": 0.5,
+     "tp": 5,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       8,
+       2
+      ]
+     }
+    },
+    "P2_B": {
+     "n_field_gained": 19,
+     "n_model_gained": 8,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       8
+      ],
+      "inj1p3": [
+       1,
+       1
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       0
+      ],
+      "prp1p3": [
+       2,
+       0
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       0
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.6090143904385782,
+     "p": 0.0057994200579942,
+     "reading": "SUPPORTED",
+     "recall": 0.2631578947368421,
+     "precision": 0.625,
+     "tp": 5,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       8,
+       2
+      ]
+     }
+    },
+    "model_classes_A": {
+     "neither": 104,
+     "both": 68,
+     "gained": 20
+    }
+   },
+   "35": {
+    "excluded_receivers": [
+     "sbh4p1"
+    ],
+    "n_pairs": 192,
+    "P1": {
+     "n": 134,
+     "kappa": 0.562234563868017,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 19,
+      "field R / model N": 6,
+      "field N / model R": 14,
+      "field N / model N": 95
+     },
+     "reading": "SUPPORTED"
+    },
+    "P1_all_pairs": {
+     "n": 170,
+     "kappa": 0.7381546134663342,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 54,
+      "field R / model N": 7,
+      "field N / model R": 14,
+      "field N / model N": 95
+     }
+    },
+    "P2_A": {
+     "n_field_gained": 19,
+     "n_model_gained": 10,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       9
+      ],
+      "inj1p3": [
+       1,
+       2
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       0
+      ],
+      "prp1p3": [
+       2,
+       0
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       2
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.3075221495008929,
+     "p": 0.11018898110188981,
+     "reading": "NOT SUPPORTED",
+     "recall": 0.2631578947368421,
+     "precision": 0.5,
+     "tp": 5,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       9,
+       3
+      ]
+     }
+    },
+    "P2_B": {
+     "n_field_gained": 19,
+     "n_model_gained": 15,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       3
+      ],
+      "inj1p2": [
+       11,
+       10
+      ],
+      "inj1p3": [
+       1,
+       2
+      ],
+      "inj1p4": [
+       3,
+       2
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       3
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       2
+      ],
+      "prp1p1": [
+       2,
+       1
+      ],
+      "prp1p2": [
+       2,
+       1
+      ],
+      "prp1p3": [
+       2,
+       0
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       2
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.629993421576723,
+     "p": 0.0017998200179982,
+     "reading": "SUPPORTED",
+     "recall": 0.42105263157894735,
+     "precision": 0.5333333333333333,
+     "tp": 8,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       14,
+       4
+      ]
+     }
+    },
+    "model_classes_A": {
+     "neither": 105,
+     "both": 72,
+     "gained": 15
+    }
+   },
+   "36": {
+    "excluded_receivers": [
+     "sbh4p1"
+    ],
+    "n_pairs": 192,
+    "P1": {
+     "n": 128,
+     "kappa": 0.5547826086956522,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 19,
+      "field R / model N": 8,
+      "field N / model R": 12,
+      "field N / model N": 89
+     },
+     "reading": "SUPPORTED"
+    },
+    "P1_all_pairs": {
+     "n": 164,
+     "kappa": 0.7317757009345794,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 54,
+      "field R / model N": 9,
+      "field N / model R": 12,
+      "field N / model N": 89
+     }
+    },
+    "P2_A": {
+     "n_field_gained": 19,
+     "n_model_gained": 12,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       9
+      ],
+      "inj1p3": [
+       1,
+       1
+      ],
+      "inj1p4": [
+       3,
+       2
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       2
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       2
+      ],
+      "inj2p4": [
+       2,
+       2
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       0
+      ],
+      "prp1p3": [
+       2,
+       0
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       2
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.3821398843269699,
+     "p": 0.0670932906709329,
+     "reading": "NOT SUPPORTED",
+     "recall": 0.3684210526315789,
+     "precision": 0.5833333333333334,
+     "tp": 7,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       10,
+       3
+      ]
+     }
+    },
+    "P2_B": {
+     "n_field_gained": 19,
+     "n_model_gained": 13,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       2
+      ],
+      "inj1p2": [
+       11,
+       9
+      ],
+      "inj1p3": [
+       1,
+       1
+      ],
+      "inj1p4": [
+       3,
+       2
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       2
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       2
+      ],
+      "inj2p4": [
+       2,
+       2
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       1
+      ],
+      "prp1p3": [
+       2,
+       0
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       2
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.49496853207201547,
+     "p": 0.0182981701829817,
+     "reading": "SUPPORTED",
+     "recall": 0.3684210526315789,
+     "precision": 0.5384615384615384,
+     "tp": 7,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       11,
+       3
+      ]
+     }
+    },
+    "model_classes_A": {
+     "neither": 103,
+     "both": 71,
+     "gained": 17,
+     "lost": 1
+    },
+    "sens": {
+     "2sigma": {
+      "P1": {
+       "n": 136,
+       "kappa": 0.4903430383395791,
+       "p": 0.00019998000199980003,
+       "confusion": {
+        "field R / model R": 21,
+        "field R / model N": 12,
+        "field N / model R": 14,
+        "field N / model N": 89
+       }
+      },
+      "P2_A": {
+       "n_field_gained": 26,
+       "n_model_gained": 17,
+       "per_interval": {
+        "inj1p1": [
+         5,
+         1
+        ],
+        "inj1p2": [
+         13,
+         9
+        ],
+        "inj1p3": [
+         1,
+         1
+        ],
+        "inj1p4": [
+         3,
+         2
+        ],
+        "inj1p5": [
+         3,
+         1
+        ],
+        "inj2p1": [
+         2,
+         2
+        ],
+        "inj2p2": [
+         2,
+         1
+        ],
+        "inj2p3": [
+         1,
+         2
+        ],
+        "inj2p4": [
+         3,
+         2
+        ],
+        "inj2p5": [
+         4,
+         1
+        ],
+        "prp1p1": [
+         4,
+         0
+        ],
+        "prp1p2": [
+         4,
+         4
+        ],
+        "prp1p3": [
+         4,
+         2
+        ],
+        "prp2p1": [
+         1,
+         0
+        ],
+        "prp2p2": [
+         2,
+         5
+        ],
+        "prp3p1": [
+         0,
+         0
+        ],
+        "prp3p2": [
+         0,
+         1
+        ]
+       },
+       "rho": 0.3523531136806446,
+       "p": 0.25817418258174185,
+       "reading": "NOT SUPPORTED",
+       "recall": 0.34615384615384615,
+       "precision": 0.5294117647058824,
+       "tp": 9,
+       "touch_S1_S3": {
+        "field": [
+         21,
+         4
+        ],
+        "model": [
+         10,
+         3
+        ]
+       }
+      }
+     },
+     "5sigma": {
+      "P1": {
+       "n": 118,
+       "kappa": 0.5759463344513657,
+       "p": 0.00019998000199980003,
+       "confusion": {
+        "field R / model R": 14,
+        "field R / model N": 4,
+        "field N / model R": 11,
+        "field N / model N": 89
+       }
+      },
+      "P2_A": {
+       "n_field_gained": 13,
+       "n_model_gained": 12,
+       "per_interval": {
+        "inj1p1": [
+         3,
+         1
+        ],
+        "inj1p2": [
+         8,
+         9
+        ],
+        "inj1p3": [
+         1,
+         1
+        ],
+        "inj1p4": [
+         3,
+         2
+        ],
+        "inj1p5": [
+         2,
+         1
+        ],
+        "inj2p1": [
+         2,
+         2
+        ],
+        "inj2p2": [
+         2,
+         1
+        ],
+        "inj2p3": [
+         1,
+         2
+        ],
+        "inj2p4": [
+         1,
+         2
+        ],
+        "inj2p5": [
+         1,
+         1
+        ],
+        "prp1p1": [
+         1,
+         0
+        ],
+        "prp1p2": [
+         1,
+         0
+        ],
+        "prp1p3": [
+         0,
+         0
+        ],
+        "prp2p1": [
+         0,
+         0
+        ],
+        "prp2p2": [
+         0,
+         2
+        ],
+        "prp3p1": [
+         0,
+         0
+        ],
+        "prp3p2": [
+         0,
+         0
+        ]
+       },
+       "rho": 0.585199718796723,
+       "p": 0.0045995400459954,
+       "reading": "SUPPORTED",
+       "recall": 0.5384615384615384,
+       "precision": 0.5833333333333334,
+       "tp": 7,
+       "touch_S1_S3": {
+        "field": [
+         13,
+         4
+        ],
+        "model": [
+         10,
+         3
+        ]
+       }
+      }
+     }
+    }
+   },
+   "37": {
+    "excluded_receivers": [
+     "sbh4p1"
+    ],
+    "n_pairs": 192,
+    "P1": {
+     "n": 128,
+     "kappa": 0.5789473684210527,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 18,
+      "field R / model N": 6,
+      "field N / model R": 12,
+      "field N / model N": 92
+     },
+     "reading": "SUPPORTED"
+    },
+    "P1_all_pairs": {
+     "n": 164,
+     "kappa": 0.740834386852086,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 52,
+      "field R / model N": 8,
+      "field N / model R": 12,
+      "field N / model N": 92
+     }
+    },
+    "P2_A": {
+     "n_field_gained": 19,
+     "n_model_gained": 11,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       7
+      ],
+      "inj1p3": [
+       1,
+       0
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       2
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       4
+      ],
+      "prp1p3": [
+       2,
+       1
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       2
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.472209507443927,
+     "p": 0.030096990300969902,
+     "reading": "SUPPORTED",
+     "recall": 0.21052631578947367,
+     "precision": 0.36363636363636365,
+     "tp": 4,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       7,
+       1
+      ]
+     }
+    },
+    "P2_B": {
+     "n_field_gained": 19,
+     "n_model_gained": 11,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       7
+      ],
+      "inj1p3": [
+       1,
+       0
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       5
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       2
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       1
+      ],
+      "prp1p3": [
+       2,
+       1
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       1
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.6349976996648915,
+     "p": 0.0035996400359964,
+     "reading": "SUPPORTED",
+     "recall": 0.21052631578947367,
+     "precision": 0.36363636363636365,
+     "tp": 4,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       7,
+       1
+      ]
+     }
+    },
+    "model_classes_A": {
+     "neither": 103,
+     "both": 67,
+     "gained": 22
+    }
+   },
+   "43": {
+    "excluded_receivers": [
+     "sbh4p1"
+    ],
+    "n_pairs": 192,
+    "P1": {
+     "n": 132,
+     "kappa": 0.5425742574257426,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 19,
+      "field R / model N": 8,
+      "field N / model R": 13,
+      "field N / model N": 92
+     },
+     "reading": "SUPPORTED"
+    },
+    "P1_all_pairs": {
+     "n": 168,
+     "kappa": 0.7106918238993711,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 53,
+      "field R / model N": 10,
+      "field N / model R": 13,
+      "field N / model N": 92
+     }
+    },
+    "P2_A": {
+     "n_field_gained": 19,
+     "n_model_gained": 11,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       8
+      ],
+      "inj1p3": [
+       1,
+       1
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       2
+      ],
+      "inj2p4": [
+       2,
+       2
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       0
+      ],
+      "prp1p3": [
+       2,
+       0
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       4
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.2907995240086342,
+     "p": 0.14078592140785923,
+     "reading": "NOT SUPPORTED",
+     "recall": 0.21052631578947367,
+     "precision": 0.36363636363636365,
+     "tp": 4,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       8,
+       2
+      ]
+     }
+    },
+    "P2_B": {
+     "n_field_gained": 19,
+     "n_model_gained": 12,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       2
+      ],
+      "inj1p2": [
+       11,
+       8
+      ],
+      "inj1p3": [
+       1,
+       1
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       1
+      ],
+      "inj2p1": [
+       2,
+       0
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       2
+      ],
+      "inj2p4": [
+       2,
+       2
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       1
+      ],
+      "prp1p3": [
+       2,
+       0
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       4
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.3677882168437191,
+     "p": 0.07279272072792721,
+     "reading": "NOT SUPPORTED",
+     "recall": 0.21052631578947367,
+     "precision": 0.3333333333333333,
+     "tp": 4,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       9,
+       2
+      ]
+     }
+    },
+    "model_classes_A": {
+     "neither": 106,
+     "both": 71,
+     "gained": 15
+    }
+   },
+   "45": {
+    "excluded_receivers": [
+     "sbh4p1"
+    ],
+    "n_pairs": 192,
+    "P1": {
+     "n": 131,
+     "kappa": 0.5036983582897345,
+     "p": 0.00019998000199980003,
+     "confusion": {
+      "field R / model R": 16,
+      "field R / model N": 9,
+      "field N / model R": 12,
+      "field N / model N": 94
+     },
+     "reading": "SUPPORTED"
+    },
+    "P1_all_pairs": {
+     "n": 166,
+     "kappa": 0.7009243302522327,
+     "p": 9.999000099990002e-05,
+     "confusion": {
+      "field R / model R": 49,
+      "field R / model N": 11,
+      "field N / model R": 12,
+      "field N / model N": 94
+     }
+    },
+    "P2_A": {
+     "n_field_gained": 19,
+     "n_model_gained": 10,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       1
+      ],
+      "inj1p2": [
+       11,
+       8
+      ],
+      "inj1p3": [
+       1,
+       0
+      ],
+      "inj1p4": [
+       3,
+       1
+      ],
+      "inj1p5": [
+       2,
+       2
+      ],
+      "inj2p1": [
+       2,
+       1
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       1
+      ],
+      "inj2p4": [
+       2,
+       1
+      ],
+      "inj2p5": [
+       3,
+       1
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       0
+      ],
+      "prp1p3": [
+       2,
+       1
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       2
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.4753775864012877,
+     "p": 0.023497650234976502,
+     "reading": "SUPPORTED",
+     "recall": 0.2631578947368421,
+     "precision": 0.5,
+     "tp": 5,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       9,
+       1
+      ]
+     }
+    },
+    "P2_B": {
+     "n_field_gained": 19,
+     "n_model_gained": 18,
+     "per_interval": {
+      "inj1p1": [
+       5,
+       5
+      ],
+      "inj1p2": [
+       11,
+       9
+      ],
+      "inj1p3": [
+       1,
+       1
+      ],
+      "inj1p4": [
+       3,
+       2
+      ],
+      "inj1p5": [
+       2,
+       2
+      ],
+      "inj2p1": [
+       2,
+       2
+      ],
+      "inj2p2": [
+       2,
+       1
+      ],
+      "inj2p3": [
+       1,
+       2
+      ],
+      "inj2p4": [
+       2,
+       2
+      ],
+      "inj2p5": [
+       3,
+       2
+      ],
+      "prp1p1": [
+       2,
+       0
+      ],
+      "prp1p2": [
+       2,
+       1
+      ],
+      "prp1p3": [
+       2,
+       1
+      ],
+      "prp2p1": [
+       0,
+       0
+      ],
+      "prp2p2": [
+       0,
+       6
+      ],
+      "prp3p1": [
+       0,
+       0
+      ],
+      "prp3p2": [
+       0,
+       0
+      ]
+     },
+     "rho": 0.5520416921438183,
+     "p": 0.0059994000599940004,
+     "reading": "SUPPORTED",
+     "recall": 0.42105263157894735,
+     "precision": 0.4444444444444444,
+     "tp": 8,
+     "touch_S1_S3": {
+      "field": [
+       18,
+       4
+      ],
+      "model": [
+       15,
+       3
+      ]
+     }
+    },
+    "model_classes_A": {
+     "neither": 112,
+     "both": 66,
+     "gained": 14
+    }
+   }
+  }
+ }
+}
