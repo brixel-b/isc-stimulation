@@ -1,0 +1,49 @@
+{
+ "primary": {
+  "n_both": 9,
+  "median": 0.5499625320400763,
+  "frac_pos": 1.0,
+  "censored_post_only": 1,
+  "censored_pre_only": 0,
+  "censored_both": 0,
+  "verdict": "SUPPORTED"
+ },
+ "primary_secondary_rule": {
+  "n_both": 7,
+  "median": 0.4999927883027521,
+  "frac_pos": 1.0,
+  "censored_post_only": 0,
+  "censored_pre_only": 3,
+  "censored_both": 0,
+  "verdict": "SUPPORTED"
+ },
+ "inj2p4_all_pairs": {
+  "n_both": 10,
+  "median": 0.5249772659614013,
+  "frac_pos": 1.0,
+  "censored_post_only": 1,
+  "censored_pre_only": 1,
+  "censored_both": 0,
+  "verdict": "SUPPORTED"
+ },
+ "inj1p1": {
+  "n_both": 0,
+  "median": null,
+  "frac_pos": null,
+  "censored_post_only": 0,
+  "censored_pre_only": 7,
+  "censored_both": 0,
+  "verdict": "DESCRIPTIVE ONLY (< 6 pairs)"
+ },
+ "inj1p4": {
+  "n_both": 0,
+  "median": null,
+  "frac_pos": null,
+  "censored_post_only": 0,
+  "censored_pre_only": 0,
+  "censored_both": 8,
+  "verdict": "DESCRIPTIVE ONLY (< 6 pairs)"
+ },
+ "theis_common_median": 0.3225,
+ "note": "verdict only on primary (primary rule)"
+}
