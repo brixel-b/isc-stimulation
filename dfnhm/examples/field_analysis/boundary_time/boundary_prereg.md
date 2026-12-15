@@ -1,7 +1,7 @@
 # Pre-registration: tunnel-boundary arrival time before and after stimulation (field data only)
 
 Draft 15 Dec 2026, 13:10. Written before any boundary time was computed (only record lengths were inspected).
-Status: DRAFT, awaiting Bernard's approval. Tag `boundary-prereg-20261215` on approval; results tag `boundary-results-20261215`.
+Status: APPROVED by Bernard 15 Dec 2026 13:45 ("ok"). Tag `boundary-prereg-20261215` on approval; results tag `boundary-results-20261215`.
 
 ## 1. Question
 Does the drained-tunnel boundary appear earlier in the cross-hole responses after stimulation? If it does, that is
