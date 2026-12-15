@@ -1,0 +1,114 @@
+{
+ "base": {
+  "R1": {
+   "p_pc_median": 0.796975612850993,
+   "pair_d_spread_median": 2.264136998476272,
+   "verdict": "NOT NEAR"
+  },
+  "R2": {
+   "n_networks_above_p95": 5,
+   "verdict": "PARTIAL"
+  },
+  "R3": {
+   "n_networks": 8,
+   "verdict": "SUPPORTED",
+   "dint_S1_minus_S3": [
+    -0.48187279460898713,
+    -0.8584130046239973,
+    -0.8664628027806143,
+    -0.805036656891319,
+    -0.4971176538399189,
+    -0.5316915097765857,
+    -0.6708746534144412,
+    -0.9038998050599583
+   ]
+  },
+  "R4": {
+   "median_rho": -0.13503380719466365,
+   "median_rho_dp": 0.6289748290257022,
+   "verdict": "WEAK"
+  },
+  "R5": {
+   "n_networks": 6,
+   "verdict": "MIXED"
+  },
+  "L90_median": 0.03147974974656015,
+  "n_networks": 8,
+  "no_drained": []
+ },
+ "TA": {
+  "R1": {
+   "p_pc_median": 0.796975612850993,
+   "pair_d_spread_median": 2.264136998476272,
+   "verdict": "NOT NEAR"
+  },
+  "R2": {
+   "n_networks_above_p95": 5,
+   "verdict": "PARTIAL"
+  },
+  "R3": {
+   "n_networks": 8,
+   "verdict": "SUPPORTED",
+   "dint_S1_minus_S3": [
+    -0.48187279460898713,
+    -0.8584130046239973,
+    -0.7237370707669761,
+    -0.805036656891319,
+    -0.4971176538399189,
+    -0.5316915097765857,
+    -0.6708746534144412,
+    -0.9038998050599583
+   ]
+  },
+  "R4": {
+   "median_rho": -0.13503380719466365,
+   "median_rho_dp": 0.6289748290257022,
+   "verdict": "WEAK"
+  },
+  "R5": {
+   "n_networks": 6,
+   "verdict": "MIXED"
+  },
+  "L90_median": 0.03140185793735903,
+  "n_networks": 8,
+  "no_drained": []
+ },
+ "TB": {
+  "R1": {
+   "p_pc_median": 0.8329872012747443,
+   "pair_d_spread_median": 1.9768851648413959,
+   "verdict": "NOT NEAR"
+  },
+  "R2": {
+   "n_networks_above_p95": 5,
+   "verdict": "PARTIAL"
+  },
+  "R3": {
+   "n_networks": 3,
+   "verdict": "MIXED",
+   "dint_S1_minus_S3": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.36555615080001935,
+    -0.11200663789677456,
+    -0.3247330706954745
+   ]
+  },
+  "R4": {
+   "median_rho": -0.11882648306096268,
+   "median_rho_dp": 0.6253233871627265,
+   "verdict": "WEAK"
+  },
+  "R5": {
+   "n_networks": 5,
+   "verdict": "MIXED"
+  },
+  "L90_median": 0.03199498392202677,
+  "n_networks": 7,
+  "no_drained": [
+   31
+  ]
+ }
+}
