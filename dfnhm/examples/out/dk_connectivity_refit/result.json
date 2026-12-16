@@ -1,0 +1,221 @@
+{
+ "prereg_tag": "dkconn-prereg-20261215",
+ "power": {
+  "0.5": 0.36769316128186247,
+  "0.7": 0.6622415702608528,
+  "0.9": 0.9684001795827321
+ },
+ "underpowered_rule": false,
+ "table": [
+  {
+   "interval": "inj1p1",
+   "stim": true,
+   "dlogk": 0.8274,
+   "absdk": 0.8274,
+   "Dmin": 2.5019,
+   "Dmean": 11.2217,
+   "C": 0.5556,
+   "nC": 9,
+   "C2": NaN
+  },
+  {
+   "interval": "inj1p2",
+   "stim": true,
+   "dlogk": 1.0585,
+   "absdk": 1.0585,
+   "Dmin": 0.7024,
+   "Dmean": 7.3756,
+   "C": 0.25,
+   "nC": 8,
+   "C2": NaN
+  },
+  {
+   "interval": "inj1p3",
+   "stim": true,
+   "dlogk": 0.2946,
+   "absdk": 0.2946,
+   "Dmin": 0.1983,
+   "Dmean": 6.7407,
+   "C": 0.4444,
+   "nC": 9,
+   "C2": NaN
+  },
+  {
+   "interval": "inj1p4",
+   "stim": true,
+   "dlogk": 0.2453,
+   "absdk": 0.2453,
+   "Dmin": 0.2996,
+   "Dmean": 7.6094,
+   "C": 0.5556,
+   "nC": 9,
+   "C2": NaN
+  },
+  {
+   "interval": "inj1p5",
+   "stim": true,
+   "dlogk": 2.1017,
+   "absdk": 2.1017,
+   "Dmin": 0.4972,
+   "Dmean": 10.544,
+   "C": 0.375,
+   "nC": 8,
+   "C2": NaN
+  },
+  {
+   "interval": "inj2p1",
+   "stim": true,
+   "dlogk": 1.4818,
+   "absdk": 1.4818,
+   "Dmin": 1.5005,
+   "Dmean": 14.1019,
+   "C": 0.2,
+   "nC": 5,
+   "C2": NaN
+  },
+  {
+   "interval": "inj2p2",
+   "stim": false,
+   "dlogk": -0.2963,
+   "absdk": 0.2963,
+   "Dmin": 9.75,
+   "Dmean": 12.6344,
+   "C": 0.2,
+   "nC": 5,
+   "C2": NaN
+  },
+  {
+   "interval": "inj2p3",
+   "stim": false,
+   "dlogk": 0.2218,
+   "absdk": 0.2218,
+   "Dmin": 10.6921,
+   "Dmean": 13.1072,
+   "C": 0.2727,
+   "nC": 11,
+   "C2": NaN
+  },
+  {
+   "interval": "inj2p5",
+   "stim": false,
+   "dlogk": -0.6981,
+   "absdk": 0.6981,
+   "Dmin": 9.0674,
+   "Dmean": 16.981,
+   "C": 0.4545,
+   "nC": 11,
+   "C2": NaN
+  },
+  {
+   "interval": "prp1p1",
+   "stim": false,
+   "dlogk": -0.4864,
+   "absdk": 0.4864,
+   "Dmin": 8.6156,
+   "Dmean": 15.8978,
+   "C": 0.3636,
+   "nC": 11,
+   "C2": 0.0739
+  },
+  {
+   "interval": "prp1p2",
+   "stim": false,
+   "dlogk": -0.0633,
+   "absdk": 0.0633,
+   "Dmin": 7.4956,
+   "Dmean": 9.7973,
+   "C": 0.4,
+   "nC": 10,
+   "C2": 0.6792
+  },
+  {
+   "interval": "prp1p3",
+   "stim": false,
+   "dlogk": 0.0396,
+   "absdk": 0.0396,
+   "Dmin": 6.1319,
+   "Dmean": 11.6046,
+   "C": 0.4,
+   "nC": 10,
+   "C2": 0.1253
+  },
+  {
+   "interval": "prp2p2",
+   "stim": false,
+   "dlogk": 2.6447,
+   "absdk": 2.6447,
+   "Dmin": 5.5675,
+   "Dmean": 11.3317,
+   "C": 0.375,
+   "nC": 8,
+   "C2": 0.7897
+  },
+  {
+   "interval": "prp3p1",
+   "stim": false,
+   "dlogk": 0.0429,
+   "absdk": 0.0429,
+   "Dmin": 16.198,
+   "Dmean": 17.4376,
+   "C": 0.2,
+   "nC": 5,
+   "C2": 0.0284
+  },
+  {
+   "interval": "prp3p2",
+   "stim": false,
+   "dlogk": 0.2627,
+   "absdk": 0.2627,
+   "Dmin": 13.0817,
+   "Dmean": 19.7004,
+   "C": 0.0,
+   "nC": 3,
+   "C2": 0.0395
+  }
+ ],
+ "primary": {
+  "n": 9,
+  "rho_C": 0.11765121295424251,
+  "p_exact": 0.38355379188712524,
+  "n_permutations": 362880,
+  "rho_negD": 0.25,
+  "delta": -0.13234878704575748,
+  "jackknife_se": 0.4179925880512602,
+  "ci95": [
+   -1.0962414235766549,
+   0.8315438494851399
+  ],
+  "williams_t": -0.45147542337839336,
+  "williams_p_one_sided": 0.6662466570891682,
+  "P1": "NOT SUPPORTED",
+  "P2": "NOT SUPPORTED"
+ },
+ "S1_signed": {
+  "rho_C": -0.4369902195443293,
+  "rho_negD": -0.06666666666666667
+ },
+ "S2_C2_PRP": {
+  "n": 6,
+  "rho_absdk_C2": 0.3714285714285715,
+  "rho_absdk_negD": 0.2571428571428572
+ },
+ "S3_mean_distance": {
+  "rho_absdk_negDmean": -0.03333333333333333
+ },
+ "S4_leave_one_out_rho_C": {
+  "inj2p2": 0.11976262619132588,
+  "inj2p3": 0.13253974049576697,
+  "inj2p5": -0.19278507708475198,
+  "prp1p1": 0.024098134635593998,
+  "prp1p2": 0.29940656547831473,
+  "prp1p3": 0.4071929290505081,
+  "prp2p2": 0.09639253854237599,
+  "prp3p1": 0.01197626261913259,
+  "prp3p2": 0.15663787513136096
+ },
+ "S5_all16": {
+  "n": 15,
+  "rho_absdk_C": -0.01257886513566569,
+  "rho_absdk_negD": 0.42857142857142855
+ }
+}
