@@ -35,7 +35,10 @@ for f in sorted(glob.glob(f"{PRE}/pt_prp3p1_*.txt")):
 for f in sorted(glob.glob(f"{PRE}/pt_inj*_*.txt")):
     m = re.match(r"pt_(inj\dp\d)_(\d+)\.txt$", os.path.basename(f))
     if not m: continue
-    d = np.loadtxt(f, delimiter=","); add("pre", m.group(1), m.group(2), f, d[:, 0], d[:, 2])
+    d = np.loadtxt(f, delimiter="," if "," in open(f).readline() else None)   # amendment 16 Dec: 2 INJ files are 2-col raw (t, p), normalised as PRP3-1
+    if d.shape[1] >= 3: add("pre", m.group(1), m.group(2), f, d[:, 0], d[:, 2])
+    else:
+        t, p_ = d[:, 0], d[:, 1]; bl = np.median(p_[t >= t.min() + 0.95 * (t.max() - t.min())]); add("pre", m.group(1), m.group(2), f, t - t[0], (p_ - bl) / (p_[0] - bl))
 for f in sorted(glob.glob(f"{POST}/_dp input/*/pt_*.txt")):
     m = re.match(r"pt_(\w+?)_([a-z])\.txt$", os.path.basename(f))
     if not m: continue
