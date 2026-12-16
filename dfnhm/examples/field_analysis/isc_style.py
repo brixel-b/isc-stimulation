@@ -38,8 +38,15 @@ def fmt_p(p):
 def check(fig, ignore=()):
     """Return a list of problems: text-text overlaps and text outside the figure (tick labels included)."""
     fig.canvas.draw(); r = fig.canvas.get_renderer(); fb = fig.bbox; T = []
+    skip = set()   # tick labels outside the view limits exist but are never drawn: exclude them (fix 16 Dec, false alarms)
+    for ax_ in fig.axes:
+        for axis in (ax_.xaxis, ax_.yaxis):
+            drawn = {id(x) for tk in axis._update_ticks() for x in (tk.label1, tk.label2)}
+            for tk in axis.get_major_ticks() + axis.get_minor_ticks():
+                for x in (tk.label1, tk.label2):
+                    if id(x) not in drawn: skip.add(id(x))
     for t in fig.findobj(matplotlib.text.Text):
-        if not t.get_visible() or not t.get_text().strip() or t in ignore: continue
+        if not t.get_visible() or not t.get_text().strip() or t in ignore or id(t) in skip: continue
         try: bb = t.get_window_extent(r)
         except Exception: continue
         if bb.width < 1: continue
