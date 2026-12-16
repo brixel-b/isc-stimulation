@@ -1,0 +1,61 @@
+{
+ "H5": {
+  "n": 42,
+  "n_sources": 7,
+  "median_ratio": 1.153832706610042,
+  "ratio_CI": [
+   0.9796589696192576,
+   7.624292809759532
+  ],
+  "p_wilcoxon": 0.004692572806106909,
+  "p_signflip": 0.171875,
+  "READING": "NO SHIFT"
+ },
+ "H6": {
+  "n": 42,
+  "rho": -0.34284093671501503,
+  "null_p2_5": -0.33395186775788027,
+  "p_lower": 0.02097902097902098,
+  "READING": "SUPPORTED"
+ },
+ "holm": {
+  "H6": 0.04195804195804196,
+  "H5": 0.171875
+ },
+ "descriptive": {
+  "source_dlog_As_over_Q_primary": {
+   "inj1p3": -1.4849853354240585,
+   "inj1p4": -0.9584230296043645,
+   "inj2p4": -0.31908147335110976,
+   "inj2p5": 0.6426190679402413,
+   "prp1p1": -0.2987855747415286,
+   "prp1p2": -0.9183737398553068,
+   "prp1p3": 0.1574090460879268
+  },
+  "quadrants_speed_x_R": {
+   "DOWN": {
+    "FASTER": 7,
+    "SLOWER": 2,
+    "UNCHANGED": 0
+   },
+   "UNCHANGED": {
+    "FASTER": 5,
+    "SLOWER": 0,
+    "UNCHANGED": 5
+   },
+   "UP": {
+    "FASTER": 14,
+    "SLOWER": 1,
+    "UNCHANGED": 8
+   }
+  },
+  "rho_dlogD_dlogs": -0.22770034843205578,
+  "rho_dlogD_dlogR": 0.07909407665505228,
+  "rate_changed_median_dlog_R": 1.0867752268782134,
+  "rate_changed_n": 15,
+  "rate_changed_source_dlog_As_over_Q": {
+   "inj1p1": -1.4258510668999622,
+   "prp2p2": -0.8614691460722832
+  }
+ }
+}
