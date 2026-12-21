@@ -1,4 +1,4 @@
-# ISC site-anchored DFN and field-law analysis — final versions (v4, 2026-12-01)
+# ISC site-conditioned DFN 
 
 These are the exact codes and inputs behind the v4 runs (352 networks, pre-registered protocol) and the field-data analyses.
 Older versions (point-source intervals, the pre-fix solver `flow_v1.py`, the v1–v3 scripts) are deliberately left out.
