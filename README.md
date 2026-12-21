@@ -63,6 +63,12 @@ Python 3.13, numpy 2.5, scipy 1.18, pandas 3.0, matplotlib 3.11; R 4 with lme4 a
 
 165 tags mark every pre-registration, result and frozen version. They are not yet on GitHub (pushing tags was blocked from the working session); they will be added from a local clone.
 
+## Indexes
+
+- `SCRIPTS.md`: the one script behind each current result and figure, with inputs, outputs and tags.
+- `RESULTS.md`: results register, each claim with its number, source and status.
+- `HISTORY.md`: earlier versions and loose folders, kept for reproducibility.
+
 ## Older READMEs
 
 `README_v4.md` (v4, 1 Dec), `README_v6.md` (v6, 2 Dec), `README_v9_best.md` (v9, 3 Dec) describe earlier model versions and are kept as history.
