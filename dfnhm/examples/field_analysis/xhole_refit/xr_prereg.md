@@ -62,3 +62,9 @@ frozen (chattr +i, SHA-256 manifest), comparison with v12 values as a descriptiv
   needs Bernard's approval and is labelled post hoc.
 - No other models (no leakage or boundary model) in this step.
 - The DFN models are not rerun; rescoring them against the new field values is a separate step.
+
+## Amendment 1 (21 Dec 2026, approved by Bernard 11:28, before any main fit)
+The reproduction gate against the stored v12 values failed (11/23) because those values cannot be reproduced from the repository
+(xr_gate_report.md). The gate is replaced by an implementation check: the XR fit applied to the v12 binned records with the window that
+dfnhm/dfnhm/analysis.py fit_theis actually uses must reproduce fit_theis's T within 0.01 log10 in at least 44 of the 46 campaign fits of
+the 23 v12-usable pairs. That the v12 values are not reproducible is recorded as a finding. Everything else is unchanged.

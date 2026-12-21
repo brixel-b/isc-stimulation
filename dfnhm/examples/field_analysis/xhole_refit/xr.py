@@ -113,6 +113,21 @@ def gate():
     print(g.round(3).to_string()); print(f"GATE: {ok}/{len(g)} pairs within 0.05 log10 T in both campaigns (need >= 20) ->", "PASS" if ok >= 20 else "FAIL")
 
 
+def gate2():
+    """Amendment 1: implementation check against dfnhm/dfnhm/analysis.py fit_theis on the v12 binned records and its effective window."""
+    import pickle; sys.path.insert(0, f"{ROOT}/dfnhm"); from dfnhm import analysis as A
+    os.makedirs(OUT, exist_ok=True); G = f"{OUT}/gate2.csv"; assert not os.path.exists(G)
+    DG = pickle.load(open(f"{ROOT}/data/rawcri_v12/v12_diag.pkl", "rb")); rows = []
+    for _, r in V[V.usable].iterrows():
+        for camp, ts, te, Q in (("pre", r.ts_pre, r.te_pre, r.Qpre), ("post", r.ts_post, r.te_post, r.Qpost)):
+            g = DG[(f"{r.source}-{r.obs}", camp)]; t, p = np.asarray(g["tb"]), np.asarray(g["pb"]); m = (t >= ts) & (t <= te)
+            fo = A.fit_theis(t[m], p[m] * 1e3, r.r, Q / 6e7); vw = A._valid_window(t[m], p[m] * 1e3) & (p[m] * 1e3 >= 100); tw = t[m][vw]
+            fm = fit(t, p, tw.min(), tw.max(), r.r)
+            rows.append(dict(source=r.source, obs=r.obs, camp=camp, dlogT=np.log10(params(fm, Q, r.r)[0] / fo["T"])))
+    g = pd.DataFrame(rows); g.to_csv(G, index=False); ok = int((g.dlogT.abs() <= 0.01).sum())
+    print(f"GATE2: {ok}/{len(g)} within 0.01 log10 T (need >= 44) ->", "PASS" if ok >= 44 else "FAIL")
+
+
 def run(variant):
     os.makedirs(OUT, exist_ok=True); P = f"{OUT}/pairs_{variant}.csv"; assert not os.path.exists(P)
     dec = 0.5 if variant == "S2" else 0.8; ef = 0.8 if variant == "S1" else 1.0; rows = []
@@ -147,4 +162,4 @@ def run(variant):
 
 
 if __name__ == "__main__":
-    gate() if sys.argv[1] == "gate" else run(sys.argv[2])
+    {"gate": gate, "gate2": lambda: gate2()}.get(sys.argv[1], lambda: run(sys.argv[2]))()
