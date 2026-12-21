@@ -41,6 +41,6 @@ fig.text(3.5 / W_, (Y0 + 2.5 * DY + PH / 2) / H_, "Δp / Q (kPa per mL min⁻¹)
 h = [L([], [], c=S.PRE, lw=1.0, label="before"), L([], [], c=S.POST, lw=0.6, label="after"), L([], [], c=S.POST, lw=1.0, ls=(0, (3, 1.2)), label="after, shifted back"),
      L([], [], ls="", marker="o", ms=2, mfc=S.INK2, mec="none", alpha=0.6, label="derivative")]
 fig.legend(handles=h, loc="lower left", ncol=4, fontsize=6, bbox_to_anchor=(11 / W_, 0.0), columnspacing=1.4, handlelength=2)
-fig.text(178 / W_, 0.004, m_("CS curve shift (tag cs-prereg-20261221, amendments 1–2); T, D: change in log10\ngrey: not determinable, ambiguous or shape changed"),
+fig.text(178 / W_, 0.004, "CS curve shift (tag cs-prereg-20261221, amendments 1–2); T, D: change in log10\ngrey: not determinable, ambiguous or shape changed",
          fontsize=5.4, color=S.INK2, ha="right", va="bottom", linespacing=1.3)
 S.save(fig, OUT)
