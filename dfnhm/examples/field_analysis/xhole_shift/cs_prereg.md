@@ -65,3 +65,9 @@ by source, with model estimates). Frozen (chattr +i, SHA-256 manifest).
 
 ## Not done here
 No manual choices of windows or shifts; no model fitting; no change to the DFN models (rescoring is a separate step).
+
+## Amendment 1 (21 Dec 2026, approved by Bernard 14:02, before any field record is shifted)
+The implementation check failed (32/36) only where the overlap at the true shift was 0.29-0.59 log cycle (cs_check_report.md).
+Determinable now requires an overlap after shifting of >= 1.0 log cycle (was 0.5) and >= 6 bins. The check is rerun on the same 36
+synthetic cases and passes if every determinable case is within 0.05 log10 in T and D with SAME SHAPE and every case declared not
+determinable has a true overlap < 1.0 log cycle. Everything else is unchanged.

@@ -8,6 +8,7 @@ from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "xhole_refit")); import xr
 from scipy.special import exp1
 OUT = f"{xr.ROOT}/out/cs"; GRID = np.round(np.arange(-2, 2.0001, 0.005), 3); NBOOT = 500; SEED = 20261221; BLK = 300
+MIN_OVERLAP = 1.0   # amendment 1 (was 0.5)
 
 
 def prep_xy(t, x, Q):
@@ -32,7 +33,7 @@ def estimate(pre, post, use_deriv=True):
     if len(lt0p) < 2 or len(lt1p) < 2: return None
     for k, a in enumerate(GRID):
         s = lt1p + a; m = (s >= lt0p.min()) & (s <= lt0p.max())
-        if m.sum() < 6 or (s[m].max() - s[m].min()) < 0.5: continue
+        if m.sum() < 6 or (s[m].max() - s[m].min()) < MIN_OVERLAP: continue
         res = lp1[m] - np.interp(s[m], lt0p, lp0)
         if use_deriv and len(lt0d) >= 2 and len(lt1d):
             sd = lt1d + a; md = (sd >= lt0d.min()) & (sd <= lt0d.max())
@@ -86,6 +87,29 @@ def check():
     print(g.round(3).to_string()); print(f"noise sigma used {sig:.4f} kPa; CHECK: {int(ok.sum())}/{len(g)} ->", "PASS" if ok.all() else "FAIL")
 
 
+def check2():
+    """Amendment 1: same synthetic cases; determinable ones must be recovered, not-determinable ones must truly overlap < 1.0 cycle."""
+    G = f"{OUT}/check2.csv"; assert not os.path.exists(G)
+    sig = float(np.median([xr.noise(*xr.load(c, r.source, r.pre_test if c == "pre" else r.post_test, r.obs))[0]
+                           for _, r in xr.V.iterrows() for c in ("pre", "post")]))
+    rng = np.random.default_rng(SEED); t = np.arange(1, 30001, 1.0); Q = 50.0; C = 5.0; rows = []
+    for model in ("theis", "bounded"):
+        for tc in (300.0, 3000.0):
+            for dT in (-0.3, 0.0, 0.5):
+                for dD in (-0.5, 0.0, 0.7):
+                    def resp(Cx, tcx): return Cx * (exp1(tcx / t) - (exp1(4 * tcx / t) if model == "bounded" else 0))
+                    P0 = prep_xy(t, resp(C, tc) + rng.normal(0, sig, t.size), Q); P1 = prep_xy(t, resp(C / 10 ** dT, tc / 10 ** dD) + rng.normal(0, sig, t.size), Q)
+                    e = estimate(P0, P1); lt0 = np.log10(P0["t"][P0["up"]]); lt1 = np.log10(P1["t"][P1["up"]])
+                    ov = float(np.ptp(np.clip(lt1 + dD, lt0.min(), lt0.max()))) if len(lt0) and len(lt1) else 0.0
+                    rows.append(dict(model=model, tc=tc, true_dT=dT, true_dD=dD, true_overlap=ov, est_dT=e["dlogT"] if e else np.nan,
+                                     est_dD=e["dlogD"] if e else np.nan, shape=e["shape"] if e else "ND"))
+    g = pd.DataFrame(rows); g.to_csv(G, index=False); det = g["shape"] != "ND"
+    ok_det = ((np.abs(g.est_dT - g.true_dT) <= 0.05) & (np.abs(g.est_dD - g.true_dD) <= 0.05) & (g["shape"] == "SAME"))[det]
+    ok_nd = (g.true_overlap < 1.0)[~det]
+    print(g.round(3).to_string()); print(f"CHECK2: determinable {int(det.sum())}, recovered {int(ok_det.sum())}; not determinable {int((~det).sum())}, "
+          f"truly < 1 cycle {int(ok_nd.sum())} ->", "PASS" if ok_det.all() and ok_nd.all() else "FAIL")
+
+
 def run(variant):
     os.makedirs(f"{OUT}/boot", exist_ok=True); P = f"{OUT}/pairs_{variant}.csv"; assert not os.path.exists(P)
     with Pool(2) as pool: res = pool.map(one_pair, [(r, variant != "S2", NBOOT) for _, r in xr.V.iterrows()])
@@ -99,4 +123,4 @@ def run(variant):
 
 
 if __name__ == "__main__":
-    check() if sys.argv[1] == "check" else run(sys.argv[2])
+    {"check": check, "check2": check2}.get(sys.argv[1], lambda: run(sys.argv[2]))()
