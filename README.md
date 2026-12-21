@@ -31,6 +31,8 @@ Still to do: cross-hole refit with derivative-based common windows; model input 
 | k vs k0, three panels (equal-compliance refit) | `figures_out/paper/fig_kz_three_panel_pr_v1.png` |
 | Cross-hole before/after parameters | `figures_out/paper/fig_xhole_slope_ecdf_v1.png` |
 | All 36 paired cross-hole records with Theis fits (SI) | `figures_out/paper/fig_xhole_fits36_v1.png` |
+| Absolute T, S, D before and after, 14 pairs (**SI, confirmed**) | `figures_out/paper/fig_cs_absolute_v1.png` |
+| Curve-shift changes per pair | `figures_out/paper/fig_cs_changes_v1.png` |
 
 Each figure has its script next to it (or under `dfnhm/examples/field_analysis/`) and a `MANIFEST_*.sha256` at the repository root. Paper figures use `dfnhm/examples/field_analysis/isc_style.py`, which refuses to save a figure with overlapping or clipped text.
 
