@@ -1,0 +1,14 @@
+
+setwd("z:/brixel/research/analysis/2 hydrotesting_Jan&Mar2017/preHS_pt/results")
+
+pt.inj2p5.5.p <- read.table("res_pt_inj2p5_5_dd.txt", sep = "\t")
+pt.inj2p5.5.sfield <- read.table("res_pt_inj2p5_5_deriv_data.txt", sep = "\t")
+pt.inj2p5.5.smodel <- read.table("res_pt_inj2p5_5_deriv_model.txt", sep = "\t")
+
+colnames(pt.inj2p5.5.p) <- c("t.field","s.field","t.model","s.model")
+colnames(pt.inj2p5.5.sfield) <- c("t","sd")
+colnames(pt.inj2p5.5.smodel) <- c("t","sd")
+
+str(pt.inj2p5.5.p)
+str(pt.inj2p5.5.sfield)
+str(pt.inj2p5.5.smodel)

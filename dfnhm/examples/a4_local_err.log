@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/claude/audited/dfnhm/examples/p2m_model.py", line 73, in <module>
+    elif part == 'tunnel': run([(sd, 'best', best_x(sd)) for sd in adm], OUTT, lambda sd, nm: f'{var}_r{sd}.json', var)
+                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/audited/dfnhm/examples/p2m_model.py", line 40, in run
+    b, _ = fw.properties(x[:I.NE], x[I.NE:2 * I.NE], x[2 * I.NE]); r = PM.state_metrics(fw, b, ev, rot)
+                                                                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/claude/audited/dfnhm/examples/p2m_metrics.py", line 84, in state_metrics
+    Tt = P1.crit(Tlog, si, sj, n, [[v] for v in W.values()] + [tun]); out['logTstar_w'] = P1.crit(Tlog, si, sj, n, [[v] for v in W.values()]); out['logTstar_tun'] = Tt
+  File "/home/claude/audited/dfnhm/examples/perc_inv1.py", line 34, in crit
+    reps = [g[0] for g in groups]
+            ~^^^
+IndexError: list index out of range

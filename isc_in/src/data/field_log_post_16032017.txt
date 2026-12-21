@@ -1,0 +1,166 @@
+--------------------------------------------------------------
+FIELD LOG: POST-STIMULATION ISC-LAB HYDRAULIC CHARACTERIZATION
+--------------------------------------------------------------
+Date  : 16.03.2017
+Rev.  : 1
+
+
+TERMS/ACRONYMS
+----------------------------------------
+START  : time/start of injection (approx.)
+END    : end of injection (active testing) (approx.)
+BH.TI  : borehole.test interval
+PT     : pulse test
+CRI    : constant rate injection
+PRI    : periodic rate injection
+ps_    : post-stimulation
+SW     : single-well
+XW     : cross-well
+FS     : full-scale
+Qm     : flow controller/meter field ID (A, B or C)
+Q%     : % of Qm full-scale
+CycleT : oscillation cycle (PRI tests)
+dP     : net pressure increase (during active testing period)
+P+     : pressure buildup phase (time trend)
+P-     : pressure drawdown phase (time trend)
+A/NA   : can be analyzed/cannot be analyzed
+BK_ID  : bronkhorst file ID (reported as last 6 digits)
+N/A    : not applicable
+Y      : yes/collected
+N      : no/not collected
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DATE		START	END	DURATION	BH.TI	TEST	TESTid			Qm	Q%	CycleT	Pini	Pmax	dP	P+ 	P-	A/NA	BK_ID	BKscript			REPEATof		ps_dP 	OBS.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+dd.mm.yyyy	HH:MM	HH:MM	min		-	-	-			-	%FS	sec	kPa	kPa	kPa	kPa	-	-	-					-			kPa-
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+06.03.2017
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+06.03.2017	09:04	N/A	N/A		INJ1.3	PT 	ps_PT_INJ13_1 		C	100	N/A	68.29	157.54	89.25	N/A	N/A	A	090359	N/A				PT_INJ13_x		84-383	-
+06.03.2017	09:06	N/A	N/A		INJ1.5	PT 	ps_PT_INJ15_1		C	100	N/A	69.68	545.41	475.53	N/A	N/A	A	090644	N/A				PT_INJ15_x		126-504	-
+06.03.2017	09:09	N/A	N/A		INJ1.2	PT	ps_PT_INJ12_1		C	100	N/A	75.71	337.23	261.52	N/A	N/A	A	090915	N/A				PT_INJ12_x		424-563	-
+06.03.2017	09:12	N/A	N/A		INJ1.4	PT	ps_PT_INJ14_1 		C	100	N/A	73.57	103.42	29.85	N/A	N/A	A	091228	N/A				PT_INJ14_x		252-370	Good test; if time allows, complete 1 or 2 additional PTs
+06.03.2017	09:17	N/A	N/A		INJ2.1	PT 	ps_PT_INJ21_1		C	100	N/A	199.49	280.30	80.81	N/A	N/A	A	091747	N/A				PT_INJ21_x		83-242	Good test; if time allows, complete 1 or 2 additional PTs
+06.03.2017	09:20	N/A	N/A		INJ2.5	PT 	ps_PT_INJ25_1 		C	100	N/A	68.76	392.13	323.37	N/A	N/A	A	092027	N/A				PT_INJ25_x		70-500	-
+06.03.2017	09:22	N/A	N/A		INJ2.3	PT 	ps_PT_INJ23_1 		C	100	N/A	66.50	440.37	373.87	N/A	N/A	A	092247	N/A				PT_INJ23_x		166-407	-
+06.03.2017	09:27	N/A	N/A		INJ2.1	PT 	ps_PT_INJ21_2		C	100	N/A	200.07	302.39	102.32	N/A	N/A	A	092754	N/A				PT_INJ21_x		83-242	-
+06.03.2017	09:34	N/A	N/A		INJ2.2	PT 	ps_PT_INJ22_1 		C	100	N/A	159.08	773.02	613.94	N/A	N/A	A	093440	N/A				PT_INJ22_x		267-594	-
+06.03.2017	09:44	N/A	N/A		INJ2.4	PT 	ps_PT_INJ24_1		C	100	N/A	73.34	74.67	1.34	N/A	N/A	NA	094425	N/A				PT_INJ24_1		N/A	Too permeable
+06.03.2017	09:50	N/A	N/A		INJ2.5	PT	ps_PT_INJ25_2 		C	100	N/A	68.93	151.89	82.96	N/A	N/A	A	095042	N/A				PT_INJ25_x		70-500	-
+06.03.2017	09:53	N/A	N/A		INJ2.1	PT 	ps_PT_INJ21_3		C	100	N/A	199.72	246.21	46.49	N/A	N/A	A	095338	N/A				PT_INJ21_x		83-242	-
+06.03.2017	10:19	N/A	N/A		PRP1.3	PT	ps_PT_PRP13_1		C	100	N/A	72	300	268	N/A	N/A	A 	101839	N/A				PT_PRP13_x		N/A 	-
+06.03.2017	10:24	N/A	N/A		PRP2.2	PT 	ps_PT_PRP22_1		C	100	N/A	73	N/A	N/A	N/A	N/A	NA	102421	N/A				PT_PRP22_x		N/A 	-
+06.03.2017	10:29	N/A	N/A		PRP3.2	PT 	ps_PT_PRP32_1		C	100	N/A	69	N/A	N/A	N/A	N/A	NA	102858	N/A				PT_PRP32_x		N/A	No dP observed (likely)
+06.03.2017	10:32	N/A	N/A		PRP1.2	PT 	ps_PT_PRP12_1		C	100	N/A	73	N/A	N/A	N/A	N/A	A 	103206	N/A				PT_PRP12_x		N/A	-
+06.03.2017	10:35	N/A	N/A		SBH4.1	PT	ps_PT_SBH41_1		C	100	N/A	88	88	0	N/A	N/A	NA	103533	N/A				PT_SBH41_x		N/A	No dP observed
+06.03.2017	10:42	N/A	N/A		INJ1.1	PT 	ps_PT_INJ11_1		C	100	N/A	77.28	84.06	6.78	N/A	N/A	NA	104210	N/A				PT_INJ11_x		196-428	Barely any dP observed
+06.03.2017	11:10	N/A	N/A		INJ1.3	PT	ps_PT_INJ13_2		C	100	N/A	68.52	86.15	17.63	N/A	N/A	A	111005	N/A				PT_INJ13_x		84-383	-
+06.03.2017	11:12	N/A	N/A		INJ1.5	PT	ps_PT_INJ15_2		C	100	N/A	69.57	253.34	183.77	N/A	N/A	A	111235	N/A				PT_INJ15_x		126-504	-
+06.03.2017	11:17	N/A	N/A		INJ1.2	PT 	ps_PT_INJ12_2		C	100	N/A	75.37	253.75	178.38	N/A	N/A	A	111709	N/A				PT_INJ12_x		424-563	dP smaller than initial pre-s dP
+06.03.2017	11:25	N/A	N/A		INJ2.2	PT	ps_PT_INJ22_2		C	80	N/A	165.17	443.32	278.15	N/A	N/A	A	112554	N/A				PT_INJ22_x		83-423	-
+06.03.2017	11:28	N/A	N/A		INJ2.5	PT	ps_PT_INJ25_3		C	90	N/A	68.64	135.77	67.13	N/A	N/A	A	112845	N/A				PT_INJ25_x		70-500	-
+06.03.2017	11:40	N/A	N/A		INJ2.5	PT	ps_PT_INJ25_4		C	85	N/A	68.64	120.30	51.66	N/A	N/A	A	114055	N/A				PT_INJ25_x		70-500	Use 2nd maxima (100.82 kPa)
+06.03.2017	11:49	11:51	2		SBH4.1	SW_CRI	ps_SW_CRI_SBH41_1	C	7.5	N/A	88	N/A	N/A	N	N 	NA	114935	N/A				SW_CRI_SBH41_2		N/A	No dP observed
+06.03.2017	11:52	11:55	3		SBH4.1	SW_CRI	ps_SW_CRI_SBH41_2	C	15	N/A	88	N/A	N/A	N	N 	NA	115231	N/A				SW_CRI_SBH41_3		N/A	No dP observed
+06.03.2017	11:56	11:58	2 		SBH4.1	SW_CRI	ps_SW_CRI_SBH41_3	C	50	N/A	88	N/A	N/A	N 	N	NA	114055	N/A				New			N/A	No dP observed
+06.03.2017	11:59	12:05	6		SBH4.1	SW_CRI	ps_SW_CRI_SBH41_4	C 	100	N/A	88	390	302	Y	Y	NA	115857	N/A				SW_CRI_SBH41_1		N/A	Aborted (Q way too high)
+06.03.2017	13:24	13:27	4		INJ1.5	SW_CRI	ps_SW_CRI_INJ15_1	A	100	N/A	69.51	N/A	N/A	N 	N 	NA	132436	N/A				SW_CRI_INJ15_1/2	N/A	Aborted
+06.03.2017	13:28	13:29	2		INJ1.5	SW_CRI	ps_SW_CRI_INJ15_2	A	100	N/A	72.64	72.70	0.06	N	N 	NA 	132820	N/A				SW_CRI_INJ15_1/2	N/A	Aborted
+06.03.2017	13:42	14:00	18		INJ1.5	SW_CRI	ps_SW_CRI_INJ15_3	B	25	N/A	69.45	105.11	35.66	Y	Y	NA	134135	N/A				New			N/A	Tried to match original pre-s dP
+06.03.2017	15:07	15:25	18		PRP1.3	SW_CRI	ps_SW_CRI_PRP13_1	C	7.5	N/A	71	170	99	Y	Y	A	150655	N/A				SW_CRI_PRP13_1 		112	Good test; slightly noisy
+06.03.2017	17:55	19:25	90		INJ1.5	SW_CRI	ps_SW_CRI_INJ15_4	B	50	N/A	69.10	88.41	19.31	Y	Y	A 	154658	N/A				New			N/A	Tried to match original pre-s dP
+06.03.2017	20:58	21:34	36 		INJ1.5	SW_CRI	ps_SW_CRI_INJ15_5	B	25	N/A	69.28	N/A	N/A	Y	Y	A 	205825	N/A				New			N/A	Tried to match original pre-s dP
+06.03.2017	22:06	00:08	122		INJ1.5	SW_CRI	ps_SW_CRI_INJ15_6	B	100	N/A	69.22	110.32	41.1	Y	Y	A 	220611	N/A				New			N/A	Tried to match original pre-s dP
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+07.03.2017
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+07.03.2017	07:58	N/A	N/A		INJ1.5	PT	ps_PT_INJ15_3		C	40	N/A	69.8	455.15	385.35	N/A	N/A	A	075720	N/A				PT_INJ15_1		126-504	Started as CRI but rate too high
+07.03.2017	08:26	08:27	1		INJ1.5	SW_CRI	ps_SW_CRI_INJ15_7	C	5	N/A	68.86	172.59	103.73	Y	Y	NA	082609	N/A				New			N/A	Aborted; Q too high
+07.03.2017	08:40	09:09	29		INJ1.5	SW_CRI	ps_SW_CRI_INJ15_8	C	2.5	N/A	70.03	190	119.97	Y	Y	A	084026	N/A				New			N/A	Tried to match original pre-s dP
+07.03.2017	09:38	09:57	19		SBH4.1	SW_CRI	ps_SW_CRI_SBH41_5	C	15	N/A	88	250	168	Y	Y	NA	093832	N/A				SW_CRI_SBH41_3		132	Atypical response
+07.03.2017	10:13	10:30	17		PRP1.3	SW_CRI	ps_SW_CRI_PRP13_2	C	7.5	N/A	73	170	97	Y	Y	A	101311	N/A				SW_CRI_PRP13_1		112	Good xhole responses; Better test
+07.03.2017	11:03	11:22	19		INJ1.1	SW_CRI	ps_SW_CRI_INJ11_1	C	15	N/A	78.38	100.35	21.97	Y	Y	A	110248	N/A				SW_CRI_INJ11_1		271	Good xhole responses
+07.03.2017	12:48	13:06	18		INJ1.3	SW_CRI	ps_SW_CRI_INJ13_1	C	7.5	N/A	69.39	91.60	22.21	Y	Y	A	124734	N/A				SW_CRI_INJ13_1		655	Good xhole responses
+07.03.2017	13:34	13:06	32		SBH4.1	SW_CRI	ps_SW_CRI_SBH41_6	C	7.5	N/A	93	189	196	Y	Y	NA	133356	N/A				SW_CRI_SBH41_2		68	Atypical response
+07.03.2017	13:54	14:12	18		PRP2.2	SW_CRI	ps_SW_CRI_PRP22_1	C	7.5	N/A	74	400	326	Y	Y	A	135333	N/A				SW_CRI_PRP22_2		667	Good xhole responses
+07.03.2017	14:33	14:50	17		INJ2.1	SW_CRI	ps_SW_CRI_INJ21_1	B	30	N/A	208.0	209.75	1.75	Y	Y	A	143220	N/A				SW_CRI_INJ21_1		138	Small dP but can likely be analyzed; such a small response seems weird; if time allows, repeat test; also, this test was taking place while formation pressure surrounding the interval was still recovering; definitely needs to be repeated
+07.03.2017	15:12	15:33	21		INJ1.4	SW_CRI	ps_SW_CRI_INJ14_1	C	50	N/A	74.50	111.95	37.45	Y	Y	A	151236	N/A				SW_CRI_INJ14_1		470	Good xhole responses
+07.03.2017	19:05	22:26	201		INJ1.4	XW_CRI	ps_XW_CRI_INJ14_1	C	30	N/A	74.38	104.93	30.55	y	y	A	190501	N/A				XW_CRI_INJ14_1		310	Good xhole responses
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+08.03.2017
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+08.03.2017	08:16	08:36 	20		INJ1.5 	SW_CRI	ps_SW_CRI_INJ15_9 	A	100	N/A	70.96	N/A	N/A	N	Y	A	081529	N/A				SW_CRI_INJ15_1/2	94	Only P- phase can be analyzed and directly compared with pre-st. test (same Q_rate)	
+08.03.2017	08:46	09:07 	23		INJ1.5 	SW_CRI	ps_SW_CRI_INJ15_10	A	100	N/A	71.19	75.08	3.89	Y	Y	A	084641	N/A				SW_CRI_INJ15_1/2	94	P+ and P- phases can be analyzed and directly compared with pre-st. test (same Q_rate)
+08.03.2017	09:27	09:47	20		INJ2.5	SW_CRI	ps_SW_CRI_INJ25_1	C	7.5	N/A	69.97	267.37	197.4	Y	Y	A	092637	N/A				SW_CRI_INJ25_1		166	Small, but good xhole responses
+08.03.2017	10:39	11:02	23		PRP1.2	SW_CRI	ps_SW_CRI_PRP12_1	C	7.5	N/A	74	263	189	Y	Y	A 	103937	N/A				SW_CRI_PRP12_1		464	Slightly noisy; good xhole responses (INJ1.3 & INJ2.3); dP approx. 190 kPa vs 460	
+08.03.2017	12:31	12:58	17		INJ2.3	SW_CRI	ps_SW_CRI_INJ23_1	A	100	N/A	68.64	78.09	9.45	N 	Y	A	123105	N/A				SW_CRI_INJ23_1		78	Good test; P+ phase can most likely not be analyzed (if so, assume 73 kPa for Pini)	
+08.03.2017	13:02	16:02	180		PRP3.2	SW_CRI	ps_SW_CRI_PRP32_1	B	60	N/A	70	99	29	Y	Y	A	130131	N/A				SW_CRI_PRP32_2		53	Good test; No xhole response	
+08.03.2017	16:04	17:19	75		INJ1.2	SW_CRI	ps_SW_CRI_INJ12_1	B 	6	N/A	77.3	78.9	1.6	N	Y	NA	160405	N/A				SW_CRI_INJ12_1/2	N/A	Q not high enough; repeat
+08.03.2017	18:40	18:42	2		INJ1.2	SW_CRI	ps_SW_CRI_INJ12_2	B 	60	N/A	76.9	82.5	5.6	Y	Y	NA		N/A				SW_CRI_INJ12_1/2	N/A	Q not high enough; test aborted right away; repeat
+08.03.2017	19:12	08:15	783		INJ1.2	SW_CRI	ps_SW_CRI_INJ12_3	B 	100	N/A	76.82	113.80	36.98	Y	Y	A	191239	N/A				SW_CRI_INJ12_1/2	N/A	Check the pre-stimulation dP
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+09.03.2017
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+09.03.2017	08:54	N/A	N/A		PRP3.1	PT	ps_PT_PRP31_1		C	XX	N/A	187	883	696	N/A	N/A	A	085349	N/A				PT_PRP31_x		N/A	Good test
+09.03.2017	08:58	N/A	N/A		PRP1.2	PT	ps_PT_PRP12_2		C	XX	N/A	81	731	650	N/A	N/A	A	085869	N/A				PT_PRP12_x		N/A	INJ2.3 responded to PT in PRP2.1; INJ2.3 apparently somehow connected to PRP2.1
+09.03.2017	09:06	N/A	N/A		PRP1.1	PT	ps_PT_PRP11_1		C	XX	N/A	215	221	6	N/A	N/A	NA	090458	N/A				PT_PRP11_x		N/A	-
+09.03.2017	09:25	N/A	N/A		PRP1.1	PT	ps_PT_PRP11_2		C	XX	N/A	217	233	16	N/A	N/A	A	092413	N/A				PT_PRP11_x		N/A	Good PT; can be analyzed, most def.
+09.03.2017	09:34	N/A	N/A		PRP1.2	PT	ps_PT_PRP12_3		C	XX	N/A	82	719	637	N/A	N/A	A	093220	N/A				PT_PRP12_x		N/A	-
+09.03.2017	09:40	N/A	N/A		PRP2.1	PT	ps_PT_PRP21_1		C	83	N/A	225	238	13	N/A	N/A	NA	094002	N/A				PT_PRP21_x		N/A	-
+09.03.2017	09:46	N/A	N/A		PRP2.1	PT	ps_PT_PRP21_2		C	97	N/A	225	245	20	N/A	N/A	NA	094612	N/A				PT_PRP21_x		N/A	Might be OK for analysis; but far from ideal test
+09.03.2017	09:59	10:16	17		PRP1.1	SW_CRI	ps_SW_CRI_PRP11_1	C	60	N/A	216	307	91	Y	Y	A	095840	N/A				PT_PRP11_1		95	Similar to pre-stim in trend, but now INJ1.1 and INJ1.2 appear to be connected (small response)
+09.03.2017	10:39	10:58	19		PRP2.1	SW_CRI	ps_SW_CRI_PRP21_1	C	60	N/A	224	282	58	Y	Y	A	103925	N/A				PT_PRP21_1		61	Similar to pre-stim in trend; obs. now connections with INJ2.1 (very good connection), INJ2.3, and INJ2.2
+09.03.2017	11:39	13:39	120		INJ1.3	SW_CRI	ps_SW_CRI_INJ13_2	B	100	N/A	70.21	76.00	5.79	Y	Y	A	113824	N/A				SW_CRI_INJ13_4		147	-
+09.03.2017	14:41	N/A	N/A		PRP1.3	PT	ps_PT_PRP13_2		C	98	N/A	73	337	264	N/A	N/A	A	144109	N/A				PT_PRP13_x		N/A	Response obs. in INJ2.5 and INJ1.5 (small)
+09.03.2017	14:52	N/A	N/A		PRP1.3	PT	ps_PT_PRP13_3		C	N/A	N/A	73	97	24	N/A	N/A	A	145148	N/A				PT_PRP13_x		N/A	-
+09.03.2017	15:19	N/A	N/A		INJ1.1	PT	ps_PT_INJ11_2		C	N/A	N/A	80.29	105.57	25.28	N/A	N/A	A	151838	N/A				PT_INJ11_x		N/A	-
+09.03.2017	15:31	15:35	4		INJ1.1	SW_CRI	ps_SW_CRI_INJ11_2	C	2.5	N/A	80.35	N/A	N/A	N	N	N	153134	N/A				SW_CRI_INJ11_x		N/A	-
+09.03.2017	19:55	22:05	130		INJ1.1	SW_CRI	ps_SW_CRI_INJ11_3	C	5.0	N/A	79.66	93.28	13.62	Y	Y	A	195521	N/A				N/A			N/A	-
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+10.03.2017
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+10.03.2017	09:09	N/A	N/A		INJ1.3	PT	ps_PT_INJ13_3		C	XX	N/A	70.03	76.82	6.79	N/A	N/A	A	090914	N/A				PT_INJ13_x		N/A	Small dP but can be analyzed
+10.03.2017	09:11	N/A	N/A		INJ1.5	PT	ps_PT_INJ15_4		C	XX	N/A	70.96	148.00	77.04	N/A	N/A	A	091134	N/A				PT_INJ15_x		N/A	Good test
+10.03.2017	09:14	N/A	N/A		INJ1.2	PT	ps_PT_INJ12_3		C	XX	N/A	77.51	188.30	110.79	N/A	N/A	A	091426	N/A				PT_INJ12_x		N/A	Good test; may have to use 2nd maxima for Pmax (96.41 kPa)
+10.03.2017	09:16	N/A	N/A		INJ1.4	PT	ps_PT_INJ14_2		C	XX	N/A	74.79	87.77	12.98	N/A	N/A	A	091628	N/A				PT_INJ14_x		N/A	Small dP but can likely be analyzed
+10.03.2017	09:25	N/A	N/A		INJ1.4	PT	ps_PT_INJ14_3		C	XX	N/A	74.79	93.98	19.29	N/A	N/A	A	092523	N/A				PT_INJ14_x		N/A	Good test
+10.03.2017	09:29	N/A	N/A		INJ2.1	PT	ps_PT_INJ21_4		C	XX	N/A	228.07	238.27	10.20	N/A	N/A	A	092901	N/A				PT_INJ21_x		N/A	Far from ideal but may be able to be used for analysis
+10.03.2017	09:32	N/A	N/A		INJ2.5	PT	ps_PT_INJ25_5		C	XX	N/A	70.38	98.27	27.89	N/A	N/A	A	093215	N/A				PT_INJ25_x		N/A	Good test
+10.03.2017	09:34	N/A	N/A		INJ2.3	PT	ps_PT_INJ23_2		C	XX	N/A	68.00	151.54	83.54	N/A	N/A	A	093420	N/A				PT_INJ23_x		N/A	Good test; may have to use 2nd maxima for Pmax (100.47 kPa)
+10.03.2017	10:44	11:38	54		PRP1.3	SW_PRI	ps_SW_PRI_PRP13_1	C	1-7.5	180	73	130	N/A	N/A	N/A	A	104412	PRP1_INT3_Osc2_19Jan2017	SW_PRI_PRP13_2		N/A	Good test; looks similar to pre-stimulation PRI
+10.02.2017	14:10	01:14	2102		INJ1.1	FS_CRI	ps_FS_CRI_INJ11_1	C	30	N/A	79.83	168.35	88.52	Y	Y	A	140905	N/A				FS_CRI_INJ11			Active injection stopped from Teamviewer on 12.03.2017 @ 01:14 AM
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+13.03.2017
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+13.03.2017	09:05	09:25	20		INJ2.2	SW_CRI	ps_SW_CRI_INJ22_1	B	30	N/A	183.54	322.97	139.43	Y	N/A	A	090405	N/A				SW_CRI_INJ22_1		56	Interesting: the ps_dP value appears to be much higher... Have to find a way to confirm that I used FMB @ 30% before stimulation (e.g. double check PT test results)
+13.03.2017	09:58	10:19	21		INJ2.4	SW_CRI	ps_SW_CRI_INJ24_1	C	100	N/A	74.26	88.64	14.38	Y	Y	A	095816	N/A				SW_CRI_INJ24_1		15.4	Very fast responses across S3; INJ22 also responded (before it managed to fully recover from the CRI test @ 09:05); water coming from the inner rod of INJN22 (q1: 100ml/73sec, q2: 80 ml/min, q3: 80 ml/min)
+13.03.2017	13:55	14:22	27		INJ2.4	XW_PRI	ps_XW_PRI_INJ24_1	C	3-30	300	74.96		N/A	N/A	N/A	A	135526	INJ2_INT4_Osc1_17Jan2017	N/A			N/A	Never ended up running the pre-stim. PRI test at 3-30 (both were completed at 5-100 in the end); no leaking from the rod of INJ2 observed
+13.03.2017	14:50	15:24	34		SBH4.1	SW_CRI	ps_SW_CRI_SBH4.1	B	100	N/A	90	90	0	N/A	N/A	NA	144931	N/A				N/A			N/A	Pressure did not go up
+13.03.2017	15:36	17:12	96		INJ2.4	XW_PRI	ps_XW_PRI_INJ24_2	C	5-100	300	75.60		N/A	N/A	N/A	A	153633	INJ2_INT4_Osc1_16Jan2017	XW_PRI_INJ24_1/2	N/A	Leak from rod of INJ2 (q=80 ml/min)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+14.03.2017
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+14.03.2017	07:50	09:25	95		INJ1.4	XW_PRI	ps_XW_PRI_INJ14_1	C	4-50	300	75.37		N/A	N/A	N/A	A	074941	INJ1_INT4_Osc1_16Jan2017	XW_PRI_INJ14_1		N/A	Good test
+14.03.2017	12:47	13:33	36		PRP1.3	SW_PRI	ps_SW_PRI_PRP1.3	C	1-10	180	74		N/A	N/A	N/A	A	124713	ps_PRP1_INJ3_Osc2_19Jan2017	SW_PRI_PRP13_2		N/A	Good test; xhole responses
+14.03.2017	14:39	14:55	16		PRP2.2	SW_PRI	ps_SW_PRI_PRP2.3	B	5-50	60	75		N/A	N/A	N/A	A	143918	PRP2_INT2_Osc1_18Jan2017	SW_PRI_PRP22_1		N/A	Good (QP-Injectivity test); no xhole responses obs. (to be confirmed)
+14.03.2017	15:12	15:29	17		INJ21	SW_CRI	ps_SW_CRI_INJ21_2	B	30	N/A	234.56	236.01	1.45	Y	Y	A	151207	N/A				N/A			N/A
+14.03.2017	15:41	15:58	17		INJ21	SW_CRI	ps_SW_CRI_INJ21_3	C	5	N/A	239.89	251.20	11.31	Y	Y	A	154118	N/A				N/A			N/A
+14.03.2017	19:16	20:16	60		INJ21	SW_CRI	ps_SW_CRI_INJ21_4	C	20	N/A	237.00	316.13	79.13	Y	Y	A	191619	N/A				N/A			N/A	Use 239.89 kPa for Pini (vs. 234.76 kPa); PRP2.1 is connected
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+15.03.2017
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+15.03.2017	08:10	09:12	62		INJ11	SW_PRI	ps_SW_PRI_INJ11_1	B	5-80	180	82.03	84.82	N/A	N/A	N/A	A	081029	INJ1_INT1_Osc3_13Jan2017	SW_PRI_INJ11_2		10-15	Good test; shows a significant reduction in amplitude in comparison to pre-stim. test
+15.03.2017	09:45	11:15	90		PRP13	XW_CRI	ps_XW_CRI_PRP13_1	C	7.5	N/A	73	111	38	Y	Y	A	094306	N/A				N/A			N/A	First test start @ 09:35 was aborted; Third test start is OK; xhole responses almost everywhere; note that the lack of response in INJ2.1 (while INJ1.1 responded) shows that INJ1.1 is now connected to S3 in b/w the two injection boreholes but that no direct connection accross S1 b/w the two INJ BHs was developped
+15.03.2017	13:12	13:29	19		INJ25	SW_CRI	ps_SW_CRI_INJ25_2	B	100	N/A	71.25	116.70	45.45	Y	y	A	131152	N/A				N/A			N/A	Good test; should try to inject at higher pressures
+15.03.2017	13:50	14:06	16		INJ21	SW_PRI	ps_SW_PRI_INJ21_1	B	5-100	60	242.15	246.20	N/A	N/A	N/A		135010	INJ2_INT1_Osc1_18Jan2017	SW_PRI_INJ21_2		>200	Barely any response in amplitude, indicating high increase in injectivity
+15.03.2017	14:08	15:18	70		INJ21	SW_PRI	ps_SW_PRI_INJ21_2	C	0-30	300	242.80	244.80		N/A				140857
+15.03.2017	15:25	N/A	N/A		INJ15	PT	ps_PT_INJ15_6		C	XX	N/A	71.89	158.91	87.02	N/A	N/A	A	152552	N/A				N/A			N/A	This test might be amenable to PT analysis
+15.03.2017	15:37	18:00	143		INJ15	XW_CRI	ps_XW_CRI_INJ15_1	C	5	N/A	72.24	161.86	89.62	N	N	NA	152913	N/A				N/A			N/A	Weird response; I might have jacked the fracture
+15.03.2017	22:03	22:21	18		INJ15	XW_CRI	ps_XW_CRI_INJ15_2	C	2.5	N/A	72.00	?	?	Y	Y	A	220308	N/A				N/A			N/A	Not sure the response can be interpreted analytically
+15.03.2017	23:01	00:14	73		INJ15	XW_CRI	ps_XW_CRI_INJ15_3	C	1	N/A	?	107.60	?	Y	Y	A	230116	N/A				N/A			N/A	Good test; the small trough observed during all the tests is consitently observed for different dP (likely a real feature therefore); double-porosity?
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+16.03.2017
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+16.03.2017	08:38	09:38	60		INJ23	XW_CRI	ps_XW_CRI_INJ23_1	B	50	N/A	67.95	129.74	61.79	Y	Y	A	082003	N/A				N/A			N/A	Good test; not really well connected, except to INJ1.3, where a small response was observed
+16.03.2017	13.55	06:32	3876		INJ24	FS_CRI	ps_FS_CRI_INJ24_1	C	100	N/A	74.67	116.70	42.03	Y	Y	A	135524	N/A				FS_CRI_INJ24_1		85	Good test; stopped on Sunday 19.03.2017 @ 06:32 AM; leak(16.03.2017 14:06:00-14:40:00) = 82 ml/min; See lab notebook for detailed observations			
