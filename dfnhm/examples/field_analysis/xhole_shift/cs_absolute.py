@@ -29,13 +29,13 @@ for j, (p, lab, un) in enumerate((("T", "log T", "m² s⁻¹"), ("S", "log S", "
     lo, hi = np.nanmin(np.r_[x, y, yf]) - 0.3, np.nanmax(np.r_[x, y, yf]) + 0.3; ax.plot([lo, hi], [lo, hi], c=S.SPC, lw=0.7)
     for k, r in B.iterrows():
         if np.isfinite(yf[k]): ax.plot([x[k]] * 2, [y[k], yf[k]], c=col[r.source], lw=0.5, alpha=0.6)
-        ax.plot(x[k], y[k], "o", ms=3.4, mfc=col[r.source], mec="white", mew=0.4)
-        if np.isfinite(yf[k]): ax.plot(x[k], yf[k], "o", ms=3.4, mfc="white", mec=col[r.source], mew=0.7)
+        ax.plot(x[k], y[k], "o", ms=3.2, mfc=col[r.source], mec="white", mew=0.4, zorder=4)
+        if np.isfinite(yf[k]): ax.plot(x[k], yf[k], "o", ms=4.6, mfc="white", mec=col[r.source], mew=0.7, zorder=3)
     ax.set_xlim(lo, hi); ax.set_ylim(lo, hi); ax.set_xlabel(f"{lab} before ({un})"); ax.set_ylabel(f"{lab} after ({un})")
     ax.xaxis.set_major_locator(plt.MaxNLocator(4)); ax.yaxis.set_major_locator(plt.MaxNLocator(4))
     for s_ in ax.spines.values(): s_.set_visible(True)
     S.letter(ax, "abc"[j], dx_mm=-13)
 h = [L([], [], ls="", marker="o", ms=3.4, mfc=col[s], mec="white", label=nm(s)) for s in SRC] + \
     [L([], [], ls="", marker="o", ms=3.4, mfc=S.INK2, mec="white", label="before × curve shift"), L([], [], ls="", marker="o", ms=3.4, mfc="white", mec=S.INK2, label="separate after fit")]
-fig.legend(handles=h, loc="lower left", ncol=6, fontsize=6, bbox_to_anchor=(14 / 180, 0.0), columnspacing=1.2)
+fig.legend(handles=h, loc="lower left", ncol=6, fontsize=6, bbox_to_anchor=(14 / 180, 0.0), columnspacing=1.2, markerscale=1.4)
 S.save(fig, OUT); print(json.dumps(info, indent=1))
