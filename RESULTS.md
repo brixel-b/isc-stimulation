@@ -7,7 +7,7 @@ Each claim the paper may make, with its number, where it comes from and its stat
 | F1 | Responses became faster | H1: τ 0.87, n 41, p < 0.0001 (post hoc without log r: τ 0.82) | XS (xs-results-20261216) | ready |
 | F2 | Response strength rose | H2: ×1.46 [1.18, 1.68]; Wilcoxon p 6×10⁻⁸; source sign-flip p 0.0078 | XS | ready |
 | F3 | Poorly coupled pairs gained most | H3: ρ −0.47 vs null −0.34 | XS | ready |
-| F4 | Gain does not depend on (H4 variable) | H4: OR 1.10, p 0.97, not supported | XS | ready (negative) |
+| F4 | New couplings do not sit preferentially near the seismicity | H4: OR 1.10 per SD of seismic share, p 0.97, not supported | XS | ready (negative); supports "largely without seismicity" |
 | F5 | New couplings far outnumber lost ones | 13 new vs 2 lost after rate rescaling (primary 12 vs 2, p 0.013) | XS, descriptive | ready |
 | F6 | No overall shift in transmission ratio | H5: ×1.15, source-level p 0.17; H6 marginal (ρ −0.34 vs −0.33) | XS-2 (xs2-results-20261216) | ready |
 | F7 | Diffusion became faster (23 pairs) | log D +0.43 (CI +0.04 to +0.82, p 0.040); log t_c −0.57 (p 0.017); mixed model, Kenward–Roger | XST (xst-results-20261216), post hoc | ready, but recheck after F9 refit |
