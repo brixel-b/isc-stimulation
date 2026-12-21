@@ -1,0 +1,48 @@
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+ variant param  n k   mean   median n_up lmm_est lmm_lo lmm_hi lmm_df lmm_p
+    main     T 16 3  0.069  0.13046   13   0.078  -0.71   0.86   1.53  0.64
+    main     S 16 3 -0.059  0.00097    8  -0.059  -1.04   0.92   0.99  0.58
+    main     D 16 3  0.128  0.12419   12   0.122  -0.61   0.85   1.20  0.36
+    main    tc 16 3 -0.128 -0.12419    4  -0.122  -0.85   0.61   1.20  0.36
+      S1     T 17 3  0.065  0.13303   14   0.071  -0.70   0.84   1.51  0.65
+      S1     S 17 3 -0.099 -0.00198    8  -0.099  -1.57   1.38   0.90  0.48
+      S1     D 17 3  0.165  0.14394   12   0.151  -0.77   1.07   1.22  0.37
+      S1    tc 17 3 -0.165 -0.14394    5  -0.151  -1.07   0.77   1.22  0.37
+      S2     T 19 6  0.041  0.08731   14   0.020  -0.30   0.34   3.00  0.86
+      S2     S 19 6 -0.089 -0.00198    9  -0.089  -0.56   0.38   1.51  0.41
+      S2     D 19 6  0.130  0.14394   14   0.127  -0.21   0.46   1.84  0.23
+      S2    tc 19 6 -0.130 -0.14394    5  -0.127  -0.46   0.21   1.84  0.23
+      S3     T  7 2  0.156  0.17613    7   0.144  -1.02   1.31   1.00  0.36
+      S3     S  7 2 -0.105 -0.17108    2  -0.105  -1.26   1.05   0.92  0.41
+      S3     D  7 2  0.261  0.28789    7   0.261  -0.75   1.27   0.92  0.17
+      S3    tc  7 2 -0.261 -0.28789    0  -0.261  -1.27   0.75   0.92  0.17
+      S4     T 19 4  0.175  0.23398   17   0.158  -0.19   0.51   2.73  0.24
+      S4     S 19 4 -0.110 -0.20479    7  -0.112  -0.45   0.23   2.29  0.32
+      S4     D 19 4  0.285  0.34440   13   0.271  -0.22   0.76   2.48  0.16
+      S4    tc 19 4 -0.285 -0.34440    6  -0.271  -0.76   0.22   2.48  0.16
+ p_holm         reading  wil_p signflip_p
+   1.00 NOT ESTABLISHED 0.0335      0.500
+   1.00 NOT ESTABLISHED 0.6322      1.000
+     NA                 0.0386      0.250
+     NA                 0.0386      0.250
+   0.96 NOT ESTABLISHED 0.0305      0.500
+   0.96 NOT ESTABLISHED 0.3289      1.000
+     NA                 0.0305      0.250
+     NA                 0.0305      0.250
+   0.86 NOT ESTABLISHED 0.1042      0.969
+   0.81 NOT ESTABLISHED 0.3321      0.312
+     NA                 0.0160      0.062
+     NA                 0.0160      0.062
+   0.72 NOT ESTABLISHED 0.0156      0.500
+   0.72 NOT ESTABLISHED 0.3750      0.500
+     NA                 0.0156      0.500
+     NA                 0.0156      0.500
+   0.47 NOT ESTABLISHED 0.0028      0.250
+   0.47 NOT ESTABLISHED 0.1042      0.500
+     NA                 0.0062      0.250
+     NA                 0.0062      0.250
