@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D as L
 from scipy import stats
-R = xr.ROOT; O = f"{R}/out/cs_abs"; os.makedirs(O, exist_ok=True); assert not os.path.exists(f"{O}/absolute.csv"); OUT = sys.argv[1]
+R = xr.ROOT; O = f"{R}/out/cs_abs"; os.makedirs(O, exist_ok=True); EXIST = os.path.exists(f"{O}/absolute.csv"); OUT = sys.argv[1]
 S4 = pd.read_csv(f"{R}/out/xr/pairs_S4.csv"); CS = pd.read_csv(f"{R}/out/cs/pairs_main.csv"); CS = CS[CS.usable]
 M = CS[["source", "obs", "r", "dlogT", "dlogS", "dlogD", "shape"]].merge(S4[["source", "obs", "q_pre", "q_post", "T_pre", "S_pre", "D_pre", "T_post", "S_post", "D_post", "wts_pre", "wte_pre"]], on=["source", "obs"], how="left")
 M["before_ok"] = M.q_pre.isin(["A", "B"]); M["after_fit_ok"] = M.q_post.isin(["A", "B"])
@@ -15,14 +15,17 @@ for p in ("T", "S", "D"):
     M[f"log{p}_before"] = np.where(M.before_ok, np.log10(M[f"{p}_pre"]), np.nan); M[f"log{p}_after"] = M[f"log{p}_before"] + M[f"dlog{p}"]
     M[f"log{p}_after_fit"] = np.where(M.after_fit_ok, np.log10(M[f"{p}_post"]), np.nan)
 M["tc_before_s"] = M.r ** 2 / (4 * 10 ** M.logD_before); M["tc_after_s"] = M.r ** 2 / (4 * 10 ** M.logD_after)
-M.to_csv(f"{O}/absolute.csv", index=False); B = M[M.before_ok]
+if EXIST:   # never overwrite: an existing table must be identical to the recomputed one, then only the figure is drawn
+    old = pd.read_csv(f"{O}/absolute.csv"); pd.testing.assert_frame_equal(old, pd.read_csv(pd.io.common.StringIO(M.to_csv(index=False)))); print("existing table identical")
+else: M.to_csv(f"{O}/absolute.csv", index=False)
+B = M[M.before_ok]
 info = dict(n_cs_usable=int(len(M)), n_with_before=int(len(B)), n_with_after_fit=int((B.after_fit_ok).sum()))
 for p in ("T", "S", "D"):
     c = B[B.after_fit_ok]; d = c[f"log{p}_after_fit"] - c[f"log{p}_after"]
     info[p] = dict(before_median=float(B[f"log{p}_before"].median()), before_range=[float(B[f"log{p}_before"].min()), float(B[f"log{p}_before"].max())],
                    after_median=float(B[f"log{p}_after"].median()), after_range=[float(B[f"log{p}_after"].min()), float(B[f"log{p}_after"].max())],
                    check_n=int(len(c)), check_median_diff=float(d.median()) if len(c) else None, check_rho=float(stats.spearmanr(c[f"log{p}_after_fit"], c[f"log{p}_after"]).statistic) if len(c) >= 4 else None)
-json.dump(info, open(f"{O}/absolute.json", "w"), indent=1)
+if not EXIST: json.dump(info, open(f"{O}/absolute.json", "w"), indent=1)
 S.apply(); fig = S.figure(180, 72); SRC = B.source.value_counts().index.tolist(); col = {s: S.QUAL[i] for i, s in enumerate(SRC)}; nm = lambda k: k[:-2].upper() + "-" + k[-1]
 for j, (p, lab, un) in enumerate((("T", "log T", "m² s⁻¹"), ("S", "log S", "–"), ("D", "log D", "m² s⁻¹"))):
     ax = S.axes(fig, 17 + j * 58, 18, 40, 40); x = B[f"log{p}_before"]; y = B[f"log{p}_after"]; yf = B[f"log{p}_after_fit"]
