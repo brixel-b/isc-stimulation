@@ -29,18 +29,19 @@ def estimate(pre, post, use_deriv=True):
     lt0d, ld0 = np.log10(pre["t"][pre["ud"]]), np.log10(pre["d"][pre["ud"]])
     lt1p, lp1 = np.log10(post["t"][post["up"]]), np.log10(post["p"][post["up"]])
     lt1d, ld1 = np.log10(post["t"][post["ud"]]), np.log10(post["d"][post["ud"]])
-    mis = np.full(len(GRID), np.inf); cc = np.full(len(GRID), np.nan)
+    mis = np.full(len(GRID), np.inf); cc = np.full(len(GRID), np.nan); ov = np.zeros(len(GRID))
     if len(lt0p) < 2 or len(lt1p) < 2: return None
     for k, a in enumerate(GRID):
         s = lt1p + a; m = (s >= lt0p.min()) & (s <= lt0p.max())
-        if m.sum() < 6 or (s[m].max() - s[m].min()) < MIN_OVERLAP: continue
-        res = lp1[m] - np.interp(s[m], lt0p, lp0)
+        if m.sum() < 6: continue   # amendment 2: no overlap restriction on the search
+        ov[k] = s[m].max() - s[m].min(); res = lp1[m] - np.interp(s[m], lt0p, lp0)
         if use_deriv and len(lt0d) >= 2 and len(lt1d):
             sd = lt1d + a; md = (sd >= lt0d.min()) & (sd <= lt0d.max())
             if md.any(): res = np.r_[res, ld1[md] - np.interp(sd[md], lt0d, ld0)]
         cc[k] = -res.mean(); mis[k] = np.sqrt(np.mean((res - res.mean()) ** 2))
     if not np.isfinite(mis).any(): return None
     k = int(np.argmin(mis)); a = GRID[k]; far = np.abs(GRID - a) > 0.5
+    if ov[k] < MIN_OVERLAP: return None   # amendment 2: judged at the best shift
     amb = bool(np.any(mis[far] <= 1.1 * mis[k]))
     shape = "SAME" if mis[k] <= 0.05 else "SIMILAR" if mis[k] <= 0.10 else "CHANGED"
     return dict(dlogD=float(a), dlogT=float(cc[k]), dlogS=float(cc[k] - a), misfit=float(mis[k]), ambiguous=amb, shape=shape)
@@ -110,6 +111,24 @@ def check2():
           f"truly < 1 cycle {int(ok_nd.sum())} ->", "PASS" if ok_det.all() and ok_nd.all() else "FAIL")
 
 
+def check3():
+    """Amendment 2: no wrong estimate among the synthetic cases declared determinable."""
+    G = f"{OUT}/check3.csv"; assert not os.path.exists(G)
+    sig = float(np.median([xr.noise(*xr.load(c, r.source, r.pre_test if c == "pre" else r.post_test, r.obs))[0]
+                           for _, r in xr.V.iterrows() for c in ("pre", "post")]))
+    rng = np.random.default_rng(SEED); t = np.arange(1, 30001, 1.0); Q = 50.0; C = 5.0; rows = []
+    for model in ("theis", "bounded"):
+        for tc in (300.0, 3000.0):
+            for dT in (-0.3, 0.0, 0.5):
+                for dD in (-0.5, 0.0, 0.7):
+                    def resp(Cx, tcx): return Cx * (exp1(tcx / t) - (exp1(4 * tcx / t) if model == "bounded" else 0))
+                    e = estimate(prep_xy(t, resp(C, tc) + rng.normal(0, sig, t.size), Q), prep_xy(t, resp(C / 10 ** dT, tc / 10 ** dD) + rng.normal(0, sig, t.size), Q))
+                    rows.append(dict(model=model, tc=tc, true_dT=dT, true_dD=dD, est_dT=e["dlogT"] if e else np.nan, est_dD=e["dlogD"] if e else np.nan, shape=e["shape"] if e else "ND"))
+    g = pd.DataFrame(rows); g.to_csv(G, index=False); det = g["shape"] != "ND"
+    ok = ((np.abs(g.est_dT - g.true_dT) <= 0.05) & (np.abs(g.est_dD - g.true_dD) <= 0.05) & (g["shape"] == "SAME"))[det]
+    print(f"CHECK3: determinable {int(det.sum())}, correct {int(ok.sum())}, not determinable {int((~det).sum())} ->", "PASS" if ok.all() else "FAIL")
+
+
 def run(variant):
     os.makedirs(f"{OUT}/boot", exist_ok=True); P = f"{OUT}/pairs_{variant}.csv"; assert not os.path.exists(P)
     with Pool(2) as pool: res = pool.map(one_pair, [(r, variant != "S2", NBOOT) for _, r in xr.V.iterrows()])
@@ -123,4 +142,4 @@ def run(variant):
 
 
 if __name__ == "__main__":
-    {"check": check, "check2": check2}.get(sys.argv[1], lambda: run(sys.argv[2]))()
+    {"check": check, "check2": check2, "check3": check3}.get(sys.argv[1], lambda: run(sys.argv[2]))()

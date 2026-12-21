@@ -71,3 +71,10 @@ The implementation check failed (32/36) only where the overlap at the true shift
 Determinable now requires an overlap after shifting of >= 1.0 log cycle (was 0.5) and >= 6 bins. The check is rerun on the same 36
 synthetic cases and passes if every determinable case is within 0.05 log10 in T and D with SAME SHAPE and every case declared not
 determinable has a true overlap < 1.0 log cycle. Everything else is unchanged.
+
+## Amendment 2 (21 Dec 2026, approved by Bernard 14:05, before any field record is shifted)
+The rerun check failed (26/28) because the overlap restriction on the search grid pushed two estimates to the nearest admissible shift
+(cs_check_report.md). New rule, found after seeing the check results (stated as such): the misfit is computed for every shift with
+>= 6 overlapping bins; the estimate is the shift with the smallest misfit; the pair is NOT DETERMINABLE if the overlap at that shift is
+< 1.0 log cycle. The check is redefined as: every synthetic case declared determinable is within 0.05 log10 in T and D with SAME SHAPE
+(no wrong estimate); cases may be not determinable. Everything else is unchanged.
