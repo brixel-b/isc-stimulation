@@ -1,6 +1,6 @@
-# XR: refit of the 36 paired cross-hole records with derivative-based common windows (DRAFT, 21 Dec 2026)
+# XR: refit of the 36 paired cross-hole records with derivative-based common windows (APPROVED, 21 Dec 2026)
 
-Status: DRAFT for Bernard's approval. Nothing has been fitted. After approval this file is committed and tagged
+Status: APPROVED by Bernard 21 Dec 2026 11:23 ("ok"), unchanged from the draft. Nothing fitted before this tag. Tagged
 `xr-prereg-20261221`; results are tagged `xr-results-<date>`. The 36 pairs, their v12 fits and the XST statistics have already been seen,
 so the analysis is post hoc in that sense; this plan fixes every choice before any new fit is made.
 
