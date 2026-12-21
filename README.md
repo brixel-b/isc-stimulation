@@ -14,7 +14,7 @@ Python 3.12+ is needed (some figure scripts use nested quotes in f-strings).
 | Folder | Contents |
 |---|---|
 | `dfnhm/dfnhm/` | DFN solver package: geometry, flow (finite-volume pipe network, 1 cm minimum segment length), model (backward-Euler transient, direct LU), mechanics (Barton–Bandis), backbone |
-| `dfnhm/examples/sitesec.py` | Site-anchored 2D section model: intervals as line sources, 5 cm sub-cells for mesh-independent rules, sequential stimulation, field test protocol, built-in QC |
+| `dfnhm/examples/sitesec.py` | Site-conditioned 2D section model: intervals as line sources, 5 cm sub-cells for mesh-independent rules, sequential stimulation, field test protocol, built-in QC |
 | `dfnhm/examples/run_v4.sh` | Settings of all nine v4 ensembles; one resumable chunk per call |
 | `dfnhm/examples/analyse_v4.py`, `site_ensemble_check.py` | Protocol analysis (one row per ensemble) and pre-analysis checks |
 | `dfnhm/examples/*_v4.py` | Figure 4, null test, D/D₀ slope, path figures (`SITE_TAG` selects the ensemble) |
