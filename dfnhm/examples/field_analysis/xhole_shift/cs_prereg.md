@@ -1,6 +1,6 @@
-# CS: before/after changes in T, S, D by curve shifting (DRAFT, 21 Dec 2026)
+# CS: before/after changes in T, S, D by curve shifting (APPROVED, 21 Dec 2026)
 
-Status: DRAFT for Bernard's approval. Nothing has been computed. After approval: commit and tag `cs-prereg-20261221`; results tag
+Status: APPROVED by Bernard 21 Dec 2026 13:59 ("yes"), unchanged from the draft; nothing computed before the tag `cs-prereg-20261221`; results tag
 `cs-results-<date>`. The 36 pairs, the v12 fits, XR and the t50 comparison have been seen, so the analysis is post hoc in that sense;
 this plan fixes every choice before any shift is estimated.
 
