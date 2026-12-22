@@ -62,9 +62,11 @@ def run(script, *args, preview=True, show=True):
     new = [n for n in plt.get_fignums() if n not in before]
     if preview and saved: print(f'preview: {len(saved)} image file(s) written to {tmp} (nothing saved in the repository)')
     if show:
-        try:
-            from IPython.display import display
-            for n in new: display(plt.figure(n))
+        try:                                    # draw each figure to PNG and display that: works whatever backend the kernel is in
+            import io
+            from IPython.display import display, Image
+            for n in new:
+                buf = io.BytesIO(); orig['savefig'](plt.figure(n), buf, format='png', dpi=110, bbox_inches='tight'); display(Image(data=buf.getvalue()))
         except ImportError:
             plt.show()
     for n in new: orig['close'](n)
