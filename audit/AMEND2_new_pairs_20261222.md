@@ -58,3 +58,5 @@ Revision 1 (outputs out/fld3_a2r, commit 5b63228) passed the gate, but the same-
 the amendment only adds sources new to FLD3. Primary: PRP2-1 (400/400), SBH4-1 (100/100). Secondary (rate-changed list): INJ2-1, INJ2-2,
 PRP3-2 (ratio 1.04), alongside INJ1-1 and INJ1-2 as before. The post test SW_CRI_INJ12_1 is cut but not used. Outputs *_a2r2.
 CS pair list: PRP2-1 and SBH4-1 × observers with FLD3 class "both" (3 sigma) in the a2r2 run.
+CS pair table (rev 2): data/cri_paired_D_v12.csv + PRP2-1 -> INJ2-1, INJ2-2, INJ2-3 (the only "both" pairs of the new primary sources at 3 sigma;
+SBH4-1 has none). File audit/inputs_amend2/cri_paired_D_v12_amend2r2.csv. Preview without bootstrap first, as for amendment 1.
