@@ -6,10 +6,10 @@ import os, sys, json, itertools, numpy as np, pandas as pd
 EX = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")); sys.path.insert(0, EX)
 import fld3 as F3
 from scipy.stats import wilcoxon, spearmanr
-OUT = os.path.join(EX, "out", "xs2"); os.makedirs(OUT, exist_ok=True)
+OUT = os.environ.get("XS2_OUT", os.path.join(EX, "out", "xs2")); os.makedirs(OUT, exist_ok=True)
 for f in ("result.json", "pairs_xs2.csv"): assert not os.path.exists(os.path.join(OUT, f)), f
 SEED, NB = 20261216, 1000
-P = pd.read_csv(os.path.join(EX, "out", "xs", "pairs_xs.csv")); T = pd.read_csv(os.path.join(EX, "out", "fld3", "pairs.csv"))
+P = pd.read_csv(os.path.join(os.environ.get("XS_OUT", os.path.join(EX, "out", "xs")), "pairs_xs.csv")); T = pd.read_csv(os.path.join(os.environ.get("FLD3_OUT", os.path.join(EX, "out", "fld3")), "pairs.csv"))
 P = P.merge(T[["source", "obs", "post_test", "tstar"]], on=["source", "obs"])
 CACHE = {}
 def rec(camp, src, test, ch):

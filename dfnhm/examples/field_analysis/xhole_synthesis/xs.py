@@ -13,7 +13,8 @@ OUT = os.environ.get("XS_OUT", os.path.join(EX, "out", "xs")); os.makedirs(OUT, 
 for f in ("power.json", "result.json", "pairs_xs.csv"): assert not os.path.exists(os.path.join(OUT, f)), f
 SEED, NB = 20261216, 1000
 PRIM = ["inj1p3", "inj1p4", "inj1p5", "inj2p3", "inj2p4", "inj2p5", "prp1p1", "prp1p2", "prp1p3"]; RC = ["inj1p1", "prp2p2", "inj1p2"]
-T = pd.read_csv(os.path.join(EX, "out", "fld3", "pairs.csv")); T["prim"] = T.source.isin(PRIM)
+if os.environ.get("XS_AMEND1"): PRIM = PRIM + ["prp2p2"]; RC = ["inj1p1", "inj1p2"]   # input amendment 1: PRP2-2 same rate (50/50)
+T = pd.read_csv(os.path.join(os.environ.get("FLD3_OUT", os.path.join(EX, "out", "fld3")), "pairs.csv")); T["prim"] = T.source.isin(PRIM)
 DA = os.path.join(EX, "..", "..", "data")
 IC = pd.read_csv(f"{DA}/ISC_interval_coordinates.csv"); IC["key"] = IC.interval.str.replace(".", "", regex=False).str.lower(); IC = IC.set_index("key")
 MID = {k: IC.loc[k, ["x_mid", "y_mid", "z_mid"]].values.astype(float) for k in IC.index if IC.loc[k, "kind"] == "monitoring"}

@@ -29,7 +29,7 @@ the rotated null and > the both-responding median, descriptive unless >= 8 gaine
 import os, sys, json, glob, hashlib, numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); os.chdir(HERE)
 RAW = os.environ.get('FLD3_RAW', '/home/claude/raw'); PRE = f'{RAW}/precri/preCri/01_raw files'; POST = f'{RAW}/postcri/postCri/01_raw files'
-DA = os.path.join(HERE, '..', '..', 'data'); OUT = os.path.join(HERE, 'out', 'fld3'); SUM = 'figures_out/fld3_summary.json'
+DA = os.path.join(HERE, '..', '..', 'data'); OUT = os.environ.get('FLD3_OUT', os.path.join(HERE, 'out', 'fld3')); SUM = os.environ.get('FLD3_SUM', 'figures_out/fld3_summary.json')  # env: input amendment 1 reruns
 INV_PRE = os.environ.get('FLD3_INV_PRE', '/mnt/user-data/uploads/85cbd6f8-ISC_hydraulic_tests_pre_stimulation.csv')
 INV_POST = os.environ.get('FLD3_INV_POST', '/mnt/user-data/uploads/9ef2f4e9-ISC_hydraulic_tests_post_stimulation.csv')
 SEED = 20261212; NB = 1000; BLK = 300; used_files = []
