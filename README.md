@@ -16,7 +16,7 @@ Headline: stimulation did not reroute the main backbone; it connected poorly con
 | Single-hole pulse-test refit, equal compliance (adopted) | Ready, about ±0.5 log | `dfnhm/examples/field_analysis/pulse_refit/pr.py` | `out/pr/` |
 | Pulse-test refit, compliance per test (sensitivity) | Sensitivity only | `.../pulse_refit/pr2.py` | `out/pr2/` |
 | Final site-conditioned DFN models: M-B (main) and v15 (sensitivity) | Supporting evidence; input audit pending | `dfnhm/examples/` (Phase 2b, P2M, Phase 3) | `out/p2b_mb_hetzner`, `out/p2b_v15_hetzner`, `out/p2m_mb`, `out/p2m_v15`, `out/p3_mb`, `out/p3_v15` |
-| Last model run: pair-by-pair coupling test (15 Dec, pre-registered) | P1 supported in both models; P2 not robust | `.../field_analysis/pairs_test/` | `out/pairs_test/` |
+| Last model run: pair-by-pair cross-hole pressure response test (15 Dec, pre-registered) | P1 supported in both models; P2 not robust | `.../field_analysis/pairs_test/` | `out/pairs_test/` |
 | Frozen v13 chain (13 Dec) | Superseded by M-B / v15, kept for traceability | see `REPRODUCE_v13.md` | tag `v13-final-20261213` |
 
 Still to do: cross-hole refit with derivative-based common windows; model input audit and rescoring against the revised field values; backbone checks (uniform conductance, key-bridge flow share); results register.
