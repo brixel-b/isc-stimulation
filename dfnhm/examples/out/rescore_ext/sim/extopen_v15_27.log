@@ -1,0 +1,6 @@
+v15 27 pre done
+v15 27 E1_46 done
+v15 27 E1_80 done
+v15 27 E1rot done
+v15 27 E2 done
+saved /home/claude/audited/dfnhm/examples/out/rescore_ext/sim/v15_r27.npz 255 records; opened length (m): {'pre': 0.0, 'E1_46': 430.4, 'E1_80': 430.4, 'E1rot': 350.9, 'E2': 547.2}

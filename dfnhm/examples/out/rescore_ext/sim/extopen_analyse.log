@@ -1,0 +1,106 @@
+primary|E1_46|mb {'T1_dlogT': ('CONSISTENT', 0.152), 'T1_dlogD': ('CONSISTENT', 0.11), 'T2_logDa': ('NOT CONSISTENT (model too small)', -0.002)} nT1 5.5 nT2 43.0
+primary|E1_46|v15 {'T1_dlogT': ('CONSISTENT', 0.278), 'T1_dlogD': ('CONSISTENT', 0.17), 'T2_logDa': ('NOT CONSISTENT (model too small)', 0.013)} nT1 5.0 nT2 43.0
+primary|E1_46|robust_T1_dlogT ROBUST (both models agree)
+primary|E1_46|robust_T1_dlogD ROBUST (both models agree)
+primary|E1_46|robust_T2_logDa ROBUST (both models agree)
+primary|E1_80|mb {'T1_dlogT': ('CONSISTENT', 0.142), 'T1_dlogD': ('NOT CONSISTENT (model too small)', 0.104), 'T2_logDa': ('NOT CONSISTENT (model too small)', -0.001)} nT1 5.5 nT2 43.0
+primary|E1_80|v15 {'T1_dlogT': ('CONSISTENT', 0.292), 'T1_dlogD': ('CONSISTENT', 0.163), 'T2_logDa': ('NOT CONSISTENT (model too small)', 0.013)} nT1 4.5 nT2 43.0
+primary|E1_80|robust_T1_dlogT ROBUST (both models agree)
+primary|E1_80|robust_T1_dlogD NOT ROBUST
+primary|E1_80|robust_T2_logDa ROBUST (both models agree)
+primary|E1rot|mb {'T1_dlogT': ('CONSISTENT', 0.157), 'T1_dlogD': ('NOT CONSISTENT (model too small)', 0.134), 'T2_logDa': ('NOT CONSISTENT (model too small)', -0.04)} nT1 3.5 nT2 43.0
+primary|E1rot|v15 {'T1_dlogT': ('NOT CONSISTENT (model too small)', 0.096), 'T1_dlogD': ('NOT CONSISTENT (model too small)', 0.087), 'T2_logDa': ('NOT CONSISTENT (model too small)', -0.022)} nT1 7.0 nT2 43.0
+primary|E1rot|robust_T1_dlogT NOT ROBUST
+primary|E1rot|robust_T1_dlogD ROBUST (both models agree)
+primary|E1rot|robust_T2_logDa ROBUST (both models agree)
+primary|E2|mb {'T1_dlogT': ('CONSISTENT', 0.328), 'T1_dlogD': ('CONSISTENT', 0.338), 'T2_logDa': ('NOT CONSISTENT (model too small)', -0.04)} nT1 4.0 nT2 43.0
+primary|E2|v15 {'T1_dlogT': ('CONSISTENT', 0.459), 'T1_dlogD': ('CONSISTENT', 0.52), 'T2_logDa': ('NOT CONSISTENT (model too small)', -0.024)} nT1 3.5 nT2 43.0
+primary|E2|robust_T1_dlogT ROBUST (both models agree)
+primary|E2|robust_T1_dlogD ROBUST (both models agree)
+primary|E2|robust_T2_logDa ROBUST (both models agree)
+secondary|E1_46|mb {'T1_dlogT': ('NOT CONSISTENT (model too small)', 0.074), 'T1_dlogD': ('NOT CONSISTENT (model too small)', 0.086), 'T2_logDa': ('NOT CONSISTENT (model too small)', -0.0)} nT1 13.5 nT2 43.0
+secondary|E1_46|v15 {'T1_dlogT': ('NOT CONSISTENT (model too small)', 0.082), 'T1_dlogD': ('NOT CONSISTENT (model too small)', 0.128), 'T2_logDa': ('NOT CONSISTENT (model too small)', 0.016)} nT1 15.0 nT2 43.0
+secondary|E1_46|robust_T1_dlogT ROBUST (both models agree)
+secondary|E1_46|robust_T1_dlogD ROBUST (both models agree)
+secondary|E1_46|robust_T2_logDa ROBUST (both models agree)
+secondary|E1_80|mb {'T1_dlogT': ('NOT CONSISTENT (model too small)', 0.056), 'T1_dlogD': ('NOT CONSISTENT (model too small)', 0.101), 'T2_logDa': ('NOT CONSISTENT (model too small)', 0.009)} nT1 14.5 nT2 43.5
+secondary|E1_80|v15 {'T1_dlogT': ('NOT CONSISTENT (model too small)', 0.077), 'T1_dlogD': ('NOT CONSISTENT (model too small)', 0.096), 'T2_logDa': ('NOT CONSISTENT (model too small)', 0.007)} nT1 14.0 nT2 43.0
+secondary|E1_80|robust_T1_dlogT ROBUST (both models agree)
+secondary|E1_80|robust_T1_dlogD ROBUST (both models agree)
+secondary|E1_80|robust_T2_logDa ROBUST (both models agree)
+secondary|E1rot|mb {'T1_dlogT': ('NOT CONSISTENT (model too small)', 0.031), 'T1_dlogD': ('NOT CONSISTENT (model too small)', 0.099), 'T2_logDa': ('NOT CONSISTENT (model too small)', -0.039)} nT1 14.0 nT2 43.0
+secondary|E1rot|v15 {'T1_dlogT': ('NOT CONSISTENT (model too small)', 0.023), 'T1_dlogD': ('NOT CONSISTENT (model too small)', 0.007), 'T2_logDa': ('NOT CONSISTENT (model too small)', -0.017)} nT1 15.0 nT2 43.0
+secondary|E1rot|robust_T1_dlogT ROBUST (both models agree)
+secondary|E1rot|robust_T1_dlogD ROBUST (both models agree)
+secondary|E1rot|robust_T2_logDa ROBUST (both models agree)
+secondary|E2|mb {'T1_dlogT': ('NOT CONSISTENT (model too small)', 0.078), 'T1_dlogD': ('CONSISTENT', 0.018), 'T2_logDa': ('NOT CONSISTENT (model too small)', -0.054)} nT1 13.0 nT2 43.0
+secondary|E2|v15 {'T1_dlogT': ('NOT CONSISTENT (model too small)', 0.133), 'T1_dlogD': ('CONSISTENT', 0.051), 'T2_logDa': ('NOT CONSISTENT (model too small)', -0.027)} nT1 13.5 nT2 43.0
+secondary|E2|robust_T1_dlogT ROBUST (both models agree)
+secondary|E2|robust_T1_dlogD ROBUST (both models agree)
+secondary|E2|robust_T2_logDa ROBUST (both models agree)
+{
+"primary|E1_46|mb": {
+"median_changed": 13.5,
+"share_with_inj24_inj15": 0.0
+},
+"primary|E1_46|v15": {
+"median_changed": 13.5,
+"share_with_inj24_inj15": 0.0
+},
+"primary|E1_80|mb": {
+"median_changed": 13.5,
+"share_with_inj24_inj15": 0.0
+},
+"primary|E1_80|v15": {
+"median_changed": 14.0,
+"share_with_inj24_inj15": 0.0
+},
+"primary|E1rot|mb": {
+"median_changed": 15.5,
+"share_with_inj24_inj15": 0.0
+},
+"primary|E1rot|v15": {
+"median_changed": 12.0,
+"share_with_inj24_inj15": 0.0
+},
+"primary|E2|mb": {
+"median_changed": 15.0,
+"share_with_inj24_inj15": 0.0
+},
+"primary|E2|v15": {
+"median_changed": 15.0,
+"share_with_inj24_inj15": 0.0
+},
+"secondary|E1_46|mb": {
+"median_changed": 2.0,
+"share_with_inj24_inj15": 0.0
+},
+"secondary|E1_46|v15": {
+"median_changed": 2.5,
+"share_with_inj24_inj15": 0.0
+},
+"secondary|E1_80|mb": {
+"median_changed": 2.5,
+"share_with_inj24_inj15": 0.0
+},
+"secondary|E1_80|v15": {
+"median_changed": 3.5,
+"share_with_inj24_inj15": 0.0
+},
+"secondary|E1rot|mb": {
+"median_changed": 3.5,
+"share_with_inj24_inj15": 0.0
+},
+"secondary|E1rot|v15": {
+"median_changed": 2.5,
+"share_with_inj24_inj15": 0.0
+},
+"secondary|E2|mb": {
+"median_changed": 4.0,
+"share_with_inj24_inj15": 0.0
+},
+"secondary|E2|v15": {
+"median_changed": 4.5,
+"share_with_inj24_inj15": 0.0
+}
+}

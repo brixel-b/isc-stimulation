@@ -1,0 +1,6 @@
+mb 34 pre done
+mb 34 E1_46 done
+mb 34 E1_80 done
+mb 34 E1rot done
+mb 34 E2 done
+saved /home/claude/audited/dfnhm/examples/out/rescore_ext/sim/mb_r34.npz 255 records; opened length (m): {'pre': 0.0, 'E1_46': 522.1, 'E1_80': 522.1, 'E1rot': 442.1, 'E2': 547.2}
