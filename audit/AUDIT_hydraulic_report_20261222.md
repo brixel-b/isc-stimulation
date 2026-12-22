@@ -61,3 +61,30 @@ m10. Result commits follow their prereg tags by 1–7 min; git times are self-re
 - CS S2 variant and cs_absolute were not rerun (manifests pass; S2 statistics reproduced from the frozen S2 table).
 - Number trace (E3) done for RESULTS.md F1–F14 against out files (all match); not yet for the five Docs' status sections.
 - Effect of m2 on the INJ1-1 pairs.
+
+## Addendum (22 Dec 2026, 01:25-08:40): follow-up after Bernard's questions
+Decisions by Bernard: F8 reported as a consistent descriptive trend (OLS and permutation p); F12 kept as descriptive with caveats; F14 reworded
+(one clear change of flow path, INJ2-4 -> INJ1-5, plus two flagged pairs); CS main result stays the pre-registered 19 pairs, the 22 determinable
+pairs as a sensitivity (T +0.32 p 0.015; D +0.51 p 0.071); code fixes m9 (CS seed) and the pulse flag count (M1) applied (tags
+audit-fixes-20261222, audit-fixes2-20261222; PR rerun out/pr_r2: POOR 27, all else identical); pulse tests stay the measure of local change;
+pulse-test recut skipped.
+
+New findings from Bernard's continuous logs (prehs_inj, prehs_mon, posths_mon; field_analysis/prehs_parse, audit/pre_record_trace):
+- M5 partly resolved: the 22 missing pre and 6 PRP/SBH-source post constant-rate tests were cut from the logs. The pre single-hole tests
+  are short (about 18 min) and show no clear cross-hole response at INJ observers. As same-rate single-hole pairs they give injectivity
+  gains 3-5 times larger (in log) than the pulse refit at the same intervals, most at INJ1-3 and INJ1-4 (HS5, HS4).
+- New MAJOR (resolved by input amendment 1): pre PRP2-2 record was the wrong test (SW_CRI_PRP22_2, 50 mL/min, not PRP22_1, 10 mL/min) and
+  started 5 min late; pre INJ1-1 started 61 s after the onset; pre PRP1-1 record not found in the logs. 12 of 14 pre and 30 of 31 post
+  records match the logs exactly.
+- Input amendment 1 (tag inputs-amend1-20261222; results tag amend1-xs-results-20261222): the three records recut, PRP2-2 primary.
+  All readings unchanged: H1 tau 0.86 (n 46); H2 x1.39 (8 sources, sign-flip 0.004); H3 rho -0.56 (p 0.001); H4 not supported;
+  new vs lost 13 vs 1; H5 x1.39 no shift; H6 rho -0.51 supported. CS: only the 5 INJ1-1 pairs move (T within 0.02, D within 0.07);
+  T +0.32 (p 0.009), D +0.52 (p 0.028), S not established. Full CS bootstrap on the recut records not completed (session restarts).
+- CS bootstrap intervals are noise-only and tiny (median width 0.02 log T, 0.04 log D) against a between-pair spread of 0.5 and 1.3;
+  4 of 22 T and 3 of 22 D estimates lie outside their own interval (fig_cs_bootstrap_v4).
+- Pulse reliability (out/pr_r2, duplicates removed): 55 of 85 fits complete with R2 >= 0.95 (pre 29/41, post 26/44); 5 negative R2;
+  among stimulated intervals only INJ1-3, INJ1-4, INJ1-5 have a reliable fit before and after.
+- Pulse records cannot be recut exactly from the 1 Hz logs (finer or differently timed source; conflicting versions in the archive).
+
+Open: whether the amendment-1 results become the main results (recommended: yes); posths_inj (March INJ log) not available; SI table of
+pulse fit quality and a sentence on the injection-test discrepancy.
