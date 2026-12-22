@@ -42,3 +42,11 @@ comparison; adoption as main results is Bernard's decision.
 - Short pre records (18-32 min for INJ1-1 and SBH4-1) restrict the window t* = min(pre, post); many pairs may be not determinable.
 - Not blind: the single-hole injectivity of the INJ pre tests was already seen (22 Dec); the cross-hole responses of the new pairs
   have not been examined.
+
+## Revision 1 (Bernard 22 Dec 13:27, option 1), before rerunning
+The first run (outputs out/fld3_a2, commit 2e874da) failed the FLD3 reproduction gate (18/23): with the 18-min 100/100 records, the five
+INJ1-1 gate pairs that respond in both campaigns on the long records came out "gained" (3) or "neither" (2). Option 2 for INJ1-1 is
+withdrawn: INJ1-1 keeps its long 50/200 pair (amendment-1 record) in every analysis, as a rate-changed (secondary) source in XS.
+The amendment then adds: primary PRP2-1 (400/400), SBH4-1 (100/100), INJ1-2 (1.00/1.00, post source rise 1.4 kPa, included by rule 3);
+secondary INJ2-1, INJ2-2, PRP3-2 (ratio 1.04). Everything else unchanged. Outputs *_a2r; the failed run stays frozen for the record.
+CS pair list: the new primary sources × observers with FLD3 class "both" (3 sigma) in the a2r run.
