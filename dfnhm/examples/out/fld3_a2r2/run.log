@@ -1,0 +1,313 @@
+{
+ "plan": {
+  "inj1p1": {
+   "post_test": "inj1p1_d",
+   "Qpre": 50.0,
+   "Qpost": 200.0
+  },
+  "inj1p2": {
+   "post_test": "inj1p2_b",
+   "Qpre": 1.0,
+   "Qpost": 16.67
+  },
+  "inj1p3": {
+   "post_test": "inj1p3_b",
+   "Qpre": 17.0,
+   "Qpost": 16.67
+  },
+  "inj1p4": {
+   "post_test": "inj1p4_b",
+   "Qpre": 200.0,
+   "Qpost": 200.0
+  },
+  "inj1p5": {
+   "post_test": "inj1p5_g",
+   "Qpre": 1.67,
+   "Qpost": 1.67
+  },
+  "inj2p1": {
+   "post_test": "inj2p1_b",
+   "Qpre": 4.8,
+   "Qpost": 5.0
+  },
+  "inj2p2": {
+   "post_test": "inj2p2_a",
+   "Qpre": 4.8,
+   "Qpost": 5.0
+  },
+  "inj2p3": {
+   "post_test": "inj2p3_a",
+   "Qpre": 1.67,
+   "Qpost": 1.67
+  },
+  "inj2p4": {
+   "post_test": "inj2p4_b",
+   "Qpre": 666.67,
+   "Qpost": 666.67
+  },
+  "inj2p5": {
+   "post_test": "inj2p5_a",
+   "Qpre": 50.0,
+   "Qpost": 50.0
+  },
+  "prp1p1": {
+   "post_test": "prp1p1_a",
+   "Qpre": 400.0,
+   "Qpost": 400.0
+  },
+  "prp1p2": {
+   "post_test": "prp1p2_a",
+   "Qpre": 50.0,
+   "Qpost": 50.0
+  },
+  "prp1p3": {
+   "post_test": "prp1p3_a",
+   "Qpre": 50.0,
+   "Qpost": 50.0
+  },
+  "prp2p1": {
+   "post_test": "prp2p1_a",
+   "Qpre": 400.002,
+   "Qpost": 400.0
+  },
+  "prp2p2": {
+   "post_test": "prp2p2_a",
+   "Qpre": 50.0,
+   "Qpost": 50.0
+  },
+  "prp3p2": {
+   "post_test": "prp3p2_a",
+   "Qpre": 9.6,
+   "Qpost": 10.0
+  },
+  "sbh4p1": {
+   "post_test": "sbh4p1_g",
+   "Qpre": 100.0005,
+   "Qpost": 100.0
+  }
+ },
+ "gate": {
+  "n": 23,
+  "n_both": 23,
+  "PASS": true,
+  "failed": []
+ },
+ "counts": {
+  "2": {
+   "neither": 149,
+   "both": 64,
+   "not determinable": 40,
+   "gained": 30,
+   "lost": 6
+  },
+  "3": {
+   "neither": 149,
+   "both": 61,
+   "not determinable": 55,
+   "gained": 22,
+   "lost": 2
+  },
+  "5": {
+   "neither": 149,
+   "not determinable": 72,
+   "both": 55,
+   "gained": 12,
+   "lost": 1
+  }
+ },
+ "n_pairs": 289,
+ "step2": {
+  "power": {
+   "0.0": 0.25,
+   "0.1": 0.25,
+   "0.3": 0.25,
+   "0.5": 0.3
+  },
+  "n_gained": 22,
+  "n_determinable": 20,
+  "weak_existing": 3,
+  "new_consistent": 17,
+  "READING": "UNDERPOWERED",
+  "lost": {
+   "WEAK EXISTING": 1,
+   "NEW-CONSISTENT": 1
+  },
+  "pairs": [
+   {
+    "source": "inj1p1",
+    "obs": "inj2p2",
+    "cls": "gained",
+    "a": -0.9319539875766494,
+    "lo": -1.1905286585537251,
+    "hi": -0.671193847417139,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj1p2",
+    "obs": "inj1p1",
+    "cls": "gained",
+    "a": -49.89989022354413,
+    "lo": -54.87826552139922,
+    "hi": -44.67105839021427,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj1p2",
+    "obs": "inj1p3",
+    "cls": "gained",
+    "a": -7.731471425164089,
+    "lo": -8.29338363505934,
+    "hi": -7.18066999758471,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj1p2",
+    "obs": "inj1p4",
+    "cls": "gained",
+    "a": -10.912377036351778,
+    "lo": -11.874358220126313,
+    "hi": -9.89646412407363,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj1p2",
+    "obs": "inj2p1",
+    "cls": "gained",
+    "a": -3.073062677682044,
+    "lo": -3.521805864570113,
+    "hi": -2.601676360650293,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj1p2",
+    "obs": "inj2p2",
+    "cls": "gained",
+    "a": -50.20174742622562,
+    "lo": -52.5497829680859,
+    "hi": -47.87272494082967,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj1p2",
+    "obs": "inj2p3",
+    "cls": "gained",
+    "a": -5.668694869042507,
+    "lo": -6.249646220093454,
+    "hi": -5.082139375779882,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj1p4",
+    "obs": "inj1p1",
+    "cls": "gained",
+    "a": -0.4367822268216059,
+    "lo": -0.44474941129090945,
+    "hi": -0.42822772507541473,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj1p4",
+    "obs": "inj2p1",
+    "cls": "gained",
+    "a": -0.8877080276508048,
+    "lo": -0.9571362869806339,
+    "hi": -0.8235408113504002,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj2p4",
+    "obs": "inj1p2",
+    "cls": "gained",
+    "a": -0.9705976852825221,
+    "lo": -1.0191760881310579,
+    "hi": -0.9222735996635466,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj2p4",
+    "obs": "prp1p1",
+    "cls": "gained",
+    "a": 0.2072084316708108,
+    "lo": 0.18505313522562916,
+    "hi": 0.22996861699992474,
+    "step2": "WEAK EXISTING"
+   },
+   {
+    "source": "inj2p5",
+    "obs": "inj1p1",
+    "cls": "gained",
+    "a": -0.0859586860790458,
+    "lo": -0.15058376683163446,
+    "hi": -0.022145876201395596,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj2p5",
+    "obs": "inj1p2",
+    "cls": "gained",
+    "a": -9.431787738344006,
+    "lo": -10.354879797887413,
+    "hi": -8.494569951375798,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "inj2p5",
+    "obs": "inj1p5",
+    "cls": "gained",
+    "a": -0.35707418079032616,
+    "lo": -0.4395042001268627,
+    "hi": -0.29277044195283597,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "prp1p1",
+    "obs": "inj2p4",
+    "cls": "gained",
+    "a": 0.29148720249818943,
+    "lo": 0.20493753319493851,
+    "hi": 0.40320622198866535,
+    "step2": "WEAK EXISTING"
+   },
+   {
+    "source": "prp1p2",
+    "obs": "inj1p2",
+    "cls": "gained",
+    "a": 0.160977290152541,
+    "lo": 0.07398522712946441,
+    "hi": 0.25721037318719603,
+    "step2": "WEAK EXISTING"
+   },
+   {
+    "source": "prp1p2",
+    "obs": "inj1p5",
+    "cls": "gained",
+    "a": -4.933744246366427,
+    "lo": -5.530707138612564,
+    "hi": -4.396111923223761,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "prp1p3",
+    "obs": "inj1p1",
+    "cls": "gained",
+    "a": -0.7221469440088394,
+    "lo": -0.7896479329389803,
+    "hi": -0.6784119963532563,
+    "step2": "NEW-CONSISTENT"
+   },
+   {
+    "source": "prp1p3",
+    "obs": "inj1p2",
+    "cls": "gained",
+    "a": 0.10841866921536719,
+    "lo": -0.0628867757687927,
+    "hi": 0.27924012610336535,
+    "step2": "ND"
+   },
+   {
+    "source": "prp2p2",
+    "obs": "inj1p2",
+    "cls": "gained",
+    "a": -0.035302432771963495,
+    "lo": -0.22201662794716986,
+    "hi"

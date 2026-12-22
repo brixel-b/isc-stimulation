@@ -1,0 +1,206 @@
+== s2b
+{
+ "primary": {
+  "strata": [
+   [
+    "inj1p1",
+    1,
+    10
+   ],
+   [
+    "inj1p4",
+    2,
+    10
+   ],
+   [
+    "inj2p4",
+    2,
+    12
+   ],
+   [
+    "inj2p5",
+    3,
+    4
+   ],
+   [
+    "prp1p1",
+    1,
+    3
+   ],
+   [
+    "prp1p2",
+    2,
+    5
+   ],
+   [
+    "prp1p3",
+    2,
+    5
+   ],
+   [
+    "prp2p2",
+    1,
+    5
+   ],
+   [
+    "prp3p2",
+    1,
+    1
+   ]
+  ],
+  "T": 0.21692811690751249,
+  "p": 0.36307636923630765,
+  "power": 0.51,
+  "POWER_OK": true,
+  "VERDICT": "NOT SUPPORTED"
+ },
+ "secondary_descriptive": {
+  "S1_gained_vs_neither": {
+   "T": 1.313480644258616,
+   "p": 0.01963980360196398
+  },
+  "S2_local_HS": {
+   "T": -1.1930016419782905,
+   "p": 0.978140218597814
+  },
+  "S3_class_2": {
+   "T": 0.2628167169621455,
+   "p": 0.3454365456345437
+  },
+  "S3_class_5": {
+   "T": 0.10601967019549435,
+   "p": 0.4141058589414106
+  },
+  "S4_leave_one_out": {
+   "inj1p1": 0.19149042547872605,
+   "inj1p4": 0.39868006599670014,
+   "inj2p4": 0.6146692665366732,
+   "inj2p5": 0.3227338633068347,
+   "prp1p1": 0.3250837458127094,
+   "prp1p2": 0.36208189590520473,
+   "prp1p3": 0.4015799210039498,
+   "prp2p2": 0.3897305134743263,
+   "prp3p2": 0.39563021848907554
+  }
+ }
+}
+== s2c
+{
+ "primary": {
+  "n_strata": 26,
+  "n_resp": 37,
+  "n_none": 49,
+  "T": 1.2853628117913831,
+  "p": 0.004209957900420996,
+  "power": 0.149,
+  "POWER_OK": false,
+  "VERDICT": "SUPPORTED (DISTANCE-CONTROLLED)"
+ },
+ "secondary_descriptive": {
+  "S1_3m_bins": {
+   "T": 1.3719444444444444,
+   "p": 0.0008199918000819992
+  },
+  "S2_plus_obs_stim": {
+   "T": 0.4422222222222222,
+   "p": 0.12400875991240087
+  },
+  "S3_obs_not_stim": {
+   "T": 0.3866666666666666,
+   "p": 0.14762852371476284
+  },
+  "S4_both_only": {
+   "T": 0.9091666666666667,
+   "p": 0.004169958300416996
+  },
+  "S5_logit": {
+   "coef": 4.062030468942456,
+   "ci95": [
+    0.9914849434926185,
+    7.132575994392292
+   ],
+   "coef_logL": -6.248334382203655,
+   "n": 232
+  }
+ }
+}
+== s2d
+/home/claude/audited/dfnhm/examples/s2d.py:37: Pandas4Warning: Starting with pandas version 4.0 all arguments of min will be keyword-only.
+  T['d_S1'] = T[[f'd_{h}' for h in S1H]].min(1); T['d_S3'] = T[[f'd_{h}' for h in S3H]].min(1); T['delta'] = T.d_S1 - T.d_S3
+/home/claude/audited/dfnhm/examples/s2d.py:37: Pandas4Warning: Starting with pandas version 4.0 all arguments of min will be keyword-only.
+  T['d_S1'] = T[[f'd_{h}' for h in S1H]].min(1); T['d_S3'] = T[[f'd_{h}' for h in S3H]].min(1); T['delta'] = T.d_S1 - T.d_S3
+{
+ "primary": {
+  "strata": [
+   [
+    "inj1p1",
+    1,
+    10
+   ],
+   [
+    "inj1p4",
+    2,
+    10
+   ],
+   [
+    "inj2p4",
+    2,
+    12
+   ],
+   [
+    "inj2p5",
+    3,
+    4
+   ],
+   [
+    "prp1p1",
+    1,
+    3
+   ],
+   [
+    "prp1p2",
+    2,
+    5
+   ],
+   [
+    "prp1p3",
+    2,
+    5
+   ],
+   [
+    "prp2p2",
+    1,
+    5
+   ],
+   [
+    "prp3p2",
+    1,
+    1
+   ]
+  ],
+  "T": 2.302775446470502,
+  "p": 1.999980000199998e-05,
+  "power": 0.681,
+  "VERDICT": "SUPPORTED",
+  "median_delta_gained": -2.2794947708321525,
+  "median_delta_both": -0.8053270469742264
+ },
+ "secondary_descriptive": {
+  "a_G_gained_gt_both": {
+   "T": 1.671951975070107,
+   "p": 0.0025299747002529975
+  },
+  "b_delta_gained_vs_neither": {
+   "T": 1.2209523127093056,
+   "p": 0.027299727002729972
+  },
+  "c_class_2": {
+   "T": 2.235014552291247,
+   "p": 0.00021999780002199978
+  },
+  "c_class_5": {
+   "T": 1.2539744260623382,
+   "p": 0.002849971500284997
+  }
+ }
+}
