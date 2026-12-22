@@ -1,4 +1,4 @@
-# Extended-opening rescoring: pre-registration DRAFT (22 Dec 2026; NOT approved, nothing run)
+# Extended-opening rescoring: pre-registration (22 Dec 2026; APPROVED by Bernard 17:01, "ok")
 
 ## Why
 The pre-registered rescoring (tag rescore-results-20261222) found that the Phase 3 opening rules do not reproduce the field
