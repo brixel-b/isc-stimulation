@@ -1,0 +1,32 @@
+{
+ "n_tests": 84,
+ "n_duplicates": 1,
+ "flags": {
+  "INCOMPLETE": 10,
+  "POOR": 27,
+  "FAST": 0
+ },
+ "intervals_compared": 15,
+ "sign_agreement": 13,
+ "changed_by_more_than_0_5": [
+  "inj1p2",
+  "inj1p3",
+  "inj1p4",
+  "inj2p2",
+  "prp1p2",
+  "prp2p2"
+ ],
+ "sign_flips": [
+  "inj2p2",
+  "inj2p3"
+ ],
+ "rho_refit_vs_original": 0.8999999999999999,
+ "rho_refit_vs_alpha1e5": 0.8785714285714284,
+ "xs2_injectivity": {
+  "n": 8,
+  "rho_refit": 0.6428571428571429,
+  "rho_original": 0.523809523809524,
+  "sign_agree_refit": 5,
+  "sign_agree_original": 5
+ }
+}
