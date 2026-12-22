@@ -6,9 +6,9 @@ Each claim the paper may make, with its number, where it comes from and its stat
 |---|---|---|---|---|
 | F1 | Main backbone order preserved (ranks of distance-corrected speed before vs after) | H1: Kendall τ 0.87, n 41, permutation p < 0.0001 (post hoc without log r: τ 0.82) | XS (xs-results-20261216) | ready |
 | F2 | Existing connections became faster: model-free response time t50 shorter | H2: apparent diffusivity D_a = r²/(4 t50) ×1.46 [1.18, 1.68] (t50 about 32 % shorter), n 41 pairs, 7 sources; Wilcoxon p 6×10⁻⁸; source sign-flip p 0.0078 | XS (xs-results-20261216) | ready; no fit window involved |
-| F3 | Weakly coupled pairs gained most strength (convergence) | H3: Spearman ρ(Δlog s, pre log s) −0.47 vs noise-only null 2.5 % −0.34, p 0.005, n 42 | XS | ready |
-| F4 | New couplings do not sit preferentially near the seismicity | H4: OR 1.10 per SD of seismic share, p 0.97, not supported | XS | ready (negative); supports "largely without seismicity" |
-| F5 | New couplings far outnumber lost ones | 13 new vs 2 lost after rate rescaling (primary 12 vs 2, p 0.013) | XS, descriptive | ready |
+| F3 | Pairs with weak cross-hole pressure responses gained most strength (convergence) | H3: Spearman ρ(Δlog s, pre log s) −0.47 vs noise-only null 2.5 % −0.34, p 0.005, n 42 | XS | ready |
+| F4 | New cross-hole pressure responses do not sit preferentially near the seismicity | H4: OR 1.10 per SD of seismic share, p 0.97, not supported | XS | ready (negative); supports "largely without seismicity" |
+| F5 | New cross-hole pressure responses far outnumber lost ones | 13 new vs 2 lost after rate rescaling (primary 12 vs 2, p 0.013) | XS, descriptive | ready |
 | F6 | No overall shift in transmission ratio | H5: ×1.15, source-level p 0.17; H6 marginal (ρ −0.34 vs −0.33) | XS-2 (xs2-results-20261216) | ready |
 | F7 | Cross-hole diffusivity rose | CS curve shift: log D +0.52 (×3.3), KR p 0.028, 18/19 up, 4 sources; agrees with derivative peak times (ρ 0.82) and model-free t50 (ρ 0.65). Not established without INJ1-1 (p 0.17) | CS (cs-results-20261221) | ready as supporting; state the INJ1-1 sensitivity |
 | F8 | Stimulated intervals gained; tighter ones gained more (consistent descriptive trend) | slope of log(k/k0) on log k0 −0.46, R² 0.75, OLS p 0.026, permutation p 0.01 (n 6); α = 1e-5: −0.37, p 0.10 (perm. 0.06); leave-one-out −0.35 to −0.56, p 0.03–0.11 (perm. 0.008–0.07); fig_k_k0_robustness_v2 | PR (pr-results-20261216); audit M2 | ready as descriptive trend, n 6, both p values (Bernard 22 Dec) |
@@ -21,7 +21,7 @@ Each claim the paper may make, with its number, where it comes from and its stat
 | M1 | Models predict pre-stimulation cross-hole pressure responses out of sample | kappa 0.53 (M-B), 0.55 (v15), p < 10⁻⁴ | pairs test P1 (pairs-results-20261215) | ready |
 | M2 | Opening at event locations reproduces the network diffusivity gain and S drop; rotated clouds give about a third | 46/48 networks; weakens with a no-flow edge (p 0.08) | v6 ensembles (v6-final) and later checks | provisional: rescore against revised field targets |
 | M3 | Stimulation merges intervals into the connected cluster rather than rerouting the backbone | conductive fraction +0.4 to 2.7 %; most opening off the backbone | perc/P2M analyses | provisional: backbone checks (uniform conductance, key-bridge flow share) |
-| M4 | Which pairs gain couplings | M-B p 0.030, v15 p 0.067 | pairs test P2 | dropped (not robust) |
+| M4 | Which pairs gain cross-hole pressure responses | M-B p 0.030, v15 p 0.067 | pairs test P2 | dropped (not robust) |
 | M5 | Which individual links changed most | swap tests p 0.6–0.7 | v6 checks | dropped |
 | M6 | Which stimulation enhanced connectivity most | Phase 3 attribution | p3-mb / p3-v15 results | forward hypothesis only, not a result |
 | D1 | Network-scale log(D/D0) vs log D0 trend | — | — | dropped (Bernard, Dec 2026) |
