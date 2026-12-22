@@ -1,0 +1,6 @@
+usable19 dlogT  n 19 est +0.324 KR p 0.0089 up 19/19
+usable19 dlogS  n 19 est -0.134 KR p 0.3867 up 3/19
+usable19 dlogD  n 19 est +0.524 KR p 0.0283 up 18/19
+all22    dlogT  n 22 est +0.322 KR p 0.0148 up 22/22
+all22    dlogS  n 22 est -0.185 KR p 0.1826 up 4/22
+all22    dlogD  n 22 est +0.509 KR p 0.0707 up 20/22
