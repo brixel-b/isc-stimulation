@@ -39,3 +39,13 @@ Local gain measure (Bernard 22 Dec 11:53): the equal-compliance pulse refit adop
 Input amendment 2, revision 2 (22 Dec 2026, Bernard 13:34; tags inputs-amend2r2-20261222, amend2r2-results-20261222). Existing sources keep their pairs; new primary PRP2-1, SBH4-1; new secondary INJ2-1, INJ2-2, PRP3-2. Amendment 1 -> rev 2: FLD3 gate 23/23, classes of the 12 existing sources unchanged, gained 20 -> 22, lost 1 -> 2 (3 sigma). H1 tau 0.86 -> 0.87 (n 46 -> 49); H2 x1.39 -> x1.38 (sign-flip 0.004 -> 0.002, 9 sources); H3 rho -0.56 -> -0.59; H4 OR 1.10 -> 1.08, not supported; H5 x1.39 -> x1.45, no shift; H6 rho -0.51 -> -0.52, supported. S2b UNDERPOWERED (0.49) -> NOT SUPPORTED (power 0.51 just over 0.50, p 0.36); S2c supported (p 3e-5 -> 0.004); S2d supported (median distance difference -2.35 -> -2.28 m). CS preview (no bootstrap): the three new PRP2-1 pairs are not determinable under the CS rules; the other 36 rows are identical to amendment 1, so CS results are unchanged.
 
 Decision 22 Dec 2026 16:31 (Bernard): input amendment 1 is the main input set for all field results (FLD3, XS, XS-2, S2b-S2d, CS). The frozen (pre-amendment) results and amendment 2 revision 2 are reported as sensitivities. Values to quote: see the amendment 1 paragraphs above (H1 tau 0.86, H2 x1.39, H3 rho -0.56, H4 OR 1.10 not supported, new vs lost 13 vs 1 (XS primary), FLD3 3 sigma 20 gained vs 1 lost, H5 x1.39 no shift, H6 rho -0.51 supported, S2b underpowered, S2c p 3e-5, S2d p 2e-5, CS T +0.32 p 0.009, D +0.52 p 0.028, S -0.13 p 0.38).
+
+## Flow-path test (FP), 22 Dec 2026 (flowpath_prereg.md, tags flowpath-prereg-20261222 / flowpath-results-20261222)
+Best networks (held-out whitened RMS <= 1.2: M-B 34, 36, 41; v15 35, 36), 7 sources, transient field-rate tests, time-integrated flow.
+Pre-registered verdict: METRICS NOT DIAGNOSTIC. The positive control that closes the main flowing fracture by 2 log (PC2) keeps
+O = 0.64-0.78 (median 0.67), above the 0.60 "moved" cut-off, so no reading on the states is made (same outcome as CH1e on INV1).
+Descriptive: overlap O orders as G 0.99 ~ A 0.99 > B 0.92 ~ GE 0.91 > E1, E2 0.84 > PC1 0.85 > PC2 0.67.
+Cross-hole (pre-registered rescoring, 18 networks): gain-matched local openings (G) reproduce the measured interval gains exactly but
+give no cross-hole change (dlogT ~ +0.01 vs field +0.32; dlogD ~ 0 vs +0.52; t50 ratio ~ 1.0 vs 1.39), NOT CONSISTENT, robust in both
+models. GE (gain-matched, extended along the zone) gives dlogT +0.11 / +0.15, dlogD +0.07 / +0.12 (M-B / v15), still NOT CONSISTENT,
+with 6.5-7.5 shape-changed pairs (field 3 of 22).

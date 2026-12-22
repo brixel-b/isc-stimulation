@@ -1,0 +1,10 @@
+v15 37 states built 3 s; G gains {'HS2': np.float64(0.827), 'HS4': np.float64(0.245), 'HS5': np.float64(0.295), 'HS3': np.float64(1.058), 'HS8': np.float64(2.102), 'HS1': np.float64(1.482)} GE gains {'HS2': np.float64(0.827), 'HS4': np.float64(0.245), 'HS5': np.float64(0.295), 'HS3': np.float64(1.058), 'HS8': np.float64(2.102), 'HS1': np.float64(1.482)}
+v15 37 inj1p1 {'PRE': 1.0, 'A': 0.981, 'B': 0.879, 'E1': 0.887, 'E2': 0.842, 'G': 0.981, 'GE': 0.914} {'PC1': 0.898, 'PC2': 0.587} 8 s
+v15 37 inj1p4 {'PRE': 1.0, 'A': 0.957, 'B': 0.934, 'E1': 0.913, 'E2': 0.902, 'G': 0.959, 'GE': 0.909} {'PC1': 0.978, 'PC2': 0.771} 13 s
+v15 37 inj2p4 {'PRE': 1.0, 'A': 0.996, 'B': 0.958, 'E1': 0.813, 'E2': 0.821, 'G': 0.996, 'GE': 0.912} {'PC1': 0.963, 'PC2': 0.52} 18 s
+v15 37 inj2p5 {'PRE': 1.0, 'A': 0.96, 'B': 0.903, 'E1': 0.926, 'E2': 0.871, 'G': 0.961, 'GE': 0.869} {'PC1': 0.97, 'PC2': 0.803} 21 s
+Traceback (most recent call last):
+  File "/home/claude/audited/dfnhm/examples/field_analysis/rescore/flowpath_sim.py", line 154, in <module>
+    SR[k] = dict(Q_ratio=Sk["Q"] / S0["Q"], dQ=Sk["dQ"], J90_seg=len(Sk["B90"] & S0["B90"]) / len(Sk["B90"] | S0["B90"]),
+                         ~~~~~~~~^~~~~~~~~
+ZeroDivisionError: float division by zero
