@@ -1,0 +1,91 @@
+{
+ "prereg_tag": "windows-prereg-20261222",
+ "reading": "GO",
+ "n_responding_pre": 62,
+ "n_usable_window": 42,
+ "n_theis_ok": 33,
+ "n_sources": 8,
+ "n_s1": 11,
+ "n_heldout_ok": 7,
+ "r_missing": 0,
+ "per_source": {
+  "inj1p1": {
+   "n_resp": 11,
+   "n_ok": 7,
+   "boundary_ended": 0,
+   "median_span": 1.4353747900119291
+  },
+  "inj1p2": {
+   "n_resp": 0,
+   "n_ok": 0,
+   "boundary_ended": 0,
+   "median_span": NaN
+  },
+  "inj1p3": {
+   "n_resp": 5,
+   "n_ok": 0,
+   "boundary_ended": 2,
+   "median_span": 0.19338395607008446
+  },
+  "inj1p4": {
+   "n_resp": 11,
+   "n_ok": 7,
+   "boundary_ended": 0,
+   "median_span": 1.6727470815990377
+  },
+  "inj1p5": {
+   "n_resp": 0,
+   "n_ok": 0,
+   "boundary_ended": 0,
+   "median_span": NaN
+  },
+  "inj2p3": {
+   "n_resp": 0,
+   "n_ok": 0,
+   "boundary_ended": 0,
+   "median_span": NaN
+  },
+  "inj2p4": {
+   "n_resp": 13,
+   "n_ok": 8,
+   "boundary_ended": 12,
+   "median_span": 2.242994631732476
+  },
+  "inj2p5": {
+   "n_resp": 4,
+   "n_ok": 2,
+   "boundary_ended": 0,
+   "median_span": 0.6875552838543076
+  },
+  "prp1p1": {
+   "n_resp": 3,
+   "n_ok": 1,
+   "boundary_ended": 0,
+   "median_span": 0.32507861133539806
+  },
+  "prp1p2": {
+   "n_resp": 5,
+   "n_ok": 2,
+   "boundary_ended": 0,
+   "median_span": 0.40963436493001826
+  },
+  "prp1p3": {
+   "n_resp": 5,
+   "n_ok": 3,
+   "boundary_ended": 1,
+   "median_span": 0.6372614445967256
+  },
+  "prp2p2": {
+   "n_resp": 5,
+   "n_ok": 3,
+   "boundary_ended": 0,
+   "median_span": 0.6502652786416641
+  }
+ },
+ "grf_ok_pre": 37,
+ "change_on_pairs_ok_both": {
+  "n": 25,
+  "median_dlogT": 0.17594104314577397,
+  "median_dlogD": 0.3461170277170603
+ }
+}

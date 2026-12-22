@@ -70,3 +70,12 @@ reaching it at t* (sensitivity): median +0.18, p 5e-5, sign-flip p 0.002.
 t50 alongside: truncating at the boundary arrival (17 pairs) lowers the t50 change from +0.16 to +0.14 (median, both pairs); at INJ1-1
 from +0.57 to +0.15 and at INJ2-4 from +0.29 to +0.14, so part of the t50 speed-up at those two sources comes from the late,
 boundary-affected records. Gained pairs: post onset found in 14 of 20 (median 702 s).
+
+## Boundary-free windows and calibration targets (TW), 22 Dec 2026 (windows_prereg.md, option A; tags windows-prereg-20261222 /
+windows-results-20261222). Field data only.
+Reading: GO for step 2. Of 62 responding pre-stimulation pairs, 42 have a usable window (onset to boundary arrival or record end,
+>= 0.5 log) and 33 a Theis fit within the cut-offs (RMS 0.1 log on p, 0.2 on the derivative), from 8 sources, 11 involving an S1
+interval, 7 held out (PRP observers). The boundary ends 12 of 13 INJ2-4 windows, none at INJ1-1 or INJ1-4. n-free fits within cut-offs: 37.
+Descriptive: on the 25 pairs fitted within cut-offs in both epochs, Theis in the boundary-free windows gives dlogT +0.18 and dlogD +0.35
+(median), same direction as curve shifting (+0.32 / +0.52), smaller.
+Targets for step 2: out/windows/targets.csv (class for all pairs; onset; logT, logS where the fit counts).
