@@ -1,14 +1,20 @@
 """Laptop check (22 Dec 2026): rebuild one M-B network from its seed (same settings as Phase 2b, via p2_mb) and plot it.
 Nothing is fitted or simulated; it only tests that the environment, the dfnhm package and the site data load.
 Usage (from dfnhm/examples):   python demo_plot_mb_network.py [seed]      default seed 27 (first M-B candidate)
+In VS Code (Run in Interactive Window / Jupyter): set SEED below; the figure is shown inline and saved.
 Writes figures_out/demo_mb_network_seed<seed>.png (a new file each time: _2, _3 ... if it exists)."""
 import os, sys, time, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+SEED = 27                                            # change here when running in VS Code / Jupyter (no command-line argument there)
+IN_NOTEBOOK = 'ipykernel' in sys.modules              # VS Code interactive window or Jupyter: show the figure inline
+import matplotlib
+if not IN_NOTEBOOK: matplotlib.use('Agg')
+import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 
 if __name__ == '__main__':
-    seed = int(sys.argv[1]) if len(sys.argv) > 1 else 27; t0 = time.time()
+    args = [a for a in sys.argv[1:] if a.isdigit()]   # ignores the kernel arguments VS Code/Jupyter put in sys.argv
+    seed = int(args[0]) if args else SEED; t0 = time.time()
     import p2_mb                                     # sets the M-B environment (site section v15, generator v13, calibration file)
     R = p2_mb.R; fw = R.fwd(seed); net = fw.m.net; fr = net.fr
     nodes = np.asarray(net.nodes); seg = np.stack([nodes[np.asarray(net.seg_i)], nodes[np.asarray(net.seg_j)]], 1)
@@ -36,3 +42,4 @@ if __name__ == '__main__':
     out = base + '.png'; k = 2
     while os.path.exists(out): out = f'{base}_{k}.png'; k += 1
     fig.savefig(out, dpi=200); print('saved', out, f'({time.time() - t0:.1f} s in total)')
+    if IN_NOTEBOOK: plt.show()
