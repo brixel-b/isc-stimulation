@@ -49,3 +49,13 @@ Cross-hole (pre-registered rescoring, 18 networks): gain-matched local openings 
 give no cross-hole change (dlogT ~ +0.01 vs field +0.32; dlogD ~ 0 vs +0.52; t50 ratio ~ 1.0 vs 1.39), NOT CONSISTENT, robust in both
 models. GE (gain-matched, extended along the zone) gives dlogT +0.11 / +0.15, dlogD +0.07 / +0.12 (M-B / v15), still NOT CONSISTENT,
 with 6.5-7.5 shape-changed pairs (field 3 of 22).
+
+## Bottleneck test (BN), 22 Dec 2026 (bottleneck_prereg.md, tags bottleneck-prereg-20261222 / bottleneck-results-20261222)
+Best 5 networks; pair bottleneck = widest-path minimum log T through rock (boreholes excluded); states A, B, E1, E2, G, GE.
+H1 (pairs whose bottleneck opens speed up more): NOT SUPPORTED. Median rho 0.06 (range -0.08 to 0.21; > 0 in 3 of 5). The model
+speed-ups are near zero whether the bottleneck opens (dB > 0.1: median log t50 ratio -0.014) or not (-0.012). All 18: INCONCLUSIVE (median 0.14).
+H2 (field-gained pairs had tighter pre-stimulation bottlenecks than both-responding pairs, within source, distance-adjusted):
+INCONCLUSIVE. Median -0.33 log, but <= -0.3 in only 3 of 5 networks (-0.24, -0.34, -0.33, -0.33, -0.01); permutation p median 0.20.
+Without the distance adjustment -0.49. All 18: NOT SUPPORTED (median -0.09).
+Descriptive: bottlenecks of gained pairs lie closer to the S1 stimulation intervals (median 2.7 m vs 6.9 m for both-pairs, best 5) and
+are opened more often by the local rules (A, G: 35 % vs 9 %), yet without a t50 speed-up in the models.
