@@ -26,12 +26,12 @@ Secondary (descriptive, reported whatever P says):
 import os, sys, json, numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); os.chdir(HERE)
 import s2b, fs8_moment as F
-OUTD, SUM = 'out/s2c', 'figures_out/s2c_summary.json'
+import os as _os; _SFX = _os.environ.get('S2_SUFFIX', ''); OUTD, SUM = 'out/s2c' + _SFX, 'figures_out/s2c_summary' + _SFX + '.json'
 SEED, NPERM = 2026121202, 100_000
 
 
 def prep():
-    T = pd.read_csv('out/fld3/pairs.csv')
+    T = pd.read_csv(_os.path.join(_os.environ.get('FLD3_OUT', 'out/fld3'), 'pairs.csv'))
     T['L'] = [float(np.linalg.norm(F.mid(o) - F.mid(s))) for s, o in zip(T.source, T.obs)]
     T['obs_stim'] = T.obs.isin(set(F.INJ.values()))
     T['grp'] = np.where(T.class_3.isin(['both', 'gained']), 'RESP', np.where(T.class_3 == 'neither', 'NONE', 'OTHER'))

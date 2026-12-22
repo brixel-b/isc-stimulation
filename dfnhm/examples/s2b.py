@@ -29,7 +29,7 @@ Secondary (descriptive, reported whatever P says; not used for the verdict):
 import os, sys, json, numpy as np, pandas as pd
 from scipy.stats import rankdata
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); os.chdir(HERE)
-OUTD, SUM = 'out/s2b', 'figures_out/s2b_summary.json'
+import os as _os; _SFX = _os.environ.get('S2_SUFFIX', ''); OUTD, SUM = 'out/s2b' + _SFX, 'figures_out/s2b_summary' + _SFX + '.json'
 NPERM, NSIM, NPERM_SIM, SEED, FACTOR, ALPHA = 100_000, 1000, 2000, 2026121201, 1.4, 0.05
 
 
@@ -78,7 +78,7 @@ def local_share(T):
 
 def main():
     assert not os.path.exists(SUM) and not os.path.exists(OUTD), 'S2b outputs exist'
-    os.makedirs(OUTD); T = pd.read_csv('out/fld3/pairs.csv'); rng = np.random.default_rng(SEED)
+    os.makedirs(OUTD); T = pd.read_csv(_os.path.join(_os.environ.get('FLD3_OUT', 'out/fld3'), 'pairs.csv')); rng = np.random.default_rng(SEED)
     S = strata(T); pw = power(S, rng); POWER_OK = pw >= 0.5          # power before the primary
     T0, p = test(S, NPERM, rng)
     verdict = 'SUPPORTED WITHIN SOURCE' if p < ALPHA else ('NOT SUPPORTED' if POWER_OK else 'UNDERPOWERED')

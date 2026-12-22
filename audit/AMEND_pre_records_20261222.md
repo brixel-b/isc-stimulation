@@ -31,3 +31,10 @@ FLD3 -> out/fld3_a1, XS -> out/xs_a1, XS-2 -> out/xs2_a1, CS main and S2 -> out/
 Expected effects: PRP2-2 becomes a same-rate source in FLD3/XS (primary set may change); INJ1-1 pairs shift slightly at early time
 (CS: 5 pairs); PRP1-1 pairs change. Results are reported side by side with the frozen ones; adopting them as main results is Bernard's
 decision after he has seen them.
+
+## Extension (approved by Bernard 22 Dec 2026 11:49): S2b, S2c and S2d
+The pre-registered seismicity tests S2b, S2c and S2d read the FLD3 response classes. They are rerun unchanged on the amendment-1 FLD3
+classes (out/fld3_a1/pairs.csv) into out/s2b_a1, out/s2c_a1, out/s2d_a1 (summaries figures_out/s2*_summary_a1.json); the frozen 12 Dec
+results stay for comparison. Code change: environment overrides for input and output paths only (S2_SUFFIX, FLD3_OUT).
+Also decided by Bernard at 11:49: FLD3b is not pursued; the claim is worded "added cross-hole pressure responses where the S1 zones were
+poorly connected".

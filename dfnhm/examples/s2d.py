@@ -17,7 +17,7 @@ Secondary (descriptive): (a) gain-weighted proximity G = sum_h dlogT_h exp(-d_h 
 import os, sys, json, numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); sys.path.insert(0, HERE)
 import s2b, fs8_moment as F
-OUTD, SUM = 'out/s2d', 'figures_out/s2d_summary.json'; SEED = 2026121204
+import os as _os; _SFX = _os.environ.get('S2_SUFFIX', ''); OUTD, SUM = 'out/s2d' + _SFX, 'figures_out/s2d_summary' + _SFX + '.json'; SEED = 2026121204
 DLOGT = dict(HS2=1.9, HS3=2.7, HS8=2.4, HS1=3.3, HS5=0.7, HS4=0.0); S1H, S3H = ('HS2', 'HS3', 'HS8', 'HS1'), ('HS4', 'HS5')
 
 
@@ -32,7 +32,7 @@ def prep():
         nm = r.interval.split(' ')[0]
         if nm in DLOGT: hs[nm] = (np.array([r.x_top, r.y_top, r.z_top], float), np.array([r.x_bot, r.y_bot, r.z_bot], float))
     assert set(hs) == set(DLOGT), hs.keys()
-    T = pd.read_csv('out/fld3/pairs.csv')
+    T = pd.read_csv(_os.path.join(_os.environ.get('FLD3_OUT', 'out/fld3'), 'pairs.csv'))
     for h, (c, d) in hs.items(): T[f'd_{h}'] = [segseg(F.mid(s), F.mid(o), c, d) for s, o in zip(T.source, T.obs)]
     T['d_S1'] = T[[f'd_{h}' for h in S1H]].min(1); T['d_S3'] = T[[f'd_{h}' for h in S3H]].min(1); T['delta'] = T.d_S1 - T.d_S3
     T['G'] = sum(DLOGT[h] * np.exp(-T[f'd_{h}'] / 5.0) for h in DLOGT); return T
