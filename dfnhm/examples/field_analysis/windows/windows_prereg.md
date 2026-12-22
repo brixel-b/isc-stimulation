@@ -1,4 +1,4 @@
-# Boundary-free windows and calibration targets (TW): pre-registration — DRAFT 22 Dec 2026, awaiting Bernard's approval
+# Boundary-free windows and calibration targets (TW): pre-registration — 22 Dec 2026, APPROVED by Bernard 23:04 (option A; GO thresholds; fit cut-offs 0.1 / 0.2)
 
 Field data only. Modelling plan v2, step 1 (second half). Nothing in this registration has been computed; the onset results of
 22 Dec (onset-results-20261222) and the 15 Dec boundary times are known.
@@ -30,7 +30,10 @@ noise as in out/fld3_a1/pairs.csv. Post records are processed identically (for t
 - All pairs: response class.
 - Responding pairs: onset t_on.
 - Responding pairs with a usable window and a counted fit: Theis T and S in the window.
-- Held-out pairs: as Phase 2b (the PRP-observed pairs), so calibration and validation stay comparable.
+- Held-out pairs: as Phase 2b (the PRP-observed pairs), so calibration and validation stay comparable; with more pairs than the v12
+  table, this is applied as: every pair whose observer is a PRP interval is held out.
+- S1 intervals (for the GO rule): those in an S1 structure in sitesec.STRUCT (INJ1-1, INJ1-2, INJ1-5, INJ2-1, INJ2-2, PRP2-1, PRP3-1).
+- T and S from the Theis fit: C (kPa per mL/min) -> T = (1 mL/min in m3/s) / (4 pi C rho g / 1000), S = 4 T t_c / r^2.
 
 ## 5. Readings (feasibility of step 2, decided now)
 - GO if >= 20 responding pairs have a usable window and a counted Theis fit, from >= 5 sources, including >= 4 pairs that involve an
