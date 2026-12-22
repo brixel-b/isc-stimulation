@@ -1,0 +1,125 @@
+{
+ "plan": {
+  "inj1p1": {
+   "post_test": "inj1p1_a",
+   "Qpre": 100.0005,
+   "Qpost": 100.0
+  },
+  "inj1p2": {
+   "post_test": "inj1p2_c",
+   "Qpre": 1.0,
+   "Qpost": 1.0
+  },
+  "inj1p3": {
+   "post_test": "inj1p3_b",
+   "Qpre": 17.0,
+   "Qpost": 16.67
+  },
+  "inj1p4": {
+   "post_test": "inj1p4_b",
+   "Qpre": 200.0,
+   "Qpost": 200.0
+  },
+  "inj1p5": {
+   "post_test": "inj1p5_g",
+   "Qpre": 1.67,
+   "Qpost": 1.67
+  },
+  "inj2p1": {
+   "post_test": "inj2p1_b",
+   "Qpre": 4.8,
+   "Qpost": 5.0
+  },
+  "inj2p2": {
+   "post_test": "inj2p2_a",
+   "Qpre": 4.8,
+   "Qpost": 5.0
+  },
+  "inj2p3": {
+   "post_test": "inj2p3_a",
+   "Qpre": 1.67,
+   "Qpost": 1.67
+  },
+  "inj2p4": {
+   "post_test": "inj2p4_b",
+   "Qpre": 666.67,
+   "Qpost": 666.67
+  },
+  "inj2p5": {
+   "post_test": "inj2p5_a",
+   "Qpre": 50.0,
+   "Qpost": 50.0
+  },
+  "prp1p1": {
+   "post_test": "prp1p1_a",
+   "Qpre": 400.0,
+   "Qpost": 400.0
+  },
+  "prp1p2": {
+   "post_test": "prp1p2_a",
+   "Qpre": 50.0,
+   "Qpost": 50.0
+  },
+  "prp1p3": {
+   "post_test": "prp1p3_a",
+   "Qpre": 50.0,
+   "Qpost": 50.0
+  },
+  "prp2p1": {
+   "post_test": "prp2p1_a",
+   "Qpre": 400.002,
+   "Qpost": 400.0
+  },
+  "prp2p2": {
+   "post_test": "prp2p2_a",
+   "Qpre": 50.0,
+   "Qpost": 50.0
+  },
+  "prp3p2": {
+   "post_test": "prp3p2_a",
+   "Qpre": 9.6,
+   "Qpost": 10.0
+  },
+  "sbh4p1": {
+   "post_test": "sbh4p1_g",
+   "Qpre": 100.0005,
+   "Qpost": 100.0
+  }
+ },
+ "gate": {
+  "n": 23,
+  "n_both": 18,
+  "PASS": false,
+  "failed": [
+   "inj1p1>inj2p3",
+   "inj1p1>inj1p3",
+   "inj1p1>prp1p3",
+   "inj1p1>inj1p4",
+   "inj1p1>inj2p5"
+  ]
+ },
+ "counts": {
+  "2": {
+   "neither": 169,
+   "both": 53,
+   "not determinable": 33,
+   "gained": 28,
+   "lost": 6
+  },
+  "3": {
+   "neither": 169,
+   "both": 51,
+   "not determinable": 47,
+   "gained": 20,
+   "lost": 2
+  },
+  "5": {
+   "neither": 169,
+   "not determinable": 65,
+   "both": 47,
+   "gained": 7,
+   "lost": 1
+  }
+ },
+ "n_pairs": 289
+}
