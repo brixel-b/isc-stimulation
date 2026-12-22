@@ -1,4 +1,4 @@
-# Input amendment 2: new same-rate sources from the continuous logs: DRAFT (22 Dec 2026, not approved, nothing computed)
+# Input amendment 2: new same-rate sources from the continuous logs (22 Dec 2026; APPROVED by Bernard 12:04, option 2 for INJ1-1)
 
 ## Why
 With all four continuous logs parsed (prehs_inj, prehs_mon, posths_inj_1, posths_mon; every existing record traced), logged tests
@@ -23,13 +23,19 @@ without archived records can now be cut. Some give same-rate pre/post pairs for 
 Note: the flow-meter rates of PRP2-2 (51.4 / 49.98, ratio 0.97) differ from the logged rates (50 / 50) used for the primary set;
 the rule keeps the logged rates throughout, as the existing analyses do.
 
+## INJ1-1 (Bernard 12:04, option 2)
+Both 100 mL/min tests last about 18 min. FLD3, XS, XS-2 and S2b-S2d use the new 100/100 pair, and the rate-changed 50/200 pair leaves
+those analyses (no double counting). CS keeps the long 50/200 pair (FS_CRI_INJ11_1 / FS_CRI_INJ11_1 post, amendment-1 record) as now,
+because the short records cannot give the 1 log-cycle overlap CS needs; the without-INJ1-1 sensitivity stays reported. Methods must
+state that INJ1-1 enters through two different test pairs, one per analysis.
+
 ## Records
 All new records cut from the logs with the amendment-1 method (each *_inj and *_mon file from its own log; t = 0 at the source
 pressure onset; end at the shut-in or the next logged test), into a separate raw tree; the existing records are unchanged.
 
 ## Reruns
-FLD3, XS, XS-2 and S2b-S2d with the added sources (outputs *_a2). CS: pair list extended with the new primary sources × observers
-that respond in both campaigns (FLD3 class "both"), all other CS rules unchanged; outputs out/cs_a2. Amendment-1 results stay for
+FLD3, XS, XS-2 and S2b-S2d with the added sources (outputs *_a2). CS: pair list extended with the new primary sources PRP2-1 and SBH4-1 × observers
+that respond in both campaigns (FLD3 class "both", 3 sigma, amendment-2 run), all other CS rules unchanged; outputs out/cs_a2. Amendment-1 results stay for
 comparison; adoption as main results is Bernard's decision.
 
 ## Expected limits and disclosure

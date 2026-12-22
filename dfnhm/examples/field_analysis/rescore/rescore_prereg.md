@@ -1,4 +1,4 @@
-# Model rescoring against the revised field targets: pre-registration DRAFT (22 Dec 2026, not approved, nothing computed)
+# Model rescoring against the revised field targets: pre-registration (22 Dec 2026; APPROVED by Bernard 12:04; run after amendment 2, targets = the main results then adopted)
 
 ## Purpose
 Compare the kinematic reconstruction (Phase 3 final states, frozen models M-B and v15) with the revised cross-hole field targets,
