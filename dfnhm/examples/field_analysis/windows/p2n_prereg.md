@@ -1,4 +1,4 @@
-# Step 2: baseline networks without the tunnel (P2N): pre-registration — DRAFT 22 Dec 2026, awaiting Bernard's approval
+# Step 2: baseline networks without the tunnel (P2N): pre-registration — 22 Dec 2026, APPROVED by Bernard 23:12 (kappa >= 0.4; 90 % boundary check; 80 -> 160 m rule; 1 log no-onset penalty; run on Hetzner after a timing and a reproducibility gate)
 
 Modelling plan v2, step 2. Built on step 1 (windows-results-20261222: GO; targets out/windows/targets.csv). Nothing run.
 
