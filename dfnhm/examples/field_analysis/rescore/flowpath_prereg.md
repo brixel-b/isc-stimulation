@@ -1,4 +1,4 @@
-# Flow-path test (FP): pre-registration — DRAFT 22 Dec 2026, awaiting Bernard's approval
+# Flow-path test (FP): pre-registration — 22 Dec 2026, APPROVED by Bernard 19:40-19:42 (best = held-out RMS <= 1.2; cut-offs on O 0.80 / 0.60 / 0.70; control cases, no random-placement null)
 
 ## Why
 Today's flow-channel figures and metrics (fig_flow_channels_v3, fig_flow_channels_inj1p*_v1, out/flow_metrics_v1) cover one
@@ -14,7 +14,8 @@ flowing paths stay in place (the field reading "same paths, faster") or move? An
 - Source: interval where water is injected in a test. Here the 7 sources of CH1e that exist in both models:
   INJ1-1, INJ1-4, INJ2-4, INJ2-5, PRP1-1, PRP1-2, PRP1-3. Each at its field rate and duration (fw.src).
 - Region: segments where the pre-stimulation test from that source reached >= 1 % of the source pressure change (as CH1e).
-- V_f: time-integrated flow through fracture f during the test (sum over its segments of |q| over time), inside the region.
+- V_f: time-integrated flow through fracture f during the test, inside the region: integral over time of the sum over its segments
+  of |q| x segment length (= T |dp| per segment; as CH1e).
 - w_f: V_f divided by the sum of V_f (share of the test's flow carried by fracture f).
 - O (overlap): sum over f of min(w_f before, w_f after). O = 1: the flow uses the same fractures in the same proportions;
   O = 0: no fracture in common. Main path statistic.
@@ -38,9 +39,12 @@ The threshold is fixed here, before any result.
 - G (new, gain-matched local): rule A patch (1.5 m) per stimulation, increment set so that the stimulated interval's model gain
   equals the measured gain: db_h = iv_b_pre[h] (10^(dlogT_PR/3) - 1), stimulations in order, max of increments where patches
   overlap. Achieved gains are reported; G is usable if every stimulated interval is within 0.1 log of its target.
-- GE (new, gain-matched extended): as G with the along-zone extension (lambda 5 m), increments scaled by one common factor
-  so that the median |achieved - measured| gain over the six intervals is minimal.
-- Positive controls (per source, from CH1e, unchanged): PC1 = +2 log T on high-pressure, low-flow fractures of the region (10 % of
+- GE (new, gain-matched extended): the E2 opening shape per stimulation (1 within 1.5 m, decaying as exp(-(d - 1.5)/5 m) along
+  the zone), each stimulation's amplitude set, as in G, so that its interval reaches the measured gain (changed from the draft's
+  single common factor before approval was tagged and before any run: one factor cannot match both the S1 and S3 gains).
+- G and GE amplitudes: solved by bisection on the model interval aperture iv_b (harmonic cubic mean over the interval's sub-cells,
+  Phase 3 definition), repeated in stimulation order for up to 6 sweeps because overlapping patches combine by their maximum.
+- Positive controls (per source, from CH1e, applied to PRE and simulated at the pre rate): PC1 = +2 log T on high-pressure, low-flow fractures of the region (10 % of
   its length); PC2 = -2 log T on the fracture with the largest flow share. Both must change the paths.
 
 ## Flow
@@ -57,8 +61,9 @@ The 0.80 / 0.60 / 0.70 cut-offs are a judgment (80 % of the flow on the same fra
 Same readings reported for all 18 networks (counts scaled: >= 80 % of networks).
 
 ## Link to field observables
-For G and GE, the cross-hole rescoring is run unchanged (rescore_prereg.md): CS dlogT, dlogD, t50 ratio, number of
-shape-changed pairs. Reading as before: CONSISTENT if the field value lies inside the 10-90 % network range.
+For G and GE, the cross-hole rescoring is run unchanged (rescore_prereg.md, all 18 networks): CS dlogT, dlogD, t50 ratio, number of
+shape-changed pairs. Reading as before: CONSISTENT if the field value lies inside the 10-90 % network range; the 5 best
+networks' values are reported beside it.
 Interpretation grid (stated now):
 - G kept + cross-hole CONSISTENT: local openings that match the measured gains explain "same paths, faster" in these networks.
 - G kept + NOT CONSISTENT: local gains alone do not explain the cross-hole speed-up; something beyond the intervals changed.
