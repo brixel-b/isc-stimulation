@@ -27,3 +27,5 @@ Each claim the paper may make, with its number, where it comes from and its stat
 | D1 | Network-scale log(D/D0) vs log D0 trend | — | — | dropped (Bernard, Dec 2026) |
 
 Campaign facts used throughout: stimulations 8–15 Feb 2017; post pulse and single-hole tests 6–10 and 13–15 Mar; post cross-hole tests 7 Mar (one) and 15–16 Mar; changes measured are residual, 19–26 days and more after stimulation.
+
+Decision 22 Dec 2026 (Bernard): F7 and F9 stay on the pre-registered 19 usable pairs (4 sources; always worded "19 pairs from 4 sources"). Sensitivity with all 22 determinable pairs, including the 3 shape-changed ones: T +0.32 (KR p 0.015, 22/22 up), D +0.51 (p 0.071, 20/22 up), S −0.19 (p 0.18); audit/cs_all22_sensitivity_20261222. F14: of the 3 shape-changed pairs only INJ2-4 → INJ1-5 is a clear change (fig_cs_changed_v3); rewording of F14 not yet decided.
