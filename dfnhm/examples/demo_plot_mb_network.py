@@ -15,7 +15,9 @@ from matplotlib.collections import LineCollection
 if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if a.isdigit()]   # ignores the kernel arguments VS Code/Jupyter put in sys.argv
     seed = int(args[0]) if args else SEED; t0 = time.time()
+    backend = matplotlib.get_backend()
     import p2_mb                                     # sets the M-B environment (site section v15, generator v13, calibration file)
+    if IN_NOTEBOOK: plt.switch_backend(backend)      # plot_backbones.py (imported by the model) forces 'Agg', which hides inline figures
     R = p2_mb.R; fw = R.fwd(seed); net = fw.m.net; fr = net.fr
     nodes = np.asarray(net.nodes); seg = np.stack([nodes[np.asarray(net.seg_i)], nodes[np.asarray(net.seg_j)]], 1)
     fid = np.asarray(net.seg_fid); fault = np.asarray(fr.is_fault)[fid]; sealed = np.asarray(fr.sealed)[fid]
