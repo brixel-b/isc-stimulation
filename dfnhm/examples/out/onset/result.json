@@ -1,0 +1,49 @@
+{
+ "prereg_tag": "onset-prereg-20261222",
+ "verdict": "EARLIER ONSET SUPPORTED",
+ "n_pairs": 53,
+ "n_sources": 9,
+ "median_dlog_ton": 0.18951879295980614,
+ "median_ratio": 1.5471014492753623,
+ "p_wilcoxon": 6.372606246229469e-06,
+ "p_signflip": 0.001953125,
+ "per_source": {
+  "inj1p1": 0.477,
+  "inj1p3": 0.86,
+  "inj1p4": 0.209,
+  "inj2p4": 0.049,
+  "inj2p5": 0.07,
+  "prp1p1": 0.102,
+  "prp1p2": 0.434,
+  "prp1p3": 0.163,
+  "prp2p2": 0.198
+ },
+ "indiv": {
+  "earlier": 27,
+  "unchanged": 21,
+  "later": 5
+ },
+ "grid": {
+  "earlier onset, A larger": 15,
+  "earlier onset, A equal or smaller": 28,
+  "later onset, A equal or smaller": 9,
+  "later onset, A larger": 1
+ },
+ "dropped_immediate_both": 1,
+ "censored": {
+  "pre": 0,
+  "post": 2
+ },
+ "after_boundary": {
+  "pre": 0,
+  "post": 1
+ },
+ "t50_full_median": 0.16454019299510783,
+ "t50_trunc_median": 0.1383596660265196,
+ "n_truncated": 17,
+ "gained": {
+  "n": 20,
+  "post_onset_found": 14,
+  "median_post_onset_s": 702.0
+ }
+}

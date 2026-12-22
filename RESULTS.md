@@ -59,3 +59,14 @@ INCONCLUSIVE. Median -0.33 log, but <= -0.3 in only 3 of 5 networks (-0.24, -0.3
 Without the distance adjustment -0.49. All 18: NOT SUPPORTED (median -0.09).
 Descriptive: bottlenecks of gained pairs lie closer to the S1 stimulation intervals (median 2.7 m vs 6.9 m for both-pairs, best 5) and
 are opened more often by the local rules (A, G: 35 % vs 9 %), yet without a t50 speed-up in the models.
+
+## Cross-hole response onset (ON), 22 Dec 2026 (onset_prereg.md, tags onset-prereg-20261222 / onset-results-20261222). Field data only.
+Onset = first time the rate-normalised pressure exceeds 3 sigma (noisier epoch) for >= 60 s; amendment-1 records; FLD3 'both' pairs.
+Verdict: EARLIER ONSET SUPPORTED. 53 pairs, 9 sources: median dlog t_on +0.19 (x1.55), Wilcoxon p 6e-6, source sign-flip p 0.002;
+all 9 source means positive (INJ2-4 smallest, +0.05). Individually: 27 earlier, 21 unchanged, 5 later. 28 of the earlier-onset pairs
+had an equal or smaller normalised amplitude (unambiguously faster diffusion), 15 a larger one. 1 pair immediate in both epochs dropped;
+2 INJ1-1 pairs (to PRP1-2, PRP1-3) have no onset after (post-rate threshold not reached), excluded by the rule; counting them as
+reaching it at t* (sensitivity): median +0.18, p 5e-5, sign-flip p 0.002.
+t50 alongside: truncating at the boundary arrival (17 pairs) lowers the t50 change from +0.16 to +0.14 (median, both pairs); at INJ1-1
+from +0.57 to +0.15 and at INJ2-4 from +0.29 to +0.14, so part of the t50 speed-up at those two sources comes from the late,
+boundary-affected records. Gained pairs: post onset found in 14 of 20 (median 702 s).
