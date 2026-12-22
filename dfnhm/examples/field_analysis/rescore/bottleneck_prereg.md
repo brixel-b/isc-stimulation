@@ -1,4 +1,4 @@
-# Bottleneck test (BN): pre-registration — DRAFT 22 Dec 2026, awaiting Bernard's approval
+# Bottleneck test (BN): pre-registration — 22 Dec 2026, APPROVED by Bernard 20:48 (H1 cut-offs 0.30 / 0.10; H2 within source, distance-adjusted, 0.3 log; paths through rock only)
 
 ## Why
 In the v10-v12 models (descriptive, concept campaign), pairs whose path bottleneck opened by > 0.1 log had median dlogD 0.50-0.64,
@@ -11,7 +11,8 @@ were bottleneck-limited before stimulation in the model.
 - Pair: source interval -> observation interval.
 - Pair bottleneck B: over all paths through fracture segments between the two interval nodes (borehole segments excluded, so a path
   cannot run along a borehole past a packer), the largest achievable value of the smallest log10 T on the path ("widest path";
-  computed on the maximum spanning tree of log10 T). B is the critical constriction between the two intervals.
+  computed on the maximum spanning tree of log10 T, parallel segments between the same two nodes reduced to the most transmissive).
+  B is the critical constriction between the two intervals. T = rho g b^3 / (12 mu) from the state's segment apertures.
 - dB = B after - B before, for one state (log units; > 0 = the constriction opened).
 - Speed-up s = log10(t50 before / t50 after) on the XS H2 pairs (46), from the rescoring per-pair outputs (noise-free, primary),
   i.e. the field t50 procedure applied to the model records. > 0 = faster.
