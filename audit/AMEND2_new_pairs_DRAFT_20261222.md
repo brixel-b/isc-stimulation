@@ -1,0 +1,38 @@
+# Input amendment 2: new same-rate sources from the continuous logs: DRAFT (22 Dec 2026, not approved, nothing computed)
+
+## Why
+With all four continuous logs parsed (prehs_inj, prehs_mon, posths_inj_1, posths_mon; every existing record traced), logged tests
+without archived records can now be cut. Some give same-rate pre/post pairs for sources that are not yet in the primary set.
+
+## Inclusion rule (fixed before any analysis)
+1. Same rate as in XS: post/pre rate (rate_used: logged or set-point rate, as the existing primary set) within 0.98-1.02.
+2. One pre/post test pair per source. Sources already in the primary set keep their current pair (no swapping).
+3. Both records must show a source pressure rise (onset found by the cut rule); otherwise the source is excluded and listed.
+4. Rate ratio 1.02-1.05: not primary; added to the rate-changed (secondary) list, rescaled as the existing rate-changed sources.
+
+## Resulting candidates (from the inventories; no responses examined)
+| Source | Pre test | Post test | Rates (mL/min) | Pre length | Status under the rule |
+|---|---|---|---|---|---|
+| INJ1-1 | SW_CRI_INJ11_1 (10 Jan, cut) | SW_CRI_INJ11_1 (inj1p1_a) | 100 / 100 | 18 min | new primary pair (INJ1-1 is now rate-changed 50/200) |
+| PRP2-1 | SW_CRI_PRP21_1 (11 Jan, cut) | SW_CRI_PRP21_1 (prp2p1_a) | 400 / 400 | 2.3 h | new primary source |
+| SBH4-1 | SW_CRI_SBH41_3 (11 Jan, cut) | SW_CRI_SBH41_5 (7 Mar, cut) | 100 / 100 | 32 min | new primary source |
+| INJ1-2 | SW_CRI_INJ12_2 (inj1p2) | SW_CRI_INJ12_1 (8 Mar, cut) | 1.00 / 1.00 | — | excluded by rule 3 if no source rise (logged "Q not high enough") |
+| INJ2-1 | SW_CRI_INJ21_1 (cut) | SW_CRI_INJ21_2 (inj2p1_b) | 4.8 / 5.0 | 18 min | secondary (ratio 1.04) |
+| INJ2-2 | SW_CRI_INJ22_1 (cut) | SW_CRI_INJ22_1 (inj2p2_a) | 4.8 / 5.0 | 20 min | secondary (ratio 1.04) |
+| PRP3-2 | SW_CRI_PRP32_2 (cut) | SW_CRI_PRP32_1 (8 Mar, cut) | 9.6 / 10 | 3.8 h | secondary (ratio 1.04) |
+Note: the flow-meter rates of PRP2-2 (51.4 / 49.98, ratio 0.97) differ from the logged rates (50 / 50) used for the primary set;
+the rule keeps the logged rates throughout, as the existing analyses do.
+
+## Records
+All new records cut from the logs with the amendment-1 method (each *_inj and *_mon file from its own log; t = 0 at the source
+pressure onset; end at the shut-in or the next logged test), into a separate raw tree; the existing records are unchanged.
+
+## Reruns
+FLD3, XS, XS-2 and S2b-S2d with the added sources (outputs *_a2). CS: pair list extended with the new primary sources × observers
+that respond in both campaigns (FLD3 class "both"), all other CS rules unchanged; outputs out/cs_a2. Amendment-1 results stay for
+comparison; adoption as main results is Bernard's decision.
+
+## Expected limits and disclosure
+- Short pre records (18-32 min for INJ1-1 and SBH4-1) restrict the window t* = min(pre, post); many pairs may be not determinable.
+- Not blind: the single-hole injectivity of the INJ pre tests was already seen (22 Dec); the cross-hole responses of the new pairs
+  have not been examined.
