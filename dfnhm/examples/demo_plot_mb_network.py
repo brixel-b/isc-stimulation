@@ -17,7 +17,6 @@ if __name__ == '__main__':
     seed = int(args[0]) if args else SEED; t0 = time.time()
     backend = matplotlib.get_backend()
     import p2_mb                                     # sets the M-B environment (site section v15, generator v13, calibration file)
-    if IN_NOTEBOOK: plt.switch_backend(backend)      # plot_backbones.py (imported by the model) forces 'Agg', which hides inline figures
     R = p2_mb.R; fw = R.fwd(seed); net = fw.m.net; fr = net.fr
     nodes = np.asarray(net.nodes); seg = np.stack([nodes[np.asarray(net.seg_i)], nodes[np.asarray(net.seg_j)]], 1)
     fid = np.asarray(net.seg_fid); fault = np.asarray(fr.is_fault)[fid]; sealed = np.asarray(fr.sealed)[fid]
@@ -25,6 +24,7 @@ if __name__ == '__main__':
     Sm = sys.modules[os.environ['SITESEC']]; iv = np.array([Sm.G['intervals'][k] for k in Sm.IVS]) + Sm.SHIFT
     print(f'seed {seed}: {len(fr.is_fault)} fractures, {len(seg)} segments, built in {time.time() - t0:.1f} s')
 
+    if IN_NOTEBOOK: plt.switch_backend(backend)      # building the network imports plot_backbones.py, which forces 'Agg' and hides inline figures
     plt.rcParams.update({'font.size': 8, 'axes.edgecolor': '#8a8a8a', 'axes.linewidth': 0.7})
     fig, ax = plt.subplots(figsize=(6.2, 7.2)); c = 0.5 * (iv.min(0) + iv.max(0)); W = 19
     ax.add_collection(LineCollection(seg[sealed & ~fault & ~bh], colors='#c8c8c8', lw=0.5))
