@@ -3,8 +3,10 @@
 # pandas 3.0.5, matplotlib 3.11.2; Hetzner installed only those four with uv, see p2_package/setup.sh).
 # The extra packages and R are needed by the field analyses and statistics (FLD3, XS, CS, PR, S2*, *.R).
 #
-# Create:   conda env create -f environment.yml
-# Use:      conda activate isc
+# Install with Miniforge (Windows: open "Miniforge Prompt"):
+#   mamba env create -f environment.yml
+#   mamba activate isc
+# Update later after editing this file:  mamba env update -f environment.yml --prune
 # Not included: pydfnworks (only v3d/, Linux-only build) and playwright (only figures_out/shot_pub3d.py).
 name: isc
 channels:
