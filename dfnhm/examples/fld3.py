@@ -97,7 +97,9 @@ def main():
     for src in sorted(rpre):
         cands = [k for k in rpost if k.startswith(src + '_') and os.path.exists(f'{POST}/{src}/cri_{src}_mon_{k.split("_")[1]}_bu.txt')]
         if not cands: continue
-        if src in listed and listed[src] in cands: pt = listed[src]
+        _ov = dict(x.split('=') for x in os.environ.get('FLD3_POST_OVERRIDE', '').split(',') if x)
+        if src in _ov and _ov[src] in cands: pt = _ov[src]
+        elif src in listed and listed[src] in cands: pt = listed[src]
         else:
             lens = {k: len(load('post', src, k).get(next(iter(load('post', src, k))), ([], []))[0]) for k in cands}
             pt = sorted(cands, key=lambda k: (abs(rpost[k] - rpre[src]), -lens[k]))[0]

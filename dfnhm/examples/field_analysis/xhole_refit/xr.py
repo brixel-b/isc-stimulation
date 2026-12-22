@@ -7,9 +7,9 @@ import os, sys, json, hashlib, numpy as np, pandas as pd
 from scipy.special import exp1
 from scipy.optimize import least_squares
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
-RAW = {"pre": os.environ.get("XR_RAW_PRE", f"{ROOT}/isc_in/src/data/pre_cri/preCri/01_raw files"), "post": f"{ROOT}/isc_in/src/data/post_cri/postCri/01_raw files"}
+RAW = {"pre": os.environ.get("XR_RAW_PRE", f"{ROOT}/isc_in/src/data/pre_cri/preCri/01_raw files"), "post": os.environ.get("XR_RAW_POST", f"{ROOT}/isc_in/src/data/post_cri/postCri/01_raw files")}
 OUT = f"{ROOT}/out/xr"; RHOG = 9810.0; L_BOURDET = 0.2; BINS_PER_DECADE = 10
-V = pd.read_csv(f"{ROOT}/data/cri_paired_D_v12.csv"); used = {}
+V = pd.read_csv(os.environ.get("XR_PAIRS", f"{ROOT}/data/cri_paired_D_v12.csv")); used = {}
 
 
 def load(camp, src, test, obs):
