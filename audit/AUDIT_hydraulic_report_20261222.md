@@ -23,8 +23,11 @@ M2. F8 slope (B4) is fragile. Recomputed: slope −0.46, R² 0.75, p 0.026, k* �
     slope −0.37, p 0.105; leave-one-out p > 0.05 in 3 of 6 (without INJ1-5 −0.35, p 0.11; INJ1-4 p 0.095; INJ2-1 p 0.069); without INJ1-2
     −0.51, p 0.034. The sign is robust (−0.35 to −0.56), the significance is not. Proposed: F8 "ready" → "descriptive trend, n 6".
     Also: k0 comes from the original fits and Δ from the refit (two sources in one regression).
-M3. F12 (most seismic stimulations gave the smallest gains) depends on α: INJ1-4 +0.25 → +0.10, INJ1-3 +0.29 → +0.54 at α = 1e-5;
-    INJ1-4 post is flagged POOR. Proposed: drop F12 or state it as not robust.
+M3. F12 (the two most seismic stimulations, HS4 at INJ1-4 and HS5 at INJ1-3, gave the smallest local gains). The values move with α
+    (INJ1-4 +0.25 → +0.10, INJ1-3 +0.29 → +0.54), but the two remain the smallest of the six at both α (others +0.83 to +2.10, and
+    +0.91 to +1.95 at α = 1e-5). Weaknesses: n 6; INJ1-4 post is flagged POOR; partly confounded with F8 (INJ1-4 has the highest k0).
+    Proposed: keep as descriptive, with these caveats. (Corrected 22 Dec 01:25: the first version proposed dropping F12 without
+    checking the ranking at α = 1e-5.)
 M4. Cross-hole results rest on few independent units (C, E3). CS: 19 pairs from 4 sources; source-level sign-flip p 0.125 (T) and 0.25 (D),
     and 0.125 is the smallest p four sources can give; KR df 2.4 (T) and 1.9 (D); the D model is singular (source variance 0).
     S is "not established" by the model but pair-level Wilcoxon gives p 0.005. Proposed wording: always "19 pairs from 4 sources"
