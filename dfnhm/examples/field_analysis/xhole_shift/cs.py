@@ -60,7 +60,7 @@ def one_pair(args):
     Q = {"pre": row.Qpre, "post": row.Qpost}; P = {c: prep_xy(*raw[c], Q[c]) for c in raw}
     e = estimate(P["pre"], P["post"], use_deriv); o = dict(source=row.source, obs=row.obs, r=row.r, Qpre=row.Qpre, Qpost=row.Qpost)
     if e is None: o.update(determinable=False); return o, None
-    o.update(determinable=True, **e); rng = np.random.default_rng([SEED, int.from_bytes(hashlib.sha256(f"{row.source}|{row.obs}".encode()).digest()[:4], "big") % 2**31])  # audit fix 22 Dec: hash() is randomised per process; B = []
+    o.update(determinable=True, **e); rng = np.random.default_rng([SEED, int.from_bytes(hashlib.sha256(f"{row.source}|{row.obs}".encode()).digest()[:4], "big") % 2**31]); B = []  # audit fix 22 Dec: seed from sha256; hash() is randomised per process
     for _ in range(nboot):
         Pb = {c: prep_xy(raw[c][0], boot_series(*raw[c], rng), Q[c]) for c in raw}; eb = estimate(Pb["pre"], Pb["post"], use_deriv)
         if eb: B.append((eb["dlogD"], eb["dlogT"], eb["dlogS"]))

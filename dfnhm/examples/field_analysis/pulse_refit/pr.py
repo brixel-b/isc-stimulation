@@ -7,7 +7,7 @@ from scipy.special import j0, j1, y0, y1
 from scipy.optimize import minimize_scalar
 from scipy.stats import spearmanr
 EX = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")); PRE, POST = sys.argv[1], sys.argv[2]
-OUT = os.environ.get("PR_OUT", os.path.join(EX, "out", "pr"))  # audit fix 22 Dec: rerun into a new folder; os.makedirs(OUT, exist_ok=True)
+OUT = os.environ.get("PR_OUT", os.path.join(EX, "out", "pr")); os.makedirs(OUT, exist_ok=True)  # audit fix 22 Dec: PR_OUT = new folder for a rerun
 for f in ("tests.csv", "intervals.csv", "result.json"): assert not os.path.exists(os.path.join(OUT, f)), f
 # ---- type curves
 ALPHAS = 10.0 ** np.arange(-10, -0.99, 0.5); LB = np.linspace(-7, 5, 1201)
