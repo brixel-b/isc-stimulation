@@ -50,3 +50,11 @@ withdrawn: INJ1-1 keeps its long 50/200 pair (amendment-1 record) in every analy
 The amendment then adds: primary PRP2-1 (400/400), SBH4-1 (100/100), INJ1-2 (1.00/1.00, post source rise 1.4 kPa, included by rule 3);
 secondary INJ2-1, INJ2-2, PRP3-2 (ratio 1.04). Everything else unchanged. Outputs *_a2r; the failed run stays frozen for the record.
 CS pair list: the new primary sources × observers with FLD3 class "both" (3 sigma) in the a2r run.
+
+## Revision 2 (Bernard 22 Dec 13:34), before rerunning
+Revision 1 (outputs out/fld3_a2r, commit 5b63228) passed the gate, but the same-rate rule replaced INJ1-2's rate-changed pair
+(1 -> 16.67 mL/min, long) by a 1/1 mL/min pair whose post test barely raised the source (1.4 kPa); its six gained responses became
+"neither" or not determinable. Principle adopted: every source already in FLD3 keeps its current pair (amendment-1 inputs unchanged);
+the amendment only adds sources new to FLD3. Primary: PRP2-1 (400/400), SBH4-1 (100/100). Secondary (rate-changed list): INJ2-1, INJ2-2,
+PRP3-2 (ratio 1.04), alongside INJ1-1 and INJ1-2 as before. The post test SW_CRI_INJ12_1 is cut but not used. Outputs *_a2r2.
+CS pair list: PRP2-1 and SBH4-1 × observers with FLD3 class "both" (3 sigma) in the a2r2 run.

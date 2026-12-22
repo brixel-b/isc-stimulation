@@ -14,6 +14,7 @@ for f in ("power.json", "result.json", "pairs_xs.csv"): assert not os.path.exist
 SEED, NB = 20261216, 1000
 PRIM = ["inj1p3", "inj1p4", "inj1p5", "inj2p3", "inj2p4", "inj2p5", "prp1p1", "prp1p2", "prp1p3"]; RC = ["inj1p1", "prp2p2", "inj1p2"]
 if os.environ.get("XS_AMEND1"): PRIM = PRIM + ["prp2p2"]; RC = ["inj1p1", "inj1p2"]   # input amendment 1: PRP2-2 same rate (50/50)
+if os.environ.get("XS_AMEND2R2"): PRIM = PRIM + ["prp2p2", "prp2p1", "sbh4p1"]; RC = ["inj1p1", "inj1p2", "inj2p1", "inj2p2", "prp3p2"]   # input amendment 2, revision 2 (existing sources keep their pairs)
 if os.environ.get("XS_AMEND2R"): PRIM = PRIM + ["prp2p2", "inj1p2", "prp2p1", "sbh4p1"]; RC = ["inj1p1", "inj2p1", "inj2p2", "prp3p2"]   # input amendment 2, revision 1 (INJ1-1 keeps its long rate-changed pair)
 if os.environ.get("XS_AMEND2"): PRIM = PRIM + ["prp2p2", "inj1p1", "inj1p2", "prp2p1", "sbh4p1"]; RC = ["inj2p1", "inj2p2", "prp3p2"]   # input amendment 2
 T = pd.read_csv(os.path.join(os.environ.get("FLD3_OUT", os.path.join(EX, "out", "fld3")), "pairs.csv")); T["prim"] = T.source.isin(PRIM)
