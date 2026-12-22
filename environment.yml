@@ -1,0 +1,28 @@
+# ISC stimulation project: environment for running the scripts on a laptop (Windows, macOS or Linux).
+# Versions = the development workspace and the Hetzner runs (Python 3.13.18, numpy 2.5.3, scipy 1.18.1,
+# pandas 3.0.5, matplotlib 3.11.2; Hetzner installed only those four with uv, see p2_package/setup.sh).
+# The extra packages and R are needed by the field analyses and statistics (FLD3, XS, CS, PR, S2*, *.R).
+#
+# Create:   conda env create -f environment.yml
+# Use:      conda activate isc
+# Not included: pydfnworks (only v3d/, Linux-only build) and playwright (only figures_out/shot_pub3d.py).
+name: isc
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - numpy=2.5.3
+  - scipy=1.18.1
+  - pandas=3.0.5
+  - matplotlib=3.11.2
+  - h5py=3.16
+  - networkx=3.7
+  - statsmodels=0.15
+  - openpyxl=3.1
+  - git
+  # R for the mixed models (lme4 + lmerTest, Kenward-Roger via pbkrtest)
+  - r-base=4.3
+  - r-lme4
+  - r-lmertest
+  - r-pbkrtest
+  - r-jsonlite
