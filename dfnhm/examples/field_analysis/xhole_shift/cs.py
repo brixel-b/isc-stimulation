@@ -3,11 +3,12 @@ usage (repository root):
   python3 dfnhm/examples/field_analysis/xhole_shift/cs.py check          -> synthetic implementation check (stop if it fails)
   python3 dfnhm/examples/field_analysis/xhole_shift/cs.py run <variant>  -> variant main or S2 (dp only); S1, S3 are filters of main
 Outputs in out/cs/ (refuses to overwrite)."""
-import os, sys, json, numpy as np, pandas as pd
+import os, hashlib, sys, json, numpy as np, pandas as pd
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "xhole_refit")); import xr
 from scipy.special import exp1
-OUT = f"{xr.ROOT}/out/cs"; GRID = np.round(np.arange(-2, 2.0001, 0.005), 3); NBOOT = 500; SEED = 20261221; BLK = 300
+OUT = os.environ.get("CS_OUT", f"{xr.ROOT}/out/cs");  # audit fix 22 Dec: new folder for the rerun
+GRID = np.round(np.arange(-2, 2.0001, 0.005), 3); NBOOT = 500; SEED = 20261221; BLK = 300
 MIN_OVERLAP = 1.0   # amendment 1 (was 0.5)
 
 
@@ -59,7 +60,7 @@ def one_pair(args):
     Q = {"pre": row.Qpre, "post": row.Qpost}; P = {c: prep_xy(*raw[c], Q[c]) for c in raw}
     e = estimate(P["pre"], P["post"], use_deriv); o = dict(source=row.source, obs=row.obs, r=row.r, Qpre=row.Qpre, Qpost=row.Qpost)
     if e is None: o.update(determinable=False); return o, None
-    o.update(determinable=True, **e); rng = np.random.default_rng([SEED, abs(hash((row.source, row.obs))) % 2**31]); B = []
+    o.update(determinable=True, **e); rng = np.random.default_rng([SEED, int.from_bytes(hashlib.sha256(f"{row.source}|{row.obs}".encode()).digest()[:4], "big") % 2**31])  # audit fix 22 Dec: hash() is randomised per process; B = []
     for _ in range(nboot):
         Pb = {c: prep_xy(raw[c][0], boot_series(*raw[c], rng), Q[c]) for c in raw}; eb = estimate(Pb["pre"], Pb["post"], use_deriv)
         if eb: B.append((eb["dlogD"], eb["dlogT"], eb["dlogS"]))

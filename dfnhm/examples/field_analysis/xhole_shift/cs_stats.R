@@ -1,6 +1,7 @@
 # CS statistics (cs_prereg.md; same procedures as xhole_stats/xst.R). usage: Rscript xr_stats.R <repo root>
 suppressMessages({library(lme4); library(lmerTest); library(jsonlite)})
-R <- commandArgs(TRUE)[1]; O <- file.path(R, "out/cs"); stopifnot(!file.exists(file.path(O, "result.json")))
+R <- commandArgs(TRUE)[1]; O <- if (length(commandArgs(TRUE)) > 1) commandArgs(TRUE)[2] else file.path(R, "out/cs");  # audit fix 22 Dec: optional output folder
+ stopifnot(!file.exists(file.path(O, "result.json")))
 one <- function(X) {
   res <- list()
   for (p in c("T", "S", "D")) {

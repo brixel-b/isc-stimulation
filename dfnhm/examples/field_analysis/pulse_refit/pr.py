@@ -7,7 +7,7 @@ from scipy.special import j0, j1, y0, y1
 from scipy.optimize import minimize_scalar
 from scipy.stats import spearmanr
 EX = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")); PRE, POST = sys.argv[1], sys.argv[2]
-OUT = os.path.join(EX, "out", "pr"); os.makedirs(OUT, exist_ok=True)
+OUT = os.environ.get("PR_OUT", os.path.join(EX, "out", "pr"))  # audit fix 22 Dec: rerun into a new folder; os.makedirs(OUT, exist_ok=True)
 for f in ("tests.csv", "intervals.csv", "result.json"): assert not os.path.exists(os.path.join(OUT, f)), f
 # ---- type curves
 ALPHAS = 10.0 ** np.arange(-10, -0.99, 0.5); LB = np.linspace(-7, 5, 1201)
@@ -79,7 +79,7 @@ both = I.dropna(subset=["dlogT_refit", "dlogk_original"])
 X2 = pd.read_csv(os.path.join(EX, "out", "xs2", "pairs_xs2.csv")).groupby("source").dlog_src_s.first(); inj = (-X2).rename("inj")
 J = both.set_index("interval").join(inj, how="inner")
 res = dict(n_tests=int(T.tau.notna().sum()), n_duplicates=int(T.get("dup_of", pd.Series(dtype=object)).notna().sum()),
-           flags=dict(INCOMPLETE=int(G.INCOMPLETE.sum()), POOR=int(G.POOR.sum()), FAST=int(G.FAST.sum())),
+           flags=dict(INCOMPLETE=int(G.INCOMPLETE.astype(bool).sum()), POOR=int(G.POOR.astype(bool).sum()), FAST=int(G.FAST.astype(bool).sum())),  # audit fix 22 Dec: numpy-bool object sum was a logical OR
            intervals_compared=int(len(both)), sign_agreement=int(both.sign_agrees.sum()), changed_by_more_than_0_5=both.loc[both["diff"].abs() > 0.5, "interval"].tolist(),
            sign_flips=both.loc[~both.sign_agrees.astype(bool), "interval"].tolist(),
            rho_refit_vs_original=float(spearmanr(both.dlogT_refit, both.dlogk_original).statistic),
