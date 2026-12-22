@@ -1,4 +1,4 @@
-# Cross-hole response onset (ON): pre-registration — DRAFT 22 Dec 2026, awaiting Bernard's approval
+# Cross-hole response onset (ON): pre-registration — 22 Dec 2026, APPROVED by Bernard 22:52-22:55 (3 sigma from the noisier epoch, held 60 s; individually earlier = >= 0.1 log and >= 60 s; verdict on the 56 both pairs, amplitude grid as interpretation)
 
 Field data only. Written before any onset time was computed; only record start times and lengths were inspected
 (all records start at injection start; lengths 0.2-62 h).
