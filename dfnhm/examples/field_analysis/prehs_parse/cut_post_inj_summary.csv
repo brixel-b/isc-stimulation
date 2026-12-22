@@ -1,0 +1,13 @@
+test_id,rate,start,end,dur_s,src_dp_end,flags,notes
+SW_CRI_INJ15_1,1.67,2017-03-06 13:24:55,2017-03-06 13:27:00,125.0,-28.3,no shut-in found: next test,Aborted
+SW_CRI_INJ15_2,1.67,,,,,EMPTY: end before start,Aborted
+SW_CRI_INJ15_3,16.67,,,,,no pressure onset found: not cut,Tried to match original pre-s dP
+SW_CRI_INJ15_4,8.334,,,,,no pressure onset found: not cut,Tried to match original pre-s dP
+SW_CRI_INJ15_5,1.249,2017-03-06 20:58:21,2017-03-06 21:33:35,2114.0,2.9,,Tried to match original pre-s dP
+SW_CRI_INJ15_6,16.669,2017-03-06 22:06:12,2017-03-06 23:59:00,6768.0,40.9,no shut-in found: next test,Tried to match original pre-s dP
+SW_CRI_INJ15_7,32.406,2017-03-07 08:26:26,2017-03-07 08:26:42,16.0,102.7,,Aborted; Q too high
+SW_CRI_INJ21_1,5.0,2017-03-07 14:33:00,2017-03-07 15:11:00,2280.0,0.0,no shut-in found: next test,"Small dP but can likely be analyzed; such a small response seems weird; if time allows, repeat test; also, this test was taking place while formation pressure surrounding the interval was still recovering; definitely needs to be repeated"
+SW_CRI_INJ15_9,1.67,2017-03-08 08:16:42,2017-03-08 08:36:25,1183.0,4.4,,Only P- phase can be analyzed and directly compared with pre-st. test (same Q_rate)
+SW_CRI_INJ12_1,0.999,2017-03-08 16:05:30,2017-03-08 18:39:00,9210.0,-0.8,no shut-in found: next test,Q not high enough; repeat
+SW_CRI_INJ12_2,,2017-03-08 18:40:27,2017-03-08 19:11:00,1833.0,-0.3,no flow-log time; no shut-in found: next test,
+SW_CRI_INJ11_2,16.542,2017-03-09 15:31:53,2017-03-09 15:35:15,202.0,3.4,,-
