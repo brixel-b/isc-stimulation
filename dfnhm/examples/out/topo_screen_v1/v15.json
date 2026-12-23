@@ -1,0 +1,439 @@
+{
+ "variant": "v15",
+ "env": {
+  "GEN": "v15",
+  "SEALED_IMP": "1"
+ },
+ "rule": "<= 2 responding pairs without a flow path",
+ "seeds": {
+  "27": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>prp1p1",
+    "prp1p1>inj1p1",
+    "prp1p1>inj1p4",
+    "prp1p1>inj2p5"
+   ],
+   "n_disconnected": 4,
+   "passes": false
+  },
+  "28": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>inj1p3",
+    "inj1p3>inj1p4",
+    "inj1p3>inj1p5",
+    "inj1p3>inj2p3",
+    "inj1p3>inj2p4",
+    "inj1p3>inj2p5",
+    "inj1p4>inj1p3",
+    "inj2p4>inj1p3",
+    "inj2p5>inj1p3",
+    "prp1p2>inj1p3",
+    "prp1p3>inj1p3",
+    "prp2p2>inj1p3"
+   ],
+   "n_disconnected": 12,
+   "passes": false
+  },
+  "29": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>inj1p3",
+    "inj1p1>prp1p1",
+    "inj1p3>inj1p4",
+    "inj1p3>inj1p5",
+    "inj1p3>inj2p3",
+    "inj1p3>inj2p4",
+    "inj1p3>inj2p5",
+    "inj1p4>inj1p3",
+    "inj2p4>inj1p3",
+    "inj2p5>inj1p3",
+    "prp1p1>inj1p1",
+    "prp1p1>inj1p4",
+    "prp1p1>inj2p5",
+    "prp1p2>inj1p3",
+    "prp1p3>inj1p3",
+    "prp2p2>inj1p3"
+   ],
+   "n_disconnected": 16,
+   "passes": false
+  },
+  "30": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>prp1p1",
+    "prp1p1>inj1p1",
+    "prp1p1>inj1p4",
+    "prp1p1>inj2p5"
+   ],
+   "n_disconnected": 4,
+   "passes": false
+  },
+  "31": {
+   "n_responding": 62,
+   "disconnected": [],
+   "n_disconnected": 0,
+   "passes": true
+  },
+  "32": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>inj2p3",
+    "inj1p3>inj2p3",
+    "inj1p4>inj2p3",
+    "inj2p4>inj2p3",
+    "inj2p5>inj2p3",
+    "prp1p2>inj2p3",
+    "prp1p3>inj2p3",
+    "prp2p2>inj2p3"
+   ],
+   "n_disconnected": 8,
+   "passes": false
+  },
+  "33": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>inj2p3",
+    "inj1p1>prp1p1",
+    "inj1p3>inj2p3",
+    "inj1p4>inj2p3",
+    "inj2p4>inj2p3",
+    "inj2p5>inj2p3",
+    "prp1p1>inj1p1",
+    "prp1p1>inj1p4",
+    "prp1p1>inj2p5",
+    "prp1p2>inj2p3",
+    "prp1p3>inj2p3",
+    "prp2p2>inj2p3"
+   ],
+   "n_disconnected": 12,
+   "passes": false
+  },
+  "34": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>prp1p1",
+    "prp1p1>inj1p1",
+    "prp1p1>inj1p4",
+    "prp1p1>inj2p5"
+   ],
+   "n_disconnected": 4,
+   "passes": false
+  },
+  "35": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>inj1p3",
+    "inj1p1>inj2p3",
+    "inj1p1>prp1p1",
+    "inj1p3>inj1p4",
+    "inj1p3>inj1p5",
+    "inj1p3>inj2p3",
+    "inj1p3>inj2p4",
+    "inj1p3>inj2p5",
+    "inj1p4>inj1p3",
+    "inj1p4>inj2p3",
+    "inj2p4>inj1p3",
+    "inj2p4>inj2p3",
+    "inj2p5>inj1p3",
+    "inj2p5>inj2p3",
+    "prp1p1>inj1p1",
+    "prp1p1>inj1p4",
+    "prp1p1>inj2p5",
+    "prp1p2>inj1p3",
+    "prp1p2>inj2p3",
+    "prp1p3>inj1p3",
+    "prp1p3>inj2p3",
+    "prp2p2>inj1p3",
+    "prp2p2>inj2p3"
+   ],
+   "n_disconnected": 23,
+   "passes": false
+  },
+  "36": {
+   "n_responding": 62,
+   "disconnected": [],
+   "n_disconnected": 0,
+   "passes": true
+  },
+  "37": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>inj1p3",
+    "inj1p1>prp1p1",
+    "inj1p3>inj1p4",
+    "inj1p3>inj1p5",
+    "inj1p3>inj2p3",
+    "inj1p3>inj2p4",
+    "inj1p3>inj2p5",
+    "inj1p4>inj1p3",
+    "inj2p4>inj1p3",
+    "inj2p5>inj1p3",
+    "prp1p1>inj1p1",
+    "prp1p1>inj1p4",
+    "prp1p1>inj2p5",
+    "prp1p2>inj1p3",
+    "prp1p3>inj1p3",
+    "prp2p2>inj1p3"
+   ],
+   "n_disconnected": 16,
+   "passes": false
+  },
+  "38": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>inj2p3",
+    "inj1p1>inj2p4",
+    "inj1p3>inj2p3",
+    "inj1p3>inj2p4",
+    "inj1p4>inj2p3",
+    "inj1p4>inj2p4",
+    "inj2p4>inj1p1",
+    "inj2p4>inj1p3",
+    "inj2p4>inj1p4",
+    "inj2p4>inj1p5",
+    "inj2p4>inj2p1",
+    "inj2p4>inj2p2",
+    "inj2p4>inj2p3",
+    "inj2p4>inj2p5",
+    "inj2p4>prp1p2",
+    "inj2p4>prp1p3",
+    "inj2p4>prp2p2",
+    "inj2p4>prp3p1",
+    "inj2p4>prp3p2",
+    "inj2p5>inj2p3",
+    "inj2p5>inj2p4",
+    "prp1p2>inj2p3",
+    "prp1p2>inj2p4",
+    "prp1p3>inj2p3",
+    "prp1p3>inj2p4",
+    "prp2p2>inj2p3",
+    "prp2p2>inj2p4"
+   ],
+   "n_disconnected": 27,
+   "passes": false
+  },
+  "39": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>inj1p3",
+    "inj1p1>prp1p1",
+    "inj1p3>inj1p4",
+    "inj1p3>inj1p5",
+    "inj1p3>inj2p3",
+    "inj1p3>inj2p4",
+    "inj1p3>inj2p5",
+    "inj1p4>inj1p3",
+    "inj2p4>inj1p3",
+    "inj2p5>inj1p3",
+    "prp1p1>inj1p1",
+    "prp1p1>inj1p4",
+    "prp1p1>inj2p5",
+    "prp1p2>inj1p3",
+    "prp1p3>inj1p3",
+    "prp2p2>inj1p3"
+   ],
+   "n_disconnected": 16,
+   "passes": false
+  },
+  "40": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>inj2p3",
+    "inj1p1>prp1p1",
+    "inj1p3>inj2p3",
+    "inj1p4>inj2p3",
+    "inj2p4>inj2p3",
+    "inj2p5>inj2p3",
+    "prp1p1>inj1p1",
+    "prp1p1>inj1p4",
+    "prp1p1>inj2p5",
+    "prp1p2>inj2p3",
+    "prp1p3>inj2p3",
+    "prp2p2>inj2p3"
+   ],
+   "n_disconnected": 12,
+   "passes": false
+  },
+  "41": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>inj1p3",
+    "inj1p3>inj1p4",
+    "inj1p3>inj1p5",
+    "inj1p3>inj2p3",
+    "inj1p3>inj2p4",
+    "inj1p3>inj2p5",
+    "inj1p4>inj1p3",
+    "inj2p4>inj1p3",
+    "inj2p5>inj1p3",
+    "prp1p2>inj1p3",
+    "prp1p3>inj1p3",
+    "prp2p2>inj1p3"
+   ],
+   "n_disconnected": 12,
+   "passes": false
+  },
+  "42": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>inj2p3",
+    "inj1p3>inj2p3",
+    "inj1p4>inj2p3",
+    "inj2p4>inj2p3",
+    "inj2p5>inj2p3",
+    "prp1p2>inj2p3",
+    "prp1p3>inj2p3",
+    "prp2p2>inj2p3"
+   ],
+   "n_disconnected": 8,
+   "passes": false
+  },
+  "43": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>inj2p3",
+    "inj1p1>prp1p1",
+    "inj1p3>inj2p3",
+    "inj1p4>inj2p3",
+    "inj2p4>inj2p3",
+    "inj2p5>inj2p3",
+    "prp1p1>inj1p1",
+    "prp1p1>inj1p4",
+    "prp1p1>inj2p5",
+    "prp1p2>inj2p3",
+    "prp1p3>inj2p3",
+    "prp2p2>inj2p3"
+   ],
+   "n_disconnected": 12,
+   "passes": false
+  },
+  "44": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>inj1p3",
+    "inj1p1>prp1p1",
+    "inj1p3>inj1p4",
+    "inj1p3>inj1p5",
+    "inj1p3>inj2p3",
+    "inj1p3>inj2p4",
+    "inj1p3>inj2p5",
+    "inj1p4>inj1p3",
+    "inj2p4>inj1p3",
+    "inj2p5>inj1p3",
+    "prp1p1>inj1p1",
+    "prp1p1>inj1p4",
+    "prp1p1>inj2p5",
+    "prp1p2>inj1p3",
+    "prp1p3>inj1p3",
+    "prp2p2>inj1p3"
+   ],
+   "n_disconnected": 16,
+   "passes": false
+  },
+  "45": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>inj2p3",
+    "inj1p3>inj2p3",
+    "inj1p4>inj2p3",
+    "inj2p4>inj2p3",
+    "inj2p5>inj2p3",
+    "prp1p2>inj2p3",
+    "prp1p3>inj2p3",
+    "prp2p2>inj2p3"
+   ],
+   "n_disconnected": 8,
+   "passes": false
+  },
+  "46": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>inj2p3",
+    "inj1p3>inj2p3",
+    "inj1p4>inj2p3",
+    "inj2p4>inj2p3",
+    "inj2p5>inj2p3",
+    "prp1p2>inj2p3",
+    "prp1p3>inj2p3",
+    "prp2p2>inj2p3"
+   ],
+   "n_disconnected": 8,
+   "passes": false
+  },
+  "47": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>inj1p3",
+    "inj1p3>inj1p4",
+    "inj1p3>inj1p5",
+    "inj1p3>inj2p3",
+    "inj1p3>inj2p4",
+    "inj1p3>inj2p5",
+    "inj1p4>inj1p3",
+    "inj2p4>inj1p3",
+    "inj2p5>inj1p3",
+    "prp1p2>inj1p3",
+    "prp1p3>inj1p3",
+    "prp2p2>inj1p3"
+   ],
+   "n_disconnected": 12,
+   "passes": false
+  },
+  "48": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>inj1p3",
+    "inj1p3>inj1p4",
+    "inj1p3>inj1p5",
+    "inj1p3>inj2p3",
+    "inj1p3>inj2p4",
+    "inj1p3>inj2p5",
+    "inj1p4>inj1p3",
+    "inj2p4>inj1p3",
+    "inj2p5>inj1p3",
+    "prp1p2>inj1p3",
+    "prp1p3>inj1p3",
+    "prp2p2>inj1p3"
+   ],
+   "n_disconnected": 12,
+   "passes": false
+  },
+  "49": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>inj2p3",
+    "inj1p1>prp1p1",
+    "inj1p3>inj2p3",
+    "inj1p4>inj2p3",
+    "inj2p4>inj2p3",
+    "inj2p5>inj2p3",
+    "prp1p1>inj1p1",
+    "prp1p1>inj1p4",
+    "prp1p1>inj2p5",
+    "prp1p2>inj2p3",
+    "prp1p3>inj2p3",
+    "prp2p2>inj2p3"
+   ],
+   "n_disconnected": 12,
+   "passes": false
+  },
+  "50": {
+   "n_responding": 62,
+   "disconnected": [
+    "inj1p1>prp1p1",
+    "prp1p1>inj1p1",
+    "prp1p1>inj1p4",
+    "prp1p1>inj2p5"
+   ],
+   "n_disconnected": 4,
+   "passes": false
+  }
+ },
+ "n_pass": 2,
+ "pass_seeds": [
+  31,
+  36
+ ]
+}
