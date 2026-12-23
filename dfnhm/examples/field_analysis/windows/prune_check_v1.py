@@ -46,7 +46,7 @@ for sd in [int(v) for v in os.environ.get("PC_SEEDS", "").split(",") if v] or ra
     d = {fam: fam_core[fam].query(P)[0] for fam in ("S1", "S3")}; near = np.where(d["S1"] <= d["S3"], "S1", "S3"); dmin = np.minimum(d["S1"], d["S3"])
     g = np.stack(np.meshgrid(np.arange(0, L, 0.25) + 0.125, np.arange(0, L, 0.25) + 0.125), -1).reshape(-1, 2)
     gd = {fam: fam_core[fam].query(g)[0] for fam in ("S1", "S3")}; gnear = np.where(gd["S1"] <= gd["S3"], "S1", "S3"); gmin = np.minimum(gd["S1"], gd["S3"])
-    base = ins & ~core[F] & ~sealed[F] & ~bhf[F]; S = {}
+    base = ins & ~core[F] & (True if os.environ.get("PC_ALL") == "1" else ~sealed[F]) & ~bhf[F]; S = {}   # PC_ALL=1: sealed counted too (v16: they carry flow)
     for lab, m0 in (("gen", base), ("kept", base & kept[F])):
         for fam in ("S1", "S3"):
             S[f"{lab}_{fam}"] = [float(dl[m0 & (near == fam) & (dmin >= a) & (dmin < b)].sum() / (np.sum((gnear == fam) & (gmin >= a) & (gmin < b)) * 0.0625)) for a, b in zip(EDGES[:-1], EDGES[1:])]

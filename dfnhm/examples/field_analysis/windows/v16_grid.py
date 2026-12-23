@@ -5,6 +5,7 @@ Variants:
   L8   : GEN v15 (log-based orientation, intensity profile), SEALED_IMP 0, damage-zone lmax 8 m (= v15 default)
   L16  : same, lmax 16 m
   L32  : same, lmax 32 m
+  U8, U16 : as L8, L16 with the upper-bound intensity (whole logged P21 in fractures >= lmin: bg 0.818, peaks S1 1.723, S3 2.757)
 Damage-zone intensity (P21) is kept by the generator: a longer maximum length gives fewer, longer fractures.
 All variants: M-B transmissivity structure (m14, scatter per 0.5 m), 80 m fixed-pressure edge, no tunnel, and the SAME prior centre
 (M-B Phase 2a choice: M14_SHIFT +2.5, H 40 m, line source; element multipliers 0). v16 would redo Phase 2a at registration.
@@ -21,6 +22,8 @@ VAR, SEED = sys.argv[1], int(sys.argv[2]); t0 = time.time()
 WD = os.path.dirname(os.path.abspath(__file__)); EX = os.path.abspath(os.path.join(WD, "..", "..")); sys.path[:0] = [WD, EX, os.path.dirname(EX)]
 OUT = os.path.join(EX, "out", "v16_grid"); os.makedirs(OUT, exist_ok=True); FN = os.path.join(OUT, f"{VAR}_r{SEED}.json"); assert not os.path.exists(FN)
 EXTRA = {} if VAR == "mb" else dict(GEN="v15", SEALED_IMP="0", DZ_LMAX=VAR[1:])
+if VAR.startswith("U"):   # 23 Dec, upper bound: the whole logged in-section intensity (dz_fit in_section_P21) carried by fractures >= lmin
+    EXTRA.update(V15_BG_P21="0.818", V15_DZ_PEAK_S1="1.723", V15_DZ_PEAK_S3="2.757")
 os.environ.update(EXTRA)
 import p2n_core as C
 cal = json.load(open(os.path.join(EX, "out", "p2n", "mb", "2a_choice.json")))
