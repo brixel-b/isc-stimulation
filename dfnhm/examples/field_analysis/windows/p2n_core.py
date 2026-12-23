@@ -14,7 +14,11 @@ SIG = 0.35; PEN = 1.0; NE = 9; MLMIN = 1e-6 / 60.0
 ENV = dict(
     mb=dict(SITESEC='sitesec_v15', GEN='v13', SEALED_IMP='0', IV_COND='shifted', IV_NEAREST='1', M14_EPS_LAMBDA='0.5', TIME_SCHEME='trbdf2', FEAT_GRID='fixed',
             ENV_OVERRIDE=json.dumps({'SITE_DX': '0.25'})),
-    v15=dict(SITESEC='sitesec_v15', M14_EPS_LAMBDA='0.5', TIME_SCHEME='trbdf2', FEAT_GRID='fixed', ENV_OVERRIDE=json.dumps({'SITE_DX': '0.25'})))
+    v15=dict(SITESEC='sitesec_v15', M14_EPS_LAMBDA='0.5', TIME_SCHEME='trbdf2', FEAT_GRID='fixed', ENV_OVERRIDE=json.dumps({'SITE_DX': '0.25'})),
+    # v16u8 (23 Dec 2026, p2n_v16u8_prereg.md): v15 generator (log-based orientation), sealed fractures carry flow, damage-zone lmax 8 m,
+    # upper-bound intensity (whole logged in-section P21 in fractures >= lmin); transmissivity, boundary and procedure as M-B
+    v16u8=dict(SITESEC='sitesec_v15', GEN='v15', SEALED_IMP='0', DZ_LMAX='8', V15_BG_P21='0.818', V15_DZ_PEAK_S1='1.723', V15_DZ_PEAK_S3='2.757',
+               IV_COND='shifted', IV_NEAREST='1', M14_EPS_LAMBDA='0.5', TIME_SCHEME='trbdf2', FEAT_GRID='fixed', ENV_OVERRIDE=json.dumps({'SITE_DX': '0.25'})))
 
 def setup_env(model, cal, site_l=80):
     """model: mb | v15; cal: dict(M14_SHIFT, H, LINE). Must run before inv1_core / sitesec are imported in this process."""

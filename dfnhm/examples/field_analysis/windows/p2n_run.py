@@ -9,13 +9,13 @@ Resumable: every finished unit is one file, skipped on restart; nothing is ever 
 import os, sys, json, glob, time, pickle, argparse, itertools, numpy as np
 from multiprocessing import Pool
 WD = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, WD)
-A = argparse.ArgumentParser(); A.add_argument('--part', required=True); A.add_argument('--model', required=True, choices=['mb', 'v15'])
+A = argparse.ArgumentParser(); A.add_argument('--part', required=True); A.add_argument('--model', required=True, choices=['mb', 'v15', 'v16u8'])
 A.add_argument('--np', type=int, default=2); A.add_argument('--site_l', type=int, default=80); A.add_argument('--make_reference', action='store_true')
 a = A.parse_args()
 EX = os.path.abspath(os.path.join(WD, '..', '..')); OUT = os.path.join(os.environ.get('P2N_OUT', os.path.join(EX, 'out', 'p2n')), a.model if a.site_l == 80 else f'{a.model}_L{a.site_l}')
 REF = os.path.join(WD, 'p2n_gate_reference.json')
 SHIFTS = [-0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0]; HS = (5, 10, 20, 40, 60, 80, 120); LINES = (0, 1); SEEDS_2A = range(3, 9)
-CAND = list(range(27, 51)); NADM = 10 if a.model == 'mb' else 8; MULTI = 8; NSTART = 2; MAXNO = 2; RNG = 20261222; H_FD = 0.05; BOUND = 3.0; MAX_NFEV = 30
+CAND = list(range(27, 51)); NADM = {'mb': 10, 'v15': 8, 'v16u8': 10}[a.model]; MULTI = 8; NSTART = 2; MAXNO = 2; RNG = 20261222; H_FD = 0.05; BOUND = 3.0; MAX_NFEV = 30
 if os.environ.get('P2N_TEST'):   # smoke test only (writes to P2N_OUT, never to out/p2n): one cell, one network, one start, 1 iteration
     SHIFTS, HS, LINES, SEEDS_2A, CAND, NADM, MULTI, MAX_NFEV, MAXNO = [2.0], (20,), (0,), range(3, 4), [36], 1, 1, 1, 99
     assert os.environ.get('P2N_OUT'), 'P2N_TEST needs P2N_OUT'
