@@ -28,7 +28,8 @@ def setup_env(model, cal, site_l=80):
     os.chdir(EX); import inv1_core as I
     _orig = I.configure
     def configure_edge():
-        c = _orig(); os.environ['BC'] = 'edge'; os.environ['SITE_L'] = os.environ['P2N_SITE_L']; return c
+        c = _orig(); os.environ['BC'] = os.environ.get('P2N_BC', 'edge');   # P2N_BC (23 Dec, descriptive edge tests): edge | faultnoflow | noflow
+        os.environ['SITE_L'] = os.environ['P2N_SITE_L']; return c
     I.configure = configure_edge
     return I
 
@@ -40,7 +41,7 @@ class Model:
     def __init__(self, I, seed):
         import windows_lib as WL
         self.WL = WL; self.fw = I.Forward(seed); net = self.fw.m.net; W = net.wells
-        assert len(self.fw.S['drained'] if self.fw.S['drained'] is not None else []) == 0, 'BC is not edge'
+        if os.environ.get('P2N_BC', 'edge') == 'edge': assert len(self.fw.S['drained'] if self.fw.S['drained'] is not None else []) == 0, 'BC is not edge'
         d = P[P.pre_3.isin(['RESPONDS', 'NO RESPONSE'])]
         self.pairs = [(s, o) for s, o in zip(d.source, d.obs) if s in W and o in W]
         self.missing = sorted({f'{s}>{o}' for s, o in zip(d.source, d.obs)} - {f'{s}>{o}' for s, o in self.pairs})

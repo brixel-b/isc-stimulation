@@ -1,0 +1,38 @@
+{
+ "seed": 42,
+ "model": "v16u8",
+ "site_l": 160,
+ "cal": {
+  "M14_SHIFT": 3.0,
+  "H": 20.0,
+  "LINE": 1,
+  "obj": 2.039655645815258,
+  "grid_extensions": [],
+  "H_edge": false,
+  "model": "v16u8",
+  "site_l": 160,
+  "note": "copied by hand from the server summary (edge_check_v1/v16u8_L160/summary.json, pasted by Bernard 23 Dec 19:48)"
+ },
+ "n_disconnected": 16,
+ "disconnected": [
+  "inj1p1>inj1p3",
+  "inj1p1>prp1p1",
+  "inj1p3>inj1p4",
+  "inj1p3>inj1p5",
+  "inj1p3>inj2p3",
+  "inj1p3>inj2p4",
+  "inj1p3>inj2p5",
+  "inj1p4>inj1p3",
+  "inj2p4>inj1p3",
+  "inj2p5>inj1p3",
+  "prp1p1>inj1p1",
+  "prp1p1>inj1p4",
+  "prp1p1>inj2p5",
+  "prp1p2>inj1p3",
+  "prp1p3>inj1p3",
+  "prp2p2>inj1p3"
+ ],
+ "passes": false,
+ "n_pairs_edge": 62,
+ "edge_share": 0.0
+}
