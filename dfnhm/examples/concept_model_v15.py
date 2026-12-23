@@ -117,6 +117,7 @@ def build(cfg=CFG, wells=None, verbose=True):
     # ---- damage zones
     dz = dict(cfg['dz'])
     if os.environ.get('DZ_ALPHA'): dz['alpha'] = float(os.environ['DZ_ALPHA'])   # v15 sensitivity S-b / S-c
+    if os.environ.get('DZ_LMAX'): dz['lmax'] = float(os.environ['DZ_LMAX'])   # v16 pre-check (23 Dec): damage-zone maximum length; unset = unchanged
     lz_mean = _sample_lengths(rng_dz, 50000, dz['lmin'], dz['lmax'], dz['alpha']).mean()
     for zi, (zn, kind, p1, p2, st, dip) in enumerate(cores):
         t = (p2 - p1) / np.linalg.norm(p2 - p1); nrm = np.array([-t[1], t[0]])
