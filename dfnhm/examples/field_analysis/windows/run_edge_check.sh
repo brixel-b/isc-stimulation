@@ -16,4 +16,4 @@ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
     python edge_check_v1.py "$M" 160 --np "$NP"
   done
   echo "ALL DONE $(date -Is)"
-} 2>&1 | grep -av RuntimeWarning | grep -av "rp = float" | tee "$LOG"
+} 2>&1 | grep -av --line-buffered RuntimeWarning | grep -av --line-buffered "rp = float" | tee "$LOG"
