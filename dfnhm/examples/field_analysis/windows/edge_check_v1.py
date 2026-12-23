@@ -55,6 +55,9 @@ if __name__ == '__main__':
             ok = [s for s in range(3, 27) if T[s] <= 2][:a.screen_scaling]; assert len(ok) == a.screen_scaling, (T, ok)
             with open(fn, 'x') as h: json.dump(dict(n_disconnected=T, seeds=ok, N=a.screen_scaling), h, indent=1)
         print(','.join(map(str, json.load(open(fn))['seeds']))); sys.exit()
+    fs = os.path.join(OUT, 'summary.json')
+    if os.path.exists(fs):   # resumed run: the summary is already written; never overwrite it
+        print('summary exists, kept:', json.dumps({k: v for k, v in json.load(open(fs)).items() if k != 'edge_share_all'}, default=float)); sys.exit()
     with Pool(a.np, maxtasksperchild=1) as p: R = p.map(job, SEEDS, chunksize=1)
     ps = [r for r in R if r['passes']]; es = [r['edge_share'] for r in ps]
     S = dict(model=a.model, site_l=a.site_l, cal=R[0]['cal'], n_seeds=len(R), n_pass=len(ps), pass_seeds=[r['seed'] for r in ps],
