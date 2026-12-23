@@ -61,6 +61,8 @@ def part_gate():
     ok = not bad and worst < 1e-6 and set(ref) == set(d); print('max abs diff', worst, 'mismatched', bad[:5]); print('PASS' if ok else 'FAIL')
 
 def part_2a():
+    if os.path.exists(os.path.join(OUT, '2a_choice.json')):   # resumed run: first stage already finished; keep its choice
+        print('choice', json.load(open(os.path.join(OUT, '2a_choice.json'))), '(kept)'); return
     os.makedirs(os.path.join(OUT, '2a'), exist_ok=True); sh = list(SHIFTS); ext = []
     def run(shifts):
         jobs = [(a.model, s, H, ln, sd, os.path.join(OUT, '2a', f'{s:+.1f}_{H}_{ln}_{sd}.pkl')) for s, H, ln, sd in itertools.product(shifts, HS, LINES, SEEDS_2A)]
