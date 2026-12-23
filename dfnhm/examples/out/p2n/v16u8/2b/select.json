@@ -1,0 +1,46 @@
+{
+ "rule": "<= 2 fitted responding pairs without a simulated onset at the prior centre",
+ "checked": {
+  "27": 15,
+  "28": 12,
+  "29": 8,
+  "30": 4,
+  "31": 8,
+  "32": 4,
+  "33": 21,
+  "34": 10,
+  "35": 13,
+  "36": 4,
+  "37": 15,
+  "38": 22,
+  "39": 9,
+  "40": 3,
+  "41": 9,
+  "42": 3,
+  "43": 32,
+  "44": 11,
+  "45": 23,
+  "46": 18,
+  "47": 4,
+  "48": 5,
+  "49": 8,
+  "50": 2
+ },
+ "admissible": [
+  50
+ ],
+ "missing_pairs": [
+  "inj1p1>sbh4p1",
+  "inj1p2>sbh4p1",
+  "inj1p3>sbh4p1",
+  "inj1p4>sbh4p1",
+  "inj1p5>sbh4p1",
+  "inj2p3>sbh4p1",
+  "inj2p4>sbh4p1",
+  "inj2p5>sbh4p1",
+  "prp1p1>sbh4p1",
+  "prp1p2>sbh4p1",
+  "prp1p3>sbh4p1",
+  "prp2p2>sbh4p1"
+ ]
+}

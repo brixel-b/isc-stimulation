@@ -1,0 +1,23 @@
+{
+ "model": "v16u8",
+ "site_l": 80,
+ "n_admissible": 1,
+ "n_fitted": 1,
+ "heldout_rms": {
+  "50": 1.1640044263975662
+ },
+ "kappa_heldout": {
+  "50": 0.8235294117647058
+ },
+ "boundary_early_share": {
+  "50": 0.3548387096774194
+ },
+ "a": false,
+ "b": true,
+ "c": false,
+ "ACCEPTED": false,
+ "best_networks": [
+  50
+ ],
+ "note": "check (d) S1 < S3 connectivity is computed in a separate step on the accepted networks"
+}
