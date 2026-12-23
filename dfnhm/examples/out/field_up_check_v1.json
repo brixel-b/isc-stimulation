@@ -1,0 +1,160 @@
+{
+ "rule": [
+  "A closed (no-flow) edge makes the pressure build up: the log-log slope of the Bourdet derivative tends to 1. For the Barker model the",
+  "derivative slope is 1 - n/2, i.e. at most 0.5 for the physical range n >= 1. Rule: after the derivative has first settled to a slope",
+  "< 0.5 (infinite-acting flow established), any later window of 0.3 log-time units (>= 4 binned points) with slope >= 0.75 before the"
+ ],
+ "n": 98,
+ "by_epoch": {
+  "pre": {
+   "n": 42,
+   "up": 13
+  },
+  "post": {
+   "n": 56,
+   "up": 15
+  }
+ },
+ "flagged": [
+  [
+   "inj1p1",
+   "inj1p2",
+   "pre"
+  ],
+  [
+   "inj1p1",
+   "inj2p1",
+   "post"
+  ],
+  [
+   "inj1p1",
+   "inj2p2",
+   "post"
+  ],
+  [
+   "inj1p1",
+   "inj2p3",
+   "pre"
+  ],
+  [
+   "inj1p1",
+   "inj2p4",
+   "pre"
+  ],
+  [
+   "inj1p1",
+   "inj2p5",
+   "pre"
+  ],
+  [
+   "inj1p1",
+   "prp1p1",
+   "pre"
+  ],
+  [
+   "inj1p2",
+   "inj2p3",
+   "post"
+  ],
+  [
+   "inj1p4",
+   "inj1p2",
+   "pre"
+  ],
+  [
+   "inj1p4",
+   "inj1p2",
+   "post"
+  ],
+  [
+   "inj1p4",
+   "inj1p3",
+   "post"
+  ],
+  [
+   "inj1p4",
+   "inj1p5",
+   "pre"
+  ],
+  [
+   "inj1p4",
+   "inj2p1",
+   "post"
+  ],
+  [
+   "inj1p4",
+   "inj2p2",
+   "pre"
+  ],
+  [
+   "inj1p4",
+   "inj2p2",
+   "post"
+  ],
+  [
+   "inj1p4",
+   "inj2p4",
+   "post"
+  ],
+  [
+   "inj1p4",
+   "inj2p5",
+   "pre"
+  ],
+  [
+   "inj2p4",
+   "inj1p5",
+   "pre"
+  ],
+  [
+   "inj2p4",
+   "inj2p1",
+   "pre"
+  ],
+  [
+   "inj2p4",
+   "inj2p1",
+   "post"
+  ],
+  [
+   "inj2p4",
+   "inj2p2",
+   "post"
+  ],
+  [
+   "inj2p4",
+   "prp1p3",
+   "post"
+  ],
+  [
+   "inj2p5",
+   "inj1p4",
+   "pre"
+  ],
+  [
+   "inj2p5",
+   "inj2p3",
+   "post"
+  ],
+  [
+   "prp1p3",
+   "inj1p4",
+   "post"
+  ],
+  [
+   "prp1p3",
+   "inj2p3",
+   "post"
+  ],
+  [
+   "prp1p3",
+   "inj2p5",
+   "pre"
+  ],
+  [
+   "prp2p2",
+   "inj1p4",
+   "post"
+  ]
+ ]
+}

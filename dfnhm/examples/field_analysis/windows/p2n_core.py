@@ -58,10 +58,11 @@ class Model:
             q0 = self.q[p[0]]; tst = self.fw.src[p[0]][2]; t1 = np.arange(0.0, np.floor(tst) + 1.0)
             x1 = np.interp(t1, np.r_[0.0, t[t > 0]], np.r_[0.0, dp[t > 0]])
             R = self.WL.process(t1, x1, q0, self.sig[p], tst); f = dict(resp=bool(np.isfinite(R['ton'])), log_ton=np.log10(R['ton']) if np.isfinite(R['ton']) else np.nan,
-                                                                        logT=np.nan, logS=np.nan, bnd_early=False)
+                                                                        logT=np.nan, logS=np.nan, bnd_early=False, up_early=False)
             if p in self.win:
                 ts, te = self.win[p]
                 if R['boundary'] and np.isfinite(R['tend']) and R['tend'] < te: f['bnd_early'] = True
+                import edge_lib as EL; f['up_early'] = bool(EL.up_early(R['tb'], R['pb'], R['ton'], te))   # closed-edge check (23 Dec)
                 th = self.WL.fit(R['tb'], R['pb'], ts, te, self.r[p], False)
                 if th is not None:
                     T = self.WL.QM3 / (4 * np.pi * th['C_kPa'] * 1000 / 9810.0); S = 4 * T * th['tc'] / self.r[p] ** 2

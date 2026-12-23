@@ -12,7 +12,7 @@ WD = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, WD)
 A = argparse.ArgumentParser(); A.add_argument('--part', required=True); A.add_argument('--model', required=True, choices=['mb', 'v15', 'v16u8'])
 A.add_argument('--np', type=int, default=2); A.add_argument('--site_l', type=int, default=80); A.add_argument('--make_reference', action='store_true')
 a = A.parse_args()
-EX = os.path.abspath(os.path.join(WD, '..', '..')); OUT = os.path.join(os.environ.get('P2N_OUT', os.path.join(EX, 'out', 'p2n')), a.model if a.site_l == 80 else f'{a.model}_L{a.site_l}')
+EX = os.path.abspath(os.path.join(WD, '..', '..')); OUT = os.path.join(os.environ.get('P2N_OUT', os.path.join(EX, 'out', 'p2n')), (a.model if a.site_l == 80 else f'{a.model}_L{a.site_l}') + ('' if os.environ.get('P2N_BC', 'edge') == 'edge' else '_' + os.environ['P2N_BC']))
 REF = os.path.join(WD, 'p2n_gate_reference.json')
 SHIFTS = [-0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0]; HS = (5, 10, 20, 40, 60, 80, 120); LINES = (0, 1); SEEDS_2A = range(3, 9)
 if os.environ.get('P2N_2A_SEEDS'): SEEDS_2A = [int(v) for v in os.environ['P2N_2A_SEEDS'].split(',')]   # framework v2 (23 Dec): screened spare seeds; unset = registered 3-8
