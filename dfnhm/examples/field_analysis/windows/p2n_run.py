@@ -15,6 +15,7 @@ a = A.parse_args()
 EX = os.path.abspath(os.path.join(WD, '..', '..')); OUT = os.path.join(os.environ.get('P2N_OUT', os.path.join(EX, 'out', 'p2n')), a.model if a.site_l == 80 else f'{a.model}_L{a.site_l}')
 REF = os.path.join(WD, 'p2n_gate_reference.json')
 SHIFTS = [-0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0]; HS = (5, 10, 20, 40, 60, 80, 120); LINES = (0, 1); SEEDS_2A = range(3, 9)
+if os.environ.get('P2N_2A_SEEDS'): SEEDS_2A = [int(v) for v in os.environ['P2N_2A_SEEDS'].split(',')]   # framework v2 (23 Dec): screened spare seeds; unset = registered 3-8
 CAND = list(range(27, 51)); NADM = {'mb': 10, 'v15': 8, 'v16u8': 10}[a.model]; MULTI = 8; NSTART = 2; MAXNO = 2; RNG = 20261222; H_FD = 0.05; BOUND = 3.0; MAX_NFEV = 30
 if os.environ.get('P2N_TEST'):   # smoke test only (writes to P2N_OUT, never to out/p2n): one cell, one network, one start, 1 iteration
     SHIFTS, HS, LINES, SEEDS_2A, CAND, NADM, MULTI, MAX_NFEV, MAXNO = [2.0], (20,), (0,), range(3, 4), [36], 1, 1, 1, 99

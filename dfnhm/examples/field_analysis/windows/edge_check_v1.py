@@ -6,15 +6,27 @@ For a geometry (G1 = v16u8, G0 = mb) and domain size SITE_L, at the conditioned 
   field window end (same definition as boundary_early_share in step 2); bar <= 10 %.
 It deliberately does NOT compute or print onset or silent-pair misfits: those are the baseline bars of 12.D, read only after registration.
 usage (server, from dfnhm/examples/field_analysis/windows): python3 edge_check_v1.py <mb|v16u8> <site_l> --np 8
+       python3 edge_check_v1.py <model> <site_l> --np 8 --screen_scaling 8   (prints the screened scaling seeds and exits)
   -> out/edge_check_v1/<model>_L<site_l>/r<seed>.json and summary.json"""
 import os, sys, json, argparse, numpy as np
 from multiprocessing import Pool
-A = argparse.ArgumentParser(); A.add_argument('model', choices=['mb', 'v16u8']); A.add_argument('site_l', type=int); A.add_argument('--np', type=int, default=2)
+A = argparse.ArgumentParser(); A.add_argument('model', choices=['mb', 'v16u8']); A.add_argument('site_l', type=int); A.add_argument('--np', type=int, default=2); A.add_argument('--screen_scaling', type=int, default=0)
 a = A.parse_args()
 WD = os.path.dirname(os.path.abspath(__file__)); EX = os.path.abspath(os.path.join(WD, '..', '..')); sys.path[:0] = [WD, EX, os.path.dirname(EX)]
 SRC = os.path.join(os.environ.get('P2N_OUT', os.path.join(EX, 'out', 'p2n')), a.model if a.site_l == 80 else f'{a.model}_L{a.site_l}')
 OUT = os.path.join(os.environ.get('EDGE_OUT', os.path.join(EX, 'out', 'edge_check_v1')), f'{a.model}_L{a.site_l}'); os.makedirs(OUT, exist_ok=True)
 SEEDS = [int(v) for v in os.environ.get('EDGE_SEEDS', '').split(',') if v] or list(range(27, 51))
+
+def topo(sd):
+    """topology screen only (no simulation), for choosing the scaling seeds"""
+    import p2n_core as C
+    I = C.setup_env(a.model, dict(M14_SHIFT=2.0, H=40.0, LINE=1), a.site_l); M = C.Model(I, sd); fw = M.fw; net = fw.m.net
+    from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+    b, _ = fw.properties(np.zeros(9), np.zeros(9), 0.0); lT = np.log10(fw.m.fluid.rho_g * b ** 3 / (12 * fw.m.fluid.mu)); k = lT > -14
+    si, sj = np.asarray(net.seg_i)[k], np.asarray(net.seg_j)[k]; nn = len(net.nodes)
+    _, lab = connected_components(coo_matrix((np.ones(len(si)), (si, sj)), shape=(nn, nn)), directed=False)
+    resp = set(zip(C.P.source[C.P.pre_3 == 'RESPONDS'], C.P.obs[C.P.pre_3 == 'RESPONDS']))
+    return sd, sum(1 for s, o in M.pairs if (s, o) in resp and lab[net.wells[s]] != lab[net.wells[o]])
 
 def job(sd):
     fn = os.path.join(OUT, f'r{sd}.json')
@@ -36,6 +48,13 @@ def job(sd):
 
 if __name__ == '__main__':
     os.environ.setdefault('OMP_NUM_THREADS', '1')
+    if a.screen_scaling:   # framework v2 12.A: first N spare seeds (3-26) passing the topology screen
+        fn = os.path.join(OUT, 'scale_seeds.json')
+        if not os.path.exists(fn):
+            with Pool(a.np, maxtasksperchild=1) as p: T = dict(p.map(topo, range(3, 27), chunksize=1))
+            ok = [s for s in range(3, 27) if T[s] <= 2][:a.screen_scaling]; assert len(ok) == a.screen_scaling, (T, ok)
+            with open(fn, 'x') as h: json.dump(dict(n_disconnected=T, seeds=ok, N=a.screen_scaling), h, indent=1)
+        print(','.join(map(str, json.load(open(fn))['seeds']))); sys.exit()
     with Pool(a.np, maxtasksperchild=1) as p: R = p.map(job, SEEDS, chunksize=1)
     ps = [r for r in R if r['passes']]; es = [r['edge_share'] for r in ps]
     S = dict(model=a.model, site_l=a.site_l, cal=R[0]['cal'], n_seeds=len(R), n_pass=len(ps), pass_seeds=[r['seed'] for r in ps],
