@@ -1,0 +1,15 @@
+{
+ "model": "v15",
+ "site_l": 80,
+ "n_admissible": 0,
+ "n_fitted": 0,
+ "heldout_rms": {},
+ "kappa_heldout": {},
+ "boundary_early_share": {},
+ "a": false,
+ "b": false,
+ "c": false,
+ "ACCEPTED": false,
+ "best_networks": [],
+ "note": "check (d) S1 < S3 connectivity is computed in a separate step on the accepted networks"
+}

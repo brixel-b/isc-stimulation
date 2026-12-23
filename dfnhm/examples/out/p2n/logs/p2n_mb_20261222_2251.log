@@ -1,0 +1,458 @@
+commit 55d1a582ecce985f05ac1dfd5cbd565f70857aa1  start 2026-12-22T22:51:08+00:00  model mb  np 8
+max abs diff 3.277555649106034e-08 mismatched []
+PASS
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/root/isc_p2n/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+choice {'M14_SHIFT': 2.5, 'H': 40.0, 'LINE': 1, 'obj': 3.7230614042462697, 'grid_extensions': [], 'H_edge': False, 'model': 'mb', 'site_l': 80}
+admissible [32, 33, 40, 41, 42, 50]
+r32 s0: cost 112.3 fitted 1.01 heldout 1.33 (11.7 min)
+r32 s1: cost 112.5 fitted 1.01 heldout 1.32 (7.4 min)
+r32 s2: cost 115.7 fitted 1.03 heldout 1.41 (11.5 min)
+r32 s3: cost 112.4 fitted 1.01 heldout 1.34 (12.6 min)
+r32 s4: cost 112.6 fitted 1.01 heldout 1.34 (15.4 min)
+r32 s5: cost 112.4 fitted 1.01 heldout 1.35 (11.2 min)
+r32 s6: cost 112.1 fitted 1.01 heldout 1.29 (17.0 min)
+r32 s7: cost 115.3 fitted 1.02 heldout 1.30 (11.7 min)
+r33 s0: cost 120.9 fitted 1.05 heldout 1.52 (9.7 min)
+r33 s1: cost 120.8 fitted 1.05 heldout 1.54 (12.6 min)
+r33 s2: cost 118.1 fitted 1.03 heldout 1.51 (13.5 min)
+r33 s3: cost 118.2 fitted 1.03 heldout 1.51 (11.1 min)
+r33 s4: cost 120.7 fitted 1.05 heldout 1.53 (10.4 min)
+r33 s5: cost 118.2 fitted 1.03 heldout 1.52 (10.3 min)
+r33 s6: cost 118.9 fitted 1.04 heldout 1.49 (12.6 min)
+r33 s7: cost 119.4 fitted 1.04 heldout 1.45 (13.4 min)
+r40 s0: cost 103.7 fitted 0.95 heldout 1.61 (11.8 min)
+r40 s1: cost 104.0 fitted 0.95 heldout 1.61 (12.3 min)
+r41 s0: cost 172.4 fitted 1.26 heldout 2.04 (9.6 min)
+r41 s1: cost 171.9 fitted 1.25 heldout 2.11 (10.5 min)
+r42 s0: cost 138.9 fitted 1.12 heldout 1.58 (9.3 min)
+r42 s1: cost 139.1 fitted 1.12 heldout 1.62 (13.2 min)
+r50 s0: cost 112.2 fitted 0.99 heldout 1.80 (11.0 min)
+r50 s1: cost 115.8 fitted 1.01 heldout 1.76 (16.0 min)
+{
+ "model": "mb",
+ "site_l": 80,
+ "n_admissible": 6,
+ "n_fitted": 6,
+ "heldout_rms": {
+  "32": 1.2943535838807627,
+  "33": 1.5078727947535189,
+  "40": 1.6096563362596703,
+  "41": 2.111455515239194,
+  "42": 1.5789965448858252,
+  "50": 1.8029902589913456
+ },
+ "kappa_heldout": {
+  "32": 0.8124999999999999,
+  "33": 0.8235294117647058,
+  "40": 0.8124999999999999,
+  "41": 0.7999999999999998,
+  "42": 0.7580645161290324,
+  "50": 0.7999999999999998
+ },
+ "boundary_early_share": {
+  "32": 0.1774193548387097,
+  "33": 0.04838709677419355,
+  "40": 0.3387096774193548,
+  "41": 0.3387096774193548,
+  "42": 0.3225806451612903,
+  "50": 0.3548387096774194
+ },
+ "a": false,
+ "b": false,
+ "c": false,
+ "ACCEPTED": false,
+ "best_networks": [],
+ "note": "check (d) S1 < S3 connectivity is computed in a separate step on the accepted networks"
+}
+ALL DONE 2026-12-23T04:11:42+00:00
