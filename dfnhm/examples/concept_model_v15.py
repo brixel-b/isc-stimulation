@@ -62,6 +62,7 @@ V15 = dict(bg=dict(p21=0.681, sealed=0.32), dz=dict(peak={'S1': 1.037, 'S3': 1.5
 if os.environ.get('V15_BG_P21'): V15['bg']['p21'] = float(os.environ['V15_BG_P21'])
 if os.environ.get('V15_DZ_PEAK_S1'): V15['dz']['peak']['S1'] = float(os.environ['V15_DZ_PEAK_S1'])
 if os.environ.get('V15_DZ_PEAK_S3'): V15['dz']['peak']['S3'] = float(os.environ['V15_DZ_PEAK_S3'])
+if os.environ.get('V15_DZ_SEAL_S1'): V15['dz']['sealed']['S1'] = float(os.environ['V15_DZ_SEAL_S1'])   # 24 Dec 2026, descriptive test N1; default unchanged
 _ANG = None
 def _angles():
     """weighted in-section angles of OPEN logged fractures: background (> 2 m from the nearest S1/S3 pick), S1 and S3 (<= 2 m)."""
