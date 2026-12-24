@@ -1,0 +1,6 @@
+commit ec5d9fe838a3e1db50af8c1e8b17c514520f3564  start 2026-12-23T16:27:38+00:00  np 8echo
+max abs diff 3.277555649106034e-08 mismatched []
+PASS
+usage: edge_check_v1.py [-h] [--np NP] [--screen_scaling SCREEN_SCALING]
+                        {mb,v16u8} site_l
+edge_check_v1.py: error: argument --np: invalid int value: '8echo'

@@ -1,0 +1,25 @@
+{
+ "seed": 39,
+ "model": "v16u8",
+ "site_l": 80,
+ "cal": {
+  "M14_SHIFT": 2.0,
+  "H": 60.0,
+  "LINE": 1,
+  "obj": 2.71997905744698,
+  "grid_extensions": [],
+  "H_edge": false,
+  "model": "v16u8",
+  "site_l": 80
+ },
+ "n_disconnected": 4,
+ "disconnected": [
+  "inj1p1>prp1p1",
+  "prp1p1>inj1p1",
+  "prp1p1>inj1p4",
+  "prp1p1>inj2p5"
+ ],
+ "passes": false,
+ "n_pairs_edge": 62,
+ "edge_share": 0.25806451612903225
+}

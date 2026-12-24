@@ -1,0 +1,57 @@
+commit 72da3a66b5d2364dc9dd0936b689454dce24c810  start 2026-12-23T21:46:37+00:00  np 8  bc noflow
+gate PASS
+scaling seeds v16u8 160 noflow: 4,7,9,12,13,17,19,20
+choice {'M14_SHIFT': 3.0, 'H': 20.0, 'LINE': 1, 'obj': 2.174712296060466, 'grid_extensions': [], 'H_edge': False, 'model': 'v16u8', 'site_l': 160}
+v16u8 160 29 noflow disconnected 0 edge share 0.0 up share 0.016 up excess 0.016
+v16u8 160 32 noflow disconnected 24 edge share 0.0 up share 0.0 up excess 0.0
+v16u8 160 30 noflow disconnected 0 edge share 0.0 up share 0.113 up excess 0.097
+v16u8 160 33 noflow disconnected 0 edge share 0.0 up share 0.016 up excess 0.016
+v16u8 160 31 noflow disconnected 0 edge share 0.0 up share 0.081 up excess 0.081
+v16u8 160 27 noflow disconnected 0 edge share 0.0 up share 0.129 up excess 0.113
+v16u8 160 28 noflow disconnected 0 edge share 0.016 up share 0.081 up excess 0.065
+v16u8 160 34 noflow disconnected 0 edge share 0.0 up share 0.016 up excess 0.016
+v16u8 160 36 noflow disconnected 0 edge share 0.0 up share 0.065 up excess 0.032
+v16u8 160 35 noflow disconnected 8 edge share 0.0 up share 0.097 up excess 0.081
+v16u8 160 38 noflow disconnected 12 edge share 0.0 up share 0.113 up excess 0.097
+v16u8 160 41 noflow disconnected 8 edge share 0.0 up share 0.081 up excess 0.065
+v16u8 160 39 noflow disconnected 4 edge share 0.0 up share 0.145 up excess 0.129
+v16u8 160 37 noflow disconnected 0 edge share 0.0 up share 0.081 up excess 0.065
+v16u8 160 40 noflow disconnected 20 edge share 0.0 up share 0.016 up excess 0.0
+v16u8 160 42 noflow disconnected 16 edge share 0.0 up share 0.129 up excess 0.113
+v16u8 160 43 noflow disconnected 12 edge share 0.0 up share 0.097 up excess 0.097
+v16u8 160 44 noflow disconnected 12 edge share 0.0 up share 0.032 up excess 0.032
+v16u8 160 45 noflow disconnected 0 edge share 0.0 up share 0.113 up excess 0.113
+v16u8 160 49 noflow disconnected 12 edge share 0.0 up share 0.081 up excess 0.065
+v16u8 160 47 noflow disconnected 0 edge share 0.0 up share 0.0 up excess 0.0
+v16u8 160 48 noflow disconnected 16 edge share 0.0 up share 0.065 up excess 0.065
+v16u8 160 46 noflow disconnected 0 edge share 0.0 up share 0.145 up excess 0.097
+v16u8 160 50 noflow disconnected 0 edge share 0.0 up share 0.016 up excess 0.016
+{"model": "v16u8", "site_l": 160, "cal": {"M14_SHIFT": 3.0, "H": 20.0, "LINE": 1, "obj": 2.174712296060466, "grid_extensions": [], "H_edge": false, "model": "v16u8", "site_l": 160}, "n_seeds": 24, "n_pass": 13, "pass_seeds": [27, 28, 29, 30, 31, 33, 34, 36, 37, 45, 46, 47, 50], "edge_share_median_passing": 0.0, "up_share_median_passing": 0.08064516129032258, "up_excess_median_passing": 0.06451612903225806, "bc": "noflow", "bar": 0.1}
+scaling seeds mb 160 noflow: 3,6,7,9,10,11,16,17
+choice {'M14_SHIFT': 3.0, 'H': 40.0, 'LINE': 1, 'obj': 1.8899094761746555, 'grid_extensions': [], 'H_edge': False, 'model': 'mb', 'site_l': 160}
+mb 160 32 noflow disconnected 0 edge share 0.0 up share 0.048 up excess 0.032
+mb 160 29 noflow disconnected 12 edge share 0.0 up share 0.0 up excess 0.0
+mb 160 31 noflow disconnected 0 edge share 0.0 up share 0.065 up excess 0.065
+mb 160 33 noflow disconnected 20 edge share 0.0 up share 0.016 up excess 0.016
+mb 160 30 noflow disconnected 20 edge share 0.0 up share 0.016 up excess 0.016
+mb 160 27 noflow disconnected 0 edge share 0.0 up share 0.0 up excess 0.0
+mb 160 28 noflow disconnected 12 edge share 0.0 up share 0.113 up excess 0.097
+mb 160 34 noflow disconnected 12 edge share 0.0 up share 0.065 up excess 0.065
+mb 160 35 noflow disconnected 4 edge share 0.0 up share 0.161 up excess 0.145
+mb 160 41 noflow disconnected 20 edge share 0.0 up share 0.016 up excess 0.016
+mb 160 36 noflow disconnected 4 edge share 0.0 up share 0.129 up excess 0.113
+mb 160 40 noflow disconnected 12 edge share 0.0 up share 0.065 up excess 0.048
+mb 160 39 noflow disconnected 30 edge share 0.0 up share 0.0 up excess 0.0
+mb 160 38 noflow disconnected 20 edge share 0.0 up share 0.016 up excess 0.016
+mb 160 37 noflow disconnected 8 edge share 0.0 up share 0.016 up excess 0.016
+mb 160 42 noflow disconnected 0 edge share 0.0 up share 0.161 up excess 0.129
+mb 160 43 noflow disconnected 0 edge share 0.0 up share 0.032 up excess 0.032
+mb 160 44 noflow disconnected 0 edge share 0.0 up share 0.129 up excess 0.113
+mb 160 46 noflow disconnected 12 edge share 0.0 up share 0.065 up excess 0.048
+mb 160 47 noflow disconnected 20 edge share 0.0 up share 0.0 up excess 0.0
+mb 160 48 noflow disconnected 4 edge share 0.0 up share 0.113 up excess 0.097
+mb 160 49 noflow disconnected 0 edge share 0.0 up share 0.161 up excess 0.129
+mb 160 45 noflow disconnected 0 edge share 0.0 up share 0.032 up excess 0.032
+mb 160 50 noflow disconnected 0 edge share 0.0 up share 0.0 up excess 0.0
+{"model": "mb", "site_l": 160, "cal": {"M14_SHIFT": 3.0, "H": 40.0, "LINE": 1, "obj": 1.8899094761746555, "grid_extensions": [], "H_edge": false, "model": "mb", "site_l": 160}, "n_seeds": 24, "n_pass": 9, "pass_seeds": [27, 31, 32, 42, 43, 44, 45, 49, 50], "edge_share_median_passing": 0.0, "up_share_median_passing": 0.04838709677419355, "up_excess_median_passing": 0.03225806451612903, "bc": "noflow", "bar": 0.1}
+ALL DONE 2026-12-24T00:58:34+00:00

@@ -1,0 +1,28 @@
+{
+ "seed": 48,
+ "model": "mb",
+ "site_l": 160,
+ "cal": {
+  "M14_SHIFT": 3.0,
+  "H": 40.0,
+  "LINE": 1,
+  "obj": 1.8899094761746555,
+  "grid_extensions": [],
+  "H_edge": false,
+  "model": "mb",
+  "site_l": 160
+ },
+ "n_disconnected": 4,
+ "disconnected": [
+  "inj1p1>prp1p1",
+  "prp1p1>inj1p1",
+  "prp1p1>inj1p4",
+  "prp1p1>inj2p5"
+ ],
+ "passes": false,
+ "n_pairs_edge": 62,
+ "edge_share": 0.0,
+ "up_share": 0.11290322580645161,
+ "up_excess_share": 0.0967741935483871,
+ "bc": "noflow"
+}

@@ -1,0 +1,36 @@
+{
+ "seed": 40,
+ "model": "mb",
+ "site_l": 160,
+ "cal": {
+  "M14_SHIFT": 3.0,
+  "H": 40.0,
+  "LINE": 1,
+  "obj": 1.8899094761746555,
+  "grid_extensions": [],
+  "H_edge": false,
+  "model": "mb",
+  "site_l": 160
+ },
+ "n_disconnected": 12,
+ "disconnected": [
+  "inj1p1>inj2p3",
+  "inj1p1>prp1p1",
+  "inj1p3>inj2p3",
+  "inj1p4>inj2p3",
+  "inj2p4>inj2p3",
+  "inj2p5>inj2p3",
+  "prp1p1>inj1p1",
+  "prp1p1>inj1p4",
+  "prp1p1>inj2p5",
+  "prp1p2>inj2p3",
+  "prp1p3>inj2p3",
+  "prp2p2>inj2p3"
+ ],
+ "passes": false,
+ "n_pairs_edge": 62,
+ "edge_share": 0.0,
+ "up_share": 0.06451612903225806,
+ "up_excess_share": 0.04838709677419355,
+ "bc": "noflow"
+}

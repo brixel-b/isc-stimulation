@@ -1,0 +1,8 @@
+commit fcde656a3bb40c572f320088a54b92232fb5799b  start 2026-12-23T16:24:29+00:00  np 8
+max abs diff 3.277555649106034e-08 mismatched []
+PASS
+Traceback (most recent call last):
+  File "/root/isc_p2n/dfnhm/examples/field_analysis/windows/edge_check_v1.py", line 62, in <module>
+    fn = os.path.join(OUT, 'summary.json'); assert not os.path.exists(fn)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

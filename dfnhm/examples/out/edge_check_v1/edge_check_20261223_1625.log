@@ -1,0 +1,5 @@
+commit ec5d9fe838a3e1db50af8c1e8b17c514520f3564  start 2026-12-23T16:25:37+00:00  np 8
+max abs diff 3.277555649106034e-08 mismatched []
+PASS
+summary exists, kept: {"model": "v16u8", "site_l": 80, "cal": {"M14_SHIFT": 2.0, "H": 60.0, "LINE": 1, "obj": 2.71997905744698, "grid_extensions": [], "H_edge": false, "model": "v16u8", "site_l": 80}, "n_seeds": 24, "n_pass": 11, "pass_seeds": [29, 31, 34, 35, 36, 40, 41, 42, 47, 49, 50], "edge_share_median_passing": 0.24193548387096775, "bar": 0.1}
+scaling seeds v16u8 160: 4,7,9,12,13,17,19,20

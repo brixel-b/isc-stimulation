@@ -1,0 +1,57 @@
+commit ec5d9fe838a3e1db50af8c1e8b17c514520f3564  start 2026-12-23T16:28:57+00:00  np 8
+max abs diff 3.277555649106034e-08 mismatched []
+PASS
+summary exists, kept: {"model": "v16u8", "site_l": 80, "cal": {"M14_SHIFT": 2.0, "H": 60.0, "LINE": 1, "obj": 2.71997905744698, "grid_extensions": [], "H_edge": false, "model": "v16u8", "site_l": 80}, "n_seeds": 24, "n_pass": 11, "pass_seeds": [29, 31, 34, 35, 36, 40, 41, 42, 47, 49, 50], "edge_share_median_passing": 0.24193548387096775, "bar": 0.1}
+scaling seeds v16u8 160: 4,7,9,12,13,17,19,20
+choice {'M14_SHIFT': 3.0, 'H': 20.0, 'LINE': 1, 'obj': 2.039655645815258, 'grid_extensions': [], 'H_edge': False, 'model': 'v16u8', 'site_l': 160}
+v16u8 160 30 disconnected 0 edge share 0.339
+v16u8 160 34 disconnected 0 edge share 0.339
+v16u8 160 29 disconnected 0 edge share 0.323
+v16u8 160 33 disconnected 0 edge share 0.226
+v16u8 160 32 disconnected 24 edge share 0.145
+v16u8 160 31 disconnected 0 edge share 0.339
+v16u8 160 27 disconnected 0 edge share 0.323
+v16u8 160 28 disconnected 0 edge share 0.242
+v16u8 160 35 disconnected 8 edge share 0.339
+v16u8 160 36 disconnected 0 edge share 0.371
+v16u8 160 41 disconnected 8 edge share 0.065
+v16u8 160 38 disconnected 12 edge share 0.323
+v16u8 160 39 disconnected 4 edge share 0.355
+v16u8 160 37 disconnected 0 edge share 0.306
+v16u8 160 40 disconnected 20 edge share 0.161
+v16u8 160 42 disconnected 16 edge share 0.323
+v16u8 160 43 disconnected 12 edge share 0.323
+v16u8 160 44 disconnected 12 edge share 0.323
+v16u8 160 45 disconnected 0 edge share 0.323
+v16u8 160 47 disconnected 0 edge share 0.194
+v16u8 160 49 disconnected 12 edge share 0.339
+v16u8 160 48 disconnected 16 edge share 0.306
+v16u8 160 46 disconnected 0 edge share 0.355
+v16u8 160 50 disconnected 0 edge share 0.371
+{"model": "v16u8", "site_l": 160, "cal": {"M14_SHIFT": 3.0, "H": 20.0, "LINE": 1, "obj": 2.039655645815258, "grid_extensions": [], "H_edge": false, "model": "v16u8", "site_l": 160}, "n_seeds": 24, "n_pass": 13, "pass_seeds": [27, 28, 29, 30, 31, 33, 34, 36, 37, 45, 46, 47, 50], "edge_share_median_passing": 0.3225806451612903, "bar": 0.1}
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/root/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/root/isc_p2n/dfnhm/examples/field_analysis/windows/edge_check_v1.py", line 35, in job
+    cal = json.load(open(os.path.join(SRC, '2a_choice.json'))); I = C.setup_env(a.model, cal, a.site_l)
+                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/isc_p2n/dfnhm/examples/out/p2n/mb/2a_choice.json'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/isc_p2n/dfnhm/examples/field_analysis/windows/edge_check_v1.py", line 61, in <module>
+    with Pool(a.np, maxtasksperchild=1) as p: R = p.map(job, SEEDS, chunksize=1)
+                                                  ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/multiprocessing/pool.py", line 774, in get
+    raise self._value
+FileNotFoundError: [Errno 2] No such file or directory: '/root/isc_p2n/dfnhm/examples/out/p2n/mb/2a_choice.json'
