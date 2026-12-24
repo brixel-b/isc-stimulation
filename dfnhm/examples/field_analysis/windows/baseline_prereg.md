@@ -1,4 +1,4 @@
-# Framework v2, step D: baseline check — registration DRAFT (24 Dec 2026, for Bernard's review; not yet approved or tagged)
+# Framework v2, step D: baseline check — registration (24 Dec 2026; approved by Bernard 08:18; tag baseline-prereg-20261224)
 
 Purpose (plan section 12.D): show whether the conditioned model reproduces the pre-stimulation cross-hole behaviour well enough for
 the scenario comparison (step E) to mean something. Nothing is fitted in this step. All bars below are fixed before any of these
@@ -25,7 +25,7 @@ measures is computed.
 - The field pre-stimulation onsets of the fitted pairs entered the scaling (step A, seeds 3–26); the held-out pairs did not.
 
 ## 3. Measures (per network, then ensemble median over the screened networks of each geometry)
-Model records: simulated rate-normalised pressure for every field pair in the 2D section (SBH4 excluded), processed exactly as in step 2
+Model records: simulated rate-normalised pressure for every field pair in the 2D section (62 responding, 110 silent pairs), processed exactly as in step 2
 (p2n_core.Model.features: windows_lib.process with each pair's field noise sigma, rate and test duration t*).
 
 **D1, onset agreement.** RMS over the field-responding pairs (62, minus pairs outside the section) of
@@ -58,12 +58,12 @@ primary and held-out readings of D1 or D2 disagree, both are reported and the he
 - G0: reported alongside as the comparison; it does not decide anything for step E.
 - No bar, measure or ensemble changes after the run. Anything added later is labelled descriptive.
 
-## 6. Open choices for Bernard (decide before approval)
-1. Edge bar D4 as ensemble median (proposed, as in step B) or per network (would drop 2 G1 and 3 G0 networks).
-2. Held-out readings: secondary with the same bar (proposed), or decisive.
-3. Model-silent responding pairs in D1: 1.0 log penalty (proposed, as step 2), or excluded and counted separately.
+## 6. Choices decided (Bernard, 24 Dec 08:18: "I agree with your propositions")
+1. Edge bar D4 applies to the ensemble median (as in step B); per-network values are reported.
+2. Held-out readings are secondary, with the same bars; if they disagree with the primary reading, both are reported.
+3. Model-silent responding pairs enter D1 with a 1.0 log residual (step-2 penalty); their number is reported.
 
 ## 7. Run
-Script baseline_v1.py (to be written and committed before the tag), resumable per network; outputs out/baseline_v1/<geometry>/,
+Script baseline_v1.py (committed with this registration; smoke-tested on seed 3, outside both ensembles, printing no measure values), resumable per network; outputs out/baseline_v1/<geometry>/,
 frozen with chattr +i and a SHA-256 manifest. Expected run time: about 1–2 min per network at 160 m (22 networks), in the cloud
 workspace or on Hetzner. Tags: baseline-prereg-<date> before, baseline-results-<date> after.
