@@ -96,3 +96,22 @@ Descriptive (after the fact): about 2 responding pairs per network are silent in
 is 0.57 (G1) and 0.52 (G0); G1 onsets are early (median residual -0.20 log, 69 % of pairs early), G0 unbiased; worst sources INJ1-1 and
 PRP1-1. D3 is met only formally: 83 % (G1) and 80 % (G0) of accepted model fits sit at the lower bound n = 1, against 7/37 in the field
 (median 1.29), so the model is more channelled than the field in the windows.
+
+## Framework v2, step E: kinematic scenarios (registered: scenarios-prereg-20261224; results: scenarios-results-20261224)
+Conditional on the mismatched baseline (step D). Six stimulations in field order, 46 um field-equivalent openings through the
+Barton-Bandis state; ON-test onsets (common threshold). Medians [10-90 % range] over networks; field values in the header.
+
+G1 (13 networks). Field: s1 +0.19, s2 0.136, s4 +0.43 (deciding); s3 +0.12, s6 -0.18 (reported).
+| State | opened | s1 onset speed-up | s2 gained share | s4 INJ1-1 minus INJ2-4 | s3 | s6 | reproduces |
+|---|---|---|---|---|---|---|---|
+| K0 null | 0 m | 0.00 | 0.00 | 0.00 | 0.00 | -0.02 | no |
+| K1 local | 29 m | -0.01 [-0.02, 0.00] | 0.00 | +0.02 [0.01, 0.06] | +0.03 | -0.01 | no |
+| K2 seismic | 466 m | -0.04 [-0.14, 0.00] | 0.01 | +0.13 [-0.06, 0.62] CONSISTENT | +0.30 | +0.06 | no |
+| K2rot | 362 m | -0.04 [-0.10, 0.00] | 0.00 | 0.00 [-0.07, 0.21] | +0.11 CONSISTENT | +0.07 | no |
+| K3x linking | 44 m | -0.01 [-0.03, 0.00] | 0.00 | +0.06 [0.03, 0.34] | +0.07 CONSISTENT | 0.00 | no |
+G0 (M-B, 9 networks): same pattern; s1 K2 -0.10 [-0.19, -0.02], K2rot -0.09; K2rot s4 CONSISTENT; no state reproduces.
+Readings: every state is NOT CONSISTENT (model too small) on s1 and s2 in both geometries; no state reproduces the field change.
+Paired against K0, the openings make onsets later (G1: K1 11/12 networks, K2 11/13, K2rot 12/13, sign-test p 0.003-0.02; K3x 10/13,
+p 0.09). Storage change s6 positive in the model (+0.06 to +0.10 for K2-type), negative in the field (-0.18).
+Independent check (pulse tests, interval log T gain): model gains 0.3-3.1 log per stimulated interval, field 0-3.3; median absolute
+difference 0.76-0.94 log; the openings raise interval T by the right order of magnitude while the cross-hole onsets do not speed up.
