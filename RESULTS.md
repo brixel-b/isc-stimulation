@@ -79,3 +79,20 @@ interval, 7 held out (PRP observers). The boundary ends 12 of 13 INJ2-4 windows,
 Descriptive: on the 25 pairs fitted within cut-offs in both epochs, Theis in the boundary-free windows gives dlogT +0.18 and dlogD +0.35
 (median), same direction as curve shifting (+0.32 / +0.52), smaller.
 Targets for step 2: out/windows/targets.csv (class for all pairs; onset; logT, logS where the fit counts).
+
+## Framework v2, step D: baseline check (registered: baseline-prereg-20261224; results: baseline-results-20261224)
+Conditioned models (160 m, closed edge, step-A scaling, no element multipliers), screened ensembles G1 (v16 upper bound, 13 networks)
+and G0 (M-B, 9 networks). Ensemble medians against the bars fixed in baseline_prereg.md:
+
+| Measure | Bar | G1 | G0 (M-B) |
+|---|---|---|---|
+| D1 onset RMS, all responding pairs (held-out) | ≤ 0.5 log | 0.59 (0.72) | 0.53 (0.55) |
+| D2 field-silent pairs silent in the model, all (held-out) | ≥ 0.6 | 0.78 (0.90) | 0.82 (0.92) |
+| D3 median Barker n, INJ1-1 / INJ1-4 / INJ2-4 | < 2 | 1.0 / 1.0 / 1.0 | 1.0 / 1.0 / 1.0 |
+| D4 downward / upward-excess edge flags | ≤ 10 % | 0 % / 6.5 % | 0 % / 3.2 % |
+
+Verdict (registered rule): G1 BASELINE NOT ADEQUATE (D1); G0 BASELINE NOT ADEQUATE (D1). G0 also fails the 40 % geometry test (9/24).
+Descriptive (after the fact): about 2 responding pairs per network are silent in the model (1.0 log each); without them the onset RMS
+is 0.57 (G1) and 0.52 (G0); G1 onsets are early (median residual -0.20 log, 69 % of pairs early), G0 unbiased; worst sources INJ1-1 and
+PRP1-1. D3 is met only formally: 83 % (G1) and 80 % (G0) of accepted model fits sit at the lower bound n = 1, against 7/37 in the field
+(median 1.29), so the model is more channelled than the field in the windows.
