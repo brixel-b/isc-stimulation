@@ -22,7 +22,8 @@ ENV = dict(
 
 def setup_env(model, cal, site_l=80):
     """model: mb | v15; cal: dict(M14_SHIFT, H, LINE). Must run before inv1_core / sitesec are imported in this process."""
-    os.environ.update(ENV[model]); fn = os.path.join(os.environ.get('P2N_TMP', '/tmp'), f'p2n_cal_{os.getpid()}.json')
+    os.environ.update(ENV[model]); os.environ.update({k[4:]: v for k, v in os.environ.items() if k.startswith('OVR_')});   # 24 Dec: OVR_<NAME> overrides an ENV value (descriptive tests)
+    fn = os.path.join(os.environ.get('P2N_TMP', '/tmp'), f'p2n_cal_{os.getpid()}.json')
     json.dump(dict(M14_SHIFT=float(cal['M14_SHIFT']), H=float(cal['H']), LINE=int(cal['LINE'])), open(fn, 'w')); os.environ['CAL_FILE'] = fn
     os.environ['P2N_SITE_L'] = str(site_l)
     os.chdir(EX); import inv1_core as I

@@ -1,0 +1,46 @@
+/home/claude/audited/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+v16u8 28 done {'K0': 0.0, 'K9o': 3.5} closed {} pre-props check 4.2
+v16u8 27 done {'K0': 0.0, 'K9o': 7.9} closed {} pre-props check 4.2
+v16u8 29 done {'K0': 0.0, 'K9o': 4.2} closed {} pre-props check 4.2
+v16u8 30 done {'K0': 0.0, 'K9o': 6.8} closed {} pre-props check 4.2
+v16u8 31 done {'K0': 0.0, 'K9o': 6.7} closed {} pre-props check 4.2
+v16u8 34 done {'K0': 0.0, 'K9o': 7.7} closed {} pre-props check 4.2
+/home/claude/audited/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+v16u8 37 done {'K0': 0.0, 'K9o': 3.7} closed {} pre-props check 4.2
+v16u8 36 done {'K0': 0.0, 'K9o': 4.8} closed {} pre-props check 4.2
+v16u8 46 done {'K0': 0.0, 'K9o': 7.6} closed {} pre-props check 4.2
+v16u8 45 done {'K0': 0.0, 'K9o': 10.5} closed {} pre-props check 4.2
+/home/claude/audited/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/home/claude/audited/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+v16u8 47 done {'K0': 0.0, 'K9o': 4.3} closed {} pre-props check 4.2
+v16u8 50 done {'K0': 0.0, 'K9o': 3.7} closed {} pre-props check 4.2
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/home/claude/audited/dfnhm/examples/field_analysis/windows/scen_v18.py", line 222, in job
+    CELLS = {h: np.concatenate([np.asarray(v, int) for v in S['ivcell'][HS[h]].values()]) for h in Z.ORDER}
+                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: need at least one array to concatenate
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/audited/dfnhm/examples/field_analysis/windows/scen_v18.py", line 327, in <module>
+    with Pool(a.np, maxtasksperchild=1) as p: p.map(job, seeds, chunksize=1)
+                                              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 774, in get
+    raise self._value
+ValueError: need at least one array to concatenate
