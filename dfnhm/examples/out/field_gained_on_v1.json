@@ -1,0 +1,865 @@
+{
+ "n_all": 122,
+ "gained_all": 15,
+ "share_all": 0.12295081967213115,
+ "n_section": 110,
+ "gained_section": 15,
+ "share_section": 0.13636363636363635,
+ "onset_before_all": 2,
+ "pairs": [
+  {
+   "pair": "inj1p1>inj2p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": 8520.0,
+   "gained": true
+  },
+  {
+   "pair": "inj1p1>prp3p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p1>sbh4p1",
+   "in_section": false,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p2>inj1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p2>inj1p3",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p2>inj1p4",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p2>inj1p5",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p2>inj2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p2>inj2p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p2>inj2p3",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p2>inj2p4",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p2>inj2p5",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p2>prp1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p2>prp1p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p2>prp1p3",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p2>prp2p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p2>prp3p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p2>prp3p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p2>sbh4p1",
+   "in_section": false,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p3>inj1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p3>inj1p2",
+   "in_section": true,
+   "ton_pre": 127.0,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p3>inj2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p3>inj2p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p3>prp1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p3>prp1p3",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p3>prp2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p3>prp2p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p3>prp3p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p3>prp3p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p3>sbh4p1",
+   "in_section": false,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p4>inj1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": 456.0,
+   "gained": true
+  },
+  {
+   "pair": "inj1p4>inj2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": 2180.0,
+   "gained": true
+  },
+  {
+   "pair": "inj1p4>prp1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p4>prp2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p4>sbh4p1",
+   "in_section": false,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p5>inj1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p5>inj1p3",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p5>inj1p4",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p5>inj2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p5>inj2p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p5>inj2p3",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p5>inj2p4",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p5>inj2p5",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": 644.0,
+   "gained": true
+  },
+  {
+   "pair": "inj1p5>prp1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p5>prp1p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p5>prp1p3",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p5>prp2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p5>prp2p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p5>prp3p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p5>prp3p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj1p5>sbh4p1",
+   "in_section": false,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p3>inj1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p3>inj1p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p3>inj1p3",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p3>inj1p4",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p3>inj1p5",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p3>inj2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p3>inj2p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p3>inj2p4",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p3>inj2p5",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p3>prp1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p3>prp1p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p3>prp1p3",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p3>prp2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p3>prp2p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p3>prp3p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p3>prp3p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p3>sbh4p1",
+   "in_section": false,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p4>inj1p2",
+   "in_section": true,
+   "ton_pre": 153.0,
+   "ton_post": 85.0,
+   "gained": false
+  },
+  {
+   "pair": "inj2p4>prp1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": 69514.0,
+   "gained": true
+  },
+  {
+   "pair": "inj2p4>prp2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": 203955.0,
+   "gained": true
+  },
+  {
+   "pair": "inj2p4>sbh4p1",
+   "in_section": false,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p5>inj1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": 878.0,
+   "gained": true
+  },
+  {
+   "pair": "inj2p5>inj1p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": 794.0,
+   "gained": true
+  },
+  {
+   "pair": "inj2p5>inj1p5",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": 37.0,
+   "gained": true
+  },
+  {
+   "pair": "inj2p5>inj2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p5>prp1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p5>prp1p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p5>prp1p3",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p5>prp2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p5>prp2p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p5>prp3p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p5>prp3p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "inj2p5>sbh4p1",
+   "in_section": false,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p1>inj2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p1>inj2p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p1>inj2p4",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": 628.0,
+   "gained": true
+  },
+  {
+   "pair": "prp1p1>prp1p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p1>prp1p3",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p1>prp2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p1>prp2p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p1>prp3p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p1>prp3p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p1>sbh4p1",
+   "in_section": false,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p2>inj1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p2>inj1p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": 463.0,
+   "gained": true
+  },
+  {
+   "pair": "prp1p2>inj1p5",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": 289.0,
+   "gained": true
+  },
+  {
+   "pair": "prp1p2>inj2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p2>prp1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p2>prp1p3",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p2>prp2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p2>prp2p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p2>prp3p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p2>prp3p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p2>sbh4p1",
+   "in_section": false,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p3>inj1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": 617.0,
+   "gained": true
+  },
+  {
+   "pair": "prp1p3>inj1p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": 776.0,
+   "gained": true
+  },
+  {
+   "pair": "prp1p3>inj2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p3>prp1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p3>prp2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p3>prp3p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p3>prp3p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp1p3>sbh4p1",
+   "in_section": false,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp2p2>inj1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp2p2>inj1p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": 894.0,
+   "gained": true
+  },
+  {
+   "pair": "prp2p2>prp1p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp2p2>prp1p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp2p2>prp1p3",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp2p2>prp2p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp2p2>prp3p1",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp2p2>prp3p2",
+   "in_section": true,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  },
+  {
+   "pair": "prp2p2>sbh4p1",
+   "in_section": false,
+   "ton_pre": Infinity,
+   "ton_post": Infinity,
+   "gained": false
+  }
+ ]
+}
