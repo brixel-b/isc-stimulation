@@ -47,8 +47,8 @@ field post rates and record lengths (as Model.features with the post sigma, rate
 Run K1-K3 (and K2rot) on three G1 networks and compute the five signatures without the field values. If two scenarios give
 overlapping signatures on all five, they cannot be told apart and are merged or dropped before the registration is finalised.
 
-## Open choices for Bernard
-1. K3: confirm the linking rule (widest path from the interval to the nearest fault-core trace), or define it differently.
-2. K4: decided, dropped; storage tested as signature 6 (Bernard 08:51).
-3. Signature 3: onset-based S1 contrast as above (TW diffusivity gives a similar small contrast: +0.42 vs +0.35), or another measure.
-4. Run where: cloud workspace (about 1 h for G1 with five scenarios) or Hetzner.
+## Choices decided (Bernard, 24 Dec 08:51)
+1. K3: opening along the widest path from each stimulated interval to the nearest fault-core trace (as written above).
+2. K4: dropped; storage tested as signature 6.
+3. Signature 3: onset-based S1 contrast (as above).
+4. Run in the cloud workspace.

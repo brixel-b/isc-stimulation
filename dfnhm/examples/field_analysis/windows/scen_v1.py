@@ -1,0 +1,120 @@
+"""Framework v2 step E: kinematic scenarios (scenarios_prereg.md). Per network of a screened ensemble (160 m, closed edge, step-A scaling,
+element multipliers 0):
+  pre state: as the baseline check; post states after the six stimulations in field order (sitesec.ORDER), openings combined by their
+  maximum, boreholes never opened, opening 46 um field-equivalent = 46e-6 x 10^(shift/3) in model apertures:
+    K1    patch within 1.5 m of each stimulated interval on its host structure (sitesec._v8_inc, R_NEAR 1.5, LAM 0; Phase 3 variant A)
+    K2    sub-cells within EV_DIST (1 m) of each stimulation's located events (sitesec.EV, events projected onto the section)
+    K2rot K2 with each event cloud rotated about its injection point by an angle drawn from rng([seed, 99, stimulation index])
+    K3    K1 plus the sub-cells of the segments on the widest (maximum-bottleneck log T) path from each stimulated interval to the
+          fault-core node it reaches with the highest bottleneck (ties: fewest segments); core and borehole segments are not opened
+  Openings are applied through the Barton-Bandis state: new hydraulic aperture b0 + inc -> zero-stress aperture by bb_invert at the
+  sub-cell's effective stress -> aperture and compliance by barton_bandis -> storage comp + b c_w (storage coupled to opening).
+  Post-stimulation tests at the field post rates (Qpost), same record length t* as pre (Model.fw.src), field post noise sigma.
+Per pair and state: onset (windows_lib.process), Theis logT/logS and Barker n in the field window of that state (TW windows; fits
+accepted at rms_p <= 0.1 and rms_d <= 0.2).
+usage (from dfnhm/examples/field_analysis/windows): python3 scen_v1.py <v16u8|mb> --seeds a,b,c --np 2 [--out DIR]
+  -> <out>/<model>/r<seed>.json (per-pair features for pre and each scenario, opened length per scenario)"""
+import os, sys, json, argparse, numpy as np, pandas as pd
+from multiprocessing import Pool
+A = argparse.ArgumentParser(); A.add_argument('model', choices=['v16u8', 'mb']); A.add_argument('--np', type=int, default=2)
+A.add_argument('--seeds', default=''); A.add_argument('--out', default=''); a = A.parse_args()
+WD = os.path.dirname(os.path.abspath(__file__)); EX = os.path.abspath(os.path.join(WD, '..', '..')); sys.path[:0] = [WD, EX, os.path.dirname(EX)]
+OUT = os.path.join(a.out or os.path.join(EX, 'out', 'scen_v1'), a.model); os.makedirs(OUT, exist_ok=True)
+CAL = json.load(open(os.path.join(EX, 'out', 'p2n', f'{a.model}_L160_noflow', '2a_choice.json')))
+ENS = json.load(open(os.path.join(EX, 'out', 'edge_check_v1', f'{a.model}_L160_noflow', 'summary.json')))['pass_seeds']
+SCEN = ['K1', 'K2', 'K2rot', 'K3']; DB_FIELD = 46e-6
+
+def widest_to_core(net, logT, src, coremask):
+    """maximum-bottleneck path from node src; returns the segment ids of the path to the core node with the highest bottleneck."""
+    import heapq
+    n = len(net.nodes); si, sj = np.asarray(net.seg_i), np.asarray(net.seg_j); adj = [[] for _ in range(n)]
+    for k, (i, j) in enumerate(zip(si, sj)): adj[i].append((j, k)); adj[j].append((i, k))
+    corenode = np.zeros(n, bool); corenode[si[coremask]] = True; corenode[sj[coremask]] = True
+    if corenode[src]: return []
+    best = np.full(n, -np.inf); hops = np.full(n, 1 << 30); prev = np.full(n, -1); best[src] = np.inf; hops[src] = 0; pq = [(-np.inf, 0, src)]
+    while pq:
+        nb, h, u = heapq.heappop(pq); nb = -nb
+        if nb < best[u] or (nb == best[u] and h > hops[u]): continue
+        for v, k in adj[u]:
+            w = min(nb, logT[k])
+            if w > best[v] or (w == best[v] and h + 1 < hops[v]): best[v] = w; hops[v] = h + 1; prev[v] = k; heapq.heappush(pq, (-w, h + 1, v))
+    cand = np.where(corenode & np.isfinite(best))[0]
+    if not len(cand): return []
+    t = cand[np.lexsort((hops[cand], -best[cand]))[0]]; path = []
+    while t != src:
+        k = prev[t]; path.append(int(k)); t = si[k] if sj[k] == t else sj[k]
+    return path
+
+def job(sd):
+    fn = os.path.join(OUT, f'r{sd}.json')
+    if os.path.exists(fn): return
+    os.environ['P2N_BC'] = 'noflow'
+    import p2n_core as C
+    I = C.setup_env(a.model, CAL, 160); M = C.Model(I, sd); fw = M.fw; net = fw.m.net; Z = fw.Z; S = fw.S; G = S['sub']; mech = fw.m.mech
+    from dfnhm.mechanics import barton_bandis, bb_invert
+    P = C.P; WP = pd.read_csv(os.path.join(EX, 'out', 'windows', 'pairs.csv')).set_index(['source', 'obs'])
+    sig_post = {(r.source, r.obs): float(r.post_sigma) for r in P.itertuples()}
+    q_post = {s: float(x.Qpost.iloc[0]) for s, x in P.groupby('source')}
+    FAC = 10.0 ** (float(CAL['M14_SHIFT']) / 3); inc_m = DB_FIELD * FAC; nb = ~np.asarray(G['bh'], bool)
+    # opening masks per stimulation
+    r0, l0 = Z.R_NEAR, Z.LAM
+    try:
+        Z.R_NEAR, Z.LAM = 1.5, 0.0; mk1 = {h: Z._v8_inc(S, h, 1.0, 'real') > 0 for h in Z.ORDER}
+    finally:
+        Z.R_NEAR, Z.LAM = r0, l0
+    from scipy.spatial import cKDTree
+    def ev_mask(h, rot):
+        E = Z.EV[h]
+        if not len(E): return np.zeros(len(G['sid']), bool)
+        if rot:
+            th = np.random.default_rng([sd, 99, Z.ORDER.index(h)]).uniform(0, 2 * np.pi); c0 = Z.XY[Z.INJ[h]]
+            R = np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]]); E = (E - c0) @ R.T + c0
+        dd, _ = cKDTree(E).query(G['mid']); return (dd <= Z.EV_DIST) & nb
+    b0seg, _ = fw.properties(np.zeros(9), np.zeros(9), 0.0); logT = np.log10(fw.m.fluid.rho_g * b0seg ** 3 / (12 * fw.m.fluid.mu))
+    bhseg = np.asarray(S['bh'], bool); core_sub = np.asarray(G['core'], bool); coreseg = np.bincount(G['sid'], G['l'] * core_sub, len(b0seg)) > 0.5 * np.asarray(net.seg_len)
+    logT_w = np.where(bhseg, logT.max() + 5, logT)
+    mk3 = {}
+    for h in Z.ORDER:
+        path = widest_to_core(net, logT_w, int(net.wells[Z.INJ[h]]), coreseg & ~bhseg)
+        ps = np.zeros(len(b0seg), bool); ps[path] = True; ps &= ~coreseg & ~bhseg
+        mk3[h] = mk1[h] | (ps[G['sid']] & nb)
+    MK = dict(K1=mk1, K2={h: ev_mask(h, False) for h in Z.ORDER}, K2rot={h: ev_mask(h, True) for h in Z.ORDER}, K3=mk3)
+    def props(inc):
+        b_new = np.where(nb, fw.b0 + inc, fw.b0); bz = bb_invert(b_new, G['sn'], mech); b, comp = barton_bandis(bz, G['sn'], mech)
+        b = np.where(nb, b, fw.b0); st = np.where(nb, comp + b * fw.m.fluid.c_w, fw.st0); ls = net.seg_len; n = len(ls)
+        bseg = (np.bincount(G['sid'], G['l'] * b ** -3.0, n) / ls) ** (-1 / 3); sseg = np.bincount(G['sid'], G['l'] * st, n) / ls + S['s_m']
+        return bseg, sseg
+    def run(bseg, sseg, post):
+        sol = fw.LT(fw.m, b=bseg, s=sseg); out = {}
+        for src in sorted({p[0] for p in M.pairs}):
+            q0, q1, dur = fw.src[src]; Q = fw.PD.FAC * (q1 if post else q0) * fw.PD.MLMIN / fw.cc.H; obs = [o for (s_, o) in M.pairs if s_ == src]
+            t = np.asarray(fw.grid(1.0, dur, 12)); xh = fw.fxh(fw.m, src, obs, Q, t, sol)
+            for o in obs: out[(src, o)] = (t, np.asarray(xh['dp_obs'][o]) / 1e3, dur)
+        feats = {}
+        for p, (t, dp, dur) in out.items():
+            q = q_post[p[0]] if post else M.q[p[0]]; sg = sig_post[p] if post else M.sig[p]
+            t1 = np.arange(0.0, np.floor(dur) + 1.0); x1 = np.interp(t1, np.r_[0.0, t[t > 0]], np.r_[0.0, dp[t > 0]])
+            R = M.WL.process(t1, x1, q, sg, dur); f = dict(resp=bool(np.isfinite(R['ton'])), log_ton=float(np.log10(R['ton'])) if np.isfinite(R['ton']) else None)
+            c = 'post' if post else 'pre'
+            if p in WP.index and bool(WP.loc[p].get(f'usable_{c}', False)) and np.isfinite(WP.loc[p][f'ton_{c}']):
+                ts, te = float(WP.loc[p][f'ton_{c}']), float(WP.loc[p][f'tend_{c}'])
+                th = M.WL.fit(R['tb'], R['pb'], ts, te, M.r[p], False); g = M.WL.fit(R['tb'], R['pb'], ts, te, M.r[p], True)
+                if th is not None and th['rms_p'] <= 0.1 and th['rms_d'] <= 0.2:
+                    T = M.WL.QM3 / (4 * np.pi * th['C_kPa'] * 1000 / 9810.0); Sx = 4 * T * th['tc'] / M.r[p] ** 2; f.update(logT=float(np.log10(T)), logS=float(np.log10(Sx)))
+                if g is not None and g['rms_p'] <= 0.1 and g['rms_d'] <= 0.2: f['n'] = float(g['n'])
+            feats[f'{p[0]}>{p[1]}'] = f
+        return feats
+    res = dict(model=a.model, seed=sd, cal=CAL, inc_model_m=inc_m, states={}, opened_length={})
+    bp, sp = props(np.zeros(len(G['sid']))); res['states']['pre'] = run(bp, sp, False)
+    for k in SCEN:
+        inc = np.zeros(len(G['sid']))
+        for h in Z.ORDER: inc = np.maximum(inc, np.where(MK[k][h], inc_m, 0.0))
+        res['opened_length'][k] = float(np.sum(G['l'][inc > 0])); bk, sk = props(inc); res['states'][k] = run(bk, sk, True)
+    res['check_pre_matches_baseline_props'] = float(np.max(np.abs(np.log10(bp) - np.log10(b0seg))))
+    with open(fn, 'x') as h: json.dump(res, h)
+    print(a.model, sd, 'done', {k: round(v, 1) for k, v in res['opened_length'].items()}, 'pre-props check', round(res['check_pre_matches_baseline_props'], 6), flush=True)
+
+if __name__ == '__main__':
+    seeds = [int(v) for v in a.seeds.split(',') if v] or ENS
+    os.environ.setdefault('OMP_NUM_THREADS', '1')
+    with Pool(a.np, maxtasksperchild=1) as p: p.map(job, seeds, chunksize=1)
