@@ -1,0 +1,138 @@
+"""Step E independent check (registered in scenarios_prereg.md): post-stimulation model interval T against the measured post-stimulation
+pulse-test gains (Krietsch 2020 Table 6.1, log10 T1/T0 per stimulated interval), for the states of scen_v3.py (same masks, same
+Barton-Bandis application; model interval T = sitesec.interval_T). No simulations.
+usage: python3 scen_pulse_v1.py <v16u8|mb> --np 2  -> out/scen_pulse_v1/<model>/r<seed>.json
+--- below: docstring of scen_v3.py, from which the masks are copied ---
+Framework v2 step E: kinematic scenarios (scenarios_prereg.md). Per network of a screened ensemble (160 m, closed edge, step-A scaling,
+element multipliers 0):
+  pre state: as the baseline check; post states after the six stimulations in field order (sitesec.ORDER), openings combined by their
+  maximum, boreholes never opened, opening 46 um field-equivalent = 46e-6 x 10^(shift/3) in model apertures:
+    K1    patch within 1.5 m of each stimulated interval on its host structure (sitesec._v8_inc, R_NEAR 1.5, LAM 0; Phase 3 variant A)
+    K2    sub-cells within EV_DIST (1 m) of each stimulation's located events (sitesec.EV, events projected onto the section)
+    K2rot K2 with each event cloud rotated about its injection point by an angle drawn from rng([seed, 99, stimulation index])
+    K3    K1 plus the sub-cells of the segments on the widest (maximum-bottleneck log T) path from each stimulated interval to the
+          fault-core node it reaches with the highest bottleneck (ties: fewest segments); core and borehole segments are not opened
+  Openings are applied through the Barton-Bandis state: new hydraulic aperture b0 + inc -> zero-stress aperture by bb_invert at the
+  sub-cell's effective stress -> aperture and compliance by barton_bandis -> storage comp + b c_w (storage coupled to opening).
+  Post-stimulation tests at the field post rates (Qpost), same record length t* as pre (Model.fw.src), field post noise sigma.
+Per pair and state: onset (windows_lib.process), Theis logT/logS and Barker n in the field window of that state (TW windows; fits
+accepted at rms_p <= 0.1 and rms_d <= 0.2).
+v2 (24 Dec, descriptive discrimination checks, Bernard 09:02): adds
+    K3x   K1 plus the widest path from each stimulated interval to the nearest fault-core trace of the OTHER family (S1 <-> S3)
+    K0    null control: post rates and post noise, no opening
+    K1u, K2u, K3xu  the same openings with storage NOT coupled (aperture only, storage kept at its pre-stimulation value; old Phase 3 path)
+v3 (24 Dec): adds the ON-test onset per pair and state (field_analysis/onset/onset.py definition, copied unchanged: 60 s running
+median, baseline = median of the first 10 s, threshold theta = 3 x max(sigma_pre/Q_pre, sigma_post/Q_post), the SAME in both epochs,
+onset = first time above theta for >= 60 s within the pair's common duration t* = min(pre, post record length); censored = inf).
+Signatures 1, 3, 4 use this onset, as the field values do; v1/v2 used epoch-specific thresholds (FLD3 rule), which is not the
+field's onset definition and creates spurious changes when sigma/Q differs between epochs (e.g. INJ1-1, rate 50 -> 200 mL/min).
+usage (from dfnhm/examples/field_analysis/windows): python3 scen_v3.py <v16u8|mb> --seeds a,b,c --np 2 [--out DIR]
+  -> <out>/<model>/r<seed>.json (per-pair features for pre and each scenario, opened length per scenario)"""
+import os, sys, json, argparse, numpy as np, pandas as pd
+from multiprocessing import Pool
+A = argparse.ArgumentParser(); A.add_argument('model', choices=['v16u8', 'mb']); A.add_argument('--np', type=int, default=2)
+A.add_argument('--seeds', default=''); A.add_argument('--out', default=''); a = A.parse_args()
+WD = os.path.dirname(os.path.abspath(__file__)); EX = os.path.abspath(os.path.join(WD, '..', '..')); sys.path[:0] = [WD, EX, os.path.dirname(EX)]
+OUT = os.path.join(a.out or os.path.join(EX, 'out', 'scen_pulse_v1'), a.model); os.makedirs(OUT, exist_ok=True)
+CAL = json.load(open(os.path.join(EX, 'out', 'p2n', f'{a.model}_L160_noflow', '2a_choice.json')))
+ENS = json.load(open(os.path.join(EX, 'out', 'edge_check_v1', f'{a.model}_L160_noflow', 'summary.json')))['pass_seeds']
+SCEN = [v for v in os.environ.get('SCEN', 'K0,K1,K2,K2rot,K3x').split(',')]
+ON_K, ON_HOLD, ON_SMOOTH, ON_BASE = 3.0, 60, 60, 10
+def _rmed(x, n): return pd.Series(x).rolling(n, center=True, min_periods=1).median().values
+def on_onset(t, x, Q, theta, tstar):   # copied from field_analysis/onset/onset.py (onset), unchanged
+    m = t <= tstar; t, x = t[m], np.nan_to_num(x[m], nan=np.nanmedian(x[m])); s = _rmed(x, ON_SMOOTH)
+    p = (s - np.median(s[t <= ON_BASE])) / Q; above = (p > theta).astype(int)
+    if len(above) < ON_HOLD: return np.nan
+    c = np.convolve(above, np.ones(ON_HOLD, int), "valid"); j = np.where(c == ON_HOLD)[0]
+    return float(t[j[0]]) if len(j) else np.inf
+DB_FIELD = 46e-6
+
+def widest_to_core(net, logT, src, coremask):   # coremask: target segments
+    """maximum-bottleneck path from node src; returns the segment ids of the path to the core node with the highest bottleneck."""
+    import heapq
+    n = len(net.nodes); si, sj = np.asarray(net.seg_i), np.asarray(net.seg_j); adj = [[] for _ in range(n)]
+    for k, (i, j) in enumerate(zip(si, sj)): adj[i].append((j, k)); adj[j].append((i, k))
+    corenode = np.zeros(n, bool); corenode[si[coremask]] = True; corenode[sj[coremask]] = True
+    if corenode[src]: return []
+    best = np.full(n, -np.inf); hops = np.full(n, 1 << 30); prev = np.full(n, -1); best[src] = np.inf; hops[src] = 0; pq = [(-np.inf, 0, src)]
+    while pq:
+        nb, h, u = heapq.heappop(pq); nb = -nb
+        if nb < best[u] or (nb == best[u] and h > hops[u]): continue
+        for v, k in adj[u]:
+            w = min(nb, logT[k])
+            if w > best[v] or (w == best[v] and h + 1 < hops[v]): best[v] = w; hops[v] = h + 1; prev[v] = k; heapq.heappush(pq, (-w, h + 1, v))
+    cand = np.where(corenode & np.isfinite(best))[0]
+    if not len(cand): return []
+    t = cand[np.lexsort((hops[cand], -best[cand]))[0]]; path = []
+    while t != src:
+        k = prev[t]; path.append(int(k)); t = si[k] if sj[k] == t else sj[k]
+    return path
+
+def job(sd):
+    fn = os.path.join(OUT, f'r{sd}.json')
+    if os.path.exists(fn): return
+    os.environ['P2N_BC'] = 'noflow'
+    import p2n_core as C
+    I = C.setup_env(a.model, CAL, 160); M = C.Model(I, sd); fw = M.fw; net = fw.m.net; Z = fw.Z; S = fw.S; G = S['sub']; mech = fw.m.mech
+    from dfnhm.mechanics import barton_bandis, bb_invert
+    P = C.P; WP = pd.read_csv(os.path.join(EX, 'out', 'windows', 'pairs.csv')).set_index(['source', 'obs'])
+    sig_post = {(r.source, r.obs): float(r.post_sigma) for r in P.itertuples()}
+    THETA = {(r.source, r.obs): ON_K * max(r.pre_sigma / r.Qpre, r.post_sigma / r.Qpost) for r in P.itertuples()}
+    TSTAR = {(r.source, r.obs): float(r.tstar) for r in P.itertuples()}
+    q_post = {s: float(x.Qpost.iloc[0]) for s, x in P.groupby('source')}
+    FAC = 10.0 ** (float(CAL['M14_SHIFT']) / 3); inc_m = DB_FIELD * FAC; nb = ~np.asarray(G['bh'], bool)
+    # opening masks per stimulation
+    r0, l0 = Z.R_NEAR, Z.LAM
+    try:
+        Z.R_NEAR, Z.LAM = 1.5, 0.0; mk1 = {h: Z._v8_inc(S, h, 1.0, 'real') > 0 for h in Z.ORDER}
+    finally:
+        Z.R_NEAR, Z.LAM = r0, l0
+    from scipy.spatial import cKDTree
+    def ev_mask(h, rot):
+        E = Z.EV[h]
+        if not len(E): return np.zeros(len(G['sid']), bool)
+        if rot:
+            th = np.random.default_rng([sd, 99, Z.ORDER.index(h)]).uniform(0, 2 * np.pi); c0 = Z.XY[Z.INJ[h]]
+            R = np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]]); E = (E - c0) @ R.T + c0
+        dd, _ = cKDTree(E).query(G['mid']); return (dd <= Z.EV_DIST) & nb
+    b0seg, _ = fw.properties(np.zeros(9), np.zeros(9), 0.0); logT = np.log10(fw.m.fluid.rho_g * b0seg ** 3 / (12 * fw.m.fluid.mu))
+    bhseg = np.asarray(S['bh'], bool); core_sub = np.asarray(G['core'], bool); coreseg = np.bincount(G['sid'], G['l'] * core_sub, len(b0seg)) > 0.5 * np.asarray(net.seg_len)
+    logT_w = np.where(bhseg, logT.max() + 5, logT)
+    mk3 = {}
+    for h in Z.ORDER:
+        path = widest_to_core(net, logT_w, int(net.wells[Z.INJ[h]]), coreseg & ~bhseg)
+        ps = np.zeros(len(b0seg), bool); ps[path] = True; ps &= ~coreseg & ~bhseg
+        mk3[h] = mk1[h] | (ps[G['sid']] & nb)
+    segfam = np.array([Z.FNAMES[z][:2] if z >= 0 else '' for z in np.asarray(net.fr.zone)[np.asarray(net.seg_fid)]])
+    mk3x = {}
+    for h in Z.ORDER:
+        other = 'S3' if Z.STRUCT[Z.INJ[h]].startswith('S1') else 'S1'
+        path = widest_to_core(net, logT_w, int(net.wells[Z.INJ[h]]), coreseg & ~bhseg & (segfam == other))
+        ps = np.zeros(len(b0seg), bool); ps[path] = True; ps &= ~coreseg & ~bhseg
+        mk3x[h] = mk1[h] | (ps[G['sid']] & nb)
+    MK = dict(K1=mk1, K2={h: ev_mask(h, False) for h in Z.ORDER}, K2rot={h: ev_mask(h, True) for h in Z.ORDER}, K3=mk3, K3x=mk3x)
+    def props(inc, coupled=True):
+        if not coupled:
+            b = np.where(nb, fw.b0 + inc, fw.b0); ls = net.seg_len; n = len(ls)
+            return (np.bincount(G['sid'], G['l'] * b ** -3.0, n) / ls) ** (-1 / 3), np.bincount(G['sid'], G['l'] * fw.st0, n) / ls + S['s_m']
+        b_new = np.where(nb, fw.b0 + inc, fw.b0); bz = bb_invert(b_new, G['sn'], mech); b, comp = barton_bandis(bz, G['sn'], mech)
+        b = np.where(nb, b, fw.b0); st = np.where(nb, comp + b * fw.m.fluid.c_w, fw.st0); ls = net.seg_len; n = len(ls)
+        bseg = (np.bincount(G['sid'], G['l'] * b ** -3.0, n) / ls) ** (-1 / 3); sseg = np.bincount(G['sid'], G['l'] * st, n) / ls + S['s_m']
+        return bseg, sseg
+    import pandas as _pd
+    KT = _pd.read_csv(os.path.join(EX, '..', '..', 'data', 'villiger2020', 'hs_krietsch_table6_1.csv'), comment='#').set_index('experiment')
+    def itT(inc):
+        b_new = np.where(nb, fw.b0 + inc, fw.b0); bz = bb_invert(b_new, G['sn'], mech); return Z.interval_T(S, bz)
+    it0 = itT(np.zeros(len(G['sid']))); res = dict(model=a.model, seed=sd, field_dlogT={}, states={})
+    for h in Z.ORDER: res['field_dlogT'][Z.INJ[h]] = float(np.log10(KT.loc[h, 'T1_m2s'] / KT.loc[h, 'T0_m2s']))
+    for k in [x for x in SCEN if x != 'K0']:
+        inc = np.zeros(len(G['sid']))
+        for h in Z.ORDER: inc = np.maximum(inc, np.where(MK[k][h], inc_m, 0.0))
+        it1 = itT(inc); res['states'][k] = {Z.INJ[h]: (float(np.log10(it1[Z.INJ[h]] / it0[Z.INJ[h]])) if Z.INJ[h] in it0 and it0[Z.INJ[h]] > 0 else None) for h in Z.ORDER}
+    with open(fn, 'x') as h: json.dump(res, h)
+    print(a.model, sd, 'done', flush=True)
+
+if __name__ == '__main__':
+    seeds = [int(v) for v in a.seeds.split(',') if v] or ENS
+    os.environ.setdefault('OMP_NUM_THREADS', '1')
+    with Pool(a.np, maxtasksperchild=1) as p: p.map(job, seeds, chunksize=1)
