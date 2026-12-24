@@ -19,8 +19,9 @@ field post rates and record lengths (as Model.features with the post sigma, rate
   point (E1rot), to separate location from extent.
 - **K3 linking reactivation**: K1 plus opening of the sub-cells along the widest path from each stimulated interval to the nearest
   fault-core trace (the path's constrictions are opened, so the patch links to the backbone). New rule; definition to confirm.
-- **K4 dilation with a storage change**: K2 geometry, with the storage of the opened sub-cells raised so that their diffusivity
-  T/S rises less than T. Size of the storage change to set (no data constrain it). New rule; definition to confirm.
+- **K4 dropped** (Bernard, 24 Dec 08:51): the model already couples storage to opening through the Barton-Bandis law, and the
+  field shows apparent storage falling after stimulation, not rising; a free storage factor would have no data behind it. The
+  storage question becomes signature 6 instead.
 
 ## Signatures (same code on model and field; field values computed from the frozen field results before any model run)
 | # | Signature | Field value |
@@ -30,6 +31,7 @@ field post rates and record lengths (as Model.features with the post sigma, rate
 | 3 | S1 contrast: signature 1 for S1-involved pairs minus other pairs | 0.30 - 0.18 = +0.12 (16 vs 38 pairs) |
 | 4 | per-source pattern: signature 1 at INJ1-1 minus at INJ2-4 | 0.48 - 0.05 = +0.43 |
 | 5 | flow dimension: share of pairs whose Barker n rises (pairs fitted before and after, limits counted by direction) | 15 up / 12 down (0.56) |
+| 6 | storage change: median Δlog S (Theis fits in the field windows, pairs fitted before and after; Δlog S = Δlog T − Δlog D) | −0.18, negative in 20 of 25 pairs (TW; repeat-test CS analysis gives −0.20) |
 
 ## Readings
 - Per scenario, per signature: CONSISTENT if the field value lies inside the 10-90 % range of the network values; otherwise NOT
@@ -38,15 +40,15 @@ field post rates and record lengths (as Model.features with the post sigma, rate
   scenario comes closer to the field.
 - Independent check (not a signature): post-stimulation model interval T against the measured post-stimulation pulse tests (gain per
   stimulated interval), reported per scenario.
-- Overall wording, fixed now: a scenario "reproduces the field change" only if CONSISTENT on signatures 1, 2 and 4; signatures 3 and 5
-  are reported but, given their small field effects, do not decide.
+- Overall wording, fixed now: a scenario "reproduces the field change" only if CONSISTENT on signatures 1, 2 and 4; signatures 3, 5 and 6
+  are reported but do not decide (small field effects; signature 6 tests the model's storage coupling, which no scenario sets).
 
 ## Before registration: discrimination check (descriptive, model only)
-Run K1-K4 (and K2rot) on three G1 networks and compute the five signatures without the field values. If two scenarios give
+Run K1-K3 (and K2rot) on three G1 networks and compute the five signatures without the field values. If two scenarios give
 overlapping signatures on all five, they cannot be told apart and are merged or dropped before the registration is finalised.
 
 ## Open choices for Bernard
 1. K3: confirm the linking rule (widest path from the interval to the nearest fault-core trace), or define it differently.
-2. K4: storage change size (proposal: storage of opened sub-cells x10^0.5, so D rises half a log less than T), or drop K4.
+2. K4: decided, dropped; storage tested as signature 6 (Bernard 08:51).
 3. Signature 3: onset-based S1 contrast as above (TW diffusivity gives a similar small contrast: +0.42 vs +0.35), or another measure.
 4. Run where: cloud workspace (about 1 h for G1 with five scenarios) or Hetzner.
