@@ -1,0 +1,23 @@
+v16u8 27 done {'K0': 0.0, 'K9o': 10.0} closed {} pre-props check 4.2
+v16u8 28 done {'K0': 0.0, 'K9o': 11.5} closed {} pre-props check 4.2
+v16u8 29 done {'K0': 0.0, 'K9o': 9.3} closed {} pre-props check 4.2
+v16u8 30 done {'K0': 0.0, 'K9o': 9.0} closed {} pre-props check 4.2
+/home/claude/audited/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+/home/claude/audited/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+v16u8 33 done {'K0': 0.0, 'K9o': 7.3} closed {} pre-props check 4.2
+v16u8 31 done {'K0': 0.0, 'K9o': 9.0} closed {} pre-props check 4.2
+/home/claude/audited/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+v16u8 36 done {'K0': 0.0, 'K9o': 8.1} closed {} pre-props check 4.2
+v16u8 34 done {'K0': 0.0, 'K9o': 10.3} closed {} pre-props check 4.2
+/home/claude/audited/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+v16u8 37 done {'K0': 0.0, 'K9o': 5.8} closed {} pre-props check 4.2
+v16u8 45 done {'K0': 0.0, 'K9o': 6.6} closed {} pre-props check 4.2
+/home/claude/audited/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+v16u8 47 done {'K0': 0.0, 'K9o': 6.2} closed {} pre-props check 4.2
+v16u8 46 done {'K0': 0.0, 'K9o': 10.4} closed {} pre-props check 4.2
+v16u8 50 done {'K0': 0.0, 'K9o': 0.0} closed {} pre-props check 4.2
