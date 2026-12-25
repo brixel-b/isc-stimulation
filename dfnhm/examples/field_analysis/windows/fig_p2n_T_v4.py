@@ -1,0 +1,82 @@
+"""v4 (25 Dec 2026; Bernard 'update this one'): current model instead of the step-2 M-B 80 m networks: G1 (v16 upper bound, 8 m), 160 m
+closed edge, global scaling out/p2n/v16u8_L160_noflow/2a_choice.json (+3.0), field-like networks 27 and 59, pre-stimulation state pre'
+(generator-sealed fractures closed; b_pre of out/scen_gk9_v25), the state from which all stimulation scenarios start. Maps cropped to
+the 60 m square around the boreholes. Prior trend shifted by the calibrated +3.0. PNG only.
+v3 (23 Dec 2026): panel d moved right (v2: its labels touched map b).
+v2 (23 Dec 2026): thinner butt-capped segments (v1 drew beads), legend of (c) on a white background, new panel (d): per fracture,
+the length-weighted geometric-mean T of its segments vs its along-fracture series (harmonic) T, by group, with median fracture length.
+Original v1 docstring:
+Figure (23 Dec 2026; descriptive): segment transmissivity of the step-2 (P2N) M-B networks 32 and 33 at 80 m (best fits,
+tag p2n-80m-results-20261223), as used in fig_p2n_flow_v1. (a, b) maps of log T per segment; (c) log T against distance to the nearest
+fault-core trace, by element, with the prior trend of sitesec_v15 (M14: log T = -9.4 - 2.4 log10 x, plus the calibrated shift +2.5) and the
+prior core medians (S1 -8.6, S3 -7.7, plus shift). T = rho g b^3 / (12 mu) from fw.properties at the fitted element multipliers.
+usage (from dfnhm/examples/field_analysis/windows): python3 fig_p2n_T_v1.py -> figures_out/paper/fig_p2n_T_v1.png/.pdf"""
+import os, sys, json, glob, numpy as np
+WD = os.path.dirname(os.path.abspath(__file__)); EX = os.path.abspath(os.path.join(WD, "..", "..")); sys.path[:0] = [WD, os.path.join(EX, "field_analysis"), os.path.dirname(EX)]
+ROOT = os.path.abspath(os.path.join(EX, "..", "..")); STEM = os.path.join(ROOT, "figures_out", "paper", "fig_p2n_T_v4"); assert not os.path.exists(STEM + ".png")
+sys.path[:0] = [EX]
+import p2n_core as C
+os.environ["P2N_BC"] = "noflow"
+O = os.path.join(EX, "out", "p2n", "v16u8_L160_noflow"); cal = json.load(open(os.path.join(O, "2a_choice.json"))); I = C.setup_env("v16u8", cal, 160)
+import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+from matplotlib.collections import LineCollection
+from matplotlib.colors import Normalize, LinearSegmentedColormap
+from scipy.spatial import cKDTree
+import isc_style as ST
+SEEDS = [27, 59]; XL, YL = (52.0, 112.0), (62.5, 122.5); SH = float(cal["M14_SHIFT"])
+R = {}
+for sd in SEEDS:
+    M = C.Model(I, sd); fw = M.fw; net = fw.m.net; u = fw.u; Zs = np.load(os.path.join(EX, "out", "scen_gk9_v25", "v16u8", f"seg_{sd}.npz"))
+    assert np.array_equal(np.asarray(net.seg_i), Zs["seg_i"]); b = Zs["b_pre"]; x = np.zeros(18)
+    X = np.asarray(net.nodes); si, sj = np.asarray(net.seg_i), np.asarray(net.seg_j); n = len(si); ln = np.asarray(net.seg_len)
+    bh = np.asarray(fw.S["bh"], bool); lT = np.log10(fw.m.fluid.rho_g * b ** 3 / (12 * fw.m.fluid.mu))
+    segel = np.full(n, -2)
+    for e in sorted(set(fw.el)):
+        w = np.bincount(u["sid"], u["l"] * (fw.el == e), n); segel = np.where(w > 0.5 * ln, e, segel)
+    core = u["core"] & ~u["bh"]; mid = 0.5 * (X[si] + X[sj]); d = cKDTree(u["mid"][core]).query(mid)[0]
+    fid = np.asarray(net.seg_fid); TT = 10 ** lT; fr = []
+    for f in np.unique(fid[~bh]):
+        k = (fid == f) & ~bh; L = ln[k].sum()
+        if L < 2: continue
+        e = np.bincount(segel[k] + 2, ln[k]).argmax() - 2; fr.append((e, L, np.log10(np.exp(np.sum(ln[k] * np.log(TT[k])) / L)), np.log10(L / np.sum(ln[k] / TT[k]))))
+    R[sd] = dict(fr=np.array(fr), seg=np.stack([X[si], X[sj]], 1), lT=lT, bh=bh, el=segel, d=d, wells={k: X[v] for k, v in net.wells.items()}, x=x)
+ST.apply(); W, H = 180, 118; fig = ST.figure(W, H)
+cm = LinearSegmentedColormap.from_list("t", ["#fee6ce", "#fdae6b", "#e6550d", "#7f2704"]); nrm = Normalize(-10, -4.5)
+h = 60.0; w = h * (XL[1] - XL[0]) / (YL[1] - YL[0])
+for i, sd in enumerate(SEEDS):
+    d = R[sd]; ax = ST.axes(fig, 4 + i * (w + 6), 30, w, h); ax.set_xlim(XL); ax.set_ylim(YL); ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
+    k = ~d["bh"]; o = np.argsort(d["lT"][k]); seg, lt = d["seg"][k][o], d["lT"][k][o]
+    ax.add_collection(LineCollection(seg, colors=cm(nrm(lt)), lw=np.clip(0.2 + 0.17 * (lt + 10), 0.2, 1.1), capstyle="butt", zorder=2))
+    ax.add_collection(LineCollection(d["seg"][d["bh"]], colors="#444444", lw=0.6, zorder=4))
+    for kk, p in d["wells"].items(): ax.plot(*p, "o", ms=1.4, mfc="white", mec="#222222", mew=0.35, zorder=5)
+    ax.set_title(f"network {sd}", fontsize=6.8, pad=3); ST.letter(ax, "ab"[i], dx_mm=-1.0, dy_mm=1.5)
+cb = ST.axes(fig, 4 + 0.25 * w, 15.0, 1.5 * w + 6, 2.0); bar = fig.colorbar(plt.cm.ScalarMappable(nrm, cm), cax=cb, orientation="horizontal", extend="both")
+bar.set_label("log T of each segment (m²/s)", fontsize=6.4); bar.ax.tick_params(labelsize=5.8); bar.outline.set_edgecolor(ST.SPC)
+ax = ST.axes(fig, 131, 66, 46, 38)
+GRP = [("background", lambda e: e == -1, "#bdbdbd"), ("damage zone S1", lambda e: e == 6, "#e66101"), ("damage zone S3", lambda e: e == 7, "#2e8b3a"), ("fault-core traces", lambda e: (e >= 0) & (e <= 5), "#222222")]
+for nm, f, col in GRP:
+    for sd in SEEDS:
+        dd = R[sd]; k = f(dd["el"]) & ~dd["bh"]
+        ax.plot(np.maximum(dd["d"][k], 0.02), dd["lT"][k], ".", ms=1.2 if nm != "fault-core traces" else 1.6, color=col, alpha=0.35 if nm == "background" else 0.6, zorder=2 if nm == "background" else 3, rasterized=True)
+xx = np.geomspace(0.05, 30, 50); ax.plot(xx, -9.4 - 2.4 * np.log10(xx) + SH, "-", color=ST.POST, lw=1.0, zorder=5)
+for v, lab in ((-8.6 + SH, "S1 core prior"), (-7.7 + SH, "S3 core prior")): ax.axhline(v, color=ST.INK2, lw=0.6, ls=":", zorder=4); ax.text(26, v + 0.08, lab, fontsize=5.4, color=ST.INK2, ha="right", va="bottom")
+ax.set_xscale("log"); ax.set_xlim(0.02, 30); ax.set_ylim(-11.5, -3.5); ax.set_xlabel("distance to nearest core trace (m)", labelpad=1.5); ax.set_ylabel("segment log T (m²/s)")
+ST.letter(ax, "c", dx_mm=-12, dy_mm=0.5)
+ax.legend([plt.Line2D([], [], ls="", marker="o", ms=3, color=c) for _, _, c in GRP] + [plt.Line2D([], [], color=ST.POST, lw=1.0)],
+          [g[0] for g in GRP] + [f"prior trend (+{SH:.1f})"], loc="lower left", fontsize=5.2, frameon=True, framealpha=0.9, edgecolor="none", handlelength=1.0, borderpad=0.3, labelspacing=0.25)
+ax = ST.axes(fig, 131, 24, 46, 26); ST.letter(ax, "d", dx_mm=-12)
+for j, (nm, f, col) in enumerate(GRP):
+    v = np.concatenate([R[sd]["fr"][f(R[sd]["fr"][:, 0])] for sd in SEEDS]); g, se, L = np.median(v[:, 2]), np.median(v[:, 3]), np.median(v[:, 1])
+    ax.plot([g, se], [j, j], "-", color=col, lw=1.0, zorder=2); ax.plot(g, j, "o", ms=3.5, mfc=col, mec=col, zorder=3); ax.plot(se, j, "o", ms=3.5, mfc="white", mec=col, mew=0.8, zorder=3)
+    ax.text(-4.4, j, f"{L:.0f} m", fontsize=5.4, color=ST.INK2, va="center", ha="right")
+ax.set_yticks(range(len(GRP))); ax.set_yticklabels([g[0] for g in GRP], fontsize=5.4); ax.set_ylim(-0.6, len(GRP) - 0.4); ax.set_xlim(-10.6, -4.2)
+ax.set_xlabel("log T: ● typical segment  ○ whole fracture", fontsize=5.8, labelpad=1.5); ax.invert_yaxis()
+ax.text(-4.4, -0.75, "median length", fontsize=5.0, color=ST.INK2, ha="right", va="bottom")
+fig.text(4 / W, 115.5 / H, "Current model (G1, 160 m, closed edge), field-like networks 27 and 59: segment transmissivity before stimulation (pre').\nIn (c), core-trace segments (distance 0) are drawn at 0.02 m.",
+         fontsize=6.2, color=ST.INK2, va="top")
+ST.save(fig, STEM)
+for sd in SEEDS:
+    d = R[sd]
+    for nm, f, _ in GRP:
+        k = f(d["el"]) & ~d["bh"]; print(sd, nm, "median logT", round(float(np.median(d["lT"][k])), 2), "n", int(k.sum()))
+    pass
