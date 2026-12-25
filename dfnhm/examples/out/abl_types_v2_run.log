@@ -1,0 +1,127 @@
+27 interval zones {'inj1p1': [np.str_('S1')], 'inj1p2': [np.str_('S3')], 'inj1p3': [np.str_('S3')], 'inj1p4': [np.str_('S3')], 'inj1p5': [np.str_('S1')], 'inj2p2': [np.str_('S1')], 'inj2p4': [np.str_('S1'), np.str_('S3')], 'inj2p5': [np.str_('S1'), np.str_('S3')], 'prp1p2': [np.str_('S3')], 'prp1p3': [np.str_('S3')], 'prp2p1': [np.str_('S1')], 'prp3p1': [np.str_('S1')], 'prp3p2': [np.str_('S3')]}
+27 HS4 within S3 L 4.5 contrib dS -0.199 dA +0.272 key
+27 HS3 within S3 L 4.0 contrib dS -0.071 dA +0.236 key
+27 HS1 within S1 L 4.5 contrib dS -0.120 dA +0.019 key
+59 interval zones {'inj1p1': [np.str_('S1')], 'inj1p2': [np.str_('S1'), np.str_('S3')], 'inj1p3': [np.str_('S3')], 'inj1p4': [np.str_('S3')], 'inj1p5': [np.str_('S1')], 'inj2p1': [np.str_('S1')], 'inj2p2': [np.str_('S1')], 'inj2p3': [np.str_('S3')], 'inj2p5': [np.str_('S1'), np.str_('S3')], 'prp1p2': [np.str_('S3')], 'prp1p3': [np.str_('S3')], 'prp2p2': [np.str_('S3')], 'prp3p1': [np.str_('S1')]}
+59 HS2 within S3 L 4.7 contrib dS +0.002 dA +0.027 key
+59 HS4 within S3 L 1.7 contrib dS -0.003 dA +0.027 key
+59 HS3 background L 0.0 contrib dS +0.000 dA +0.000 
+59 HS8 background L 0.0 contrib dS +0.000 dA +0.000 
+87 interval zones {'inj1p1': [np.str_('S1'), np.str_('S3')], 'inj1p2': [np.str_('S3')], 'inj1p3': [np.str_('S3')], 'inj1p4': [np.str_('S3')], 'inj1p5': [np.str_('S1')], 'inj2p2': [np.str_('S1')], 'inj2p3': [np.str_('S3')], 'inj2p4': [np.str_('S3')], 'inj2p5': [np.str_('S1')], 'prp1p2': [np.str_('S3')], 'prp1p3': [np.str_('S3')], 'prp2p2': [np.str_('S3')], 'prp3p1': [np.str_('S1')], 'prp3p2': [np.str_('S1'), np.str_('S3')]}
+87 HS2 background L 0.8 contrib dS +0.000 dA -0.003 
+87 HS4 background L 0.0 contrib dS +0.000 dA +0.000 
+87 HS5 S1-S3 link L 0.8 contrib dS +0.001 dA +0.000 
+87 HS3 S1-S3 link L 4.8 contrib dS -0.005 dA +0.123 key
+87 HS8 S1-S3 link L 0.9 contrib dS +0.000 dA -0.000 
+87 HS1 within S1 L 0.1 contrib dS +0.000 dA -0.000 
+199 interval zones {'inj1p1': [np.str_('S1')], 'inj1p2': [np.str_('S1')], 'inj1p3': [np.str_('S3')], 'inj1p4': [np.str_('S3')], 'inj1p5': [np.str_('S1')], 'inj2p1': [np.str_('S1')], 'inj2p2': [np.str_('S1')], 'inj2p5': [np.str_('S1'), np.str_('S3')], 'prp1p2': [np.str_('S3')], 'prp1p3': [np.str_('S3')], 'prp2p2': [np.str_('S3')], 'prp3p1': [np.str_('S1')], 'prp3p2': [np.str_('S3')]}
+199 HS4 within S3 L 0.3 contrib dS +0.000 dA +0.000 
+199 HS5 within S3 L 1.8 contrib dS +0.001 dA +0.004 
+202 interval zones {'inj1p1': [np.str_('S1')], 'inj1p2': [np.str_('S1'), np.str_('S3')], 'inj1p3': [np.str_('S3')], 'inj1p4': [np.str_('S3')], 'inj1p5': [np.str_('S1'), np.str_('S3')], 'inj2p2': [np.str_('S1')], 'inj2p3': [np.str_('S3')], 'inj2p5': [np.str_('S1'), np.str_('S3')], 'prp1p2': [np.str_('S3')], 'prp1p3': [np.str_('S3')], 'prp2p1': [np.str_('S1')], 'prp3p1': [np.str_('S1')], 'prp3p2': [np.str_('S3')]}
+202 HS2 within S3 L 3.9 contrib dS -0.045 dA +0.111 key
+202 HS4 background L 0.0 contrib dS +0.000 dA +0.000 
+202 HS5 within S3 L 0.3 contrib dS +0.001 dA +0.000 
+202 HS3 background L 0.0 contrib dS +0.000 dA +0.000 
+202 HS8 background L 0.0 contrib dS +0.000 dA +0.000 
+202 HS1 within S1 L 3.4 contrib dS +0.000 dA +0.090 
+218 interval zones {'inj1p1': [np.str_('S1')], 'inj1p2': [np.str_('S3')], 'inj1p4': [np.str_('S3')], 'inj1p5': [np.str_('S1')], 'inj2p2': [np.str_('S1')], 'inj2p3': [np.str_('S1'), np.str_('S3')], 'inj2p4': [np.str_('S3')], 'inj2p5': [np.str_('S1'), np.str_('S3')], 'prp1p2': [np.str_('S3')], 'prp1p3': [np.str_('S3')], 'prp2p1': [np.str_('S1')], 'prp2p2': [np.str_('S3')], 'prp3p1': [np.str_('S1')], 'prp3p2': [np.str_('S3')]}
+218 HS2 within S1 L 2.1 contrib dS +0.002 dA -0.001 
+218 HS4 within S3 L 4.9 contrib dS -0.037 dA +0.083 key
+218 HS5 background L 0.0 contrib dS +0.000 dA +0.000 
+218 HS3 background L 0.0 contrib dS +0.000 dA +0.000 
+218 HS8 within S3 L 2.9 contrib dS +0.005 dA +0.059 key
+218 HS1 background L 4.6 contrib dS +0.014 dA -0.009 
+231 interval zones {'inj1p1': [np.str_('S1')], 'inj1p2': [np.str_('S3')], 'inj1p3': [np.str_('S3')], 'inj1p4': [np.str_('S3')], 'inj1p5': [np.str_('S1'), np.str_('S3')], 'inj2p2': [np.str_('S1')], 'inj2p3': [np.str_('S3')], 'inj2p5': [np.str_('S1'), np.str_('S3')], 'prp1p2': [np.str_('S3')], 'prp1p3': [np.str_('S3')], 'prp2p2': [np.str_('S3')], 'prp3p1': [np.str_('S1')]}
+231 HS4 S1-S3 link L 3.8 contrib dS -0.108 dA +0.118 key
+231 HS3 within S3 L 2.5 contrib dS +0.002 dA -0.003 
+231 HS8 within S3 L 3.3 contrib dS -0.007 dA -0.005 
+247 interval zones {'inj1p1': [np.str_('S1')], 'inj1p2': [np.str_('S1'), np.str_('S3')], 'inj1p3': [np.str_('S3')], 'inj1p4': [np.str_('S3')], 'inj1p5': [np.str_('S1')], 'inj2p2': [np.str_('S1')], 'inj2p4': [np.str_('S3')], 'inj2p5': [np.str_('S1'), np.str_('S3')], 'prp1p2': [np.str_('S3')], 'prp1p3': [np.str_('S3')], 'prp2p2': [np.str_('S3')], 'prp3p1': [np.str_('S1')], 'prp3p2': [np.str_('S3')]}
+247 HS2 background L 0.0 contrib dS +0.000 dA +0.000 
+247 HS4 within S3 L 0.8 contrib dS -0.034 dA +0.044 key
+247 HS5 background L 0.0 contrib dS +0.000 dA +0.000 
+247 HS3 within S3 L 0.2 contrib dS +0.000 dA +0.000 
+247 HS8 within S3 L 0.3 contrib dS +0.001 dA +0.000 
+247 HS1 within S3 L 0.7 contrib dS -0.008 dA +0.005 
+{
+ "n_bridges": 36,
+ "n_key": 11,
+ "share_link_key": 0.18181818181818182,
+ "share_link_nonkey": 0.08,
+ "type_counts": {
+  "non-key|S1-S3 link": 2,
+  "non-key|background": 12,
+  "non-key|within S1": 3,
+  "non-key|within S3": 8,
+  "key|S1-S3 link": 2,
+  "key|within S1": 1,
+  "key|within S3": 8
+ },
+ "key_by_stim": {
+  "HS1": 1,
+  "HS2": 2,
+  "HS3": 2,
+  "HS4": 5,
+  "HS8": 1
+ },
+ "per_network": {
+  "27": {
+   "n": 3,
+   "n_key": 3,
+   "key_types": [
+    "within S3",
+    "within S3",
+    "within S1"
+   ]
+  },
+  "59": {
+   "n": 4,
+   "n_key": 2,
+   "key_types": [
+    "within S3",
+    "within S3"
+   ]
+  },
+  "87": {
+   "n": 6,
+   "n_key": 1,
+   "key_types": [
+    "S1-S3 link"
+   ]
+  },
+  "199": {
+   "n": 2,
+   "n_key": 0,
+   "key_types": []
+  },
+  "202": {
+   "n": 6,
+   "n_key": 1,
+   "key_types": [
+    "within S3"
+   ]
+  },
+  "218": {
+   "n": 6,
+   "n_key": 2,
+   "key_types": [
+    "within S3",
+    "within S3"
+   ]
+  },
+  "231": {
+   "n": 3,
+   "n_key": 1,
+   "key_types": [
+    "S1-S3 link"
+   ]
+  },
+  "247": {
+   "n": 6,
+   "n_key": 1,
+   "key_types": [
+    "within S3"
+   ]
+  }
+ }
+}
+exit 0
