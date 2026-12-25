@@ -28,6 +28,8 @@ Field-led paper on stimulation-induced permeability and inter-well connectivity 
 - Downloaded archives are untrusted: extract into a new empty directory (`extract_results.py` checks hashes and unsafe paths),
   read with `python3 -I`, never load pickles from outside.
 - Figures: publication quality (reference: Fig. 1 v24). Palettes: S1 `#e66101`, S3 `#2e8b3a`.
+  PNG only (25 Dec 2026): `ST.save` writes PNG; vector PDFs only on request (`pdf=True` or `ISC_PDF=1`), `*.pdf` is git-ignored.
+  The PDFs removed on 25 Dec are in git history at commit 66d94a0c.
 - Wording: "repeat (pre/post) cross-hole tests" (not "hydraulic tomography"); "cross-hole pressure response(s)" (not "couplings");
   "added responses" (not "new connections"); "inter-well connectivity", "local (near-well) permeability".
 - Commits end with the session trailer. Push with `git -c push.negotiate=true push -q origin inv1`.
