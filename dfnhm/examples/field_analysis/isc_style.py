@@ -60,8 +60,13 @@ def check(fig, ignore=()):
             if ix > 1.0 and iy > 1.0: prob.append(f"overlap: '{a.get_text()[:30]}' / '{b.get_text()[:30]}'")
     return prob
 
-def save(fig, stem):
-    for e in (".png", ".pdf"): assert not os.path.exists(stem + e), stem + e
+def save(fig, stem, pdf=None):
+    """PNG only by default (Bernard, 25 Dec 2026). A vector PDF is written only with pdf=True or the environment variable
+    ISC_PDF=1, e.g. for the final submission figures."""
+    if pdf is None: pdf = os.environ.get("ISC_PDF") == "1"
+    for e in ((".png", ".pdf") if pdf else (".png",)): assert not os.path.exists(stem + e), stem + e
     p = check(fig)
     if p: raise SystemExit("LAYOUT CHECK FAILED:\n  " + "\n  ".join(p))
-    fig.savefig(stem + ".png", dpi=300); fig.savefig(stem + ".pdf"); print("saved (layout check passed)", stem)
+    fig.savefig(stem + ".png", dpi=300)
+    if pdf: fig.savefig(stem + ".pdf")
+    print("saved (layout check passed)", stem)
