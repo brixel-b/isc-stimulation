@@ -40,3 +40,8 @@ are 21 code files changed in documented commits before 24 Dec (22 Dec audit fixe
 
 ## Software
 Python 3.13 with numpy 2.5.3, scipy 1.18.1, pandas 3.0.5, matplotlib 3.11.2 (server, `REPRODUCE_E1.md`).
+
+## Reproduction check, network 27 (25 Dec 2026, 18:50)
+`scen_v25.py` rerun for network 27 (G, K9o, GK9o) into a fresh folder in the cloud workspace and compared with the frozen
+`out/scen_gk9_v25/v16u8`: all 11 arrays of `seg_27.npz` bit-identical; all 2,531 values of the states in `r27.json` identical.
+All 71 network-27 result files in `out/` are in git and frozen.

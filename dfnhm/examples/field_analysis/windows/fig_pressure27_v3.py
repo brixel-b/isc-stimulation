@@ -1,0 +1,60 @@
+"""v3 (Bernard 18:43): x axis = time since start of injection (s), not normalised by r^2; same data (model cache of v1).
+v2: dfnhm package root added to the import path (v1 stopped at the field step after writing the model cache, which v2 reuses).
+Pre-stimulation cross-hole pressure and derivative, field vs model, network 27 (25 Dec 2026; descriptive; Bernard 18:40: 'update with
+the best network'). Update of fig_pressure_stepA_v6 (seed 29, model only; field withheld until the baseline check was registered, which it
+was on 24 Dec, step D). G1 network 27, same step-A state as step D (160 m, closed edge, shift +3.0, H 20 m, line source, no element
+multipliers). Model: fw.simulate at the field rates (as baseline_v1). Field: raw pre-stimulation records (fld3.load, amendment-1 raw set),
+processed exactly as the TW analysis (windows_lib.process: 60-sample running median, baseline from t <= 10 s, rate-normalised, binned
+20 per decade, record cut at t*), drawn from the field onset on. x = t / r^2 with r the source-observation distance in the model section.
+usage (from dfnhm/examples/field_analysis/windows): python3 fig_pressure27_v1.py -> figures_out/paper/fig_pressure27_v1.png"""
+import os, sys, json, subprocess, numpy as np, pandas as pd
+WD = os.path.dirname(os.path.abspath(__file__)); EX = os.path.abspath(os.path.join(WD, "..", "..")); ROOT = os.path.abspath(os.path.join(EX, "..", ".."))
+CACHE = os.path.join(EX, "out", "fig_pressure27_v2"); SEED = 27; CAL = dict(M14_SHIFT=3.0, H=20.0, LINE=1); L = 160; SRCS = ["inj1p1", "inj1p4", "inj2p4"]
+FNc = os.path.join(CACHE, f"pressure_r{SEED}.json")
+if len(sys.argv) > 1:
+    assert not os.path.exists(FNc); os.environ["P2N_BC"] = "noflow"; sys.path[:0] = [WD, EX, os.path.dirname(EX)]
+    import p2n_core as C
+    I = C.setup_env("v16u8", CAL, L); M = C.Model(I, SEED)
+    pairs = [p for p in M.pairs if p[0] in SRCS]; sim = M.fw.simulate(np.zeros(9), np.zeros(9), 0.0, False, pairs)
+    out = {f"{s}>{o}": dict(t=list(map(float, t)), dp_per_q=list(map(float, np.asarray(dp) / M.q[s])), r=float(rr), q_mlmin=float(M.q[s])) for (s, o), (t, dp, Q, rr) in sim.items()}
+    os.makedirs(CACHE, exist_ok=True); json.dump(out, open(FNc, "x")); sys.exit()
+if not os.path.exists(FNc):
+    r = subprocess.run([sys.executable, os.path.abspath(__file__), "build"], capture_output=True, text=True); assert r.returncode == 0, r.stderr[-3000:]
+STEM = os.path.join(ROOT, "figures_out", "paper", "fig_pressure27_v3"); assert not os.path.exists(STEM + ".png")
+os.environ.setdefault("FLD3_RAW", "/home/claude/audit_work/raw_a1"); sys.path[:0] = [os.path.join(EX, "field_analysis"), EX, WD, os.path.dirname(EX)]
+import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+import isc_style as ST, fld3 as F3, windows_lib as WL
+from sitesec import STRUCT
+from dfnhm import derivfit as DF
+D = json.load(open(FNc)); P = pd.read_csv(os.path.join(EX, "out", "fld3_a1", "pairs.csv")).set_index(["source", "obs"]); LAB = dict(inj1p1="INJ1-1", inj1p4="INJ1-4", inj2p4="INJ2-4")
+COL = dict(S1="#e66101", S3="#2e8b3a", none="#9a9a9a")
+def binned(t, p):
+    e = 10 ** np.arange(0, np.log10(t.max()) + 0.05, 0.05); k = np.digitize(t, e); u = np.unique(k)
+    return np.array([np.exp(np.mean(np.log(t[k == i]))) for i in u]), np.array([np.median(p[k == i]) for i in u])
+ST.apply(); W, H = 180, 136; fig = ST.figure(W, H); w = 46.0; gap = 12.0; h = 45.0; y0 = 15.0; y1 = y0 + h + 12.0; nf = 0
+for i, src in enumerate(SRCS):
+    ax = ST.axes(fig, 14 + i * (w + gap), y1, w, h); ad = ST.axes(fig, 14 + i * (w + gap), y0, w, h)
+    for a in (ax, ad): a.set_xscale("log"); a.set_yscale("log")
+    FR = F3.load("pre", src, None)
+    for k in sorted([k for k in D if k.startswith(src + ">")], key=lambda k: D[k]["r"]):
+        o = k.split(">")[1]; fam = (STRUCT.get(o) or "none")[:2] if STRUCT.get(o) else "none"; r2 = D[k]["r"] ** 2
+        t = np.asarray(D[k]["t"]); p = np.asarray(D[k]["dp_per_q"]); m = (t > 0) & (p > 1e-6)
+        if m.sum() >= 2:
+            ax.plot(t[m], p[m], color=COL[fam], lw=0.7, alpha=0.85, zorder=2); tb, pb = binned(t[m], p[m]); td, dd = DF.bourdet(tb, pb); kk = dd > 1e-6
+            ad.plot(td[kk], dd[kk], color=COL[fam], lw=0.7, alpha=0.85, zorder=2)
+        if (src, o) in P.index and o in FR:
+            x = P.loc[(src, o)]; tf, vf = FR[o]; R = WL.process(np.asarray(tf), np.asarray(vf), float(x.Qpre), float(x.pre_sigma), float(x.tstar))
+            if np.isfinite(R["ton"]):
+                tb, pb = R["tb"], R["pb"]; mm = (tb >= R["ton"]) & (pb > 1e-6); nf += 1
+                ax.plot(tb[mm], pb[mm], ls="", marker="o", ms=1.3, color=COL[fam], mec="none", alpha=0.9, zorder=3)
+                td, dd = DF.bourdet(tb, pb); kk = (td >= R["ton"]) & (dd > 1e-6); ad.plot(td[kk], dd[kk], ls="", marker="o", ms=1.3, color=COL[fam], mec="none", alpha=0.9, zorder=3)
+    for a in (ax, ad): a.set_xlim(1, 3e5); a.set_ylim(1e-5, 3)
+    ad.set_xlabel("time since start of injection (s)")
+    if i == 0: ax.set_ylabel("Δp / Q (kPa per ml/min)"); ad.set_ylabel("derivative d(Δp/Q)/d ln t")
+    tt = np.array([1e3, 1e5]); ad.plot(tt, 3e-5 * (tt / tt[0]) ** 0.5, color=ST.INK2, lw=0.6, ls=(0, (3, 2))); ad.text(1e5 * 1.3, 3e-5 * 10, "½", fontsize=5.5, color=ST.INK2, va="center")
+    ax.set_title(f"Injection at {LAB[src]}", fontsize=6.8, pad=3); ST.letter(ax, "abc"[i], dx_mm=-1.0, dy_mm=1.5); ST.letter(ad, "def"[i], dx_mm=-1.0, dy_mm=1.5)
+fig.legend([plt.Line2D([], [], color=c, lw=1.2) for c in COL.values()] + [plt.Line2D([], [], color=ST.INK2, lw=0.8), plt.Line2D([], [], ls="", marker="o", ms=2.5, color=ST.INK2)],
+           ["observation interval on S1", "on S3", "on neither (background)", "model", "field (from its onset)"], loc="center", bbox_to_anchor=(0.5, 3.0 / H), ncol=5, fontsize=5.6, frameon=False)
+fig.text(14 / W, (H - 2.5) / H, "Top: pressure; bottom: Bourdet derivative (dashed: slope ½, linear flow n = 1), against time since the start of injection.\n"
+         f"G1 network {SEED} (best field-like network), pre-stimulation state of the registered baseline check (160 m, closed edge, shift +3.0, H 20 m,\nline source). Field: pre-stimulation records processed as in the window analysis, from the field onset on.", fontsize=5.8, color=ST.INK2, va="top")
+print("field curves drawn", nf); ST.save(fig, STEM)
