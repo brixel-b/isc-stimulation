@@ -1,5 +1,6 @@
 """Part A of abl_bb_prereg.md (25 Dec 2026, descriptive; procedure written before running): leave-one-out bridge contributions in the
 field-like networks and bridge type (S1-S3 link or not). Network 27 included from out/scen_k9abl_v20 (its leave-one-out states exist there).
+Fix before any output was written (25 Dec): summary dict keys made strings (the first run stopped at json.dumps on tuple keys; per-bridge lines identical).
 usage (from dfnhm/examples/field_analysis/windows): python3 abl_e1_summary_v1.py -> out/abl_e1_summary_v1.json"""
 import os, sys, json, numpy as np, pandas as pd
 WD = os.path.dirname(os.path.abspath(__file__)); EX = os.path.abspath(os.path.join(WD, "..", "..")); OUTF = os.path.join(EX, "out", "abl_e1_summary_v1.json"); assert not os.path.exists(OUTF)
@@ -42,6 +43,7 @@ for sd, f in NET.items():
         print(sd, h, typ, "L %.1f" % rows[-1]["length"], "contrib dS %+.3f dA %+.3f" % (cS, cA), "key" if key else "", flush=True)
 T = pd.DataFrame(rows)
 summ = dict(n_bridges=len(T), n_key=int(T.key.sum()), share_link_key=float((T.type[T.key] == "S1-S3 link").mean()) if T.key.any() else None,
-            share_link_nonkey=float((T.type[~T.key] == "S1-S3 link").mean()) if (~T.key).any() else None, type_counts=T.groupby(["key", "type"]).size().rename(lambda x: str(x)).to_dict(),
+            share_link_nonkey=float((T.type[~T.key] == "S1-S3 link").mean()) if (~T.key).any() else None, type_counts={f"{"key" if k else "non-key"}|{t}": int(v) for (k, t), v in T.groupby(["key", "type"]).size().items()},
+            key_by_stim={h: int(v) for h, v in T[T.key].groupby("stim").size().items()},
             per_network={int(s): dict(n=int(len(g)), n_key=int(g.key.sum()), key_types=g.type[g.key].tolist()) for s, g in T.groupby("seed")})
 print(json.dumps(summ, indent=1)); json.dump(dict(summary=summ, bridges=rows), open(OUTF, "x"), indent=1, default=str)
