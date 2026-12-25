@@ -1,4 +1,4 @@
-# Scaling-shift sensitivity of the field-like network results — registration DRAFT (25 Dec 2026, not approved, not tagged)
+# Scaling-shift sensitivity of the field-like network results — registration (25 Dec 2026; approved by Bernard 18:50; tag shift-prereg-20261225)
 
 Purpose: test whether the main model results depend on the calibrated scaling shift (+3.0 log T). The shift is one fitted number that
 absorbs 2D connectivity, the single-hole vs cross-hole scale effect and the assumed thickness. The calibration objective is nearly flat
@@ -37,8 +37,8 @@ median over networks). Values at +3.0 (frozen): ΔS −0.06, onset +0.06, s3 +0.
 - Where: Bernard's laptop (16 threads) or a new Hetzner server (to be decided). The cloud workspace (2 cores, jobs stop between replies)
   is only for the smoke test.
 
-## 5. Choices for Bernard
-1. Shifts +2.5 and +3.5 (± 0.5), or a wider pair (+2.0 / +4.0)?
-2. Bridges re-selected at each shift (proposed: tests the whole procedure), or kept at the +3.0 locations (tests only the T level)?
-3. Tolerance "same sign and within a factor 2" — acceptable?
-4. Where to run.
+## 5. Choices decided (Bernard, 25 Dec 18:50)
+1. Shifts +2.5 and +3.5.
+2. Bridges re-selected at each shift with the same rule.
+3. Pass rule as in section 2 (same sign, within half to double the +3.0 value).
+4. Runs on a new Hetzner server (smoke test in the cloud workspace first).
