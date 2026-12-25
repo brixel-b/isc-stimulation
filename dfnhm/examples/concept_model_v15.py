@@ -191,7 +191,7 @@ def build(cfg=CFG, wells=None, verbose=True):
     # ---- optional explicit extra fractures (site model: packed borehole intervals as line sources)
     n_before_extra = sum(len(p['xy']) for p in P)
     for ex in cfg.get('extra_fracs', []):
-        add(np.asarray(ex['xy'], float)[None], ex['logT'], False, False, 90.0, 1, -1, 0.0, 0.0, ex.get('pop', 'borehole'))
+        add(np.asarray(ex['xy'], float)[None], ex['logT'], bool(ex.get('sealed', False)), False, 90.0, 1, -1, 0.0, 0.0, ex.get('pop', 'borehole'))   # 25 Dec: optional sealed flag
     cat = lambda k: np.concatenate([p[k] for p in P])
     xy, keep = clip_xy(cat('xy'), L)
     if wells:

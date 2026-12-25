@@ -118,6 +118,8 @@ def setup(sd):
         wells = {k: (*(0.5 * (IVSEG[k][0] + IVSEG[k][1])), f'x{j}') for j, k in enumerate(IVS)}
     else:
         wells = {k: ((*XY[k], FNAMES.index(STRUCT[k])) if STRUCT[k] else tuple(XY[k])) for k in IVS}
+    if os.environ.get('BRIDGE_FILE'):   # 25 Dec 2026, descriptive test item 4: fixed extra (sealed) fractures; default off
+        cfg['extra_fracs'] = list(cfg.get('extra_fracs', [])) + [dict(xy=np.asarray(b['xy'], float), logT=-15.0, pop='background', sealed=True) for b in json.load(open(os.environ['BRIDGE_FILE']))['pieces']]
     model, info = CM.build(cfg, wells=wells, verbose=False)
     model = HMModel(model.net, model.stress, model.mech, model.fluid, p0=cfg['p0'], interaction='local', stress_transfer=False, verbose=False)
     net, fl, mech = model.net, model.fluid, model.mech
