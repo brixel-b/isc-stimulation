@@ -1,0 +1,228 @@
+{
+ "2.5": {
+  "counts": {
+   "within S1": 7,
+   "within S3": 31,
+   "background": 5,
+   "S1-S3 link": 4
+  },
+  "per_network": {
+   "27": [
+    "within S1",
+    "within S3",
+    "within S3",
+    "within S3",
+    "background",
+    "background"
+   ],
+   "59": [
+    "within S3",
+    "within S3",
+    "within S3"
+   ],
+   "87": [
+    "S1-S3 link",
+    "S1-S3 link",
+    "within S1",
+    "within S1",
+    "within S3",
+    "within S3",
+    "within S3",
+    "background"
+   ],
+   "194": [
+    "within S3",
+    "within S3"
+   ],
+   "199": [
+    "within S3",
+    "within S3",
+    "within S3"
+   ],
+   "202": [
+    "S1-S3 link",
+    "within S1",
+    "within S3",
+    "within S3",
+    "within S3",
+    "within S3",
+    "within S3"
+   ],
+   "218": [
+    "within S1",
+    "within S3",
+    "within S3",
+    "within S1",
+    "background",
+    "background"
+   ],
+   "231": [
+    "S1-S3 link",
+    "within S1",
+    "within S3",
+    "within S3",
+    "within S3"
+   ],
+   "247": [
+    "within S3",
+    "within S3",
+    "within S3",
+    "within S3",
+    "within S3",
+    "within S3",
+    "within S3"
+   ]
+  },
+  "share_within_S3": 0.6595744680851063
+ },
+ "3.0": {
+  "counts": {
+   "within S1": 6,
+   "within S3": 30,
+   "background": 5,
+   "S1-S3 link": 4
+  },
+  "per_network": {
+   "27": [
+    "within S1",
+    "within S3",
+    "within S3",
+    "within S3",
+    "background",
+    "background"
+   ],
+   "59": [
+    "within S3",
+    "within S3",
+    "within S3"
+   ],
+   "87": [
+    "S1-S3 link",
+    "S1-S3 link",
+    "within S1",
+    "within S1",
+    "within S3",
+    "within S3",
+    "within S3",
+    "background"
+   ],
+   "194": [
+    "within S3"
+   ],
+   "199": [
+    "within S3",
+    "within S3",
+    "within S3"
+   ],
+   "202": [
+    "S1-S3 link",
+    "within S1",
+    "within S3",
+    "within S3",
+    "within S3",
+    "within S3",
+    "within S3"
+   ],
+   "218": [
+    "within S1",
+    "within S3",
+    "within S3",
+    "within S1",
+    "background",
+    "background"
+   ],
+   "231": [
+    "S1-S3 link",
+    "within S3",
+    "within S3",
+    "within S3"
+   ],
+   "247": [
+    "within S3",
+    "within S3",
+    "within S3",
+    "within S3",
+    "within S3",
+    "within S3",
+    "within S3"
+   ]
+  },
+  "share_within_S3": 0.6666666666666666
+ },
+ "3.5": {
+  "counts": {
+   "within S1": 7,
+   "within S3": 31,
+   "background": 5,
+   "S1-S3 link": 4
+  },
+  "per_network": {
+   "27": [
+    "within S1",
+    "within S3",
+    "within S3",
+    "within S3",
+    "background",
+    "background"
+   ],
+   "59": [
+    "within S3",
+    "within S3",
+    "within S3"
+   ],
+   "87": [
+    "S1-S3 link",
+    "S1-S3 link",
+    "within S1",
+    "within S1",
+    "within S3",
+    "within S3",
+    "within S3",
+    "background"
+   ],
+   "194": [
+    "within S3",
+    "within S3"
+   ],
+   "199": [
+    "within S3",
+    "within S3",
+    "within S3"
+   ],
+   "202": [
+    "S1-S3 link",
+    "within S1",
+    "within S3",
+    "within S3",
+    "within S3",
+    "within S3",
+    "within S3",
+    "within S3"
+   ],
+   "218": [
+    "within S1",
+    "within S3",
+    "within S3",
+    "within S1",
+    "background",
+    "background"
+   ],
+   "231": [
+    "S1-S3 link",
+    "within S1",
+    "within S3",
+    "within S3",
+    "within S3"
+   ],
+   "247": [
+    "within S3",
+    "within S3",
+    "within S3",
+    "within S3",
+    "within S3",
+    "within S3"
+   ]
+  },
+  "share_within_S3": 0.6595744680851063
+ }
+}
