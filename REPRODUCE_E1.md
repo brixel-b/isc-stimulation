@@ -49,4 +49,5 @@ manifest at the repository root. (25 Dec archive: SHA-256 a6b8a891…df48, 200 j
 Notes: scripts refuse to overwrite existing outputs (new names for new versions). `scen_sig_v3.py` may stop in its final print when a
 signature is undefined (s4 = None); its JSON is written before that and is complete. Bridge selection in K9o is sensitive to
 floating-point ties: 2 of 8 networks chose a different bridge on the workspace than on the server (running log, 25 Dec).
-The segment-aperture `seg_*.npz` files (≈ 440 MB) are not in git; they are listed with SHA-256 in the manifests.
+The segment-aperture `seg_*.npz` files (≈ 440 MB) are in git since 25 Dec (commits b750c124 to f94356e0; manifests
+`MANIFEST_seg_fieldlike_20261225.sha256`, `MANIFEST_seg_e1_rest_20261225.sha256`). See also `REPRODUCE_fieldlike.md`.
