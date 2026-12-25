@@ -1,0 +1,1 @@
+{"model": "v16u8", "seed": 79, "passes": false, "n_disconnected": 12, "disconnected": ["inj1p1>inj2p3", "inj1p1>prp1p1", "inj1p3>inj2p3", "inj1p4>inj2p3", "inj2p4>inj2p3", "inj2p5>inj2p3", "prp1p1>inj1p1", "prp1p1>inj1p4", "prp1p1>inj2p5", "prp1p2>inj2p3", "prp1p3>inj2p3", "prp2p2>inj2p3"]}
