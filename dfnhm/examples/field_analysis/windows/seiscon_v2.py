@@ -25,7 +25,7 @@ def job(seed):
     I = C.setup_env("v16u8", dict(M14_SHIFT=3.0, H=20.0, LINE=1), 160); M = C.Model(I, seed); net = M.fw.m.net; m = M.fw.m
     z = np.load(os.path.join(EX, "out", "scen_gk9_v25", "v16u8", f"seg_{seed}.npz")); assert np.array_equal(net.seg_i, z["seg_i"]); bh = z["bh"].astype(bool)
     si, sj = np.asarray(net.seg_i), np.asarray(net.seg_j); n = len(net.nodes); X = np.asarray(net.nodes); mid = 0.5 * (X[si] + X[sj]); W = {k: int(v) for k, v in net.wells.items()}
-    EV = np.vstack([e for e in M.fw.Z.EV.values() if len(e)])   # v2: events in MODEL coordinates (fw.Z, as scen_v25); v1 used sitesec.EV in site coordinates (offset ~40 m); from scipy.spatial import cKDTree; dev = cKDTree(EV).query(mid)[0]
+    EV = np.vstack([e for e in M.fw.Z.EV.values() if len(e)]); from scipy.spatial import cKDTree; dev = cKDTree(EV).query(mid)[0]   # v2: events in MODEL coordinates (fw.Z, as scen_v25)
     key = np.minimum(si, sj).astype(np.int64) * n + np.maximum(si, sj); TL = {}; TREES = {}
     for st in ("pre", "GK9o"):
         tl = np.log10(m.fluid.rho_g * z[f"b_{st}"] ** 3 / (12 * m.fluid.mu)); TL[st] = tl; w = np.where(bh, tl.max() + 5, tl); cost = (w.max() + 1) - w
