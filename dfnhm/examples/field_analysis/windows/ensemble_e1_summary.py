@@ -5,7 +5,13 @@ D = sys.argv[1]; EX = os.path.abspath(os.path.join(os.path.dirname(os.path.abspa
 SIGF = os.path.join(D, 'v16u8_signatures_v3.json')
 R = {int(os.path.basename(f)[1:-5]): json.load(open(f)) for f in glob.glob(os.path.join(D, 'v16u8', 'r*.json'))}
 passing = sorted(s for s, r in R.items() if r.get('passes', True))
-if not os.path.exists(SIGF): subprocess.run([sys.executable, os.path.join(EX, 'field_analysis', 'windows', 'scen_sig_v3.py'), D, 'v16u8'], check=True, cwd=EX)
+PD = os.path.join(D, 'passing'); SIGF = os.path.join(PD, 'v16u8_signatures_v3.json')   # scen_sig_v3 reads every r*.json: run it on the passing records only
+if not os.path.exists(SIGF):
+    os.makedirs(os.path.join(PD, 'v16u8'), exist_ok=True)
+    for sd in passing:
+        dst = os.path.join(PD, 'v16u8', f'r{sd}.json')
+        if not os.path.exists(dst): os.symlink(os.path.abspath(os.path.join(D, 'v16u8', f'r{sd}.json')), dst)
+    subprocess.run([sys.executable, os.path.join(EX, 'field_analysis', 'windows', 'scen_sig_v3.py'), PD, 'v16u8'], check=True, cwd=EX)
 SG = json.load(open(SIGF))
 O = pd.read_csv(os.path.join(EX, 'out', 'onset', 'pairs.csv')); O = O[np.isfinite(O.dlog_ton)]; FO = {f'{a}>{b}': d for a, b, d in zip(O.source, O.obs, O.dlog_ton)}
 rows, pp = [], []
