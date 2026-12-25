@@ -1,0 +1,92 @@
+27 {'sim_on': 85, 'sim_D': 16, 'field_on': 54} {'S1': {'sim_on': 0.267, 'sim_D': 0.724, 'field_on': 0.218}, 'S3': {'sim_on': 0.331, 'sim_D': 0.619, 'field_on': 0.263}, 'background': {'sim_on': 0.324, 'sim_D': 0.741, 'field_on': 0.289}, 'bridges': {'sim_on': 0.423, 'sim_D': 0.79, 'field_on': 0.301}}
+59 {'sim_on': 97, 'sim_D': 19, 'field_on': 54} {'S1': {'sim_on': 0.123, 'sim_D': 0.748, 'field_on': 0.286}, 'S3': {'sim_on': 0.153, 'sim_D': 0.602, 'field_on': 0.253}, 'background': {'sim_on': 0.163, 'sim_D': 0.722, 'field_on': 0.241}, 'bridges': {'sim_on': 0.169, 'sim_D': 0.703, 'field_on': 0.273}}
+87 {'sim_on': 65, 'sim_D': 15, 'field_on': 54} {'S1': {'sim_on': 0.153, 'sim_D': 0.515, 'field_on': 0.851}, 'S3': {'sim_on': 0.213, 'sim_D': 0.433, 'field_on': 0.851}, 'background': {'sim_on': 0.184, 'sim_D': 0.453, 'field_on': 0.851}, 'bridges': {'sim_on': 0.163, 'sim_D': 0.435, 'field_on': 0.851}}
+194 {'sim_on': 92, 'sim_D': 18, 'field_on': 54} {'S1': {'sim_on': 0.055, 'sim_D': 0.586, 'field_on': 0.264}, 'S3': {'sim_on': 0.053, 'sim_D': 0.466, 'field_on': 0.255}, 'background': {'sim_on': 0.049, 'sim_D': 0.402, 'field_on': 0.257}, 'bridges': {'sim_on': 0.081, 'sim_D': 0.437, 'field_on': 0.293}}
+202 {'sim_on': 84, 'sim_D': 21, 'field_on': 54} {'S1': {'sim_on': 0.257, 'sim_D': 0.773, 'field_on': 0.288}, 'S3': {'sim_on': 0.261, 'sim_D': 0.573, 'field_on': 0.275}, 'background': {'sim_on': 0.414, 'sim_D': 0.731, 'field_on': 0.192}, 'bridges': {'sim_on': 0.351, 'sim_D': 0.755, 'field_on': 0.231}}
+199 {'sim_on': 86, 'sim_D': 20, 'field_on': 54} {'S1': {'sim_on': 0.012, 'sim_D': 0.631, 'field_on': 0.122}, 'S3': {'sim_on': 0.022, 'sim_D': 0.482, 'field_on': 0.138}, 'background': {'sim_on': 0.015, 'sim_D': 0.552, 'field_on': 0.141}, 'bridges': {'sim_on': 0.039, 'sim_D': 0.308, 'field_on': 0.155}}
+218 {'sim_on': 88, 'sim_D': 18, 'field_on': 54} {'S1': {'sim_on': 0.097, 'sim_D': 0.948, 'field_on': 0.146}, 'S3': {'sim_on': 0.053, 'sim_D': 0.71, 'field_on': 0.146}, 'background': {'sim_on': 0.062, 'sim_D': 0.792, 'field_on': 0.146}, 'bridges': {'sim_on': 0.115, 'sim_D': 0.405, 'field_on': 0.145}}
+231 {'sim_on': 68, 'sim_D': 14, 'field_on': 54} {'S1': {'sim_on': 0.125, 'sim_D': 0.601, 'field_on': 0.067}, 'S3': {'sim_on': 0.168, 'sim_D': 0.542, 'field_on': 0.079}, 'background': {'sim_on': 0.123, 'sim_D': 0.588, 'field_on': 0.066}, 'bridges': {'sim_on': 0.214, 'sim_D': 0.595, 'field_on': 0.065}}
+247 {'sim_on': 80, 'sim_D': 15, 'field_on': 54} {'S1': {'sim_on': 0.131, 'sim_D': 0.477, 'field_on': 0.269}, 'S3': {'sim_on': 0.194, 'sim_D': 0.386, 'field_on': 0.274}, 'background': {'sim_on': 0.365, 'sim_D': 0.389, 'field_on': 0.366}, 'bridges': {'sim_on': 0.299, 'sim_D': 0.291, 'field_on': 0.32}}
+{
+"S1": {
+"sim_on": {
+"median": 0.12510981069080915,
+"min": 0.011970061065981212,
+"max": 0.26737969842155346,
+"n": 9
+},
+"sim_D": {
+"median": 0.6310903560787289,
+"min": 0.4770467561779638,
+"max": 0.9483413517820032,
+"n": 9
+},
+"field_on": {
+"median": 0.2638700366393165,
+"min": 0.06677135321432108,
+"max": 0.8507019175322553,
+"n": 9
+}
+},
+"S3": {
+"sim_on": {
+"median": 0.16802508958348114,
+"min": 0.021663166391285037,
+"max": 0.3308581677708978,
+"n": 9
+},
+"sim_D": {
+"median": 0.5420796167740131,
+"min": 0.38641974926065337,
+"max": 0.7096478870939343,
+"n": 9
+},
+"field_on": {
+"median": 0.25489363795434944,
+"min": 0.0786811480180845,
+"max": 0.8507019175322553,
+"n": 9
+}
+},
+"background": {
+"sim_on": {
+"median": 0.1633447873577926,
+"min": 0.014901014725297779,
+"max": 0.4135906947155416,
+"n": 9
+},
+"sim_D": {
+"median": 0.5883224663361478,
+"min": 0.3888840925883217,
+"max": 0.7922530441997252,
+"n": 9
+},
+"field_on": {
+"median": 0.24063940417092985,
+"min": 0.06649162221040171,
+"max": 0.8507019175322554,
+"n": 9
+}
+},
+"bridges": {
+"sim_on": {
+"median": 0.16926378225806035,
+"min": 0.03907558776694452,
+"max": 0.42265719706393606,
+"n": 9
+},
+"sim_D": {
+"median": 0.43712195067868664,
+"min": 0.2905978154179191,
+"max": 0.7900538580862231,
+"n": 9
+},
+"field_on": {
+"median": 0.2725756136595393,
+"min": 0.06471610647054454,
+"max": 0.8507019175322553,
+"n": 9
+}
+}
+}
+exit 0
