@@ -14,4 +14,7 @@
 *.cfg   text eol=lf
 .gitignore      text eol=lf
 .gitattributes  text eol=lf
-# Windows batch files are left exactly as they are (two are CRLF, two LF).
+# Windows batch files: checked out with CRLF on Windows, as before (cmd.exe can mishandle LF-only batch files).
+# The two stored with CRLF stay byte-exact; the two stored with LF are converted to CRLF on checkout only.
+dfnhm/examples/run_all_inv1_field.bat  text eol=crlf
+dfnhm/examples/run_inv1_ext.bat        text eol=crlf
