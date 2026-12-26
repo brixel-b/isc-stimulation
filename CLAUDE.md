@@ -39,3 +39,16 @@ Field-led paper on stimulation-induced permeability and inter-well connectivity 
 ## Running long jobs
 The cloud workspace has 2 cores; background jobs stop when a reply ends, so run in the foreground (≤ ~600 s per call)
 or on the Hetzner server / laptop with the `REPRODUCE_*.md` instructions.
+
+## Two machines: Windows 11 and Debian 13 (added 26 Dec 2026)
+The repository is used from Bernard's Windows laptop and a Debian laptop, synced through GitHub, plus the cloud workspace.
+- Environments: conda (Miniforge), not uv, because the statistics need R. Python: `environment.yml` (env `isc`, sets
+  `PYTHONUTF8=1`). R: `environment-r.yml` (env `isc-r`, R 4.3.3 as used for the results). Both solve on win-64 and linux-64.
+- Paths in new scripts: `pathlib` via `paths.py` at the repository root (`ROOT`, `EX`, `OUT`, `FIG`); folders outside the
+  repository through environment variables (`data_dir("FLD3_RAW")`). No hardcoded `/home/...`, `/tmp/...` or `C:\...`.
+  Open text files with `encoding="utf-8"`.
+- Older scripts of record hardcode cloud paths (`/home/claude/...`) and are frozen: do not edit them; write a new version.
+- Line endings: `.gitattributes` keeps data and outputs byte-exact (no conversion) and source files LF on both systems,
+  so the SHA-256 manifests verify everywhere. Do not set `core.autocrlf`.
+- Linux-only: `chattr` (freezing outputs; on Windows use the manifests alone), `v3d/` (pydfnworks).
+  Windows-only: `*.bat` launchers.

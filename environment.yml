@@ -7,6 +7,9 @@
 #   mamba env create -f environment.yml
 #   mamba activate isc
 # Update later after editing this file:  mamba env update -f environment.yml --prune
+# R (mixed models) is a separate environment: environment-r.yml (env isc-r).
+# Python runs in UTF-8 mode in this environment (PYTHONUTF8=1, below): open() without encoding= reads and writes UTF-8
+# on Windows as on Linux, without editing the frozen scripts.
 # Not included: pydfnworks (only v3d/, Linux-only build) and playwright (only figures_out/shot_pub3d.py).
 name: isc
 channels:
@@ -22,9 +25,5 @@ dependencies:
   - statsmodels=0.15
   - openpyxl=3.1
   - git
-  # R for the mixed models (lme4 + lmerTest, Kenward-Roger via pbkrtest)
-  - r-base=4.3
-  - r-lme4
-  - r-lmertest
-  - r-pbkrtest
-  - r-jsonlite
+variables:
+  PYTHONUTF8: "1"

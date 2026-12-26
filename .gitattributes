@@ -1,0 +1,17 @@
+# Line endings for working on Windows and Linux (26 Dec 2026).
+# Default: no conversion. Data, outputs, figures and frozen results stay byte-exact on both systems,
+# so the SHA-256 manifests (MANIFEST_*.sha256) verify on Windows as on Linux.
+* -text
+# Source and text files we edit: always LF in the repository and in the working copy, on both systems.
+# (All of these are LF in the repository already, so adding this changes no file.)
+*.py    text eol=lf
+*.md    text eol=lf
+*.sh    text eol=lf
+*.R     text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.toml  text eol=lf
+*.cfg   text eol=lf
+.gitignore      text eol=lf
+.gitattributes  text eol=lf
+# Windows batch files are left exactly as they are (two are CRLF, two LF).

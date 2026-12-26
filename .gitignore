@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 # PNG-only figures from 25 Dec 2026 (Bernard); vector PDFs only for submission, made with ISC_PDF=1 and added deliberately (git add -f)
 *.pdf
+# Virtual environments and local secrets (26 Dec 2026)
+.venv/
+venv/
+.env
+.env.*
