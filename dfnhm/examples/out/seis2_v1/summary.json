@@ -1,0 +1,23 @@
+{
+ "A": {
+  "verdict": "BRIDGES INSIDE THE EVENT CLOUD",
+  "n_included": 9,
+  "n_p_lt_005": 8,
+  "n_p_gt_095": 0
+ },
+ "B": {
+  "rho": -0.48571428571428577,
+  "p": 0.3287230320699708,
+  "rho_Mc": -0.48571428571428577,
+  "p_Mc": 0.3287230320699708,
+  "verdict": "NO CLEAR RELATION",
+  "S1": {
+   "median_log_eta": -5.443126544899745,
+   "median_gain": 1.2701438870945436
+  },
+  "S3": {
+   "median_log_eta": -4.16970317466393,
+   "median_gain": 0.2699479103847775
+  }
+ }
+}
