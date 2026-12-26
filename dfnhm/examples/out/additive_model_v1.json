@@ -1,0 +1,522 @@
+{
+ "note": "descriptive; not pre-registered",
+ "mu_Pa_s": {
+  "grimsel": 0.0012,
+  "bedretto": 0.001
+ },
+ "grimsel": {
+  "intervals": [
+   "inj1p1",
+   "inj1p2",
+   "inj1p3",
+   "inj1p4",
+   "inj1p5",
+   "inj2p1"
+  ],
+  "logT0": [
+   -6.387,
+   -8.94,
+   -7.468,
+   -6.575,
+   -9.334,
+   -8.351
+  ],
+  "G_original": [
+   0.786,
+   1.833,
+   1.049,
+   0.785,
+   2.305,
+   1.761
+  ],
+  "G_refit": [
+   0.827,
+   1.058,
+   0.295,
+   0.245,
+   2.102,
+   1.482
+  ],
+  "sG_refit_halfrange": [
+   0.564,
+   0.743,
+   0.184,
+   0.228,
+   0.193,
+   0.292
+  ],
+  "original": {
+   "label": "Grimsel original gains",
+   "n": 6,
+   "b0_um": [
+    84.4,
+    11.9,
+    36.8,
+    73.1,
+    8.8,
+    18.7
+   ],
+   "b1_um": [
+    154.4,
+    48.6,
+    82.4,
+    133.5,
+    51.6,
+    72.2
+   ],
+   "db_um": [
+    69.9,
+    36.7,
+    45.6,
+    60.4,
+    42.8,
+    53.5
+   ],
+   "sdb_um": [
+    9.9,
+    13.3,
+    13.7,
+    10.1,
+    9.5,
+    14.2
+   ],
+   "db_weighted_mean_um": 53.0,
+   "chi2_const_db": 6.4,
+   "dof": 5,
+   "p_const_db": 0.26721106650586346,
+   "slope_G_vs_logT0": -0.505,
+   "slope_se": 0.054,
+   "slope_p": 0.0007219111237975908,
+   "R2": 0.956,
+   "spearman_rho": -0.943,
+   "spearman_p": 0.004804664723032055,
+   "const_db_fit_um": 45.8,
+   "const_db_rms_log": 0.158,
+   "mult_rms_log": 0.579,
+   "power_increment": {
+    "A_um_at_bref": 50.2,
+    "bref_um": 27.6,
+    "p": 0.2,
+    "p_se": 0.08,
+    "rms_log": 0.102
+   }
+  },
+  "refit": {
+   "label": "Grimsel adopted refit gains",
+   "n": 6,
+   "b0_um": [
+    84.4,
+    11.9,
+    36.8,
+    73.1,
+    8.8,
+    18.7
+   ],
+   "b1_um": [
+    159.3,
+    26.8,
+    46.2,
+    88.2,
+    44.1,
+    58.3
+   ],
+   "db_um": [
+    74.9,
+    14.9,
+    9.3,
+    15.1,
+    35.3,
+    39.6
+   ],
+   "sdb_um": [
+    69.4,
+    15.4,
+    8.7,
+    15.4,
+    8.0,
+    14.7
+   ],
+   "db_weighted_mean_um": 23.8,
+   "chi2_const_db": 7.2,
+   "dof": 5,
+   "p_const_db": 0.20853382959830274,
+   "slope_G_vs_logT0": -0.453,
+   "slope_se": 0.181,
+   "slope_p": 0.0667536765494454,
+   "R2": 0.61,
+   "spearman_rho": -0.771,
+   "spearman_p": 0.07239650145772594,
+   "const_db_fit_um": 26.4,
+   "const_db_rms_log": 0.372,
+   "mult_rms_log": 0.651,
+   "power_increment": {
+    "A_um_at_bref": 25.8,
+    "bref_um": 27.6,
+    "p": -0.03,
+    "p_se": 0.43,
+    "rms_log": 0.372
+   }
+  }
+ },
+ "bedretto": {
+  "intervals": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "logT0": [
+   -6.523,
+   -7.481,
+   -7.387,
+   -7.745,
+   -7.252,
+   -7.721,
+   -6.076,
+   -8.638
+  ],
+  "G": [
+   -0.115,
+   0.843,
+   -0.251,
+   -0.079,
+   -0.146,
+   -0.2,
+   0.0,
+   1.386
+  ],
+  "sigma_assumed_log": 0.2,
+  "all8": {
+   "label": "Bedretto all 8",
+   "n": 8,
+   "b0_um": [
+    71.6,
+    34.3,
+    36.9,
+    28.0,
+    40.9,
+    28.5,
+    100.9,
+    14.1
+   ],
+   "b1_um": [
+    65.5,
+    65.5,
+    30.4,
+    26.4,
+    36.6,
+    24.5,
+    100.9,
+    40.9
+   ],
+   "db_um": [
+    -6.1,
+    31.2,
+    -6.5,
+    -1.7,
+    -4.3,
+    -4.1,
+    0.0,
+    26.8
+   ],
+   "sdb_um": [
+    20.6,
+    18.2,
+    9.9,
+    8.2,
+    11.6,
+    7.8,
+    31.0,
+    11.1
+   ],
+   "db_weighted_mean_um": 1.7,
+   "chi2_const_db": 9.6,
+   "dof": 7,
+   "p_const_db": 0.2151607657395887,
+   "slope_G_vs_logT0": -0.44,
+   "slope_se": 0.256,
+   "slope_p": 0.13644769384903616,
+   "R2": 0.33,
+   "spearman_rho": -0.262,
+   "spearman_p": 0.530922861565801,
+   "const_db_fit_um": 8.1,
+   "const_db_rms_log": 0.485,
+   "mult_rms_log": 0.561,
+   "power_increment": {
+    "A_um_at_bref": 0.0,
+    "bref_um": 37.9,
+    "p": -16.72,
+    "p_se": 0.0,
+    "rms_log": 0.327
+   }
+  },
+  "reactivated": "intervals 8 and 14 increased; 13 highest T0, unchanged; others small decreases within stated fitting uncertainty"
+ },
+ "achtziger_forward": {
+  "assumption": "k = b^3/(12 s): one equivalent fracture per spacing s; database has no pre/post pairs",
+  "by_depth": {
+   "0.3-1 km": {
+    "n": 9958,
+    "median_logk": -16.18,
+    "iqr_logk": [
+     -17.01,
+     -15.24
+    ],
+    "s0.1_db26": {
+     "b0_median_um": 4.3,
+     "G_median": 2.54,
+     "G_p10_p90": [
+      0.96,
+      3.92
+     ],
+     "frac_G_gt1": 0.894,
+     "spread_logk_before_after": [
+      1.5,
+      0.45
+     ]
+    },
+    "s0.1_db46": {
+     "b0_median_um": 4.3,
+     "G_median": 3.2,
+     "G_p10_p90": [
+      1.4,
+      4.63
+     ],
+     "frac_G_gt1": 0.939,
+     "spread_logk_before_after": [
+      1.5,
+      0.34
+     ]
+    },
+    "s1_db26": {
+     "b0_median_um": 9.3,
+     "G_median": 1.74,
+     "G_p10_p90": [
+      0.53,
+      2.99
+     ],
+     "frac_G_gt1": 0.792,
+     "spread_logk_before_after": [
+      1.5,
+      0.64
+     ]
+    },
+    "s1_db46": {
+     "b0_median_um": 9.3,
+     "G_median": 2.32,
+     "G_p10_p90": [
+      0.83,
+      3.67
+     ],
+     "frac_G_gt1": 0.876,
+     "spread_logk_before_after": [
+      1.5,
+      0.5
+     ]
+    },
+    "s10_db26": {
+     "b0_median_um": 20.0,
+     "G_median": 1.08,
+     "G_p10_p90": [
+      0.28,
+      2.13
+     ],
+     "frac_G_gt1": 0.543,
+     "spread_logk_before_after": [
+      1.5,
+      0.84
+     ]
+    },
+    "s10_db46": {
+     "b0_median_um": 20.0,
+     "G_median": 1.55,
+     "G_p10_p90": [
+      0.45,
+      2.76
+     ],
+     "frac_G_gt1": 0.746,
+     "spread_logk_before_after": [
+      1.5,
+      0.69
+     ]
+    }
+   },
+   "1-3 km": {
+    "n": 4702,
+    "median_logk": -17.43,
+    "iqr_logk": [
+     -17.51,
+     -17.32
+    ],
+    "s0.1_db26": {
+     "b0_median_um": 1.6,
+     "G_median": 3.68,
+     "G_p10_p90": [
+      3.06,
+      3.9
+     ],
+     "frac_G_gt1": 0.995,
+     "spread_logk_before_after": [
+      0.65,
+      0.12
+     ]
+    },
+    "s0.1_db46": {
+     "b0_median_um": 1.6,
+     "G_median": 4.39,
+     "G_p10_p90": [
+      3.75,
+      4.61
+     ],
+     "frac_G_gt1": 0.997,
+     "spread_logk_before_after": [
+      0.65,
+      0.09
+     ]
+    },
+    "s1_db26": {
+     "b0_median_um": 3.5,
+     "G_median": 2.77,
+     "G_p10_p90": [
+      2.2,
+      2.97
+     ],
+     "frac_G_gt1": 0.982,
+     "spread_logk_before_after": [
+      0.65,
+      0.19
+     ]
+    },
+    "s1_db46": {
+     "b0_median_um": 3.5,
+     "G_median": 3.44,
+     "G_p10_p90": [
+      2.83,
+      3.65
+     ],
+     "frac_G_gt1": 0.993,
+     "spread_logk_before_after": [
+      0.65,
+      0.14
+     ]
+    },
+    "s10_db26": {
+     "b0_median_um": 7.6,
+     "G_median": 1.93,
+     "G_p10_p90": [
+      1.45,
+      2.12
+     ],
+     "frac_G_gt1": 0.967,
+     "spread_logk_before_after": [
+      0.65,
+      0.27
+     ]
+    },
+    "s10_db46": {
+     "b0_median_um": 7.6,
+     "G_median": 2.54,
+     "G_p10_p90": [
+      1.99,
+      2.74
+     ],
+     "frac_G_gt1": 0.979,
+     "spread_logk_before_after": [
+      0.65,
+      0.21
+     ]
+    }
+   },
+   ">3 km": {
+    "n": 11,
+    "median_logk": -16.42,
+    "iqr_logk": [
+     -16.79,
+     -15.5
+    ],
+    "s0.1_db26": {
+     "b0_median_um": 3.6,
+     "G_median": 2.75,
+     "G_p10_p90": [
+      1.61,
+      4.26
+     ],
+     "frac_G_gt1": 0.909,
+     "spread_logk_before_after": [
+      1.49,
+      0.35
+     ]
+    },
+    "s0.1_db46": {
+     "b0_median_um": 3.6,
+     "G_median": 3.43,
+     "G_p10_p90": [
+      2.18,
+      4.98
+     ],
+     "frac_G_gt1": 0.909,
+     "spread_logk_before_after": [
+      1.49,
+      0.24
+     ]
+    },
+    "s1_db26": {
+     "b0_median_um": 7.7,
+     "G_median": 1.92,
+     "G_p10_p90": [
+      0.99,
+      3.31
+     ],
+     "frac_G_gt1": 0.727,
+     "spread_logk_before_after": [
+      1.49,
+      0.53
+     ]
+    },
+    "s1_db46": {
+     "b0_median_um": 7.7,
+     "G_median": 2.53,
+     "G_p10_p90": [
+      1.44,
+      4.01
+     ],
+     "frac_G_gt1": 0.909,
+     "spread_logk_before_after": [
+      1.49,
+      0.39
+     ]
+    },
+    "s10_db26": {
+     "b0_median_um": 16.6,
+     "G_median": 1.23,
+     "G_p10_p90": [
+      0.55,
+      2.43
+     ],
+     "frac_G_gt1": 0.636,
+     "spread_logk_before_after": [
+      1.49,
+      0.73
+     ]
+    },
+    "s10_db46": {
+     "b0_median_um": 16.6,
+     "G_median": 1.73,
+     "G_p10_p90": [
+      0.86,
+      3.08
+     ],
+     "frac_G_gt1": 0.727,
+     "spread_logk_before_after": [
+      1.49,
+      0.58
+     ]
+    }
+   }
+  }
+ }
+}
