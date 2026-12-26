@@ -14,7 +14,5 @@
 *.cfg   text eol=lf
 .gitignore      text eol=lf
 .gitattributes  text eol=lf
-# Windows batch files: checked out with CRLF on Windows, as before (cmd.exe can mishandle LF-only batch files).
-# The two stored with CRLF stay byte-exact; the two stored with LF are converted to CRLF on checkout only.
-dfnhm/examples/run_all_inv1_field.bat  text eol=crlf
-dfnhm/examples/run_inv1_ext.bat        text eol=crlf
+# Windows batch files: left byte-exact like data (two are CRLF, two LF). The two LF ones are listed in a manifest
+# (MANIFEST_v13_final_all) and have no labels or goto, so cmd.exe runs them correctly with LF endings.
