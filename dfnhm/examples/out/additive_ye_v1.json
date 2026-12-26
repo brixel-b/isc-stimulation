@@ -1,0 +1,132 @@
+{
+ "source": "Ye & Ghassemi 2018 Table 2",
+ "P_MPa": [
+  8,
+  12,
+  16,
+  20,
+  24
+ ],
+ "samples": {
+  "SW-T1": {
+   "JRC": 15.32,
+   "b0_um_at8": 1.63,
+   "logT0_at8": -11.45,
+   "db_um_byP": [
+    1.73,
+    1.81,
+    1.87,
+    1.95,
+    2.09
+   ],
+   "G_at8": 0.94,
+   "G_byP": [
+    0.94,
+    0.99,
+    1.0,
+    1.01,
+    1.04
+   ],
+   "sn_drop_at_same_P_MPa": 24.3,
+   "residual_dn_um": 113.0,
+   "residual_ds_um": 521.0,
+   "db_over_dn": 0.0153,
+   "hydraulic_dilation_angle_deg": 0.19,
+   "mechanical_dilation_angle_deg": 12.2,
+   "same_stress": null
+  },
+  "SW-T2": {
+   "JRC": 14.63,
+   "b0_um_at8": 2.11,
+   "logT0_at8": -11.12,
+   "db_um_byP": [
+    2.1,
+    2.11,
+    2.14,
+    2.08,
+    1.85
+   ],
+   "G_at8": 0.9,
+   "G_byP": [
+    0.9,
+    0.9,
+    0.9,
+    0.84,
+    0.68
+   ],
+   "sn_drop_at_same_P_MPa": 27.6,
+   "residual_dn_um": 130.0,
+   "residual_ds_um": 552.0,
+   "db_over_dn": 0.0162,
+   "hydraulic_dilation_angle_deg": 0.218,
+   "mechanical_dilation_angle_deg": 13.3,
+   "same_stress": null
+  },
+  "SW-S3": {
+   "JRC": 1.96,
+   "b0_um_at8": 1.22,
+   "logT0_at8": -11.83,
+   "db_um_byP": [
+    0.42,
+    0.45,
+    0.48,
+    0.46,
+    0.56
+   ],
+   "G_at8": 0.39,
+   "G_byP": [
+    0.39,
+    0.41,
+    0.44,
+    0.41,
+    0.48
+   ],
+   "sn_drop_at_same_P_MPa": 6.9,
+   "residual_dn_um": 41.0,
+   "residual_ds_um": 73.0,
+   "db_over_dn": 0.0102,
+   "hydraulic_dilation_angle_deg": 0.33,
+   "mechanical_dilation_angle_deg": 29.3,
+   "same_stress": {
+    "load_P": 24,
+    "load_sn": 23.42,
+    "unload_P": 12,
+    "unload_sn": 22.86,
+    "db_um": 0.41
+   }
+  },
+  "SW-S4": {
+   "JRC": 1.19,
+   "b0_um_at8": 0.74,
+   "logT0_at8": -12.48,
+   "db_um_byP": [
+    0.0,
+    0.02,
+    0.02,
+    0.02,
+    0.04
+   ],
+   "G_at8": 0.0,
+   "G_byP": [
+    0.0,
+    0.03,
+    0.03,
+    0.03,
+    0.06
+   ],
+   "sn_drop_at_same_P_MPa": 5.9,
+   "residual_dn_um": 32.0,
+   "residual_ds_um": 79.0,
+   "db_over_dn": 0.0,
+   "hydraulic_dilation_angle_deg": 0.0,
+   "mechanical_dilation_angle_deg": 22.1,
+   "same_stress": {
+    "load_P": 20,
+    "load_sn": 22.92,
+    "unload_P": 12,
+    "unload_sn": 22.82,
+    "db_um": -0.06
+   }
+  }
+ }
+}
