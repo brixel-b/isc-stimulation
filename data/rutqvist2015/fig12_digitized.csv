@@ -1,0 +1,13 @@
+# Rutqvist (2015) Geofluids 15:48-66, doi 10.1111/gfl.12089, Fig. 12 (from Rutqvist 2004): measured geometric-mean log pre-to-post
+# air-permeability change ratio vs log initial permeability, three niches (3107, 3560, 4788), Yucca Mountain ESF, welded tuff
+# (Tptpmn, Tptpll); 30 cm packer sections ~0.65-1 m above niches excavated by alpine miner (Wang et al. 2001).
+# Digitized 27 Dec 2026 from the PDF page rendered at 400 dpi: marker centroids by colour segmentation; axes from frame lines
+# (x: -15 at px 154.5, -9 at px 1242; y: 3 at px 50.5, -1 at px 825.5). Digitizing error ~0.01 log units in both axes.
+# sd = bin standard deviation (symmetric dashes); lower dash of bin 5 is off the plot (mean - sd < -1). n per bin not given.
+log_k0_m2,log_change_ratio,sd
+-14.319,1.599,0.753
+-13.489,1.413,0.639
+-12.562,0.931,0.488
+-11.627,0.517,0.546
+-10.604,-0.068,1.419
+-9.373,0.094,0.764
