@@ -41,6 +41,8 @@ is closest to the field mean, +1.15. This uses only the INJ1-1 and INJ1-2 amplit
   4. Side effects: for the INJ1-4 and INJ1-1 sources, ρ / sign / RMS of onset changes against the field, vs GK9o. A level that
      matches INJ2-4 but worsens these (ρ down by more than 0.2) is reported as such.
   5. All five levels shown, not only the calibrated one, so the dependence on b_c is visible.
+  6. Held-out check (added 28 Dec before tagging, Bernard 12:41): INJ1-5 is not used in the calibration; its dp change at 1200 s
+     (field +0.41) and onset change (field +0.66) are reported as an independent prediction.
 - Plausibility check (reported): the channel's share of the INJ2-4 rate and the implied transmissivity of the channel, compared with
   the largest post-stimulation interval transmissivities.
 
