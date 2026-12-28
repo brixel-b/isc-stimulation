@@ -1,0 +1,61 @@
+{
+ "status": "DESCRIPTIVE re-run on same-method inputs; not the pre-registered test until amended",
+ "eq": {
+  "primary": {
+   "n": 9,
+   "rho_C": 0.008403658068160179,
+   "p_exact": 0.4947089947089947,
+   "n_permutations": 362880,
+   "rho_negD": 0.11666666666666665,
+   "delta": -0.10826300859850647,
+   "jackknife_se": 0.4426127320922116,
+   "ci95": [
+    -1.12892979909716,
+    0.912403781900147
+   ],
+   "williams_t": -0.3607536508879792,
+   "williams_p_one_sided": 0.6346777246359627,
+   "P1": "NOT SUPPORTED",
+   "P2": "NOT SUPPORTED"
+  },
+  "S1_signed": {
+   "rho_C": -0.34454998079456733,
+   "rho_negD": 0.03333333333333333
+  },
+  "rho_abs_negD_unstim": 0.11666666666666665,
+  "rho_abs_negD_all": 0.22500188963681178,
+  "PRP": {
+   "rho_C2": 0.14285714285714288,
+   "rho_negD": 0.08571428571428573
+  }
+ },
+ "meas": {
+  "primary": {
+   "n": 9,
+   "rho_C": 0.4033755872716886,
+   "p_exact": 0.14015652557319225,
+   "n_permutations": 362880,
+   "rho_negD": 0.65,
+   "delta": -0.24662441272831143,
+   "jackknife_se": 0.12377350257992101,
+   "ci95": [
+    -0.5320466215063128,
+    0.038797796049689914
+   ],
+   "williams_t": -1.071735734411513,
+   "williams_p_one_sided": 0.8374786462135216,
+   "P1": "NOT SUPPORTED",
+   "P2": "NOT SUPPORTED"
+  },
+  "S1_signed": {
+   "rho_C": -0.3697609549990479,
+   "rho_negD": 0.06666666666666667
+  },
+  "rho_abs_negD_unstim": 0.65,
+  "rho_abs_negD_all": 0.6823827800460686,
+  "PRP": {
+   "rho_C2": 0.5428571428571429,
+   "rho_negD": 0.4285714285714286
+  }
+ }
+}
