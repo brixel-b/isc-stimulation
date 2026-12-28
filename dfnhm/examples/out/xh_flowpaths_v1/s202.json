@@ -1,0 +1,677 @@
+{
+ "seed": 202,
+ "sources": {
+  "inj1p4": {
+   "pre": {
+    "Q": 3.8314436068276336e-08,
+    "L_flow": 1205.2770868478474,
+    "n_frac_flow": 537,
+    "d_Q": 0.027734978002244778,
+    "L90": 0.05559538072818621,
+    "share": {
+     "S1": 0.1736669215730462,
+     "S3": 0.733583793444926,
+     "bg": 0.0927492849611301,
+     "bridge": 2.0897702583626417e-11
+    },
+    "inv_binding_logT": -7.245440668935322,
+    "inv_binding_r": 19.02617275752519,
+    "inv_binding_seg": 5023,
+    "inv_binding_zone": "S3",
+    "n_inv25": 1842,
+    "pairs": {
+     "inj1p1": {
+      "bottleneck_logT": -8.058086350446965,
+      "binding_seg": 2866,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.808149353392745,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj1p2": {
+      "bottleneck_logT": -6.843089986991943,
+      "binding_seg": 1283,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -10.608962565634803,
+      "inv_step": 1140,
+      "inv_logT": -6.843089986991943
+     },
+     "inj1p3": {
+      "bottleneck_logT": -6.292688614152696,
+      "binding_seg": 5151,
+      "binding_is_bridge": false,
+      "binding_zone": "S3",
+      "logC": -10.596213636073172,
+      "inv_step": 935,
+      "inv_logT": -6.292688614152696
+     },
+     "inj1p5": {
+      "bottleneck_logT": -7.288242509439325,
+      "binding_seg": 411,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.010038690203448,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj2p1": {
+      "bottleneck_logT": -8.058086350446965,
+      "binding_seg": 2866,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -12.0279515277581,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj2p2": {
+      "bottleneck_logT": -7.7225436532089375,
+      "binding_seg": 1330,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.359237343482494,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj2p3": {
+      "bottleneck_logT": -7.9382228893618185,
+      "binding_seg": 24154,
+      "binding_is_bridge": false,
+      "binding_zone": "bg",
+      "logC": -10.709537769828652,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj2p4": {
+      "bottleneck_logT": -9.318258613089613,
+      "binding_seg": 16853,
+      "binding_is_bridge": false,
+      "binding_zone": "S3",
+      "logC": -12.57058608327482,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj2p5": {
+      "bottleneck_logT": -6.207945374312168,
+      "binding_seg": 3906,
+      "binding_is_bridge": false,
+      "binding_zone": "S3",
+      "logC": -10.345736397688576,
+      "inv_step": 347,
+      "inv_logT": -6.207945374312168
+     },
+     "prp1p1": {
+      "bottleneck_logT": -10.499999999999998,
+      "binding_seg": 47881,
+      "binding_is_bridge": false,
+      "binding_zone": "bg",
+      "logC": -14.131982386138723,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "prp1p2": {
+      "bottleneck_logT": -6.292688614152696,
+      "binding_seg": 5151,
+      "binding_is_bridge": false,
+      "binding_zone": "S3",
+      "logC": -10.500433382936471,
+      "inv_step": 656,
+      "inv_logT": -6.292688614152696
+     },
+     "prp1p3": {
+      "bottleneck_logT": -6.207945374312168,
+      "binding_seg": 3906,
+      "binding_is_bridge": false,
+      "binding_zone": "S3",
+      "logC": -10.103370919353871,
+      "inv_step": 159,
+      "inv_logT": -6.207945374312168
+     },
+     "prp2p1": {
+      "bottleneck_logT": -8.058086350446965,
+      "binding_seg": 2866,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.917023173122224,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "prp2p2": {
+      "bottleneck_logT": -6.207945374312168,
+      "binding_seg": 3906,
+      "binding_is_bridge": false,
+      "binding_zone": "S3",
+      "logC": -10.251373703373043,
+      "inv_step": 218,
+      "inv_logT": -6.207945374312168
+     },
+     "prp3p1": {
+      "bottleneck_logT": -7.811364302251462,
+      "binding_seg": 1369,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.728294065266322,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "prp3p2": {
+      "bottleneck_logT": -7.379444970383076,
+      "binding_seg": 5210,
+      "binding_is_bridge": false,
+      "binding_zone": "S3",
+      "logC": -10.945774949915533,
+      "inv_step": -1,
+      "inv_logT": NaN
+     }
+    }
+   },
+   "post": {
+    "Q": 3.9322443967648724e-08,
+    "L_flow": 1211.9054923382698,
+    "n_frac_flow": 543,
+    "d_Q": 0.027602306039129706,
+    "L90": 0.05650359882403433,
+    "share": {
+     "S1": 0.17192885601681301,
+     "S3": 0.7296546365882783,
+     "bg": 0.09365740096187522,
+     "bridge": 0.0047591064330334285
+    },
+    "inv_binding_logT": -7.245440668935322,
+    "inv_binding_r": 20.987403161758767,
+    "inv_binding_seg": 5023,
+    "inv_binding_zone": "S3",
+    "n_inv25": 1951,
+    "pairs": {
+     "inj1p1": {
+      "bottleneck_logT": -7.382819217473182,
+      "binding_seg": 29132,
+      "binding_is_bridge": false,
+      "binding_zone": "bg",
+      "logC": -11.28650788402003,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj1p2": {
+      "bottleneck_logT": -6.207945374312168,
+      "binding_seg": 3906,
+      "binding_is_bridge": false,
+      "binding_zone": "S3",
+      "logC": -10.274667212325058,
+      "inv_step": 674,
+      "inv_logT": -6.207945374312168
+     },
+     "inj1p3": {
+      "bottleneck_logT": -6.207945374312168,
+      "binding_seg": 3906,
+      "binding_is_bridge": false,
+      "binding_zone": "S3",
+      "logC": -10.279036507813702,
+      "inv_step": 728,
+      "inv_logT": -6.207945374312168
+     },
+     "inj1p5": {
+      "bottleneck_logT": -7.2695305746127294,
+      "binding_seg": 411,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -10.97833590977067,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj2p1": {
+      "bottleneck_logT": -7.415986075549734,
+      "binding_seg": 2920,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.603072057492058,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj2p2": {
+      "bottleneck_logT": -7.7225436532089375,
+      "binding_seg": 1330,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.328753254809568,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj2p3": {
+      "bottleneck_logT": -7.9382228893618185,
+      "binding_seg": 24154,
+      "binding_is_bridge": false,
+      "binding_zone": "bg",
+      "logC": -10.655379258111381,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj2p4": {
+      "bottleneck_logT": -6.207945374312168,
+      "binding_seg": 3906,
+      "binding_is_bridge": false,
+      "binding_zone": "S3",
+      "logC": -10.139825491385896,
+      "inv_step": 314,
+      "inv_logT": -6.207945374312168
+     },
+     "inj2p5": {
+      "bottleneck_logT": -6.207945374312168,
+      "binding_seg": 3906,
+      "binding_is_bridge": false,
+      "binding_zone": "S3",
+      "logC": -10.208314684155162,
+      "inv_step": 381,
+      "inv_logT": -6.207945374312168
+     },
+     "prp1p1": {
+      "bottleneck_logT": -10.499999999999998,
+      "binding_seg": 47881,
+      "binding_is_bridge": false,
+      "binding_zone": "bg",
+      "logC": -14.13054207724361,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "prp1p2": {
+      "bottleneck_logT": -6.207945374312168,
+      "binding_seg": 3906,
+      "binding_is_bridge": false,
+      "binding_zone": "S3",
+      "logC": -10.205539918786066,
+      "inv_step": 529,
+      "inv_logT": -6.207945374312168
+     },
+     "prp1p3": {
+      "bottleneck_logT": -6.207945374312168,
+      "binding_seg": 3906,
+      "binding_is_bridge": false,
+      "binding_zone": "S3",
+      "logC": -9.82213789906947,
+      "inv_step": 159,
+      "inv_logT": -6.207945374312168
+     },
+     "prp2p1": {
+      "bottleneck_logT": -7.415986075549734,
+      "binding_seg": 2920,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.575658628719475,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "prp2p2": {
+      "bottleneck_logT": -6.207945374312168,
+      "binding_seg": 3906,
+      "binding_is_bridge": false,
+      "binding_zone": "S3",
+      "logC": -10.073073038587033,
+      "inv_step": 218,
+      "inv_logT": -6.207945374312168
+     },
+     "prp3p1": {
+      "bottleneck_logT": -7.811364302251462,
+      "binding_seg": 1369,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.7156543398265,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "prp3p2": {
+      "bottleneck_logT": -7.379444970383076,
+      "binding_seg": 5210,
+      "binding_is_bridge": false,
+      "binding_zone": "S3",
+      "logC": -10.915155433590016,
+      "inv_step": -1,
+      "inv_logT": NaN
+     }
+    }
+   },
+   "change": {
+    "jaccard_backbone": 0.961688031110471,
+    "flow_overlap": 0.9655198459115076,
+    "backbone_len_new": 27.67481983333868,
+    "backbone_len_lost": 19.270926240494028
+   }
+  },
+  "inj1p1": {
+   "pre": {
+    "Q": 1.2825284390061142e-08,
+    "L_flow": 1305.7700656383242,
+    "n_frac_flow": 539,
+    "d_Q": 0.03453669728753058,
+    "L90": 0.06079567869126281,
+    "share": {
+     "S1": 0.27614069565042965,
+     "S3": 0.6396050682532541,
+     "bg": 0.08425423567571855,
+     "bridge": 4.205976894404047e-10
+    },
+    "inv_binding_logT": -7.9630604112409,
+    "inv_binding_r": 15.999310813745264,
+    "inv_binding_seg": 2984,
+    "inv_binding_zone": "S1",
+    "n_inv25": 828,
+    "pairs": {
+     "inj1p2": {
+      "bottleneck_logT": -8.058086350446965,
+      "binding_seg": 2865,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.787934355335622,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj1p3": {
+      "bottleneck_logT": -8.058086350446965,
+      "binding_seg": 2865,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.787461084298828,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj1p4": {
+      "bottleneck_logT": -8.058086350446965,
+      "binding_seg": 2865,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.80815084133431,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj1p5": {
+      "bottleneck_logT": -8.058086350446965,
+      "binding_seg": 2865,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.854238858385227,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj2p1": {
+      "bottleneck_logT": -7.502723161134812,
+      "binding_seg": 2956,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.626930518244833,
+      "inv_step": 466,
+      "inv_logT": -7.502723161134812
+     },
+     "inj2p2": {
+      "bottleneck_logT": -8.058086350446965,
+      "binding_seg": 2865,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.909572438795236,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj2p3": {
+      "bottleneck_logT": -8.058086350446965,
+      "binding_seg": 2865,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.81994666792727,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj2p4": {
+      "bottleneck_logT": -9.318258613089613,
+      "binding_seg": 16853,
+      "binding_is_bridge": false,
+      "binding_zone": "S3",
+      "logC": -12.636465721762951,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj2p5": {
+      "bottleneck_logT": -8.058086350446965,
+      "binding_seg": 2865,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.800478138795269,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "prp1p1": {
+      "bottleneck_logT": -10.499999999999998,
+      "binding_seg": 47881,
+      "binding_is_bridge": false,
+      "binding_zone": "bg",
+      "logC": -14.129909539309354,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "prp1p2": {
+      "bottleneck_logT": -8.058086350446965,
+      "binding_seg": 2865,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.788782004643497,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "prp1p3": {
+      "bottleneck_logT": -8.058086350446965,
+      "binding_seg": 2865,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.800599382728866,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "prp2p1": {
+      "bottleneck_logT": -7.415986075549734,
+      "binding_seg": 2920,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.262873119612799,
+      "inv_step": 339,
+      "inv_logT": -7.415986075549734
+     },
+     "prp2p2": {
+      "bottleneck_logT": -8.058086350446965,
+      "binding_seg": 2865,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.797436394851887,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "prp3p1": {
+      "bottleneck_logT": -8.058086350446965,
+      "binding_seg": 2865,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -12.048629504060672,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "prp3p2": {
+      "bottleneck_logT": -8.058086350446965,
+      "binding_seg": 2865,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.843670552047056,
+      "inv_step": -1,
+      "inv_logT": NaN
+     }
+    }
+   },
+   "post": {
+    "Q": 2.5163791939064595e-08,
+    "L_flow": 1305.0122730105927,
+    "n_frac_flow": 543,
+    "d_Q": 0.03056363929734281,
+    "L90": 0.057320972648424916,
+    "share": {
+     "S1": 0.19602333858548937,
+     "S3": 0.6680390173712862,
+     "bg": 0.1085712550884371,
+     "bridge": 0.02736638895478732
+    },
+    "inv_binding_logT": -7.382819217473182,
+    "inv_binding_r": 6.53546025075136,
+    "inv_binding_seg": 29132,
+    "inv_binding_zone": "bg",
+    "n_inv25": 1258,
+    "pairs": {
+     "inj1p2": {
+      "bottleneck_logT": -7.382819217473182,
+      "binding_seg": 29132,
+      "binding_is_bridge": false,
+      "binding_zone": "bg",
+      "logC": -11.244954388826772,
+      "inv_step": 663,
+      "inv_logT": -7.382819217473182
+     },
+     "inj1p3": {
+      "bottleneck_logT": -7.382819217473182,
+      "binding_seg": 29132,
+      "binding_is_bridge": false,
+      "binding_zone": "bg",
+      "logC": -11.245933442583535,
+      "inv_step": 750,
+      "inv_logT": -7.382819217473182
+     },
+     "inj1p4": {
+      "bottleneck_logT": -7.382819217473182,
+      "binding_seg": 29132,
+      "binding_is_bridge": false,
+      "binding_zone": "bg",
+      "logC": -11.28650839136292,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj1p5": {
+      "bottleneck_logT": -7.382819217473182,
+      "binding_seg": 29132,
+      "binding_is_bridge": false,
+      "binding_zone": "bg",
+      "logC": -11.431854680275347,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj2p1": {
+      "bottleneck_logT": -7.415986075549734,
+      "binding_seg": 2920,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.31704964542905,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj2p2": {
+      "bottleneck_logT": -7.7225436532089375,
+      "binding_seg": 1330,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.57470215498863,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj2p3": {
+      "bottleneck_logT": -7.9382228893618185,
+      "binding_seg": 24154,
+      "binding_is_bridge": false,
+      "binding_zone": "bg",
+      "logC": -11.333992029681543,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "inj2p4": {
+      "bottleneck_logT": -7.382819217473182,
+      "binding_seg": 29132,
+      "binding_is_bridge": false,
+      "binding_zone": "bg",
+      "logC": -11.265740493838562,
+      "inv_step": 1184,
+      "inv_logT": -7.382819217473182
+     },
+     "inj2p5": {
+      "bottleneck_logT": -7.382819217473182,
+      "binding_seg": 29132,
+      "binding_is_bridge": false,
+      "binding_zone": "bg",
+      "logC": -11.271436953582576,
+      "inv_step": 1251,
+      "inv_logT": -7.382819217473182
+     },
+     "prp1p1": {
+      "bottleneck_logT": -10.499999999999998,
+      "binding_seg": 47881,
+      "binding_is_bridge": false,
+      "binding_zone": "bg",
+      "logC": -14.12992774768548,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "prp1p2": {
+      "bottleneck_logT": -7.382819217473182,
+      "binding_seg": 29132,
+      "binding_is_bridge": false,
+      "binding_zone": "bg",
+      "logC": -11.251414578376497,
+      "inv_step": 863,
+      "inv_logT": -7.382819217473182
+     },
+     "prp1p3": {
+      "bottleneck_logT": -7.382819217473182,
+      "binding_seg": 29132,
+      "binding_is_bridge": false,
+      "binding_zone": "bg",
+      "logC": -11.272508515416947,
+      "inv_step": 1065,
+      "inv_logT": -7.382819217473182
+     },
+     "prp2p1": {
+      "bottleneck_logT": -7.415986075549734,
+      "binding_seg": 2920,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.262426466053785,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "prp2p2": {
+      "bottleneck_logT": -7.382819217473182,
+      "binding_seg": 29132,
+      "binding_is_bridge": false,
+      "binding_zone": "bg",
+      "logC": -11.260989386438396,
+      "inv_step": 1018,
+      "inv_logT": -7.382819217473182
+     },
+     "prp3p1": {
+      "bottleneck_logT": -7.811364302251462,
+      "binding_seg": 1369,
+      "binding_is_bridge": false,
+      "binding_zone": "S1",
+      "logC": -11.833812991879023,
+      "inv_step": -1,
+      "inv_logT": NaN
+     },
+     "prp3p2": {
+      "bottleneck_logT": -7.382819217473182,
+      "binding_seg": 29132,
+      "binding_is_bridge": false,
+      "binding_zone": "bg",
+      "logC": -11.402891061025379,
+      "inv_step": -1,
+      "inv_logT": NaN
+     }
+    }
+   },
+   "change": {
+    "jaccard_backbone": 0.9293724966622163,
+    "flow_overlap": 0.7794647992280034,
+    "backbone_len_new": 45.81254045377443,
+    "backbone_len_lost": 47.16135048181734
+   }
+  }
+ }
+}
