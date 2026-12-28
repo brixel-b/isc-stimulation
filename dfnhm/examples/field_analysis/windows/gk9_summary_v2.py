@@ -1,10 +1,8 @@
-"""gk9_summary_v2 (25 Dec 2026, for shift_prereg.md): gk9_summary_v1 with the run folder as argument and the output written next to it
-(<folder>/gk9_summary.json); computation unchanged. usage: python3 gk9_summary_v2.py <out folder>
-gk9_prereg.md part A summary (25 Dec 2026, descriptive): per network and pooled final-state changes for G, K9o and GK9o, with the S1
-contrast s3 from scen_sig_v3. usage (from dfnhm/examples/field_analysis/windows): python3 gk9_summary_v1.py -> out/gk9_summary_v1.json"""
+"""gk9_summary_v2 (28 Dec 2026, gk9b_prereg.md): gk9_summary_v1 on out/scen_gk9_v26 (new interval gains). gk9_prereg.md part A summary (descriptive): per network and pooled final-state changes for G, K9o and GK9o, with the S1
+contrast s3 from scen_sig_v3. usage (from dfnhm/examples/field_analysis/windows): python3 gk9_summary_v1.py -> out/gk9_summary_v2.json"""
 import os, sys, json, subprocess, numpy as np, pandas as pd
-WD = os.path.dirname(os.path.abspath(__file__)); EX = os.path.abspath(os.path.join(WD, "..", "..")); D = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(EX, "out", "scen_gk9_v25")
-OUTF = os.path.join(D, "gk9_summary.json"); assert not os.path.exists(OUTF); SIGF = os.path.join(D, "v16u8_signatures_v3.json")
+WD = os.path.dirname(os.path.abspath(__file__)); EX = os.path.abspath(os.path.join(WD, "..", "..")); D = os.path.join(EX, "out", "scen_gk9_v26")
+OUTF = os.path.join(EX, "out", "gk9_summary_v2.json"); assert not os.path.exists(OUTF); SIGF = os.path.join(D, "v16u8_signatures_v3.json")
 if not os.path.exists(SIGF): subprocess.run([sys.executable, os.path.join(WD, "scen_sig_v3.py"), D, "v16u8"], cwd=EX)
 SG = json.load(open(SIGF)) if os.path.exists(SIGF) else {}
 O = pd.read_csv(os.path.join(EX, "out", "onset", "pairs.csv")); O = O[np.isfinite(O.dlog_ton)]; FO = [f"{a}>{b}" for a, b in zip(O.source, O.obs)]
