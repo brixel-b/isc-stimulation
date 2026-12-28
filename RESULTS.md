@@ -115,3 +115,15 @@ Paired against K0, the openings make onsets later (G1: K1 11/12 networks, K2 11/
 p 0.09). Storage change s6 positive in the model (+0.06 to +0.10 for K2-type), negative in the field (-0.18).
 Independent check (pulse tests, interval log T gain): model gains 0.3-3.1 log per stimulated interval, field 0-3.3; median absolute
 difference 0.76-0.94 log; the openings raise interval T by the right order of magnitude while the cross-hole onsets do not speed up.
+
+## Slowdowns are rare (28 Dec 2026, DESCRIPTIVE; onset_robust_v1, fig_slowdown_prp1p2_v1)
+Key field observation: after stimulation almost all cross-hole responses got faster or appeared; slower responses are rare.
+- Only one slower response is solid: INJ2-4 -> PRP1-2 (onset 333 -> 993 s, dlog -0.47), later at all 12 threshold/hold settings
+  (-0.42 to -0.49), identical in the repeat post tests of 13 and 16 Mar (992 vs 993 s), not explained by the 16 Mar leak (-0.40).
+  The reverse PRP1-2 -> INJ2-4 (8 Mar) got faster (+0.18): reciprocity broken, so the state differed between 8 and 13-16 Mar.
+- 4 of 53 later onsets are robust to all threshold settings (INJ2-4 -> PRP1-2, INJ2-1, PRP3-2; INJ2-5 -> INJ1-3); INJ2-4 -> INJ2-1
+  does not repeat (501 vs 956 s), INJ2-4 -> PRP3-2 cannot be repeated (test too short).
+- Only 1 of 77 responses was lost (INJ1-4 -> PRP3-1); 20 were gained.
+- Model: opening alone can slow a response slightly by diverting flow and storage (INJ2-4 -> PRP1-2: -0.04 median, 4/9 networks); a
+  drain at INJ2-2 or 3 m closure near PRP1-2/INJ2-1 gives at most -0.07 (xh_drain_closure_v2). Strong-connection test pre-registered
+  (strongconn_prereg.md).
