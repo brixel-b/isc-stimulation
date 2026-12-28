@@ -1,0 +1,6 @@
+pre inj1p1 prp1p2 solve rel_res 1.96e-03 ok False | ref rel_res 4.71e-15 ok True | max|dp| 1.40e+02 Pa | max share err 1.91e-08 | share>1% flips 0
+pre inj2p4 inj1p5 solve rel_res 1.14e-03 ok False | ref rel_res 1.03e-14 ok True | max|dp| 2.40e+03 Pa | max share err 1.46e-07 | share>1% flips 0
+pre inj1p4 prp2p2 solve rel_res 1.99e-03 ok False | ref rel_res 3.14e-15 ok True | max|dp| 6.87e+01 Pa | max share err 2.03e-08 | share>1% flips 0
+GK9o inj1p1 prp1p2 solve rel_res 1.07e-03 ok False | ref rel_res 4.63e-15 ok True | max|dp| 2.78e+02 Pa | max share err 2.77e-09 | share>1% flips 0
+GK9o inj2p4 inj1p5 solve rel_res 1.29e-03 ok False | ref rel_res 5.05e-15 ok True | max|dp| 1.37e+03 Pa | max share err 9.70e-08 | share>1% flips 0
+GK9o inj1p4 prp2p2 solve rel_res 1.43e-03 ok False | ref rel_res 2.43e-15 ok True | max|dp| 3.96e+01 Pa | max share err 1.85e-10 | share>1% flips 0

@@ -1,0 +1,27 @@
+npz keys equal: True
+b_G      shape (78522,) exact False allclose(1e-12) True max|d| 2.8763883636040433e-16
+b_GK9o   shape (78522,) exact False allclose(1e-12) True max|d| 2.8763883636040433e-16
+b_K9o    shape (78522,) exact False allclose(1e-12) True max|d| 2.8763883636040433e-16
+b_pre    shape (78522,) exact False allclose(1e-12) True max|d| 2.8763883636040433e-16
+bh       shape (78522,) exact True allclose(1e-12) True max|d| 0.0
+mu       shape () exact True allclose(1e-12) True max|d| 0.0
+pair_nodes shape (172, 2) exact True allclose(1e-12) True max|d| 0.0
+pairs    shape (172,) exact True allclose(1e-12) False max|d| None
+rho_g    shape () exact True allclose(1e-12) True max|d| 0.0
+seg_i    shape (78522,) exact True allclose(1e-12) True max|d| 0.0
+seg_j    shape (78522,) exact True allclose(1e-12) True max|d| 0.0
+json leaves 2840 2840 only frozen 0 only new 0
+DIFF /states/G/prp1p2>inj2p3/n 1.155199798101271 1.1551997717924947
+DIFF /states/GK9o/inj2p5>inj1p5/logS -4.801328998782884 -4.801328998838081
+DIFF /states/G/inj2p5>inj1p5/logS -4.918076298061949 -4.918076297313268
+DIFF /states/GK9o/prp1p2>inj2p3/n 1.0000000000000009 1.0000000000000002
+DIFF /states/G/inj2p5>inj2p3/logT -6.118587125964401 -6.118587126712531
+DIFF /states/K9o/prp2p2>inj2p3/logT -5.987735105787258 -5.987735104789878
+DIFF /states/K9o/inj1p1>inj1p5/logT -6.422305976374659 -6.422305972069448
+DIFF /states/G/inj1p1>inj1p2/logT -6.166791547711898 -6.166791547303645
+DIFF /gm/G/gains/HS1 1.3731624410678238 1.3731624410678225
+DIFF /states/GK9o/inj1p2>inj2p1/logT -7.076680894684645 -7.076680884603399
+differing leaves 348 worst numeric (5.98103200744049e-07, '/states/GK9o/inj2p4>prp1p1/logT')
+state leaves 2531 differing 335
+k9 {"HS2": {"target": null}, "HS4": {"target": "prp1p3", "gain": 4.22586517901227, "sealed_len": 4.487171516192454}, "HS5": {"target": null}, "HS3": {"target": "prp1p2", "gain": 0.7215493348865278, "sealed_len": 3.9736629022508625}, "HS8": {"target": null}, "HS1": {"target": "inj1p2", "gain": 0.08287484080703678, "sealed_len": 4.458652501707311}}
+gm {"G": {"amp": {"HS2": 1.2460365724109572e-07, "HS4": 9.83888867267524e-08, "HS5": 0.0002759733535640407, "HS3": 0.0004083058837750287, "HS8": 0.0002227027364915557, "HS1": 1.9987811356259044e-07}, "sweeps": 1, "gains": {"HS2": 1.00642877974538, "HS4": 0.8498856785295597, "HS5": 1.064577895452152, "HS3": 2.578234001921111, "HS8": 2.4148057421714317, "HS1": 1.3731624410678225}, "targets": {"HS2": 1.0064287784579182, "HS4": 0.8498856779498567, "HS5": 1.064577895440495, "HS3": 2.578234001917834, "HS8": 2.414805742153278, "HS1": 1.3731624295337816}}, "GK9o": {"gains": {"HS2": 1.1228456031768221, "HS4": 1.14740991817871, "HS5": 1.064577895452152, "HS3": 2.578234001921111, "HS8": 2.4148057421714317, "HS1": 1.6969293598635826}, "targets": {"HS2": 1.0064287784579182, "HS4": 0.8498856779498567, "HS5": 1.064577895440495, "HS3": 2.578234001917834, "HS8": 2.414805742153278, "HS1": 1.3731624295337816}}}

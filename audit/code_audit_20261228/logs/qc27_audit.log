@@ -1,0 +1,57 @@
+pre trbdf2 inj1p1 1.468e-09 True
+pre trbdf2 inj1p2 2.135e-09 True
+pre trbdf2 inj1p3 5.790e-10 True
+pre trbdf2 inj1p4 1.689e-09 True
+pre trbdf2 inj1p5 2.852e-10 True
+pre trbdf2 inj2p3 4.442e-10 True
+pre trbdf2 inj2p4 9.289e-09 True
+pre trbdf2 inj2p5 1.887e-10 True
+pre trbdf2 prp1p1 9.067e-09 True
+pre trbdf2 prp1p2 6.456e-10 True
+pre trbdf2 prp1p3 6.070e-10 True
+pre trbdf2 prp2p2 1.547e-10 True
+pre be inj1p1 8.939e-09 True
+pre be inj1p2 4.549e-09 True
+pre be inj1p3 2.362e-09 True
+pre be inj1p4 4.056e-10 True
+pre be inj1p5 1.551e-09 True
+pre be inj2p3 3.006e-10 True
+pre be inj2p4 1.912e-09 True
+pre be inj2p5 1.415e-09 True
+pre be prp1p1 1.273e-08 True
+pre be prp1p2 5.539e-10 True
+pre be prp1p3 4.763e-10 True
+pre be prp2p2 4.938e-10 True
+steady pre inj1p1 {'rel_residual': 0.0025951258333297045, 'dir_balance': 1.0, 'ok': False, 'error': None} {'rel_residual': 0.001393438269255968, 'dir_balance': 2.8210586016950682e-08, 'out_vs_flux': 1.547415795266869e-10, 'ok': False}
+steady pre inj2p4 {'rel_residual': 0.0026629734477457974, 'dir_balance': 1.0, 'ok': False, 'error': None} {'rel_residual': 0.0013504647784611996, 'dir_balance': 1.6458381751986427e-08, 'out_vs_flux': 6.574630526553488e-10, 'ok': False}
+GK9o trbdf2 inj1p1 2.510e-08 True
+GK9o trbdf2 inj1p2 1.261e-08 True
+GK9o trbdf2 inj1p3 1.434e-09 True
+GK9o trbdf2 inj1p4 3.861e-09 True
+GK9o trbdf2 inj1p5 8.369e-10 True
+GK9o trbdf2 inj2p3 2.032e-10 True
+GK9o trbdf2 inj2p4 3.681e-08 True
+GK9o trbdf2 inj2p5 7.977e-10 True
+GK9o trbdf2 prp1p1 7.084e-09 True
+GK9o trbdf2 prp1p2 4.683e-10 True
+GK9o trbdf2 prp1p3 3.097e-10 True
+GK9o trbdf2 prp2p2 5.251e-10 True
+GK9o be inj1p1 9.007e-09 True
+GK9o be inj1p2 1.014e-08 True
+GK9o be inj1p3 2.725e-09 True
+GK9o be inj1p4 6.258e-10 True
+GK9o be inj1p5 9.951e-11 True
+GK9o be inj2p3 2.424e-10 True
+GK9o be inj2p4 2.731e-08 True
+GK9o be inj2p5 5.479e-10 True
+GK9o be prp1p1 3.976e-09 True
+GK9o be prp1p2 6.971e-10 True
+GK9o be prp1p3 1.163e-09 True
+GK9o be prp2p2 5.957e-10 True
+steady GK9o inj1p1 {'rel_residual': 0.0018253051933520726, 'dir_balance': 1.0, 'ok': False, 'error': None} {'rel_residual': 0.000906794959712932, 'dir_balance': 2.521045247081651e-08, 'out_vs_flux': 1.4987344066407093e-11, 'ok': False}
+steady GK9o inj2p4 {'rel_residual': 0.0009509156902560633, 'dir_balance': 1.0, 'ok': False, 'error': None} {'rel_residual': 0.0019020206215162082, 'dir_balance': 1.9481669028696516e-08, 'out_vs_flux': 3.2056897805023383e-09, 'ok': False}
+Traceback (most recent call last):
+  File "/home/claude/audit_clone_20261228/audit/code_audit_20261228/scripts/qc27_audit.py", line 42, in <module>
+    json.dump(res, open(OUTF, 'x', encoding='utf-8'), indent=1, default=float)
+                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/audit_clone_20261228/audit/code_audit_20261228/qc/qc27_audit.json'
