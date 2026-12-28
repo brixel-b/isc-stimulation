@@ -35,6 +35,15 @@ Field-led paper on stimulation-induced permeability and inter-well connectivity 
 - Commits end with the session trailer. Push with `git -c push.negotiate=true push -q origin inv1`.
   Tag pushes are refused from the cloud workspace; Bernard creates and pushes tags from his laptop.
 - Never paste or commit tokens.
+- Standing rules (Bernard, 28 Dec 2026 23:22), for every new model run:
+  1. Store the QC record with every run, in the run's own output (key `qc`): transient mass balance (`dfnhm.qc.transient_qc`),
+     steady checks (`steady_qc`) where steady solves are used, time scheme, mesh (SITE_DX, L_MIN), time grid (steps per decade,
+     t_min, t_max) and library versions (`dfnhm.qc.settings()`). Gate on it with `dfnhm.qc.gate()`: a failed check stops the run.
+  2. Bridge (K9o-type) selection must be deterministic across machines: no choice may depend on floating-point ties
+     (round compared quantities and break ties by segment/interval id). Networks 194 and 231 picked different bridges on two
+     machines on 25 Dec. The tie-robust version will be written after the code audit of 28 Dec reports.
+  3. Keep the Claude Doc "ISC modelling (v3, 28 Dec 2026)" (https://claude.ai/artifact/HJ4WFc9VrVjMnG6yN2YR8F) current: update it
+     with each modelling result, not only the running log.
 
 ## Running long jobs
 The cloud workspace has 2 cores; background jobs stop when a reply ends, so run in the foreground (≤ ~600 s per call)
