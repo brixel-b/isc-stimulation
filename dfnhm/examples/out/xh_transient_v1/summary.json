@@ -1,0 +1,141 @@
+{
+ "definitions": "xh_transient_v1 (28 Dec 2026, DESCRIPTIVE; Bernard 09:00; definitions fixed before running).\nTransient constant-rate cross-hole tests before and after, sources INJ1-4, INJ1-1, INJ2-4, model vs field.\nModel: the scenario runs already simulate every field cross-hole test transiently (closed 160 m edge, field rates Qpre/Qpost incl.\nINJ1-1 50 -> 200 mL/min, Theis fits inside the field fit windows, onset on rate-normalised pressure): out/scen_gk9_v26/v16u8/r<seed>.json,\nstates pre (pre') and GK9o (new interval gains + K9o bridges), 9 field-like networks; out/scen_gk9_v25 (old gains) for comparison.\nPer pair and network: dlogT, dlogS (Theis), dlogD = dlogT - dlogS, onset dlogD_app = log10(t_on pre / t_on post) (both finite, > 0,\nnot both <= 20 s). Per pair: median over networks (kept if >= 3 networks), with min-max.\nField: Theis per pair from out/windows/pairs.csv (theis_pre_ok and theis_post_ok, finite logT/logS); onset from out/onset/pairs.csv.\n",
+ "sources": {
+  "inj1p4": {
+   "dT": {
+    "n": 4,
+    "model_median": 0.016746482272384622,
+    "field_median": 0.17395033784584424,
+    "sign_agree": 4,
+    "rho": 0.39999999999999997,
+    "v25_v26_max_absdiff": 0.0005970870893214908
+   },
+   "dS": {
+    "n": 4,
+    "model_median": 0.014158558926239184,
+    "field_median": -0.18625255498643134,
+    "sign_agree": 3,
+    "rho": 0.19999999999999998,
+    "v25_v26_max_absdiff": 0.004051755657966005
+   },
+   "dD": {
+    "n": 4,
+    "model_median": 0.002119085164611789,
+    "field_median": 0.36178292696878445,
+    "sign_agree": 3,
+    "rho": 0.19999999999999998,
+    "v25_v26_max_absdiff": 0.0033500688679088952
+   },
+   "on": {
+    "n": 9,
+    "model_median": 0.06659211873960431,
+    "field_median": 0.1600044391622264,
+    "sign_agree": 7,
+    "rho": -0.09999999999999999,
+    "v25_v26_max_absdiff": 0.019669526793153924
+   }
+  },
+  "inj1p1": {
+   "dT": {
+    "n": 4,
+    "model_median": 0.7079343886329434,
+    "field_median": 0.45205845560451374,
+    "sign_agree": 4,
+    "rho": 0.6000000000000001,
+    "v25_v26_max_absdiff": 0.0017581867601084156
+   },
+   "dS": {
+    "n": 4,
+    "model_median": -0.11773128809982691,
+    "field_median": -0.33855026282771084,
+    "sign_agree": 4,
+    "rho": -0.39999999999999997,
+    "v25_v26_max_absdiff": 0.007564683401281691
+   },
+   "dD": {
+    "n": 4,
+    "model_median": 0.8413621140981671,
+    "field_median": 0.7783317047466083,
+    "sign_agree": 4,
+    "rho": 0.7999999999999999,
+    "v25_v26_max_absdiff": 0.0030167686780178116
+   },
+   "on": {
+    "n": 8,
+    "model_median": 0.14498705715054708,
+    "field_median": 0.37508636202551593,
+    "sign_agree": 6,
+    "rho": -0.6190476190476191,
+    "v25_v26_max_absdiff": 0.023312992699793644
+   }
+  },
+  "inj2p4": {
+   "dT": {
+    "n": 1,
+    "model_median": 0.05793192603382735,
+    "field_median": 0.16626407711058544,
+    "sign_agree": 1,
+    "rho": null,
+    "v25_v26_max_absdiff": 0.0001748729820336692
+   },
+   "dS": {
+    "n": 1,
+    "model_median": 0.24287105033183476,
+    "field_median": 0.4444775365234497,
+    "sign_agree": 1,
+    "rho": null,
+    "v25_v26_max_absdiff": 0.0022510421514132517
+   },
+   "dD": {
+    "n": 1,
+    "model_median": -0.23942925714220653,
+    "field_median": -0.27821345941286424,
+    "sign_agree": 1,
+    "rho": null,
+    "v25_v26_max_absdiff": 0.0023429169240669623
+   },
+   "on": {
+    "n": 13,
+    "model_median": 0.05848490346851232,
+    "field_median": 0.0082725259659898,
+    "sign_agree": 9,
+    "rho": 0.5604395604395606,
+    "v25_v26_max_absdiff": 0.019784733151631984
+   }
+  },
+  "all": {
+   "dT": {
+    "n": 9,
+    "model_median": 0.10955000547551386,
+    "field_median": 0.17594104314577397,
+    "sign_agree": 9,
+    "rho": 0.8499999999999999,
+    "v25_v26_max_absdiff": 0.0017581867601084156
+   },
+   "dS": {
+    "n": 9,
+    "model_median": -0.08391726202142102,
+    "field_median": -0.2211367811204834,
+    "sign_agree": 8,
+    "rho": 0.65,
+    "v25_v26_max_absdiff": 0.007564683401281691
+   },
+   "dD": {
+    "n": 9,
+    "model_median": 0.21532962516136145,
+    "field_median": 0.44381428912307186,
+    "sign_agree": 8,
+    "rho": 0.9166666666666666,
+    "v25_v26_max_absdiff": 0.0033500688679088952
+   },
+   "on": {
+    "n": 30,
+    "model_median": 0.09780734301879349,
+    "field_median": 0.22721920374613486,
+    "sign_agree": 22,
+    "rho": 0.22580645161290322,
+    "v25_v26_max_absdiff": 0.023312992699793644
+   }
+  }
+ }
+}
