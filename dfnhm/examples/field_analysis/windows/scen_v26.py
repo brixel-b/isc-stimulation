@@ -1,6 +1,5 @@
-"""scen_v26 (25 Dec 2026): scen_v25 with --shift <value> overriding the calibrated M14 shift (+3.0); with --shift omitted it is identical
-to scen_v25. The shift propagates through the CAL file to the fracture T, the interval conditioning (pulse T x 10^shift) and the
-bridge opening (46 um x 10^(shift/3)); G is re-bisected to the same field gains and K9o bridges re-selected with the same rules.
+"""v26 (28 Dec 2026, gk9b_prereg.md): scen_v25 with the G gain targets taken from out/gains_prepost_v1.csv ("all"; same-method
+pulse-test refits, measured compliance): inj1p1 1.006, inj1p2 2.578, inj1p3 1.065, inj1p4 0.850, inj1p5 2.415, inj2p1 1.373. Nothing else changed.
 Framework v2 step E: kinematic scenarios (scenarios_prereg.md). Per network of a screened ensemble (160 m, closed edge, step-A scaling,
 element multipliers 0):
   pre state: as the baseline check; post states after the six stimulations in field order (sitesec.ORDER), openings combined by their
@@ -55,16 +54,15 @@ v19 (25 Dec, descriptive sensitivity): K9o sealed-length budget per stimulation 
 v20 (25 Dec, descriptive ablation): states 'K9o:HS4+HS3' = K9o bridges of the listed stimulations only
 v25 (25 Dec, descriptive; gk9_prereg.md): state GK9o = local gain-matched opening G (each stimulated interval's model gain = its pulse-refit
     gain: S1 intervals 0.83-2.10, S3 0.25-0.29 log) combined with the K9o bridges by the maximum of the two increments; requires G in SCEN.
-usage (from dfnhm/examples/field_analysis/windows): python3 scen_v25.py <v16u8|mb> --seeds a,b,c --np 2 [--out DIR]
+usage (from dfnhm/examples/field_analysis/windows): python3 scen_v26.py <v16u8|mb> --seeds a,b,c --np 2 [--out DIR]
   -> <out>/<model>/r<seed>.json (per-pair features for pre and each scenario, opened length per scenario)"""
 import os, sys, json, argparse, numpy as np, pandas as pd
 from multiprocessing import Pool
 A = argparse.ArgumentParser(); A.add_argument('model', choices=['v16u8', 'mb']); A.add_argument('--np', type=int, default=2)
-A.add_argument('--seeds', default=''); A.add_argument('--out', default=''); A.add_argument('--shift', type=float, default=None); a = A.parse_args()
+A.add_argument('--seeds', default=''); A.add_argument('--out', default=''); a = A.parse_args()
 WD = os.path.dirname(os.path.abspath(__file__)); EX = os.path.abspath(os.path.join(WD, '..', '..')); sys.path[:0] = [WD, EX, os.path.dirname(EX)]
 OUT = os.path.join(a.out or os.path.join(EX, 'out', 'scen_v20'), a.model); os.makedirs(OUT, exist_ok=True)
 CAL = json.load(open(os.path.join(EX, 'out', 'p2n', f'{a.model}_L160_noflow', '2a_choice.json')))
-if a.shift is not None: CAL = dict(CAL, M14_SHIFT=float(a.shift))   # v26 (25 Dec): scaling-shift sensitivity (shift_prereg.md); everything else as v25
 ENS = json.load(open(os.path.join(EX, 'out', 'edge_check_v1', f'{a.model}_L160_noflow', 'summary.json')))['pass_seeds']
 SCEN = [v for v in os.environ.get('SCEN', 'K0,K9o').split(',')]
 ON_K, ON_HOLD, ON_SMOOTH, ON_BASE = 3.0, 60, 60, 10
@@ -225,7 +223,9 @@ def job(sd):
     if False: print(sd, json.dumps({h: (v['target'], round(v.get('path_len') or 0, 1), round(v.get('sealed_len') or 0, 1), v.get('lam'), v['diag_lambda0'][:4]) for h, v in K8INFO.items()})); return None
     INC6 = dict(K6=np.where(react, b0_orig - b0n, 0.0)); INC6['K6o'] = np.where(react, b0_orig - b0n + inc_m, 0.0); INC6['K7o'] = np.where(r7, b0_orig - b0n + inc_m, 0.0); INC6['K8o'] = np.where(r8, b0_orig - b0n + inc_m, 0.0)
     SEALINFO = dict(sealed_length=float(np.sum(G['l'][seal_sub])), reactivated_length=float(np.sum(G['l'][react])), k7_length=float(np.sum(Lsub[r7])), k8_length=float(np.sum(Lsub[r8])), k8=K8INFO, n_sealed_fr=int(np.sum(net.fr.sealed)))
-    TGT = dict(zip(['inj1p1', 'inj1p2', 'inj1p3', 'inj1p4', 'inj1p5', 'inj2p1'], [0.83, 1.06, 0.29, 0.25, 2.10, 1.48]))
+    _GP = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'out', 'gains_prepost_v1.csv'))   # v26: values of record (28 Dec)
+    _GP = _GP[_GP.selection == 'all'].set_index('interval')
+    TGT = {k: float(_GP.loc[k, 'G']) for k in ['inj1p1', 'inj1p2', 'inj1p3', 'inj1p4', 'inj1p5', 'inj2p1']}
     HS = {h: Z.INJ[h] for h in Z.ORDER}; assert set(HS.values()) == set(TGT), HS
     CELLS = {h: np.concatenate([np.asarray(v, int) for v in S['ivcell'][HS[h]].values()]) for h in Z.ORDER}
     def ivb(inc):
