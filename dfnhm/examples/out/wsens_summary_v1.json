@@ -1,0 +1,28 @@
+{
+ "prereg": "wsens_prereg.md (4b6d1e4a)",
+ "verdict": "CHANGED",
+ "changed": [
+  {
+   "state": "GK9o2m",
+   "outcome": "dD",
+   "closed": "CONSISTENT (10-90 % 0.099-0.367, field 0.35)",
+   "drained": "TOO SMALL (0.123-0.336)"
+  },
+  {
+   "state": "GK9o2",
+   "outcome": "dD",
+   "closed": "CONSISTENT",
+   "drained": "TOO SMALL"
+  }
+ ],
+ "unchanged": "all other gk9c readings (GK9o2m dT TOO SMALL, dDapp CONSISTENT; G2 all TOO SMALL; K9o2 dT, dD TOO SMALL, dDapp CONSISTENT); local-gain contribution not added",
+ "xh_transient_GK9o2m": {
+  "dT_median": "0.096 -> 0.103",
+  "dD_median": "0.121 -> 0.079",
+  "dS_median": "-0.026 -> -0.006",
+  "rho_dT": "0.66 -> 0.63",
+  "rho_dD": "0.69 -> 0.58",
+  "rho_on": "0.14 -> 0.14"
+ },
+ "note": "scen_sig_v3 signatures not produced for v29d (KeyError opened_length: the feature files carry no state-building record); signatures are descriptive and not part of the readings"
+}
