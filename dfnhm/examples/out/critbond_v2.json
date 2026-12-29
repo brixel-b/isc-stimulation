@@ -1,0 +1,12 @@
+{
+ "n": 38,
+ "n_pre_connected": 34,
+ "median_dlogT_crit": 0.6987043242155497,
+ "n_crit_gain_gt_0p05": 34,
+ "post_path_uses_bridge": 38,
+ "post_crit_is_bridge": 4,
+ "pre_crit_bypassed": 34,
+ "pre_crit_opened_in_place": 0,
+ "pre_crit_unchanged_on_path": 0,
+ "median_dlogT_crit_bypassed": 0.6987043242155497
+}
