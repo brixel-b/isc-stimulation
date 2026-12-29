@@ -1,0 +1,108 @@
+{
+ "primary_off5_R1": {
+  "D1": {
+   "n_near": 0,
+   "n_far": 279,
+   "verdict": "NOT DETERMINABLE"
+  },
+  "D2": {
+   "n_near": 0,
+   "n_far": 260,
+   "verdict": "NOT DETERMINABLE"
+  }
+ },
+ "primary_off5_R2": {
+  "D1": {
+   "n_near": 2,
+   "n_far": 249,
+   "median_near": 2.294117017050503,
+   "median_far": 1.6406111162648926,
+   "diff": 0.6535059007856105,
+   "p": 1.0,
+   "verdict": "UNDERPOWERED",
+   "near_frac_extension": 1.0,
+   "near_by_hs": {
+    "HS4": 2
+   }
+  },
+  "D2": {
+   "n_near": 0,
+   "n_far": 223,
+   "verdict": "NOT DETERMINABLE"
+  }
+ },
+ "primary_off5_R3": {
+  "D1": {
+   "n_near": 5,
+   "n_far": 202,
+   "median_near": 4.46604844974825,
+   "median_far": 1.5718781395213028,
+   "diff": 2.894170310226947,
+   "p": 0.22895420915816836,
+   "verdict": "UNDERPOWERED",
+   "near_frac_extension": 1.0,
+   "near_by_hs": {
+    "HS4": 5
+   }
+  },
+  "D2": {
+   "n_near": 0,
+   "n_far": 179,
+   "verdict": "NOT DETERMINABLE"
+  }
+ },
+ "no_offplane_cut_R1": {
+  "D1": {
+   "n_near": 0,
+   "n_far": 311,
+   "verdict": "NOT DETERMINABLE"
+  },
+  "D2": {
+   "n_near": 0,
+   "n_far": 285,
+   "verdict": "NOT DETERMINABLE"
+  }
+ },
+ "no_offplane_cut_R2": {
+  "D1": {
+   "n_near": 2,
+   "n_far": 276,
+   "median_near": 2.294117017050503,
+   "median_far": 1.5459531271352063,
+   "diff": 0.7481638899152969,
+   "p": 1.0,
+   "verdict": "UNDERPOWERED",
+   "near_frac_extension": 1.0,
+   "near_by_hs": {
+    "HS4": 2
+   }
+  },
+  "D2": {
+   "n_near": 0,
+   "n_far": 241,
+   "verdict": "NOT DETERMINABLE"
+  }
+ },
+ "no_offplane_cut_R3": {
+  "D1": {
+   "n_near": 5,
+   "n_far": 225,
+   "median_near": 4.46604844974825,
+   "median_far": 1.4104429698209628,
+   "diff": 3.055605479927287,
+   "p": 0.22315536892621476,
+   "verdict": "UNDERPOWERED",
+   "near_frac_extension": 1.0,
+   "near_by_hs": {
+    "HS4": 5
+   }
+  },
+  "D2": {
+   "n_near": 0,
+   "n_far": 193,
+   "verdict": "NOT DETERMINABLE"
+  }
+ },
+ "n_units": 358,
+ "n_units_off5": 316
+}
