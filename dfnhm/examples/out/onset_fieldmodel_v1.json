@@ -1,0 +1,18 @@
+{
+ "before": {
+  "n": 57,
+  "n_model": 55,
+  "n_no_model": 2,
+  "rho": 0.7894945710249663,
+  "median_log_ratio": -0.23408320603336796,
+  "within_x3": 35
+ },
+ "after": {
+  "n": 68,
+  "n_model": 68,
+  "n_no_model": 0,
+  "rho": 0.7898619909637801,
+  "median_log_ratio": -0.19468204924699364,
+  "within_x3": 48
+ }
+}
