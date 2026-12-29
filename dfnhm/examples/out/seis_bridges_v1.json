@@ -1,0 +1,101 @@
+{
+ "27": {
+  "window_center": [
+   83.84981258838339,
+   83.89697599968238
+  ],
+  "window_half_m": 11.99041528039951,
+  "n_events_slab": 3987,
+  "n_events_window": 3970,
+  "bridge_length_m": 11.924905863453036,
+  "n_bridge_segments": 61
+ },
+ "59": {
+  "window_center": [
+   83.84981258838339,
+   83.89697599968238
+  ],
+  "window_half_m": 11.99041528039951,
+  "n_events_slab": 3987,
+  "n_events_window": 3970,
+  "bridge_length_m": 7.541646047700176,
+  "n_bridge_segments": 45
+ },
+ "87": {
+  "window_center": [
+   83.84981258838339,
+   83.89697599968238
+  ],
+  "window_half_m": 11.99041528039951,
+  "n_events_slab": 3987,
+  "n_events_window": 3970,
+  "bridge_length_m": 13.02498438104765,
+  "n_bridge_segments": 74
+ },
+ "194": {
+  "window_center": [
+   83.84981258838339,
+   83.89697599968238
+  ],
+  "window_half_m": 11.99041528039951,
+  "n_events_slab": 3987,
+  "n_events_window": 3970,
+  "bridge_length_m": 4.601159750132914,
+  "n_bridge_segments": 27
+ },
+ "199": {
+  "window_center": [
+   83.84981258838339,
+   83.89697599968238
+  ],
+  "window_half_m": 11.99041528039951,
+  "n_events_slab": 3987,
+  "n_events_window": 3970,
+  "bridge_length_m": 5.09444258305608,
+  "n_bridge_segments": 32
+ },
+ "202": {
+  "window_center": [
+   83.84981258838339,
+   83.89697599968238
+  ],
+  "window_half_m": 11.99041528039951,
+  "n_events_slab": 3987,
+  "n_events_window": 3970,
+  "bridge_length_m": 10.77876482094448,
+  "n_bridge_segments": 60
+ },
+ "218": {
+  "window_center": [
+   83.84981258838339,
+   83.89697599968238
+  ],
+  "window_half_m": 11.99041528039951,
+  "n_events_slab": 3987,
+  "n_events_window": 3970,
+  "bridge_length_m": 15.618493806525953,
+  "n_bridge_segments": 84
+ },
+ "231": {
+  "window_center": [
+   83.84981258838339,
+   83.89697599968238
+  ],
+  "window_half_m": 11.99041528039951,
+  "n_events_slab": 3987,
+  "n_events_window": 3970,
+  "bridge_length_m": 11.144657702424345,
+  "n_bridge_segments": 65
+ },
+ "247": {
+  "window_center": [
+   83.84981258838339,
+   83.89697599968238
+  ],
+  "window_half_m": 11.99041528039951,
+  "n_events_slab": 3987,
+  "n_events_window": 3970,
+  "bridge_length_m": 8.323345225400619,
+  "n_bridge_segments": 43
+ }
+}
