@@ -1,0 +1,115 @@
+{
+ "ST_R2": {
+  "n_units": 34,
+  "n_determinable": 4,
+  "n_after": 4,
+  "share_after": 1.0,
+  "p_after": null,
+  "p_before": null,
+  "verdict": "UNDERPOWERED",
+  "median_lag_min": 133.8327504043953
+ },
+ "ST_R3": {
+  "n_units": 34,
+  "n_determinable": 8,
+  "n_after": 7,
+  "share_after": 0.875,
+  "p_after": null,
+  "p_before": null,
+  "verdict": "UNDERPOWERED",
+  "median_lag_min": 38.57691689587578
+ },
+ "ST_R5": {
+  "n_units": 34,
+  "n_determinable": 11,
+  "n_after": 7,
+  "share_after": 0.6363636363636364,
+  "p_after": 0.2744140625,
+  "p_before": 0.88671875,
+  "verdict": "NOT SUPPORTED",
+  "median_lag_min": 13.79566709537568
+ },
+ "SM": {
+  "n_stepwise": 3,
+  "verdict": "NOT SUPPORTED",
+  "per_hs": [
+   {
+    "hs": "HS1",
+    "n": 54,
+    "J": 0.174,
+    "null_median": 0.1818,
+    "p": 0.5692,
+    "stepwise": false,
+    "b_front": 4.7781
+   },
+   {
+    "hs": "HS2",
+    "n": 58,
+    "J": 0.1487,
+    "null_median": 0.2935,
+    "p": 0.9965,
+    "stepwise": false,
+    "b_front": 8.1595
+   },
+   {
+    "hs": "HS3",
+    "n": 53,
+    "J": 0.3098,
+    "null_median": 0.1837,
+    "p": 0.025,
+    "stepwise": true,
+    "b_front": 0.8246
+   },
+   {
+    "hs": "HS4",
+    "n": 3103,
+    "J": 0.2291,
+    "null_median": 0.1606,
+    "p": 0.0005,
+    "stepwise": true,
+    "b_front": 1.5186
+   },
+   {
+    "hs": "HS5",
+    "n": 622,
+    "J": 0.2994,
+    "null_median": 0.1801,
+    "p": 0.0005,
+    "stepwise": true,
+    "b_front": 2.251
+   },
+   {
+    "hs": "HS8",
+    "n": 450,
+    "J": 0.2233,
+    "null_median": 0.3695,
+    "p": 0.964,
+    "stepwise": false,
+    "b_front": 4.6381
+   }
+  ]
+ },
+ "SD": {
+  "n_units": 38,
+  "n_determinable": 38,
+  "mean_pct": 0.5375,
+  "ci95": [
+   0.46166158536585367,
+   0.6075760188087774
+  ],
+  "verdict": "NOT SUPPORTED",
+  "by_hs": {
+   "HS1": 0.57,
+   "HS2": 0.361,
+   "HS3": 0.84,
+   "HS4": 0.571,
+   "HS5": 0.25,
+   "HS8": 0.577
+  },
+  "events_up_in_down": [
+   21660,
+   3897,
+   882
+  ]
+ }
+}
