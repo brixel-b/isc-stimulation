@@ -1,0 +1,90 @@
+{
+ "seed": 27,
+ "source": "inj2p4",
+ "stats": {
+  "pre": {
+   "Q_ratio": 1.0,
+   "J90": 1.0,
+   "L90_m": 601.2762309562786
+  },
+  "G2": {
+   "Q_ratio": 1.0054332556444125,
+   "J90": 0.9667194928684627,
+   "L90_m": 613.1115617522407
+  },
+  "K9o2": {
+   "Q_ratio": 1.0380572949918112,
+   "J90": 0.9104796822487015,
+   "L90_m": 626.9102744778465
+  },
+  "GK9o2m": {
+   "Q_ratio": 1.0388975233546716,
+   "J90": 0.9001820388349514,
+   "L90_m": 628.177349005706
+  }
+ },
+ "Q": {
+  "pre": 4.940973141742688e-08,
+  "G2": 4.967818711953953e-08,
+  "K9o2": 5.1290132141446065e-08,
+  "GK9o2m": 5.1331647599184294e-08
+ },
+ "qc": [
+  {
+   "kind": "steady_v2",
+   "solver": "dfnhm.steady.solve",
+   "sources": false,
+   "rel_residual_all": 3.574968869420741e-08,
+   "n_free_above_tol": 2,
+   "rel_residual": 1.414453633584424e-09,
+   "max_abs_resid_over_max_flux": 1.0007080410337011e-07,
+   "dir_balance": 5.5390598468881765e-08,
+   "out_vs_flux": 2.4554069224339553e-08,
+   "n_out_of_range": 0,
+   "ok": true,
+   "max_excursion": 0.0
+  },
+  {
+   "kind": "steady_v2",
+   "solver": "dfnhm.steady.solve",
+   "sources": false,
+   "rel_residual_all": 2.2928471737399494e-08,
+   "n_free_above_tol": 2,
+   "rel_residual": 1.6961934452446944e-09,
+   "max_abs_resid_over_max_flux": 8.77666917288083e-08,
+   "dir_balance": 5.114487264893839e-08,
+   "out_vs_flux": 3.0633343224169315e-08,
+   "n_out_of_range": 0,
+   "ok": true,
+   "max_excursion": 0.0
+  },
+  {
+   "kind": "steady_v2",
+   "solver": "dfnhm.steady.solve",
+   "sources": false,
+   "rel_residual_all": 2.4702391165259457e-08,
+   "n_free_above_tol": 2,
+   "rel_residual": 1.6343069597371342e-09,
+   "max_abs_resid_over_max_flux": 9.365301646357376e-08,
+   "dir_balance": 1.0128391204020556e-08,
+   "out_vs_flux": 4.260873839865436e-08,
+   "n_out_of_range": 0,
+   "ok": true,
+   "max_excursion": 0.0
+  },
+  {
+   "kind": "steady_v2",
+   "solver": "dfnhm.steady.solve",
+   "sources": false,
+   "rel_residual_all": 3.731288031848208e-08,
+   "n_free_above_tol": 2,
+   "rel_residual": 5.108096874006718e-10,
+   "max_abs_resid_over_max_flux": 8.772406856624863e-08,
+   "dir_balance": 5.360610667355344e-08,
+   "out_vs_flux": 4.846620398688345e-08,
+   "n_out_of_range": 0,
+   "ok": true,
+   "max_excursion": 0.0
+  }
+ ]
+}
