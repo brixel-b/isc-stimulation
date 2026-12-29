@@ -18,3 +18,13 @@ Changes from xh_mean_v3 (nothing else changes):
 4. Each json stores t_connect, the number of nodes dropped per state, the not-connected pairs and the isolated sources.
 Outputs: out/xh_mean_v4/s<seed>.npz/.json. The steady-path, bottleneck and invasion readings of 22-28 Dec are re-read from these,
 descriptively.
+
+## Addendum 1 (29 Dec 2026, 05:15, after the v4 run stopped at network 247; before any v5 output). Approved by Bernard (04:13).
+- v4 ran on 8 networks with every steady solve passing; network 247 stopped at one dipole (pre', INJ1-1 -> PRP1-1): 70 heads above the
+  fixed range by 2.6e-9 of the dipole against the 1e-9 tolerance of steady_qc (round-off; v3's failures were up to 5e-2).
+- xh_mean_v5 = xh_mean_v4 with the maximum-principle tolerance set to 1e-8 of the fixed-pressure range (applied in the script's gate;
+  dfnhm/steady.py unchanged). The residual and balance thresholds are unchanged. Each QC record stores the largest excursion
+  ('max_excursion') and the tolerance used. t_connect stays 1e-14 (a 1e-13 cut was considered and not chosen: it would remove open
+  fractures with T between 1e-14 and 1e-13).
+- v5 is run on all 9 networks into out/xh_mean_v5. Identity check: for the 8 networks that passed v4, v5 must give the same json
+  values as v4 (apart from the added QC fields). v4's 8 outputs are frozen as run.
