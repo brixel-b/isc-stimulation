@@ -57,3 +57,12 @@ local and inter-well gains come apart in the field as critical-path theory impli
 ## Outputs
 `windows/cp_upscale.py` → `out/cp_upscale/` (pairs.csv, qc/, summary.json); figure `fig_cp_upscale_v1`; frozen with a manifest;
 results commit tagged `cp-upscale-results-DATE` by Bernard. Running log and ISC modelling v3 updated with the result.
+
+## Amendment 1 (29 Dec 2026, 14:20, before any statistic was computed)
+cp_upscale.py (v1) stopped at network 247 (pre' or post, two-point solve, no-flow edge): steady_qc's own maximum-principle count
+(tolerance 1e-9 of the head range) found 76 nodes out of range, largest excursion 5.1e-9 of the range; residual 2.8e-16, balance 9.3e-5
+(< 1e-4). v1 gated on that count in addition to the pre-registered tolerance, so it was stricter than this pre-registration
+("maximum-principle tolerance 1e-8", as xh_mean_v5 and the fig_*_v7 scripts). Fix: cp_upscale_v2.py gates on rel_residual <= 1e-8,
+balance <= 1e-4 and largest excursion <= 1e-8 of the range; steady_qc's 1e-9 count is stored in the QC record but not gated.
+All 9 networks are rerun with v2 into out/cp_upscale_v2/ (v1's partial outputs in out/cp_upscale/ are kept and not used).
+No pair-level value or statistic had been looked at; only the QC records of v1.
