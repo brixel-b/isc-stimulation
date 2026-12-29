@@ -1,0 +1,19 @@
+{
+ "n": 33,
+ "n_sources": 8,
+ "model_gains": {
+  "inj1p1": 0.11,
+  "inj1p2": 1.742,
+  "inj1p3": 1.062,
+  "inj1p4": 0.851,
+  "inj1p5": 2.42,
+  "inj2p1": 1.794
+ },
+ "rho_model_Lmodel_vs_model_speedup": 0.44370802505663126,
+ "rho_field_L_vs_field_speedup": 0.44202962984800265,
+ "rho_field_L_vs_model_speedup": 0.11084177178109901,
+ "rho_model_vs_field_speedup": -0.0427807486631016,
+ "rho_Lmodel_vs_Lfield": 0.4452593401730238,
+ "median_speedup_model": 0.08087110997699958,
+ "median_speedup_field": 0.2610666957189615
+}
