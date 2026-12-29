@@ -1,0 +1,37 @@
+{
+ "F1_primary": {
+  "n": 53,
+  "n_sources": 9,
+  "rho": 0.019432349621028865,
+  "p": 0.34953009398120377,
+  "verdict": "NOT SUPPORTED",
+  "predicted": "rho > 0"
+ },
+ "F1_secondary": {
+  "n": 53,
+  "rho": 0.432510885341074,
+  "p": 0.7310537892421516,
+  "verdict": "NOT SUPPORTED",
+  "predicted": "rho < 0"
+ },
+ "F1_desc_CS": {
+  "n": 21,
+  "rho_Wt_dlogT": 0.274025974025974,
+  "rho_Wt_dlogD": 0.2273465530753152
+ },
+ "F2_primary": {
+  "n": 9,
+  "n_sources": 3,
+  "rho": 0.5166666666666667,
+  "p_coupled": 0.2751449710057988,
+  "verdict": "UNDERPOWERED",
+  "rho_obs_only": 0.17099639201419237
+ },
+ "F2_secondary": {
+  "n": 35,
+  "rho": 0.5050788400893664,
+  "p_coupled": 0.0023995200959808036,
+  "verdict": "COUPLED",
+  "rho_obs_only": 0.3938758507326174
+ }
+}
