@@ -1,0 +1,100 @@
+{
+ "event_source": "viewer catalogue, all events projected",
+ "n_events": {
+  "HS1": 56,
+  "HS2": 58,
+  "HS3": 53,
+  "HS4": 3103,
+  "HS5": 622,
+  "HS8": 450
+ },
+ "median_abs_offplane": {
+  "HS1": 2.3,
+  "HS2": 5.14,
+  "HS3": 5.2,
+  "HS4": 1.51,
+  "HS5": 2.06,
+  "HS8": 4.56
+ },
+ "n_bridged_segments": 668,
+ "n_pairs": 38,
+ "class_counts": {
+  "inside": 297,
+  "fringe": 231,
+  "beyond": 140
+ },
+ "median_d_source": 6.595548782371793,
+ "median_d_nearest_event": 1.6664151019432825,
+ "per_hs_reach": {
+  "HS1": {
+   "n_ev": 56,
+   "p50": 5.06,
+   "p90": 7.36,
+   "dmax": 14.63
+  },
+  "HS2": {
+   "n_ev": 58,
+   "p50": 6.7,
+   "p90": 8.78,
+   "dmax": 10.67
+  },
+  "HS3": {
+   "n_ev": 53,
+   "p50": 2.29,
+   "p90": 3.23,
+   "dmax": 9.41
+  },
+  "HS4": {
+   "n_ev": 3103,
+   "p50": 0.94,
+   "p90": 2.23,
+   "dmax": 9.1
+  },
+  "HS5": {
+   "n_ev": 622,
+   "p50": 5.62,
+   "p90": 9.59,
+   "dmax": 19.05
+  },
+  "HS8": {
+   "n_ev": 450,
+   "p50": 4.18,
+   "p90": 8.79,
+   "dmax": 11.73
+  }
+ },
+ "pairs_mostly_inside": 17,
+ "pairs_any_beyond": 14,
+ "by_hs": {
+  "HS1": {
+   "beyond": 16,
+   "fringe": 46,
+   "inside": 42
+  },
+  "HS2": {
+   "beyond": 22,
+   "fringe": 0,
+   "inside": 89
+  },
+  "HS3": {
+   "beyond": 61,
+   "fringe": 71,
+   "inside": 1
+  },
+  "HS4": {
+   "beyond": 28,
+   "fringe": 88,
+   "inside": 24
+  },
+  "HS5": {
+   "beyond": 0,
+   "fringe": 26,
+   "inside": 73
+  },
+  "HS8": {
+   "beyond": 13,
+   "fringe": 0,
+   "inside": 68
+  }
+ }
+}
