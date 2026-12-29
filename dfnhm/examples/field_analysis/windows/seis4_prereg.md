@@ -48,3 +48,7 @@ networks; S-M's null assumes a homogeneous sqrt(t) front, so a deviation can als
 
 ## Outputs
 windows/seis4.py -> out/seis4/ (st_units.csv, sd_units.csv, sm_hs.csv, summary.json); frozen with a manifest; results tag by Bernard.
+
+## Clarification 1 (22:25, before running)
+"(40)" in S-T counted every responding row of xhole_during_stim.csv, including the passive INJ rows ("inj1/inj2 (passive)"), which
+have no single interval midpoint. S-T uses kind == "PRP" rows with resp == True only, as its text says; their number is reported.
