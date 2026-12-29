@@ -1,0 +1,102 @@
+{
+ "seed": 87,
+ "variant": "B drained edge",
+ "n_edge_nodes": 229,
+ "qc": {
+  "settings": {
+   "L_MIN": 0.01,
+   "DT_PER_DEC": "12",
+   "SITE_DX": "0.25",
+   "DFN_LMIN": null,
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "python": "3.13.18"
+  },
+  "SITE_DX": "0.25",
+  "L_MIN": 0.01,
+  "scheme": "trbdf2",
+  "time_grid": {
+   "t_min": 1.0,
+   "per_decade": 12,
+   "t_max": "t* per source"
+  },
+  "transient": {
+   "pre": [
+    {
+     "V_in": 0.0043691666666666705,
+     "V_stored": 0.0009415609633346546,
+     "V_out": 0.0034276057724796738,
+     "rel_mass_error": 1.5826280599315173e-08,
+     "scheme": "trbdf2",
+     "kind": "transient",
+     "ok": true,
+     "src": "inj1p1",
+     "n_steps": 73,
+     "t_max": 104860.0
+    },
+    {
+     "V_in": 0.0020083333333333338,
+     "V_stored": 0.0015914565632817184,
+     "V_out": 0.0004168767795447335,
+     "rel_mass_error": 4.726863782823354e-09,
+     "scheme": "trbdf2",
+     "kind": "transient",
+     "ok": true,
+     "src": "inj1p4",
+     "n_steps": 61,
+     "t_max": 12050.0
+    },
+    {
+     "V_in": 0.12440951093333329,
+     "V_stored": 0.009328598400524359,
+     "V_out": 0.11508091337373423,
+     "rel_mass_error": 6.759332910372754e-09,
+     "scheme": "trbdf2",
+     "kind": "transient",
+     "ok": true,
+     "src": "inj2p4",
+     "n_steps": 73,
+     "t_max": 223936.0
+    }
+   ],
+   "GK9o2m": [
+    {
+     "V_in": 0.017476666666666682,
+     "V_stored": 0.003556289325325774,
+     "V_out": 0.013920377697172174,
+     "rel_mass_error": 2.0360362320871596e-08,
+     "scheme": "trbdf2",
+     "kind": "transient",
+     "ok": true,
+     "src": "inj1p1",
+     "n_steps": 73,
+     "t_max": 104860.0
+    },
+    {
+     "V_in": 0.0020083333333333338,
+     "V_stored": 0.001514533849213421,
+     "V_out": 0.0004937994862175345,
+     "rel_mass_error": 1.0444589198535465e-09,
+     "scheme": "trbdf2",
+     "kind": "transient",
+     "ok": true,
+     "src": "inj1p4",
+     "n_steps": 61,
+     "t_max": 12050.0
+    },
+    {
+     "V_in": 0.12440951093333329,
+     "V_stored": 0.009985951712365873,
+     "V_out": 0.11442356008651126,
+     "rel_mass_error": 6.957216039486798e-09,
+     "scheme": "trbdf2",
+     "kind": "transient",
+     "ok": true,
+     "src": "inj2p4",
+     "n_steps": 73,
+     "t_max": 223936.0
+    }
+   ]
+  }
+ }
+}
