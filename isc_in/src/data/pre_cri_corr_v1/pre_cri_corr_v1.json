@@ -1,0 +1,45 @@
+{
+ "log_sha256": "828aaa0a239f6fbd069c566c7a370b441f7c1da24e3cf5e1d06532088881923a",
+ "sources": {
+  "inj1p1": {
+   "lag_s": 60,
+   "built_kPa": 120.93999999999996,
+   "t_end": 104859,
+   "end_dp_raw": 521.6653333333334,
+   "end_dp_corr": 642.6053333333335,
+   "end_difference_kPa": 120.93999999999994
+  },
+  "inj2p5": {
+   "lag_s": 6,
+   "built_kPa": 105.11,
+   "t_end": 1116,
+   "end_dp_raw": 60.67383333333333,
+   "end_dp_corr": 165.85699999999997,
+   "end_difference_kPa": 105.10999999999999
+  },
+  "inj1p4": {
+   "lag_s": 1,
+   "built_kPa": 48.290000000000006,
+   "t_end": 13530,
+   "end_dp_raw": 262.47833333333335,
+   "end_dp_corr": 310.78850000000006,
+   "end_difference_kPa": 48.29000000000002
+  },
+  "inj2p3": {
+   "lag_s": 14,
+   "built_kPa": 34.900000000000006,
+   "t_end": 1059,
+   "end_dp_raw": 44.50183333333334,
+   "end_dp_corr": 79.40183333333336,
+   "end_difference_kPa": 34.900000000000006
+  },
+  "inj1p3": {
+   "lag_s": 9,
+   "built_kPa": 12.519999999999996,
+   "t_end": 6977,
+   "end_dp_raw": 134.6855,
+   "end_dp_corr": 147.25766666666672,
+   "end_difference_kPa": 12.52000000000001
+  }
+ }
+}
