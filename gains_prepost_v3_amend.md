@@ -32,3 +32,15 @@ Not added: INJ1-1 10.03.2017 09:06:23 (no flow file, so no V/dp).
    reproduce v2 exactly.
 5. Constant aperture-increase fit and 95 % band as in fig_gain_t0_v6 (Grimsel mu = 1.2e-3 Pa s). New figure fig_gain_t0_v7 shows v2
    positions of INJ1-1 and INJ1-2 as open circles.
+
+## Addendum 1 (29 Dec 2026, 03:05, after the record gate and before any fit)
+- First gate run failed. Cause 1 (builder): Bernard's records start the decay at the LAST sample at the peak value (the logger
+  repeats values), not the first. With that convention the builder reproduces pt_inj1p1_o, pt_inj1p1_a, pt_inj1p1_b, pt_inj1p2_a and
+  pt_inj1p2_c exactly (dp at t >= 1 s differs only by the p_ini offset, <= 0.12 kPa; dp0 within 0.12 kPa). Rule 1 now uses this convention.
+- Cause 2 (existing record, not the builder): Bernard's pt_inj1p2_b.txt starts one sample after the peak: its first row is 47.24 kPa
+  (the logger value 1 s after shut-in), so its H is normalised by 47.24 kPa while posths_pt_summary gives dp = 178.38 kPa (the logger
+  peak, which the builder reproduces). The v2 fit of pt_inj1p2_b therefore pairs a 47 kPa-normalised curve with V/dp from 178 kPa.
+  This is reported as an open issue for v2; v3 keeps the existing pt_inj1p2_b record unchanged (identity check with v2), and a
+  sensitivity with pt_inj1p2_b rebuilt from the logger is reported beside it.
+- Gate judged on the five reproduced records: PASS. Source file: postHS_inj_p.txt, SHA-256
+  46c0a135085ae5c412fd4e6b8833c12a67b1191409a17f63227ef0c1c82771cd (not committed: 106 MB; Bernard's original).
