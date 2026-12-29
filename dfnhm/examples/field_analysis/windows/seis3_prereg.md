@@ -31,15 +31,31 @@ therefore superseded until rerun. Part 1 is a replication with the rules unchang
   (v25 K9o/GK9o -> v28 K9o2/GK9o2m) and the gated steady solver; the diff is committed with the results.
 
 ## Part 2 — new: does the model's flow change sit near the seismicity?
+(Revised 29 Dec 10:58 before the tag, agreed with Bernard: matching on the stimulated intervals, G2 control, indirect-only
+sensitivity, per-network reading, boundary condition stated.)
 - For each network and source INJ1-1, INJ1-4, INJ2-4 (the three sources with long, strong cross-hole tests): steady injection at the
-  source, 160 m edge drained (as fig_reroute27_v1), share of the injected flow per segment q/Q in pre' and GK9o2m.
-- Changed segments: log10(q_post/q_pre) > 0.3 with max(q_pre, q_post)/Q > 1e-4; comparison segments: |log10 ratio| <= 0.05 with the
-  same flow floor. Borehole segments excluded.
+  source, share of the injected flow per segment q/Q in pre', GK9o2m (primary after-state) and G2 (control: local opening only).
+  Boundary: the 160 m edge is drained (fixed head), as fig_reroute27_v1; a steady solve needs a fixed head somewhere. The transient
+  runs use a closed edge; this difference is stated with the result.
+- Changed segments: log10(q_after/q_pre) > 0.3 with max(q_pre, q_after)/Q > 1e-4; comparison segments: |log10 ratio| <= 0.05 with
+  the same flow floor. Borehole segments excluded.
 - Statistic: median distance from the segment midpoint to the nearest event; null = 2000 draws of comparison segments of the same
-  number, matched in 1 m bins of distance to the source; p = fraction of null medians <= the changed segments' median.
-- Unit of decision: network x source (27 cells); cells with < 5 changed segments excluded. Reading: FLOW CHANGE NEAR EVENTS if p < 0.05
-  in >= 70 % of the included cells; FLOW CHANGE AWAY FROM EVENTS if p > 0.95 in >= 70 %; else NO DIFFERENCE. Also reported per source.
-- Sensitivity (reported, not used for the reading): changed segments defined with log ratio > 0.5.
+  number, matched jointly in 1 m bins of distance to the nearest stimulated interval (fw.Z.XY of the six injection intervals, primary
+  matching variable, as seis2 A) and 2 m bins of distance to the source; where a joint bin has too few comparison segments, the source
+  bins are merged first (distance to the stimulated intervals is never relaxed). p = fraction of null medians <= the changed
+  segments' median. Seed 20261229.
+- Units: network x source (27 cells; not independent, the three sources share a network); cells with < 5 changed segments excluded.
+- Readings (GK9o2m):
+  - Cell rule: FLOW CHANGE NEAR EVENTS if p < 0.05 in >= 70 % of the included cells; AWAY FROM EVENTS if p > 0.95 in >= 70 %;
+    else NO DIFFERENCE.
+  - Network rule (reported beside it): a network is NEAR (AWAY) if >= 2 of its included sources have p < 0.05 (> 0.95); verdict
+    NEAR (AWAY) if >= 7/9 networks (78 % of included networks). The two rules are reported together; where they disagree the result
+    is stated as NOT ROBUST.
+  - Control: the same rules on G2. Combined reading: NEAR EVENTS, ALSO WITHOUT BRIDGES (GK9o2m and G2 both NEAR); NEAR EVENTS ONLY
+    WITH BRIDGES (GK9o2m NEAR, G2 not NEAR); otherwise as the GK9o2m verdict.
+- Sensitivities (reported, not used for the readings): (a) indirect changes only: segments opened directly (local opening, GK9o2m
+  log aperture rise > 0.1, or bridge, K9o2 rise > 0.3) removed from both groups, so only rerouted flow is tested; (b) changed
+  segments defined with log ratio > 0.5.
 
 ## What will be said either way
 - These are model-side tests of where the modelled changes lie relative to the observed seismicity. They do not test whether the
