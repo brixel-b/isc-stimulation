@@ -68,3 +68,14 @@ sensitivity, per-network reading, boundary condition stated.)
 
 ## Outputs (new folders, never overwritten)
 out/seis3/ (part1_1a.json, part1_seiscon/, part2_cells.csv, summary.json with the QC record); manifest MANIFEST_seis3_<date>.sha256.
+
+## Addendum 1 (29 Dec 2026, 11:25, logged before use; after a QC-gate stop, before any part-2 verdict was computed)
+- What happened: part 2 stopped at network 231 with a failed steady QC gate (dir_balance 1.0: no flow reaches the drained edge). In
+  network 231 INJ2-4 is connected to the rest only through sealed fractures in pre' (known since 29 Dec, xh_mean_v4/v5), so a steady
+  injection there has no outlet. Part 2 results already written (networks 27-218) were not summarised or looked at.
+- Rule added (same treatment as xh_mean_v4 for disconnected pairs): before the solves, a source is ISOLATED in a state if no edge node
+  is reachable from it through segments with T >= 1e-14 (t_connect of the steady solver, model units, boreholes included). A cell
+  (network x source x state) whose source is isolated in pre' or in the compared after-state is reported as SOURCE ISOLATED and
+  excluded, like a cell with < 5 changed segments. Every other solve stays gated.
+- Code: seis3_part2_v2.py = seis3_part2.py plus this check, output out/seis3/part2_v2 (all 9 networks rerun); out/seis3/part2 (partial,
+  networks 27-218) is kept, unused.
