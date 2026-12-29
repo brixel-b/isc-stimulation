@@ -1,0 +1,99 @@
+{
+ "gate": {
+  "status": "PASSED",
+  "n": 63,
+  "max_dev": 8.881784197001252e-16
+ },
+ "groups": {
+  "inj1p1_post": {
+   "n_windows": 9,
+   "n_refitted": 2,
+   "n_unchanged": 7,
+   "n_not_refittable": 0,
+   "median_abs_dlogT": 0.08862209442695645,
+   "median_abs_dlogS": 0.057436497620941385,
+   "median_dlogT": 0.08862209442695645,
+   "median_dlogS": -0.057436497620941385,
+   "n_fit_lost": 0,
+   "reading": "TOO FEW"
+  },
+  "inj1p1_pre": {
+   "n_windows": 8,
+   "n_refitted": 6,
+   "n_unchanged": 0,
+   "n_not_refittable": 2,
+   "median_abs_dlogT": 0.11027028970977515,
+   "median_abs_dlogS": 0.018765154385074645,
+   "median_dlogT": 0.11027028970977515,
+   "median_dlogS": 0.014022486770421505,
+   "n_fit_lost": 0,
+   "reading": "MATERIAL"
+  },
+  "inj1p4_post": {
+   "n_windows": 12,
+   "n_refitted": 12,
+   "n_unchanged": 0,
+   "n_not_refittable": 0,
+   "median_abs_dlogT": 0.0017051400281933304,
+   "median_abs_dlogS": 0.0011166411555922906,
+   "median_dlogT": 0.0017051400281933304,
+   "median_dlogS": 0.0004784058420790327,
+   "n_fit_lost": 0,
+   "reading": "MINOR"
+  },
+  "inj1p4_pre": {
+   "n_windows": 9,
+   "n_refitted": 8,
+   "n_unchanged": 1,
+   "n_not_refittable": 0,
+   "median_abs_dlogT": 0.00405332867788788,
+   "median_abs_dlogS": 0.0008492133776432098,
+   "median_dlogT": 0.00405332867788788,
+   "median_dlogS": 0.0002479218797835081,
+   "n_fit_lost": 0,
+   "reading": "MINOR"
+  },
+  "inj2p4_post": {
+   "n_windows": 13,
+   "n_refitted": 2,
+   "n_unchanged": 10,
+   "n_not_refittable": 1,
+   "median_abs_dlogT": 0.07301710890935986,
+   "median_abs_dlogS": 0.009824985882802784,
+   "median_dlogT": 0.07301710890935986,
+   "median_dlogS": -0.009824985882802784,
+   "n_fit_lost": 0,
+   "reading": "TOO FEW"
+  },
+  "inj2p4_pre": {
+   "n_windows": 12,
+   "n_refitted": 10,
+   "n_unchanged": 2,
+   "n_not_refittable": 0,
+   "median_abs_dlogT": 0.07762377238567764,
+   "median_abs_dlogS": 0.012093175041342441,
+   "median_dlogT": 0.07762377238567764,
+   "median_dlogS": 0.0021763306022766216,
+   "n_fit_lost": 0,
+   "reading": "MINOR"
+  }
+ },
+ "prepost": {
+  "inj1p1": {
+   "n": 6,
+   "median_shift_dlogT_change": -0.11027028970977515,
+   "median_shift_dlogS_change": -0.014022486770421505
+  },
+  "inj1p4": {
+   "n": 9,
+   "median_shift_dlogT_change": -0.002112118900714499,
+   "median_shift_dlogS_change": 0.0003404042348940095
+  },
+  "inj2p4": {
+   "n": 11,
+   "median_shift_dlogT_change": -0.056115069714999244,
+   "median_shift_dlogS_change": -0.006955279636139622
+  }
+ },
+ "reading": "RECALIBRATION WARRANTED"
+}
