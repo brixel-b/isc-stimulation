@@ -1,75 +1,105 @@
-# Pre-registration DRAFT: G and GK9o re-run with corrected gain matching (gk9c)
+# Pre-registration: G and GK9o rebuilt after the two code audits (gk9c)
 
-Written 29 Dec 2026, before any run. Status: DRAFT, not approved. It will be finalised only after the second audit pass
-(audit/code_audit2_20261229) reports, so that any further fix enters before the tag. Approval by Bernard, then tag
-`gk9c-prereg-<date>` (made by Bernard on his laptop) before running.
+**Status.** FINAL text, 29 Dec 2026, about 02:15. It replaces the draft of commit cb894553.
+- Approval: Bernard, 01:10 ("go ahead and address all the critical and major issues the 2 audits found").
+- Tag: `gk9c-prereg-20261229`, created by Bernard on his laptop before the transient runs.
+- Development check already made: the states were built for the 9 networks with `--states-only` (out/scen_gk9_v28_dev), to check how
+  they are constructed (C-a, C-b, C-d, C-e below). **No transient test and no cross-hole feature has been computed with the new states.**
 
 ## Why
-The code audit of 28-29 Dec (audit/code_audit_20261228/REPORT.md, finding C1) showed that the gain-matched local opening G
-(scen_v25/v26, function `ivb`) matched each interval's gain on one harmonic cubic mean pooled over all interval sub-cells of all
-crossing fractures. In pre' the closed sealed fractures dominate that mean, so G opened everything by about 1e-7 m and left the open
-fractures unchanged in 31 of 54 interval cases (network 27: parallel-sum gains 0.00 / 0.00 / 0.003 log at INJ1-1, INJ1-4, INJ2-1
-against targets 1.01 / 0.85 / 1.37). All G and GK9o results on v16u8 since 25 Dec therefore lack most of the local gains.
-Finding M1 showed that the K9o bridge choice depends on floating-point ties (networks 194, 231).
+- **Audit pass 1** (audit/code_audit_20261228):
+  - C1: G was matched on a pooled harmonic mean dominated by closed sealed fractures, so most local gains were absent.
+  - M1: bridge choice depended on floating-point ties.
+  - M2: the steady solver failed its QC.
+  - M3: mesh numerical floor of about 0.02–0.03 log.
+- **Audit pass 2** (audit/code_audit2_20261229):
+  - MA1: gains of record partly a compliance change.
+  - MA2: pre′ lost the interval conditioning where sealed fractures were closed.
+  - MA3: conditioning and targets used two different pre baselines.
+  - MA4: Barton-Bandis applied to shifted apertures.
+  - CR1: strongconn levels in model units (handled in strongconn_amend1.md).
 
-## Networks and fixed inputs (unchanged)
-The 9 field-like networks: 27, 59, 87, 194, 199, 202, 218, 231, 247. Model v16u8, P2N_BC=noflow (160 m, closed edge), step-A
-scaling out/p2n/v16u8_L160_noflow/2a_choice.json (+3.0, H 20 m, line source), SITE_DX 0.25 m, TR-BDF2 at 12 steps per decade,
-K9_BUDGET 5 m (set explicitly; the script will refuse to run without it), pre' = generator-sealed fractures closed (log T -15).
-Gain targets: out/gains_prepost_v1.csv, selection "all" (same-method refits with measured compliance, 28 Dec): INJ1-1 1.006,
-INJ1-2 2.578, INJ1-3 1.065, INJ1-4 0.850, INJ1-5 2.415, INJ2-1 1.373 log.
+## Inputs that changed (each logged before use)
+1. **Gain targets.** `out/gains_prepost_v2.csv`: selection "rule", compliance "measured" (rules in gains_prepost_v2_rules.md; MA1).
 
-## Code changes (new script scen_v28.py; scen_v26/v27 stay frozen)
-1. Gain metric (fixes C1): the interval transmissivity is the repository's own definition `sitesec_v15.interval_T`: the sum over
-   the fractures crossing the interval of the per-fracture median transmissivity of its interval cells (as a pulse test sees it).
-   The model gain of an interval = log10(T_interval,state / T_interval,pre'). Closed sealed fractures contribute ~0 to the sum.
-2. Opening shape unchanged: K1 patch + interval sub-cells (scen_v9 definition), amplitude per stimulation by bisection,
-   combined over stimulations by their maximum, through the Barton-Bandis state (storage coupled).
-3. Bridge tie-break (fixes M1): log T rounded to 9 decimals before the widest-path trees; a bridge needs a gain > 1e-9; among
-   eligible bridges the choice is the smallest key (-gain, sealed length rounded to 1e-9, well name). The bridge definition is
-   otherwise unchanged (widest path, sealed length <= 5 m per stimulation).
-4. QC (standing rule): every transient test stores dfnhm.qc.transient_qc, and every run stores dfnhm.qc.settings() plus the
-   literal time grid used (t_min 1 s, 12 steps per decade, t_max = t*) and SITE_DX, L_MIN, scheme; dfnhm.qc.gate() stops a run on a
-   failed check. Outputs are never overwritten (existing files refused).
+   | Interval | Target (log) | s.e. |
+   |---|---|---|
+   | INJ1-1 | 0.110 | ±1.60, essentially unconstrained |
+   | INJ1-2 | 1.742 | ±1.50 |
+   | INJ1-3 | 1.062 | ±0.28 |
+   | INJ1-4 | 0.851 | ±0.40 |
+   | INJ1-5 | 2.420 | ±0.19 |
+   | INJ2-1 | 1.794 | ±0.61 |
+
+   - **Bracket:** compliance "fixed" (−0.724, 1.064, 0.078, 0.319, 2.369, 1.026), run with `--gains fixed` into `out/scen_gk9_v28_fixed`
+     as a registered sensitivity. It gets the same summaries, with no separate decision.
+2. **Baseline (MA3).** sitesec_v16 with IV_T0=refit_v2. The six stimulated intervals are conditioned on the v2 pre values (−6.398, −9.529,
+   −7.594, −6.737, −9.375, −8.516); the other intervals keep the JGR values. The 9 networks are not re-screened: they were selected
+   under the old conditioning. Their pre′ cross-hole features are recomputed and reported against those of scen_gk9_v26 (descriptive).
+
+## Code (new scripts; scen_v26/v27, sitesec_v15 and dfnhm.flow stay unchanged)
+`scen_v28.py`, `sitesec_v16.py`, `dfnhm/steady.py` (not used by scen_v28, which is transient only), `gk9c_summary_v1.py`,
+`xh_transient_v3.py`.
+1. **Gain metric (C1).** Interval transmissivity = sum over the crossing fractures of the median T of their interval sub-cells
+   (`sitesec_v15.interval_T`). Gain = log10(state / pre′). Matched within 0.01 log.
+2. **pre′ (MA2).** Sealed sub-cells are closed to T = 1e-15. Each conditioning-zone cell of an OPEN crossing fracture gets T0·10^shift / n_open.
+   If all crossing fractures are sealed, the zone stays at its G1 value (none in the 9 networks).
+3. **Bridges (M1).** log T is rounded to 9 decimals before the widest-path trees. A bridge needs a gain > 1e-9. The choice is the smallest key
+   (−gain, sealed length rounded to 1e-9, well name). The sealed-length budget K9_BUDGET = 5 m must be set; the script refuses to run otherwise.
+4. **Storage (MA4).** State storage = G1 storage + the change of Barton-Bandis compliance and fluid volume, evaluated on field-equivalent
+   apertures (model / 10^(shift/3)). The pre-stimulation storage stays as calibrated.
+5. **QC (standing rule).**
+   - For every state, transient_qc is stored for sources inj1p1, inj1p4, inj2p4 and prp1p2 and gated (≤ 1e-5).
+   - Also stored: settings(), SITE_DX, L_MIN, scheme and the time grid.
+   - Outputs are never overwritten.
+6. **Onset clamp (audit mi2)** in the summaries: both onsets ≤ 20 s → dropped; one ≤ 20 s → set to 20 s, as the field.
 
 ## States
-- pre' (unchanged).
-- G2: local opening matched on the corrected metric: each interval's G2 gain equals its target within 0.02 log.
-- K9o2: bridges with the tie-robust selection.
-- GK9o2m (PRIMARY): bridges K9o2 in place, then the local amplitudes re-matched so that each interval's FINAL gain (bridges +
-  local opening) equals its target within 0.02 log. Reason: the field gain is the total change at the interval after
-  stimulation, including any bridge that reaches it; the old GK9o (maximum of increments) overshot the targets (network 27:
-  1.12 / 1.15 / 1.70 against 1.01 / 0.85 / 1.37).
-- GK9o2: maximum of the G2 and K9o2 increments (as the old GK9o), reported for continuity with the earlier definition.
-Outputs: out/scen_gk9_v28/v16u8/ (r<seed>.json with qc, seg_<seed>.npz with b and s of every state).
+- **pre′** (as above).
+- **G2:** local opening only.
+- **K9o2:** bridges only.
+- **GK9o2m (PRIMARY):** bridges in place, then local amplitudes re-matched so that each interval's final gain equals its target.
+- **GK9o2:** maximum of the G2 and K9o2 increments, the old definition, for continuity.
 
-## Checks before reading any result (pass/fail, reported)
-- C-a: every interval reaches its target within 0.02 log in G2 and GK9o2m (54 cases each).
-- C-b: K9o2 bridges identical to the frozen scen_gk9_v26 bridges in networks 27, 59, 87, 199, 202, 218, 247 (the audit's
-  expectation); 194 and 231 reported with their changes.
-- C-c: all QC records pass (transient mass balance <= 1e-5); none missing.
-- C-d: network 27 rebuilt twice gives identical bridges and apertures within 1e-12 relative.
-If C-a or C-c fails, no result is read; the failure is reported and the plan is amended before any further run.
+## Checks
+- **C-a.** Every gain within 0.01 log of its target in G2 and GK9o2m (108 cases).
+  - Exception: GK9o2m cases where the bridges alone exceed the target (flagged; the local opening cannot reduce T).
+  - Development check: pass. Unflagged errors are ≤ 2e-14.
+  - Flagged: 59 HS2 0.214, 87 HS2 0.185 and 202 HS3 2.529, against targets 0.110, 0.110 and 1.742.
+- **C-b.** K9o2 bridges against scen_gk9_v26 (descriptive, because the conditioning changed).
+  - Development check: 52 of 54 targets are the same.
+  - Changed: 218 HS3 prp3p1 → inj2p1; 231 HS2 none → prp1p1 (as the audit's tie-robust selection predicted).
+  - The audit's other predicted change (194 HS3 → prp1p3) does not occur under the new conditioning.
+- **C-c.** All transient QC records pass. Checked in the full run.
+- **C-d.** Network 27 built twice gives identical apertures and storage and identical bridges. Development check: identical (0.0).
+- **C-e.** pre′ interval T equals its conditioning target at every interval. Development check: max |dev| 1.3e-8 log.
 
-## Outcomes (computed exactly as before, so that old and new states are comparable)
-- Pooled cross-hole changes over the 9 networks (gk9_summary definitions): per-pair median dlog T, dlog S, dlog D (Theis in the
-  field windows), onset dlog D_app, S1 contrast s3; bootstrap over networks and sources (seed 20261225).
-- Model-field comparison over all sources with field cross-hole tests (xh_transient_v2 definitions): the Theis pairs fitted in
-  both epochs in field and model, and the onset pairs; rank correlation, sign agreement, model and field medians per source.
-- Readings, per outcome (dlog T, dlog D, onset dlog D_app; field values from the same pairs): CONSISTENT if the field value lies
-  inside the 10-90 % range of the 9 network values; otherwise TOO SMALL or TOO LARGE.
-- Contribution of the local gains: GK9o2m vs K9o2, paired over networks (sign test) for each outcome; "local gains add a
-  measurable cross-hole change" if the median paired difference exceeds 0.03 log (the numerical floor, audit M3) and the sign test
-  gives p < 0.05 (9 networks: at least 8 of 9 in the same direction).
-- Interval check: post-stimulation interval T against the measured gains (should be exact by construction in GK9o2m).
+If C-a, C-c or C-e fails in the full run, no outcome is read; the failure is reported and the plan is amended first.
+
+## Outcomes (definitions as gk9_summary_v2 / xh_transient_v2 unless stated)
+- **Pooled cross-hole changes over the 9 networks per state:** median dlog T, dlog S, dlog D (Theis in the field windows) and onset dlog D_app.
+  Bootstrap over networks and sources, seed 20261225.
+- **Readings for GK9o2m, per outcome** (dlog T, dlog D, onset dlog D_app; field values 0.18, 0.35, 0.19):
+  - CONSISTENT if the field value lies inside the 10–90 % range of the 9 network values;
+  - otherwise TOO SMALL or TOO LARGE.
+- **Local-gain contribution:** GK9o2m − K9o2, paired over networks. "Local gains add a measurable cross-hole change" if the median paired
+  difference exceeds 0.03 log (the numerical floor, M3) and at least 8 of 9 networks share its sign.
+- **Model–field comparison per source and pooled** (xh_transient_v3): rank correlation, sign agreement, model and field medians, and the
+  old GK9o median.
+- **Numerical floor (M3):** model–field or model–model differences below 0.05 log are reported as unresolved.
 
 ## Reported, no decision rule
-Per-network values; the step-by-step states are not re-run here. Steady flow-path, bottleneck and invasion analyses are not
-redone in this registration (the steady solver fix, audit M2, comes first; separate registration).
+- Per-network values, all four post states, the fixed-compliance sensitivity, and pre′ against the old pre′.
+- xh_mean_v3 (steady and transient mean maps with the fixed, gated steady solver) on pre′ and GK9o2m. Descriptive; the steady-path,
+  bottleneck and invasion conclusions of 22–28 Dec are re-read from it.
 
 ## What would change the reading
-Any deviation from this plan is logged as an amendment before use. Results labelled descriptive if decided after seeing them.
+Any deviation is logged as an amendment before use. Anything decided after seeing outcomes is labelled descriptive.
 
-## Files
-scen_v28.py, gk9c_summary_v1.py, xh_transient_v3.py (new versions; the old ones stay frozen), outputs out/scen_gk9_v28/,
-out/gk9c_summary_v1.json, out/xh_transient_v3/; frozen with chattr +i and a SHA-256 manifest; results tag gk9c-results-<date>.
+## Files and order
+1. Tag `gk9c-prereg-20261229` (Bernard).
+2. `K9_BUDGET=5 python3 -I -B scen_v28.py v16u8 --np 1` (one network per call, about 5 min each).
+3. `--gains fixed --out out/scen_gk9_v28_fixed`.
+4. `gk9c_summary_v1.py`, `xh_transient_v3.py`, `xh_mean_v3.py <seed>` × 9.
+5. strongconn_v2 (strongconn_amend1.md).
+6. Freeze with chattr +i and a manifest; results tag `gk9c-results-<date>`.
