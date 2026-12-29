@@ -1,0 +1,36 @@
+{
+ "prereg": "seis3_prereg.md, tag seis3-prereg-20261229 (d1c20cf0), addendum 1 (c158bfe9)",
+ "part1a": {
+  "verdict": "BRIDGES INSIDE THE EVENT CLOUD",
+  "n_p_lt_005": 7,
+  "n_included": 9,
+  "v25_was": "BRIDGES INSIDE THE EVENT CLOUD, 8/9"
+ },
+ "part1b": {
+  "Q1": {
+   "1": "NO CLEAR ASSOCIATION",
+   "2": "NO CLEAR ASSOCIATION",
+   "3": "NO CLEAR ASSOCIATION",
+   "5": "NO CLEAR ASSOCIATION"
+  },
+  "Q2": "FARTHER",
+  "Q2_median_f": 0.37209302325581395,
+  "Q3": "NO DIFFERENCE",
+  "Q3_median_auc": 0.6756756756756757,
+  "v25_was": {
+   "Q1": "NO CLEAR ASSOCIATION (all X)",
+   "Q2": "NO DIFFERENCE (median f 0.37)",
+   "Q3": "NO DIFFERENCE"
+  }
+ },
+ "part2": {
+  "primary": "NO DIFFERENCE",
+  "indirect_only": "NO DIFFERENCE",
+  "thr0.5": "NO DIFFERENCE"
+ },
+ "part2_qc": {
+  "all_ok": true,
+  "n_steady": 79,
+  "max_excursion": 8.731149137020111e-13
+ }
+}
