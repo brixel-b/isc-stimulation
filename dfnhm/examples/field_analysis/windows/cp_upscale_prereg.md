@@ -66,3 +66,11 @@ cp_upscale.py (v1) stopped at network 247 (pre' or post, two-point solve, no-flo
 balance <= 1e-4 and largest excursion <= 1e-8 of the range; steady_qc's 1e-9 count is stored in the QC record but not gated.
 All 9 networks are rerun with v2 into out/cp_upscale_v2/ (v1's partial outputs in out/cp_upscale/ are kept and not used).
 No pair-level value or statistic had been looked at; only the QC records of v1.
+
+## Amendment 2 (29 Dec 2026, 14:35, Bernard's choice, before any statistic was computed)
+cp_upscale_v2 stopped at network 247: before-stimulation two-point solves have a source/target flux balance of 1.09-1.25e-4 (limit 1e-4),
+with residual 3e-16 and no excursion; 5, 20 or 50 refinement sweeps do not reduce it (round-off floor; source and target fluxes
+differ by about 2e-4, about 1e-4 in log C_eff). Fix (Bernard, 14:35): for the two-point solves only, the balance limit is 1e-3;
+C_eff = mean of |source flux| and |target flux|, and their relative difference is stored per solve as the C_eff error.
+Residual <= 1e-8 and excursion <= 1e-8 unchanged. cp_upscale_v3.py reruns all 9 networks into out/cp_upscale_v3/;
+v2's partial outputs are kept and not used. Only QC records had been looked at.
