@@ -1,0 +1,78 @@
+27 built {'S1': 242, 'S3': 369}
+59 built {'S1': 235, 'S3': 350}
+87 built {'S1': 238, 'S3': 346}
+194 built {'S1': 227, 'S3': 332}
+199 built {'S1': 229, 'S3': 326}
+202 built {'S1': 265, 'S3': 337}
+218 built {'S1': 209, 'S3': 327}
+231 built {'S1': 220, 'S3': 325}
+247 built {'S1': 241, 'S3': 334}
+S1 inter_well {0.25: 0.0, 0.5: 0.0, 0.75: 0.0, 1: 0.0, 1.25: 0.0, 1.5: 0.0, 2: 0.0, 2.5: 0.0, 3: 0.0} BELOW BAND
+S1 perpendicular {0.25: 0.0, 0.5: 0.0, 0.75: 0.0, 1: 0.0, 1.25: 0.0, 1.5: 0.0, 2: 0.0, 2.5: 0.0, 3: 0.0} BELOW BAND
+S3 inter_well {0.25: 0.0, 0.5: 0.0, 0.75: 0.0, 1: 0.0, 1.25: 0.0, 1.5: 0.0, 2: 0.0, 2.5: 0.0, 3: 0.0} BELOW BAND
+S3 perpendicular {0.25: 0.0, 0.5: 0.0, 0.75: 0.0, 1: 0.0, 1.25: 0.0, 1.5: 0.0, 2: 0.0, 2.5: 0.0, 3: 0.0} BELOW BAND
+27 pre dead ends done
+27 GK9o2m dead ends done
+59 pre dead ends done
+59 GK9o2m dead ends done
+87 pre dead ends done
+87 GK9o2m dead ends done
+194 pre dead ends done
+194 GK9o2m dead ends done
+199 pre dead ends done
+199 GK9o2m dead ends done
+202 pre dead ends done
+202 GK9o2m dead ends done
+218 pre dead ends done
+218 GK9o2m dead ends done
+231 pre dead ends done
+231 GK9o2m dead ends done
+247 pre dead ends done
+247 GK9o2m dead ends done
+{
+ "prereg": "percband_prereg.md (commit ccf94d12)",
+ "D1_pre": {
+  "stat": -0.03812513157650432,
+  "p": 0.704029597040296,
+  "n_networks": 9,
+  "n_pairs": 202,
+  "reading": "NOT SUPPORTED",
+  "median_DE": 0.4860949357748955
+ },
+ "D2_post": {
+  "stat": -0.0244172760371851,
+  "p": 0.6797320267973203,
+  "n_networks": 9,
+  "n_pairs": 368,
+  "reading": "NOT SUPPORTED",
+  "median_DE": 0.4712150333988756
+ },
+ "D3_change": {
+  "stat": 0.17484233459465656,
+  "p": 0.0192980701929807,
+  "n_networks": 9,
+  "n_pairs": 153,
+  "reading": "SUPPORTED",
+  "share_DE_fell": 1.0,
+  "median_dDE": -0.017090011647481806,
+  "median_dlogS": -0.05444270757686187
+ }
+}
+{
+ "prereg": "percband_prereg.md (commit ccf94d12)",
+ "n_pairs": 34,
+ "B1_share_meeting": 1.0,
+ "B1_n_defined": 30,
+ "B1_n_undefined": 4,
+ "B2": {
+  "rho": -0.030099312452253627,
+  "p": 0.4263573642635736,
+  "reading": "NOT SUPPORTED"
+ },
+ "fit_slope": 0.981496495375872,
+ "fit_intercept": 0.05308731052112963,
+ "median_sigma_logT": 2.0929681493970858,
+ "median_log10_R": 3.694776653233331
+}
+
+---STDERR---
