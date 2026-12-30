@@ -1,0 +1,454 @@
+{
+ "27": {
+  "n_path": 242,
+  "length_m": 41.44062458015374,
+  "counts": {
+   "changed": 10,
+   "borehole": 29,
+   "protected": 203
+  },
+  "length_by_cat": {
+   "changed": 1.9346477948082315,
+   "borehole": 4.264039449014588,
+   "protected": 35.241937336330906
+  },
+  "n_pairs_sharing": 44,
+  "pairs_sharing": [
+   "inj1p1>inj1p2",
+   "inj1p1>inj1p3",
+   "inj1p1>inj1p4",
+   "inj1p1>inj1p5",
+   "inj1p1>inj2p1",
+   "inj1p1>inj2p3",
+   "inj1p1>inj2p4",
+   "inj1p1>inj2p5",
+   "inj1p1>prp1p2",
+   "inj1p1>prp1p3",
+   "inj1p3>inj1p5",
+   "inj1p3>inj2p3",
+   "inj1p3>inj2p4",
+   "inj1p3>inj2p5",
+   "inj1p4>inj1p2",
+   "inj1p4>inj1p5",
+   "inj1p4>inj2p2",
+   "inj1p4>inj2p3",
+   "inj1p4>inj2p4",
+   "inj1p4>inj2p5",
+   "inj1p4>prp1p2",
+   "inj1p4>prp1p3",
+   "inj1p4>prp2p2",
+   "inj1p4>prp3p1",
+   "inj2p4>inj1p1",
+   "inj2p4>inj1p3",
+   "inj2p4>inj1p4",
+   "inj2p4>inj2p1",
+   "inj2p4>inj2p2",
+   "inj2p4>prp1p2",
+   "inj2p4>prp3p1",
+   "inj2p5>inj1p3",
+   "inj2p5>inj1p4",
+   "prp1p1>inj1p4",
+   "prp1p1>inj2p5",
+   "prp1p2>inj1p3",
+   "prp1p2>inj1p4",
+   "prp1p2>inj2p3",
+   "prp1p2>inj2p4",
+   "prp1p2>inj2p5",
+   "prp1p3>inj1p3",
+   "prp1p3>inj1p4",
+   "prp2p2>inj1p3",
+   "prp2p2>inj1p4"
+  ],
+  "weakest": [
+   {
+    "seg": 1319,
+    "logT": -8.68654625788782,
+    "cat": "protected",
+    "n_pairs": 2,
+    "pairs": [
+     "inj1p4>prp3p1",
+     "inj2p4>prp3p1"
+    ]
+   },
+   {
+    "seg": 1318,
+    "logT": -8.68654625788782,
+    "cat": "protected",
+    "n_pairs": 2,
+    "pairs": [
+     "inj1p4>prp3p1",
+     "inj2p4>prp3p1"
+    ]
+   },
+   {
+    "seg": 1298,
+    "logT": -8.157362506410719,
+    "cat": "protected",
+    "n_pairs": 4,
+    "pairs": [
+     "inj1p4>inj2p2",
+     "inj1p4>prp3p1",
+     "inj2p4>inj2p2",
+     "inj2p4>prp3p1"
+    ]
+   },
+   {
+    "seg": 1297,
+    "logT": -8.157362506410719,
+    "cat": "protected",
+    "n_pairs": 4,
+    "pairs": [
+     "inj1p4>inj2p2",
+     "inj1p4>prp3p1",
+     "inj2p4>inj2p2",
+     "inj2p4>prp3p1"
+    ]
+   },
+   {
+    "seg": 1347,
+    "logT": -7.585970004336016,
+    "cat": "protected",
+    "n_pairs": 2,
+    "pairs": [
+     "inj1p4>prp3p1",
+     "inj2p4>prp3p1"
+    ]
+   }
+  ]
+ },
+ "199": {
+  "n_path": 281,
+  "length_m": 52.465637991806815,
+  "counts": {
+   "changed": 15,
+   "borehole": 48,
+   "protected": 218
+  },
+  "length_by_cat": {
+   "changed": 3.198625839845446,
+   "borehole": 7.974885193169959,
+   "protected": 41.29212695879139
+  },
+  "n_pairs_sharing": 25,
+  "pairs_sharing": [
+   "inj1p1>inj1p2",
+   "inj1p1>inj1p3",
+   "inj1p1>inj1p4",
+   "inj1p1>inj1p5",
+   "inj1p1>inj2p3",
+   "inj1p1>inj2p4",
+   "inj1p1>inj2p5",
+   "inj1p1>prp1p2",
+   "inj1p1>prp1p3",
+   "inj1p4>inj1p2",
+   "inj1p4>inj2p2",
+   "inj1p4>prp1p2",
+   "inj1p4>prp3p1",
+   "inj2p4>inj1p1",
+   "inj2p4>inj2p1",
+   "inj2p4>inj2p2",
+   "inj2p4>prp1p2",
+   "inj2p4>prp3p1",
+   "prp1p1>inj1p4",
+   "prp1p1>inj2p5",
+   "prp1p2>inj1p3",
+   "prp1p2>inj1p4",
+   "prp1p2>inj2p3",
+   "prp1p2>inj2p4",
+   "prp1p2>inj2p5"
+  ],
+  "weakest": [
+   {
+    "seg": 1333,
+    "logT": -7.999046197265162,
+    "cat": "protected",
+    "n_pairs": 2,
+    "pairs": [
+     "inj1p4>prp3p1",
+     "inj2p4>prp3p1"
+    ]
+   },
+   {
+    "seg": 1332,
+    "logT": -7.999046197265162,
+    "cat": "protected",
+    "n_pairs": 2,
+    "pairs": [
+     "inj1p4>prp3p1",
+     "inj2p4>prp3p1"
+    ]
+   },
+   {
+    "seg": 1301,
+    "logT": -7.843166943204945,
+    "cat": "protected",
+    "n_pairs": 4,
+    "pairs": [
+     "inj1p4>inj2p2",
+     "inj1p4>prp3p1",
+     "inj2p4>inj2p2",
+     "inj2p4>prp3p1"
+    ]
+   },
+   {
+    "seg": 1300,
+    "logT": -7.843166943204945,
+    "cat": "protected",
+    "n_pairs": 4,
+    "pairs": [
+     "inj1p4>inj2p2",
+     "inj1p4>prp3p1",
+     "inj2p4>inj2p2",
+     "inj2p4>prp3p1"
+    ]
+   },
+   {
+    "seg": 59500,
+    "logT": -7.732098040014254,
+    "cat": "protected",
+    "n_pairs": 2,
+    "pairs": [
+     "inj1p4>prp3p1",
+     "inj2p4>prp3p1"
+    ]
+   }
+  ]
+ },
+ "218": {
+  "n_path": 205,
+  "length_m": 36.84293413100113,
+  "counts": {
+   "changed": 25,
+   "borehole": 28,
+   "protected": 152
+  },
+  "length_by_cat": {
+   "changed": 4.866657632551014,
+   "borehole": 4.264039449014588,
+   "protected": 27.712237049435537
+  },
+  "n_pairs_sharing": 35,
+  "pairs_sharing": [
+   "inj1p1>inj1p2",
+   "inj1p1>inj1p3",
+   "inj1p1>inj1p4",
+   "inj1p1>inj1p5",
+   "inj1p1>inj2p3",
+   "inj1p1>inj2p4",
+   "inj1p1>inj2p5",
+   "inj1p1>prp1p2",
+   "inj1p1>prp1p3",
+   "inj1p3>inj1p4",
+   "inj1p3>inj1p5",
+   "inj1p3>inj2p3",
+   "inj1p3>inj2p4",
+   "inj1p3>inj2p5",
+   "inj1p4>inj1p2",
+   "inj1p4>inj1p3",
+   "inj1p4>inj2p2",
+   "inj1p4>prp1p2",
+   "inj1p4>prp3p1",
+   "inj2p4>inj1p1",
+   "inj2p4>inj1p3",
+   "inj2p4>inj2p1",
+   "inj2p4>inj2p2",
+   "inj2p4>prp1p2",
+   "inj2p4>prp3p1",
+   "inj2p5>inj1p3",
+   "prp1p1>inj1p4",
+   "prp1p1>inj2p5",
+   "prp1p2>inj1p3",
+   "prp1p2>inj1p4",
+   "prp1p2>inj2p3",
+   "prp1p2>inj2p4",
+   "prp1p2>inj2p5",
+   "prp1p3>inj1p3",
+   "prp2p2>inj1p3"
+  ],
+  "weakest": [
+   {
+    "seg": 1331,
+    "logT": -9.089673006331846,
+    "cat": "protected",
+    "n_pairs": 2,
+    "pairs": [
+     "inj1p4>prp3p1",
+     "inj2p4>prp3p1"
+    ]
+   },
+   {
+    "seg": 1330,
+    "logT": -9.089673006331846,
+    "cat": "protected",
+    "n_pairs": 2,
+    "pairs": [
+     "inj1p4>prp3p1",
+     "inj2p4>prp3p1"
+    ]
+   },
+   {
+    "seg": 1308,
+    "logT": -8.58633173195057,
+    "cat": "protected",
+    "n_pairs": 4,
+    "pairs": [
+     "inj1p4>inj2p2",
+     "inj1p4>prp3p1",
+     "inj2p4>inj2p2",
+     "inj2p4>prp3p1"
+    ]
+   },
+   {
+    "seg": 1307,
+    "logT": -8.58633173195057,
+    "cat": "protected",
+    "n_pairs": 4,
+    "pairs": [
+     "inj1p4>inj2p2",
+     "inj1p4>prp3p1",
+     "inj2p4>inj2p2",
+     "inj2p4>prp3p1"
+    ]
+   },
+   {
+    "seg": 1340,
+    "logT": -8.302084380835709,
+    "cat": "protected",
+    "n_pairs": 2,
+    "pairs": [
+     "inj1p4>prp3p1",
+     "inj2p4>prp3p1"
+    ]
+   }
+  ]
+ },
+ "247": {
+  "n_path": 482,
+  "length_m": 84.68858999102005,
+  "counts": {
+   "changed": 25,
+   "borehole": 64,
+   "protected": 393
+  },
+  "length_by_cat": {
+   "changed": 4.377680394206358,
+   "borehole": 10.985074735632262,
+   "protected": 69.32583486118148
+  },
+  "n_pairs_sharing": 56,
+  "pairs_sharing": [
+   "inj1p1>inj1p2",
+   "inj1p1>inj1p3",
+   "inj1p1>inj1p4",
+   "inj1p1>inj1p5",
+   "inj1p1>inj2p3",
+   "inj1p1>inj2p4",
+   "inj1p1>inj2p5",
+   "inj1p1>prp1p1",
+   "inj1p1>prp1p2",
+   "inj1p1>prp1p3",
+   "inj1p3>inj1p4",
+   "inj1p3>inj1p5",
+   "inj1p3>inj2p3",
+   "inj1p3>inj2p4",
+   "inj1p3>inj2p5",
+   "inj1p4>inj1p2",
+   "inj1p4>inj1p3",
+   "inj1p4>inj1p5",
+   "inj1p4>inj2p2",
+   "inj1p4>inj2p3",
+   "inj1p4>inj2p4",
+   "inj1p4>inj2p5",
+   "inj1p4>prp1p2",
+   "inj1p4>prp1p3",
+   "inj1p4>prp2p2",
+   "inj1p4>prp3p1",
+   "inj2p4>inj1p1",
+   "inj2p4>inj1p3",
+   "inj2p4>inj1p4",
+   "inj2p4>inj1p5",
+   "inj2p4>inj2p1",
+   "inj2p4>inj2p2",
+   "inj2p4>prp1p2",
+   "inj2p4>prp1p3",
+   "inj2p4>prp2p2",
+   "inj2p4>prp3p1",
+   "inj2p5>inj1p3",
+   "inj2p5>inj1p4",
+   "prp1p1>inj1p1",
+   "prp1p1>inj1p4",
+   "prp1p1>inj2p5",
+   "prp1p2>inj1p3",
+   "prp1p2>inj1p4",
+   "prp1p2>inj2p3",
+   "prp1p2>inj2p4",
+   "prp1p2>inj2p5",
+   "prp1p3>inj1p3",
+   "prp1p3>inj1p4",
+   "prp1p3>inj2p3",
+   "prp1p3>inj2p4",
+   "prp1p3>inj2p5",
+   "prp2p2>inj1p3",
+   "prp2p2>inj1p4",
+   "prp2p2>inj2p3",
+   "prp2p2>inj2p4",
+   "prp2p2>inj2p5"
+  ],
+  "weakest": [
+   {
+    "seg": 1285,
+    "logT": -8.075653733031565,
+    "cat": "protected",
+    "n_pairs": 4,
+    "pairs": [
+     "inj1p4>inj2p2",
+     "inj1p4>prp3p1",
+     "inj2p4>inj2p2",
+     "inj2p4>prp3p1"
+    ]
+   },
+   {
+    "seg": 1284,
+    "logT": -8.075653733031565,
+    "cat": "protected",
+    "n_pairs": 4,
+    "pairs": [
+     "inj1p4>inj2p2",
+     "inj1p4>prp3p1",
+     "inj2p4>inj2p2",
+     "inj2p4>prp3p1"
+    ]
+   },
+   {
+    "seg": 1301,
+    "logT": -7.767581508850237,
+    "cat": "protected",
+    "n_pairs": 2,
+    "pairs": [
+     "inj1p4>prp3p1",
+     "inj2p4>prp3p1"
+    ]
+   },
+   {
+    "seg": 1300,
+    "logT": -7.7675815088502365,
+    "cat": "protected",
+    "n_pairs": 2,
+    "pairs": [
+     "inj1p4>prp3p1",
+     "inj2p4>prp3p1"
+    ]
+   },
+   {
+    "seg": 1325,
+    "logT": -7.3641212547196595,
+    "cat": "protected",
+    "n_pairs": 2,
+    "pairs": [
+     "inj1p4>prp3p1",
+     "inj2p4>prp3p1"
+    ]
+   }
+  ]
+ }
+}
