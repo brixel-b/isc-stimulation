@@ -1,0 +1,37 @@
+{
+ "kind": "DESCRIPTIVE",
+ "rules": "hs_constraints_prereg.md A-E",
+ "A_raised": {
+  "13 Feb": [
+   "prp3p1"
+  ],
+  "14 Feb": [
+   "prp3p1"
+  ],
+  "15 Feb": [
+   "prp3p1"
+  ]
+ },
+ "B_responding": [],
+ "C_counts": {
+  "n": 20,
+  "march_detectable": 1,
+  "march_not_detectable": 19
+ },
+ "D_counts": {
+  "n_lasting": 56,
+  "by_n_eligible": {
+   "1": 18,
+   "2": 13,
+   "5": 10,
+   "6": 8,
+   "4": 6,
+   "0": 1
+  }
+ },
+ "E_counts": {
+  "": 45,
+  "WEAK": 2,
+  "STRONG": 1
+ }
+}
