@@ -1,0 +1,88 @@
+{
+ "kind": "DESCRIPTIVE",
+ "networks": [
+  27,
+  218,
+  199
+ ],
+ "bridge_length_by_class": {
+  "inside": 11.409008271137582,
+  "fringe": 15.443928785083184,
+  "beyond": 3.9400440345068204
+ },
+ "bridge_length_share": {
+  "inside": 0.3705067800198492,
+  "fringe": 0.5015405536599272,
+  "beyond": 0.12795266632022356
+ },
+ "by_hs": {
+  "HS1": {
+   "n_events": 56,
+   "M0_sum": 84796.91778034046,
+   "new_bridge_len_median": 0.0,
+   "opened_len_median": 7.779568483170267,
+   "s1_like_median": 0.0610565512836732
+  },
+  "HS2": {
+   "n_events": 58,
+   "M0_sum": 47972.97415366584,
+   "new_bridge_len_median": 0.0,
+   "opened_len_median": 0.9964326615189213,
+   "s1_like_median": 0.0
+  },
+  "HS3": {
+   "n_events": 53,
+   "M0_sum": 16544.06309240333,
+   "new_bridge_len_median": 2.97908184555327,
+   "opened_len_median": 4.679715222647876,
+   "s1_like_median": 0.0
+  },
+  "HS4": {
+   "n_events": 3103,
+   "M0_sum": 2522087.2202516617,
+   "new_bridge_len_median": 4.487171516192454,
+   "opened_len_median": 6.885158305959863,
+   "s1_like_median": -0.0022278785729134814
+  },
+  "HS5": {
+   "n_events": 622,
+   "M0_sum": 1101510.7872696551,
+   "new_bridge_len_median": 0.0,
+   "opened_len_median": 11.315745781010358,
+   "s1_like_median": -0.002100594285920565
+  },
+  "HS8": {
+   "n_events": 450,
+   "M0_sum": 292399.3233046124,
+   "new_bridge_len_median": 0.0,
+   "opened_len_median": 6.26509491333834,
+   "s1_like_median": 0.061472750797491246
+  }
+ },
+ "qc": {
+  "settings": {
+   "L_MIN": 0.01,
+   "DT_PER_DEC": "12",
+   "SITE_DX": "0.25",
+   "DFN_LMIN": null,
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "python": "3.13.18"
+  },
+  "env": {
+   "P2N_BC": "noflow",
+   "IV_T0": "refit_v2",
+   "OVR_SITESEC": "sitesec_v17",
+   "LINK_FILE": "/home/claude/isc-stimulation/dfnhm/examples/out/link_inj2p4_v1.json"
+  },
+  "oop_m": 5.0,
+  "moment": "M0 = 10^(1.5 MA + 9.1) N m",
+  "inputs": {
+   "data/seismic_catalogue_viewer.csv": "42609dcf6801891e94e6451b8da3ff5d0b9e376ac09dae3b05c059fd014bbe33",
+   "out/onset/pairs.csv": "8a515715c189f34f915dc0ed91aa976f2f1e2327ce86682b029f6367277474b9",
+   "out/scen_gk9_v29_seq/v16u8/r27.json": "1814f164cd70dca6054883cd63a6d327c30eee12d1eaea3ab12e89e9dd199b15",
+   "out/scen_gk9_v29_seq/v16u8/r218.json": "3a3eff5fbdf508e6d5969ff08c8000e690ebad2036b4dd303a49becc735ea07a",
+   "out/scen_gk9_v29_seq/v16u8/r199.json": "191a5b3926dd87a8034b55bf34449a0cfbf3ef41508b9a4cb44993270d46bcf6"
+  }
+ }
+}
