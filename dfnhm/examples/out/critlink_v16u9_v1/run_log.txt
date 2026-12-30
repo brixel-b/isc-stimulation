@@ -1,0 +1,114 @@
+27 done
+59 done
+87 done
+194 done
+199 done
+202 done
+218 done
+231 done
+247 done
+{
+ "kind": "DESCRIPTIVE (v16u9 first look)",
+ "n": 486,
+ "n_fixed_link_bonds": 0,
+ "share_fixed_link": 0.0,
+ "share_paths_using_link": 0.294238683127572,
+ "inj2p4_pairs": {
+  "n": 168,
+  "classes": {
+   "core:S3.1": 52,
+   "core:S3.2": 52,
+   "core:S1.1": 15,
+   "link:S3.1-S3.2": 10,
+   "core:S1.3": 10,
+   "core:S1.2": 7,
+   "link:S1-S3": 6,
+   "core:S1.0": 5,
+   "free": 5,
+   "touch:S3.2": 4,
+   "touch:S1.1": 1,
+   "touch:S3.1": 1
+  },
+  "share_paths_using_link": 0.7857142857142857,
+  "n_fixed_link_bonds": 0
+ },
+ "classes": {
+  "core:S1.0": {
+   "n": 14,
+   "share": 0.02880658436213992,
+   "n_networks": 6
+  },
+  "core:S1.1": {
+   "n": 31,
+   "share": 0.06378600823045268,
+   "n_networks": 9
+  },
+  "core:S1.2": {
+   "n": 25,
+   "share": 0.051440329218107,
+   "n_networks": 7
+  },
+  "core:S1.3": {
+   "n": 37,
+   "share": 0.07613168724279835,
+   "n_networks": 5
+  },
+  "core:S3.1": {
+   "n": 163,
+   "share": 0.33539094650205764,
+   "n_networks": 9
+  },
+  "core:S3.2": {
+   "n": 89,
+   "share": 0.1831275720164609,
+   "n_networks": 9
+  },
+  "free": {
+   "n": 36,
+   "share": 0.07407407407407407,
+   "n_networks": 4
+  },
+  "link:S1-S1": {
+   "n": 3,
+   "share": 0.006172839506172839,
+   "n_networks": 1
+  },
+  "link:S1-S3": {
+   "n": 17,
+   "share": 0.03497942386831276,
+   "n_networks": 4
+  },
+  "link:S3.1-S3.2": {
+   "n": 25,
+   "share": 0.051440329218107,
+   "n_networks": 3
+  },
+  "touch:S1.1": {
+   "n": 9,
+   "share": 0.018518518518518517,
+   "n_networks": 1
+  },
+  "touch:S1.3": {
+   "n": 12,
+   "share": 0.024691358024691357,
+   "n_networks": 4
+  },
+  "touch:S3.1": {
+   "n": 7,
+   "share": 0.01440329218106996,
+   "n_networks": 3
+  },
+  "touch:S3.2": {
+   "n": 18,
+   "share": 0.037037037037037035,
+   "n_networks": 3
+  }
+ },
+ "share_core": 0.7386831275720165,
+ "share_S3_core": 0.5185185185185185,
+ "share_S3_link": 0.051440329218107,
+ "share_core_or_S3_link": 0.7901234567901234,
+ "share_core_or_any_link": 0.831275720164609
+}
+
+---STDERR---

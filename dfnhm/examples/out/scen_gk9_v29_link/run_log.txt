@@ -1,0 +1,15 @@
+v16u8 59 done {'K9o2': 6.5, 'G2': 47.5, 'GK9o2m': 47.1, 'GK9o2': 53.7} max mass err 2.778229533500096e-08
+v16u8 27 done {'K9o2': 11.9, 'G2': 47.1, 'GK9o2m': 58.2, 'GK9o2': 58.2} max mass err 5.059613288940666e-08
+v16u8 87 done {'K9o2': 7.5, 'G2': 46.8, 'GK9o2m': 43.4, 'GK9o2': 51.5} max mass err 7.024873813704871e-08
+v16u8 194 done {'K9o2': 4.6, 'G2': 59.8, 'GK9o2m': 62.9, 'GK9o2': 62.9} max mass err 4.744053990705029e-08
+v16u8 202 done {'K9o2': 12.9, 'G2': 41.7, 'GK9o2m': 48.2, 'GK9o2': 54.1} max mass err 6.54801060788683e-08
+v16u8 199 done {'K9o2': 3.2, 'G2': 57.8, 'GK9o2m': 60.8, 'GK9o2': 60.8} max mass err 2.7154184700027235e-08
+v16u8 218 done {'K9o2': 15.6, 'G2': 42.5, 'GK9o2m': 57.9, 'GK9o2': 57.9} max mass err 8.191349137473151e-08
+v16u8 231 done {'K9o2': 5.7, 'G2': 46.4, 'GK9o2m': 52.1, 'GK9o2': 52.1} max mass err 6.85347560528911e-08
+v16u8 247 done {'K9o2': 8.3, 'G2': 42.4, 'GK9o2m': 48.7, 'GK9o2': 48.7} max mass err 4.9103006292078184e-08
+
+---STDERR---
+/home/claude/isc-stimulation/dfnhm/examples/field_analysis/windows/windows_lib.py:24: RuntimeWarning: divide by zero encountered in log10
+  rp = float(np.sqrt(np.mean((np.log10(pm) - np.log10(pf)) ** 2)))
+
+elapsed 2976 s rc 0
