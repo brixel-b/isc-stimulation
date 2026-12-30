@@ -1,0 +1,108 @@
+27 zones done
+59 zones done
+87 zones done
+194 zones done
+199 zones done
+202 zones done
+218 zones done
+231 zones done
+247 zones done
+S1 lam 1 done
+S3 lam 1 done
+S1+S3 lam 1 done
+S1 lam 2 done
+S3 lam 2 done
+S1+S3 lam 2 done
+S1 lam 4 done
+S3 lam 4 done
+S1+S3 lam 4 done
+{
+ "kind": "DESCRIPTIVE (decided after the percband results and the 30 Dec audit)",
+ "gate_zones_reproduce_c_perc": true,
+ "gate_lam1_reproduces_percband": "n/a (criterion changed)",
+ "p_c_isotropic_2d": 5.6,
+ "zones_median": [
+  {
+   "zone": "background",
+   "strip": "domain",
+   "n": 7175.0,
+   "mean_len": 2.8789735074277853,
+   "P21": 0.804679388211947,
+   "p": 5.9305501359948165
+  },
+  {
+   "zone": "damage_S1",
+   "strip": "1m",
+   "n": 1091.0,
+   "mean_len": 1.13919299806936,
+   "P21": 0.9026924644164989,
+   "p": 1.8408318932672103
+  },
+  {
+   "zone": "damage_S1",
+   "strip": "3beta",
+   "n": 1299.0,
+   "mean_len": 1.1506972823434614,
+   "P21": 0.562437561517993,
+   "p": 1.1249648460744728
+  },
+  {
+   "zone": "damage_S3",
+   "strip": "1m",
+   "n": 1450.0,
+   "mean_len": 1.1241752442657134,
+   "P21": 1.907908728257087,
+   "p": 3.7097953796592487
+  },
+  {
+   "zone": "damage_S3",
+   "strip": "3beta",
+   "n": 2066.0,
+   "mean_len": 1.1243701869143896,
+   "P21": 0.8886322506181339,
+   "p": 1.7366278544674425
+  }
+ ],
+ "spanning_P_at_f1": {
+  "S1|lam1|x_faces": 0.0,
+  "S1|lam1|y_faces": 0.0,
+  "S3|lam1|x_faces": 0.0,
+  "S3|lam1|y_faces": 0.0,
+  "S1+S3|lam1|x_faces": 0.0,
+  "S1+S3|lam1|y_faces": 0.0,
+  "S1|lam2|x_faces": 0.0,
+  "S1|lam2|y_faces": 0.0,
+  "S3|lam2|x_faces": 0.43333333333333335,
+  "S3|lam2|y_faces": 0.0,
+  "S1+S3|lam2|x_faces": 0.6444444444444445,
+  "S1+S3|lam2|y_faces": 0.0,
+  "S1|lam4|x_faces": 0.9111111111111111,
+  "S1|lam4|y_faces": 0.0,
+  "S3|lam4|x_faces": 1.0,
+  "S3|lam4|y_faces": 0.17777777777777778,
+  "S1+S3|lam4|x_faces": 1.0,
+  "S1+S3|lam4|y_faces": 0.3
+ },
+ "spanning_P_max_over_f": {
+  "S1|lam1|x_faces": 0.0,
+  "S1|lam1|y_faces": 0.0,
+  "S1|lam2|x_faces": 0.7777777777777778,
+  "S1|lam2|y_faces": 0.0,
+  "S1|lam4|x_faces": 1.0,
+  "S1|lam4|y_faces": 0.0,
+  "S1+S3|lam1|x_faces": 0.4444444444444444,
+  "S1+S3|lam1|y_faces": 0.0,
+  "S1+S3|lam2|x_faces": 1.0,
+  "S1+S3|lam2|y_faces": 0.0,
+  "S1+S3|lam4|x_faces": 1.0,
+  "S1+S3|lam4|y_faces": 1.0,
+  "S3|lam1|x_faces": 0.3333333333333333,
+  "S3|lam1|y_faces": 0.0,
+  "S3|lam2|x_faces": 1.0,
+  "S3|lam2|y_faces": 0.0,
+  "S3|lam4|x_faces": 1.0,
+  "S3|lam4|y_faces": 0.6666666666666666
+ }
+}
+
+---STDERR---
