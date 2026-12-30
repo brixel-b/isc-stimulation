@@ -53,7 +53,7 @@ STORE = {"pre": Z["s_pre"], "post": Z["s_GK9o2m"]} if VAR == "v16u9" else None
 WELLS = [w for w in net.wells if w.startswith(("inj", "prp"))]
 _, _, _, a_to, a_seg, ptr = PM._graph(net)
 def widest(w):  # maximum spanning forest (Kruskal); returns parent-edge tree for path queries
-    o = np.lexsort((np.arange(len(w)), -np.round(w, 9))); par = np.arange(n)   # tie-robust: rounded log T descending, then segment id; adj = [[] for _ in range(n)]
+    o = np.lexsort((np.arange(len(w)), -np.round(w, 9))); par = np.arange(n); adj = [[] for _ in range(n)]   # tie-robust: rounded log T descending, then segment id
     def f(x):
         while par[x] != x: par[x] = par[par[x]]; x = par[x]
         return x
