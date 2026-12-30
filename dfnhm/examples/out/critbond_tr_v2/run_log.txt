@@ -1,0 +1,102 @@
+### critbond_tr_v2 v16u8 rc 0
+v16u8 27 done
+v16u8 59 done
+v16u8 87 done
+v16u8 194 done
+v16u8 199 done
+v16u8 202 done
+v16u8 218 done
+v16u8 231 done
+v16u8 247 done
+{
+ "variant": "v16u8",
+ "prereg": "v16u9_prereg.md part 4b (commit 355118f4); onsetscale_prereg.md C1b rules",
+ "n_connected": 467,
+ "n_not_connected": 46,
+ "counts": {
+  "core": 294,
+  "background-long": 69,
+  "background-short": 62,
+  "damage": 42
+ },
+ "shares": {
+  "core": 0.6295503211991434,
+  "background-long": 0.14775160599571735,
+  "background-short": 0.13276231263383298,
+  "damage": 0.08993576017130621
+ },
+ "reading_C1b": "MIXED",
+ "core_share": 0.6295503211991434,
+ "tied_share": 0.006423982869379015,
+ "core_share_untied": 0.6293103448275862,
+ "classes": {
+  "core:S3.1": 142,
+  "free": 79,
+  "core:S3.2": 64,
+  "touch:S3.2": 31,
+  "core:S1.3": 30,
+  "core:S1.1": 25,
+  "link:S3.1-S3.2": 23,
+  "core:S1.2": 23,
+  "touch:S1.3": 12,
+  "core:S1.0": 10,
+  "touch:S1.1": 9,
+  "link:S1-S3": 9,
+  "touch:S3.1": 7,
+  "link:S1-S1": 3
+ }
+}
+
+--- stderr
+
+
+### critbond_tr_v2 v16u9 rc 0
+v16u9 27 done
+v16u9 59 done
+v16u9 87 done
+v16u9 194 done
+v16u9 199 done
+v16u9 202 done
+v16u9 218 done
+v16u9 231 done
+v16u9 247 done
+{
+ "variant": "v16u9",
+ "prereg": "v16u9_prereg.md part 4b (commit 355118f4); onsetscale_prereg.md C1b rules",
+ "n_connected": 486,
+ "n_not_connected": 27,
+ "counts": {
+  "core": 359,
+  "background-long": 76,
+  "background-short": 31,
+  "damage": 20
+ },
+ "shares": {
+  "core": 0.7386831275720165,
+  "background-long": 0.15637860082304528,
+  "background-short": 0.06378600823045268,
+  "damage": 0.0411522633744856
+ },
+ "reading_C1b": "MIXED",
+ "core_share": 0.7386831275720165,
+ "tied_share": 0.00823045267489712,
+ "core_share_untied": 0.7385892116182573,
+ "classes": {
+  "core:S3.1": 163,
+  "core:S3.2": 89,
+  "core:S1.3": 37,
+  "free": 36,
+  "core:S1.1": 31,
+  "link:S3.1-S3.2": 25,
+  "core:S1.2": 25,
+  "touch:S3.2": 18,
+  "link:S1-S3": 17,
+  "core:S1.0": 14,
+  "touch:S1.3": 12,
+  "touch:S1.1": 9,
+  "touch:S3.1": 7,
+  "link:S1-S1": 3
+ }
+}
+
+--- stderr

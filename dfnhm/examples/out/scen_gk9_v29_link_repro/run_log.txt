@@ -1,0 +1,6 @@
+v16u8 27 done {'K9o2': 11.9, 'G2': 47.1, 'GK9o2m': 58.2, 'GK9o2': 58.2} max mass err 5.059613288940666e-08
+v16u8 231 done {'K9o2': 5.7, 'G2': 46.4, 'GK9o2m': 52.1, 'GK9o2': 52.1} max mass err 6.85347560528911e-08
+
+---STDERR---
+
+elapsed 895 s rc 0

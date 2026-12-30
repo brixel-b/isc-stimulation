@@ -1,0 +1,80 @@
+{
+ "variant": "v16u9",
+ "prereg": "v16u9_prereg.md part 4b (commit 355118f4); onsetscale_prereg.md C1b rules",
+ "n_connected": 486,
+ "n_not_connected": 27,
+ "counts": {
+  "core": 359,
+  "background-long": 76,
+  "background-short": 31,
+  "damage": 20
+ },
+ "shares": {
+  "core": 0.7386831275720165,
+  "background-long": 0.15637860082304528,
+  "background-short": 0.06378600823045268,
+  "damage": 0.0411522633744856
+ },
+ "reading_C1b": "MIXED",
+ "core_share": 0.7386831275720165,
+ "tied_share": 0.00823045267489712,
+ "core_share_untied": 0.7385892116182573,
+ "classes": {
+  "core:S3.1": 163,
+  "core:S3.2": 89,
+  "core:S1.3": 37,
+  "free": 36,
+  "core:S1.1": 31,
+  "link:S3.1-S3.2": 25,
+  "core:S1.2": 25,
+  "touch:S3.2": 18,
+  "link:S1-S3": 17,
+  "core:S1.0": 14,
+  "touch:S1.3": 12,
+  "touch:S1.1": 9,
+  "touch:S3.1": 7,
+  "link:S1-S1": 3
+ },
+ "qc": {
+  "settings": {
+   "L_MIN": 0.01,
+   "DT_PER_DEC": "12",
+   "SITE_DX": "0.25",
+   "DFN_LMIN": null,
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "python": "3.13.18"
+  },
+  "env": {
+   "P2N_BC": "noflow",
+   "IV_T0": "refit_v2",
+   "OVR_SITESEC": "sitesec_v17",
+   "LINK_FILE": "/home/claude/isc-stimulation/dfnhm/examples/out/link_inj2p4_v1.json"
+  },
+  "seeds": [
+   27,
+   59,
+   87,
+   194,
+   199,
+   202,
+   218,
+   231,
+   247
+  ],
+  "tmin": 1e-14,
+  "long_m": 8.0,
+  "inputs": {
+   "out/onset_distance_v1.csv": "81dda630206a926d5a383303c204fd40139844eac1b5e8af0a60629fb53dfbe9",
+   "out/scen_gk9_v29_link/v16u8/seg_27.npz": "c4610dbab10c1a1c2904c56c36f1da212f054e09fc84d605fc359497364325d3",
+   "out/scen_gk9_v29_link/v16u8/seg_59.npz": "402554811242680b5e62f6fe930af2df65ff3c77dfff97bc33a8e9ba6ac45376",
+   "out/scen_gk9_v29_link/v16u8/seg_87.npz": "aa40ae1245fd08a8f565fa540875b9c483a5ba3fe13752eec3204e8bc31f0a48",
+   "out/scen_gk9_v29_link/v16u8/seg_194.npz": "fab07c99bcc354a8bb323f7b5a0e51c37d1d016960fc092889216af3ce8e14b1",
+   "out/scen_gk9_v29_link/v16u8/seg_199.npz": "2a7b6acc1149176ec6587e21d53b32f4786f7d8a69fd54e80d35b0fdf5877dfa",
+   "out/scen_gk9_v29_link/v16u8/seg_202.npz": "fb166e62f5369a2bc68cb416fad7feca62c8643ead41c72459b0ded2c0ebea2e",
+   "out/scen_gk9_v29_link/v16u8/seg_218.npz": "a59b56b755966561e66a025fb04cd74db12c7bba5fdf30777e61fd0e9e2be861",
+   "out/scen_gk9_v29_link/v16u8/seg_231.npz": "4744e782ec09558ff96f1342a7bae404968c40c81446083e87c70f8d1286fcb8",
+   "out/scen_gk9_v29_link/v16u8/seg_247.npz": "3bfb99c8dd41b141864796f15973613170431908b0d8cb666bb67a41688f6c7e"
+  }
+ }
+}

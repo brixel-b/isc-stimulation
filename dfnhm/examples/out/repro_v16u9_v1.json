@@ -1,0 +1,58 @@
+{
+ "prereg": "v16u9_prereg.md part 2 (commit 355118f4)",
+ "reading": "REPRODUCED",
+ "per_network": {
+  "27": {
+   "arrays_equal": true,
+   "arrays": {
+    "seg_i": true,
+    "seg_j": true,
+    "bh": true,
+    "rho_g": true,
+    "mu": true,
+    "pairs": true,
+    "pair_nodes": true,
+    "b_pre": true,
+    "b_G2": true,
+    "b_K9o2": true,
+    "b_GK9o2m": true,
+    "b_GK9o2": true,
+    "s_pre": true,
+    "s_G2": true,
+    "s_K9o2": true,
+    "s_GK9o2m": true,
+    "s_GK9o2": true
+   },
+   "n_state_differences": 0,
+   "state_differences": [],
+   "n_qc_differences": 0,
+   "qc_differences": []
+  },
+  "231": {
+   "arrays_equal": true,
+   "arrays": {
+    "seg_i": true,
+    "seg_j": true,
+    "bh": true,
+    "rho_g": true,
+    "mu": true,
+    "pairs": true,
+    "pair_nodes": true,
+    "b_pre": true,
+    "b_G2": true,
+    "b_K9o2": true,
+    "b_GK9o2m": true,
+    "b_GK9o2": true,
+    "s_pre": true,
+    "s_G2": true,
+    "s_K9o2": true,
+    "s_GK9o2m": true,
+    "s_GK9o2": true
+   },
+   "n_state_differences": 0,
+   "state_differences": [],
+   "n_qc_differences": 0,
+   "qc_differences": []
+  }
+ }
+}
