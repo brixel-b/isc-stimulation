@@ -1,0 +1,44 @@
+{
+ "kind": "DESCRIPTIVE",
+ "rules": "hs_monitor_prereg.md + hs_monitor_amend1.md",
+ "classes": {
+  "HS1": {
+   "DRIFT/OTHER": 6,
+   "HYDRAULIC": 0,
+   "NONE": 2
+  },
+  "HS2": {
+   "DRIFT/OTHER": 3,
+   "HYDRAULIC": 0,
+   "NONE": 5
+  },
+  "HS3": {
+   "DRIFT/OTHER": 7,
+   "HYDRAULIC": 0,
+   "NONE": 1
+  },
+  "HS4": {
+   "DRIFT/OTHER": 7,
+   "HYDRAULIC": 0,
+   "NONE": 1
+  },
+  "HS5": {
+   "DRIFT/OTHER": 6,
+   "HYDRAULIC": 1,
+   "NONE": 1
+  },
+  "HS8": {
+   "DRIFT/OTHER": 7,
+   "HYDRAULIC": 0,
+   "NONE": 1
+  }
+ },
+ "categories": {
+  "neither": 26,
+  "during=False, March not tested": 8,
+  "during=False, March ND": 7,
+  "March only": 6,
+  "during only": 1
+ },
+ "n_pairs": 48
+}
