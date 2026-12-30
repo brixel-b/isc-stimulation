@@ -1,0 +1,42 @@
+{
+ "seed": 247,
+ "status": "FAIL (no candidate on the widest path)",
+ "sealed": [],
+ "sealed_fid": [],
+ "sealed_length_m": 0.0,
+ "n_protected_pairs": 62,
+ "n_protected_segments": 996,
+ "history": [
+  {
+   "n_sealed": 0,
+   "length": 0.0,
+   "dp_end": 34.493771297923615,
+   "resp": true
+  }
+ ],
+ "b_seal": 1.0694752690216923e-07,
+ "qc": {
+  "settings": {
+   "L_MIN": 0.01,
+   "DT_PER_DEC": "12",
+   "SITE_DX": "0.25",
+   "DFN_LMIN": null,
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "python": "3.13.18"
+  },
+  "transient": [
+   {
+    "V_in": 0.0043691666666666705,
+    "V_stored": 0.004369166527169858,
+    "V_out": 1.6677038342466797e-11,
+    "rel_mass_error": 2.8110572007534492e-08,
+    "scheme": "trbdf2",
+    "kind": "transient",
+    "ok": true,
+    "seed": 247,
+    "src": "inj1p1"
+   }
+  ]
+ }
+}
