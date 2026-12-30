@@ -1,0 +1,92 @@
+{
+ "kind": "DESCRIPTIVE",
+ "rules": "hs_constraints_prereg.md F",
+ "fbg_sha256_12": {
+  "FBS1": "9a3c169f4ec2",
+  "FBS2": "218a86333aaf",
+  "FBS3": "1e01d94aeda2"
+ },
+ "sample_interval_s": [
+  1.0000046342611313
+ ],
+ "prp_onsets_min": {
+  "prp1p2": {
+   "first_period": 2,
+   "period_start_min": 13.916655220091345,
+   "onset_min": 15.749988553424679
+  },
+  "prp2p2": {
+   "first_period": 4,
+   "period_start_min": 142.74993784725666,
+   "onset_min": 154.41660451392332
+  }
+ },
+ "top_sensors": [
+  {
+   "fbs": 1,
+   "sensor": 12,
+   "depth_m": 27.3,
+   "max_change": 435.7741714552719,
+   "max_over_noise": 24928.89654336938,
+   "onset_min": 23.79700044170022
+  },
+  {
+   "fbs": 1,
+   "sensor": 11,
+   "depth_m": 26.8,
+   "max_change": -460.26034828810424,
+   "max_over_noise": 22144.535845839808,
+   "onset_min": 15.647183787077665
+  },
+  {
+   "fbs": 1,
+   "sensor": 10,
+   "depth_m": 25.8,
+   "max_change": -333.50382103626157,
+   "max_over_noise": 16881.917321098197,
+   "onset_min": 3.6807672679424286
+  },
+  {
+   "fbs": 1,
+   "sensor": 7,
+   "depth_m": 23.35,
+   "max_change": -284.7913263159763,
+   "max_over_noise": 14620.423638325825,
+   "onset_min": 11.263933908194304
+  },
+  {
+   "fbs": 3,
+   "sensor": 12,
+   "depth_m": 32.6,
+   "max_change": 286.5377665644648,
+   "max_over_noise": 14600.216403441307,
+   "onset_min": 18.84710054844618
+  },
+  {
+   "fbs": 1,
+   "sensor": 9,
+   "depth_m": 24.8,
+   "max_change": -157.1953969495964,
+   "max_over_noise": 7735.762069996795,
+   "onset_min": 8.514000456780195
+  },
+  {
+   "fbs": 1,
+   "sensor": 13,
+   "depth_m": 28.3,
+   "max_change": 165.77819779015147,
+   "max_over_noise": 7486.353644721437,
+   "onset_min": 3.3307839184999466
+  },
+  {
+   "fbs": 3,
+   "sensor": 11,
+   "depth_m": 31.6,
+   "max_change": 150.43577431086845,
+   "max_over_noise": 6855.144474993782,
+   "onset_min": 10.797283854335546
+  }
+ ],
+ "n_sensors_responding": 60,
+ "n_sensors": 60
+}
