@@ -31,12 +31,12 @@ for sd in SEEDS:
     Zs = np.load(os.path.join(SQ, f"seg_{sd}.npz")); assert np.array_equal(Zs["seg_i"], si); R = json.load(open(os.path.join(SQ, f"r{sd}.json"), encoding="utf-8"))
     bh = np.asarray(Zs["bh"], bool); seg = np.stack([X[si], X[sj]], 1); order = R["seq"]["order"]; G = fw.Z.G; c0, Vt = np.array(G["c0"]), np.array(G["Vt"])
     P = cat[["x", "y", "z"]].values.astype(float); keep = np.abs((P - c0) @ Vt[2]) <= OOP; xy = fw.Z._pr(P) + fw.Z.SHIFT
-    fig = ST.figure(183, 182); s = 27.5; g = 2.4; x0 = 6.0; ytop = 124.0
+    fig = ST.figure(183, 166); s = 26.0; g = 2.6; x0 = 5.0; ytop = 130.0
     br_so_far = np.zeros(len(si), bool)
     for k, h in enumerate(order):
         b = Zs[f"b_after_{h}"]; newbr = np.asarray(Zs[f"newbr_{h}"], bool) & ~bh; br_so_far |= newbr
         opened = ((np.log10(b) - np.log10(Zs["b_pre"])) > 0.1) & ~br_so_far & ~bh
-        ax = ST.axes(fig, x0 + k * (s + g + 0.5), ytop, s, s); ax.set_xlim(C0[0] - HALF, C0[0] + HALF); ax.set_ylim(C0[1] - HALF, C0[1] + HALF); ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
+        ax = ST.axes(fig, x0 + k * (s + g + 1.6), ytop, s, s); ax.set_xlim(C0[0] - HALF, C0[0] + HALF); ax.set_ylim(C0[1] - HALF, C0[1] + HALF); ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
         for sp in ax.spines.values(): sp.set_color("#888888"); sp.set_linewidth(0.5)
         ax.add_collection(LineCollection(seg[~bh], colors="#e2e2e2", lw=0.25, zorder=1)); ax.add_collection(LineCollection(seg[bh], colors="#8a8a8a", lw=0.6, zorder=2))
         m = keep & (cat.hs.values == h); ax.plot(xy[m, 0], xy[m, 1], "o", ms=1.0, mfc=HSC[h], mec="none", alpha=0.55, zorder=3)
@@ -47,28 +47,29 @@ for sd in SEEDS:
         ax.set_title(f"{k + 1}. {h} ({fw.Z.INJ[h].upper()[:4]}-{fw.Z.INJ[h][-1]})\n{int(st.n_events)} events, bridges +{st.new_bridge_len:.1f} m", fontsize=5.4, color=ST.INK, pad=1.5, linespacing=1.15)
         if k == 0:
             ax.plot([C0[0] + HALF - 7, C0[0] + HALF - 2], [C0[1] - HALF + 2.5] * 2, c=ST.INK, lw=1.0, zorder=8); ax.text(C0[0] + HALF - 4.5, C0[1] - HALF + 3.2, "5 m", ha="center", va="bottom", fontsize=5.0, color=ST.INK)
-    S_ = STP[STP.seed == sd].sort_values("step"); xs = S_.step.values; lab = [f"{i}. {h}" for i, h in zip(S_.step, S_.hs)]
-    ax = ST.axes(fig, 16, 66, 70, 40); ax.plot(xs, S_.s1_like, "o-", color="#1f77b4", ms=3, lw=1.0); ax.axhline(FIELD_S1, color=ST.POST, ls="--", lw=0.8)
-    ax.text(xs[0], FIELD_S1, " field dDapp (whole sequence)", color=ST.POST, fontsize=5.4, va="bottom", ha="left"); ax.set_xticks(xs); ax.set_xticklabels(lab, fontsize=5.2, rotation=30, ha="right")
-    ax.set_ylabel("onset speed-up\nmedian log t_pre / t_step", fontsize=6); ax.tick_params(labelsize=5.5); ST.letter(ax, "a", dx_mm=-13)
+    S_ = STP[STP.seed == sd].sort_values("step"); xs = S_.step.values; lab = list(S_.hs)
+    ax = ST.axes(fig, 16, 66, 70, 40); ax.plot(xs, S_.s1_like, "o-", color="#1f77b4", ms=3, lw=1.0); ax.axhline(0, color="#888888", lw=0.6)
+    ax.set_xticks(xs); ax.set_xticklabels(lab, fontsize=5.4)
+    ax.set_ylabel("model onset speed-up\nmedian log₁₀ t_pre / t_step", fontsize=6); ax.tick_params(labelsize=5.5); ST.letter(ax, "a", dx_mm=-13)
     ax = ST.axes(fig, 106, 66, 70, 40); cb = np.cumsum(S_.new_bridge_len.values); ax.plot(xs, cb, "s-", color="black", ms=3, lw=1.0, label="bridges (cumulative)")
-    ax.plot(xs, S_.opened_len.cumsum().values, "o-", color="#f28e2b", ms=3, lw=1.0, label="local opening added (cumulative)"); ax.set_xticks(xs); ax.set_xticklabels(lab, fontsize=5.2, rotation=30, ha="right")
+    ax.plot(xs, S_.opened_len.cumsum().values, "o-", color="#f28e2b", ms=3, lw=1.0, label="local opening added (cumulative)"); ax.set_xticks(xs); ax.set_xticklabels(lab, fontsize=5.4)
     ax.set_ylabel("length (m)", fontsize=6); ax.tick_params(labelsize=5.5); ax.legend(fontsize=5.4, loc="upper left"); ST.letter(ax, "b", dx_mm=-11)
     ax = ST.axes(fig, 16, 12, 70, 36); ne = S_.n_events.cumsum().values; m0 = S_.M0_sum.cumsum().values
-    ax.plot(xs, ne, "o-", color="#555555", ms=3, lw=1.0); ax.set_ylabel("cumulative events", fontsize=6); ax.tick_params(labelsize=5.5); ax.set_xticks(xs); ax.set_xticklabels(lab, fontsize=5.2, rotation=30, ha="right")
-    ax2 = ax.twinx(); ax2.plot(xs, m0, "d--", color="#7b3294", ms=3, lw=0.9); ax2.set_yscale("log"); ax2.set_ylabel("cumulative M0 (N m)", fontsize=6, color="#7b3294"); ax2.tick_params(labelsize=5.5, colors="#7b3294")
+    ax.plot(xs, ne, "o-", color="#555555", ms=3, lw=1.0); ax.set_ylabel("cumulative events", fontsize=6); ax.tick_params(labelsize=5.5); ax.set_xticks(xs); ax.set_xticklabels(lab, fontsize=5.4)
+    ax2 = ax.twinx(); ax2.plot(xs, m0, "d--", color="#7b3294", ms=3, lw=0.9); ax2.set_yscale("log"); ax2.tick_params(axis="x", labelbottom=False, bottom=False); ax2.set_ylabel("cumulative M0 (N m)", fontsize=6, color="#7b3294"); ax2.tick_params(labelsize=5.5, colors="#7b3294")
     for sp in ("top",): ax2.spines[sp].set_visible(False)
     ST.letter(ax, "c", dx_mm=-13)
     ax = ST.axes(fig, 106, 12, 70, 36); B_ = BRG[BRG.seed == sd]; bottom = np.zeros(len(xs))
     for cls, col in (("inside", "#4d9221"), ("fringe", "#e6ab02"), ("beyond", "#c51b7d")):
         v = np.array([B_[(B_.step == x) & (B_.cls == cls)].length.sum() for x in xs]); ax.bar(xs, v, bottom=bottom, color=col, width=0.6, label=cls); bottom += v
-    ax.set_xticks(xs); ax.set_xticklabels(lab, fontsize=5.2, rotation=30, ha="right"); ax.set_ylabel("bridges added (m)", fontsize=6); ax.tick_params(labelsize=5.5)
+    ax.set_xticks(xs); ax.set_xticklabels(lab, fontsize=5.4); ax.set_ylabel("bridges added (m)", fontsize=6); ax.tick_params(labelsize=5.5)
     ax.legend(fontsize=5.4, loc="upper right", title="vs event cloud", title_fontsize=5.4); ST.letter(ax, "d", dx_mm=-11)
     fig.text(0.5, 0.995, f"Network {sd} (v16u9): step-by-step reconstruction of the stimulations with their seismicity", ha="center", va="top", fontsize=7, color=ST.INK)
     h = [Line2D([], [], color="#f28e2b", lw=1.2, label="local opening so far"), Line2D([], [], color="#666666", lw=1.4, label="bridges so far"), Line2D([], [], color="black", lw=2.0, label="bridges added at this step"),
          Line2D([], [], ls="", marker="o", ms=2.5, mfc="#777777", mec="none", label="events of this stimulation (within 5 m)"), Line2D([], [], ls="", marker="*", ms=5, mfc="#ffd400", mec="black", label="stimulated interval")]
-    fig.legend(handles=h, loc="lower center", ncol=5, fontsize=5.4, bbox_to_anchor=(0.5, 112.5 / 182), frameon=False, columnspacing=1.0, handletextpad=0.4)
+    fig.legend(handles=h, loc="lower center", ncol=5, fontsize=5.4, bbox_to_anchor=(0.5, 117.0 / 166), frameon=False, columnspacing=1.0, handletextpad=0.4)
     # Shows: Step-by-step reconstruction of one network: six maps (one per stimulation, field order) of openings, bridges and that stimulation's events, then onset speed-up, cumulative lengths, cumulative events and moment, and bridge distance class per step.
+    # Changed: narrower maps, plain stimulation labels, no field reference line in (a) (field dDapp is defined differently).
     # Methods:
     # 1. Step states from scen_v29_seq: after each stimulation, the maximum of the GK9o2m increments of the stimulations done so far; the last step equals GK9o2m (asserted).
     # 2. Local opening: log10 aperture rise > 0.1 against pre', bridges excluded; bridges added per step from the per-stimulation K9o2 masks.
