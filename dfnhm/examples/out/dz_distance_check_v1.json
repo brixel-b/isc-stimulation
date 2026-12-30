@@ -1,0 +1,71 @@
+{
+ "qc": {
+  "settings": {
+   "L_MIN": 0.01,
+   "DT_PER_DEC": "12",
+   "SITE_DX": "0.25",
+   "DFN_LMIN": null,
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "python": "3.13.18"
+  },
+  "seeds": [
+   27,
+   59,
+   87,
+   194,
+   199,
+   202,
+   218,
+   231,
+   247
+  ]
+ },
+ "note": "distance = fracture centre to nearest core trace of its family (m)",
+ "S1": {
+  "beta": 0.64,
+  "expected_median_if_exponential": 0.443614195558365,
+  "expected_p90_if_exponential": 1.4736544595161893,
+  "gen": {
+   "n": 12111,
+   "median": 0.4093990080197987,
+   "p90": 1.3573279501003643,
+   "share_within_1m": 0.8124019486417307,
+   "share_within_3beta": 0.9606143175625464,
+   "max": 5.581151712887861
+  },
+  "kept": {
+   "n": 5579,
+   "median": 0.2474748866028091,
+   "p90": 1.0663060899507402,
+   "share_within_1m": 0.8863595626456354
+  },
+  "length": {
+   "median": 0.7844409552735271,
+   "p90": 2.1003132440301786
+  }
+ },
+ "S3": {
+  "beta": 1.02,
+  "expected_median_if_exponential": 0.7070101241711442,
+  "expected_p90_if_exponential": 2.348636794853927,
+  "gen": {
+   "n": 19149,
+   "median": 0.6077742767816388,
+   "p90": 1.94966351628849,
+   "share_within_1m": 0.6860410465298449,
+   "share_within_3beta": 0.9733145333959998,
+   "max": 10.870428844719427
+  },
+  "kept": {
+   "n": 12503,
+   "median": 0.44662786588256614,
+   "p90": 1.517354104157205,
+   "share_within_1m": 0.7821322882508198
+  },
+  "length": {
+   "median": 0.776900617414344,
+   "p90": 2.080231608835432
+  }
+ }
+}
