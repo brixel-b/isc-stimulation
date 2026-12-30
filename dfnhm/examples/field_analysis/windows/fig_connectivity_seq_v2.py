@@ -13,11 +13,11 @@ sys.path[:0] = [os.path.join(EX, "field_analysis")]; import isc_style as ST
 D = json.load(open(os.path.join(EX, "out", "connectivity_seq_v2.json"), encoding="utf-8")); INK = ST.INK
 NC = {"27": ("#1b9e77", "o", "-"), "218": ("#d95f02", "s", "--"), "199": ("#7570b3", "^", ":")}
 ST.apply(); fig = ST.figure(183, 128)
-steps = [r["state"][6:] for r in D["model"]["27"][1:]]; lab = ["pre\nsurvey"] + steps + ["Mar 2017\nsurvey"]; x = np.r_[np.arange(len(steps) + 1), len(steps) + 1.7]
+steps = [r["state"][6:] for r in D["model"]["27"][1:]]; lab = ["pre\nsurvey"] + steps + ["Mar 2017\nsurvey"]; x = np.r_[-0.5, np.arange(1, len(steps) + 1), len(steps) + 1.7]
 def axis(ax, yl, top):
     ax.set_xticks(x if top else x[:-1]); ax.set_xticklabels(lab if top else ["pre"] + steps, fontsize=5.4); ax.set_ylabel(yl, fontsize=6.2); ax.tick_params(labelsize=5.6)
-    ax.set_xlim(-0.4, x[-1] + 0.5 if top else x[-2] + 0.4)
-W_, H_ = 45, 40; XS = [14, 75, 136]; A = [ST.axes(fig, xx, 76, W_, H_) for xx in XS] + [ST.axes(fig, xx, 14, W_, H_) for xx in XS]
+    ax.set_xlim(-0.9, x[-1] + 0.5 if top else x[-2] + 0.4)
+W_, H_ = 43, 40; XS = [14, 73, 132]; A = [ST.axes(fig, xx, 76, W_, H_) for xx in XS] + [ST.axes(fig, xx, 14, W_, H_) for xx in XS]
 for k, key in enumerate(("n_resp", "median_logT", "median_log_ton")):
     ax = A[k]
     for sd, (c, mk, ls) in NC.items():
