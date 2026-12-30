@@ -1,0 +1,10 @@
+point,offplane_m,flag
+prp1p2:FBS3@33.80,-4.07,off-plane
+prp1p2:FBS3@35.10,-4.58,off-plane
+prp1p2:FBS3@32.60,-3.6,off-plane
+prp2p2:FBS1@24.30,2.46,
+prp2p2:FBS1@24.80,2.53,
+prp2p2:FBS1@23.35,2.33,
+prp1p2,-3.15,
+prp2p2,2.46,
+inj1p3,2.96,

@@ -1,0 +1,150 @@
+{
+ "kind": "DESCRIPTIVE",
+ "rules": "sens199218_prereg.md + sens199218_amend1.md",
+ "final": {
+  "median|ALL": {
+   "dlogD": 0.1801,
+   "dlogDapp_onset": 0.042,
+   "dlogS": -0.0458,
+   "dlogT": 0.1524
+  },
+  "median|SUB": {
+   "dlogD": 0.1765,
+   "dlogDapp_onset": 0.0206,
+   "dlogS": -0.031,
+   "dlogT": 0.1555
+  },
+  "lo|ALL": {
+   "dlogD": 0.0526,
+   "dlogDapp_onset": -0.0287,
+   "dlogS": -0.1755,
+   "dlogT": 0.0658
+  },
+  "lo|SUB": {
+   "dlogD": 0.0373,
+   "dlogDapp_onset": -0.056,
+   "dlogS": -0.148,
+   "dlogT": 0.0581
+  },
+  "hi|ALL": {
+   "dlogD": 0.7523,
+   "dlogDapp_onset": 0.1864,
+   "dlogS": 0.0228,
+   "dlogT": 0.4995
+  },
+  "hi|SUB": {
+   "dlogD": 0.9184,
+   "dlogDapp_onset": 0.0828,
+   "dlogS": 0.0251,
+   "dlogT": 0.6598
+  }
+ },
+ "sub_final_outside_all_ci": {
+  "dlogD": false,
+  "dlogDapp_onset": false,
+  "dlogS": false,
+  "dlogT": false
+ },
+ "largest_increment": {
+  "ALL_dlogT": "after_HS2",
+  "ALL_dlogDapp_onset": "after_HS8",
+  "SUB_dlogT": "after_HS5",
+  "SUB_dlogDapp_onset": "after_HS8"
+ },
+ "largest_increment_differs": {
+  "dlogT": true,
+  "dlogDapp_onset": false
+ },
+ "fate_share_abs_diff": {
+  "BY-PASSED": 0.036618696061420486,
+  "CONNECTED AFTER": 0.03919300513727758,
+  "OPENED": 0.11903060819469487,
+  "UNCHANGED": 0.1216049172705519
+ },
+ "connectivity": {
+  "ALL": {
+   "after_HS1": {
+    "min": 83,
+    "max": 97,
+    "mean": 88.3
+   },
+   "after_HS2": {
+    "min": 81,
+    "max": 87,
+    "mean": 83.3
+   },
+   "after_HS3": {
+    "min": 82,
+    "max": 88,
+    "mean": 84.3
+   },
+   "after_HS4": {
+    "min": 81,
+    "max": 86,
+    "mean": 83.0
+   },
+   "after_HS5": {
+    "min": 81,
+    "max": 86,
+    "mean": 83.3
+   },
+   "after_HS8": {
+    "min": 82,
+    "max": 97,
+    "mean": 87.3
+   },
+   "pre": {
+    "min": 76,
+    "max": 77,
+    "mean": 76.3
+   }
+  },
+  "SUB": {
+   "after_HS1": {
+    "min": 83,
+    "max": 97,
+    "mean": 90.0
+   },
+   "after_HS2": {
+    "min": 82,
+    "max": 87,
+    "mean": 84.5
+   },
+   "after_HS3": {
+    "min": 83,
+    "max": 88,
+    "mean": 85.5
+   },
+   "after_HS4": {
+    "min": 82,
+    "max": 86,
+    "mean": 84.0
+   },
+   "after_HS5": {
+    "min": 83,
+    "max": 86,
+    "mean": 84.5
+   },
+   "after_HS8": {
+    "min": 83,
+    "max": 97,
+    "mean": 90.0
+   },
+   "pre": {
+    "min": 76,
+    "max": 77,
+    "mean": 76.5
+   }
+  }
+ },
+ "connectivity_networks_all": [
+  27,
+  199,
+  218
+ ],
+ "field_connectivity": {
+  "pre": 57,
+  "post": 76
+ },
+ "conclusion": "changes"
+}
