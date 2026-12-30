@@ -1,0 +1,99 @@
+{
+ "kind": "DESCRIPTIVE",
+ "rules": "hs_constraints_amend1.md",
+ "inputs_sha256_12": {
+  "sensors.csv": "ff6a8c6a3487",
+  "traces.npz": "42a8bcd93fa6",
+  "summary.json": "e49fb0d2ca55"
+ },
+ "geometry_sha256_12": "5fead96426bb",
+ "frame_origin": [
+  667400.0,
+  158800.0,
+  1700.0
+ ],
+ "late_window_min": [
+  442.54490051418543,
+  472.54490051418543
+ ],
+ "nearest": [
+  {
+   "interval": "prp1p2",
+   "fbs": 3,
+   "sensor": 13,
+   "depth_m": 33.8,
+   "dist_prp1p2_m": 1.34,
+   "dist_prp2p2_m": 8.51,
+   "dist_inj1p3_HS5_m": 8.95,
+   "onset_min": 11.063950583338736,
+   "prp_onset_min": 15.749988553424679,
+   "max_change": 8.03621508572212,
+   "offset_last30min": 3.951216643673604
+  },
+  {
+   "interval": "prp1p2",
+   "fbs": 3,
+   "sensor": 14,
+   "depth_m": 35.1,
+   "dist_prp1p2_m": 1.49,
+   "dist_prp2p2_m": 9.33,
+   "dist_inj1p3_HS5_m": 8.71,
+   "onset_min": 16.08050052076578,
+   "prp_onset_min": 15.749988553424679,
+   "max_change": -51.82422827229507,
+   "offset_last30min": -33.73976188220084
+  },
+  {
+   "interval": "prp1p2",
+   "fbs": 3,
+   "sensor": 12,
+   "depth_m": 32.6,
+   "dist_prp1p2_m": 2.09,
+   "dist_prp2p2_m": 7.87,
+   "dist_inj1p3_HS5_m": 9.33,
+   "onset_min": 18.84710054844618,
+   "prp_onset_min": 15.749988553424679,
+   "max_change": 286.5377665644648,
+   "offset_last30min": 94.29299064566419
+  },
+  {
+   "interval": "prp2p2",
+   "fbs": 1,
+   "sensor": 8,
+   "depth_m": 24.3,
+   "dist_prp1p2_m": 8.15,
+   "dist_prp2p2_m": 2.16,
+   "dist_inj1p3_HS5_m": 8.08,
+   "onset_min": 5.830733813345432,
+   "prp_onset_min": 154.41660451392332,
+   "max_change": -122.36540664867228,
+   "offset_last30min": -31.803734755959937
+  },
+  {
+   "interval": "prp2p2",
+   "fbs": 1,
+   "sensor": 9,
+   "depth_m": 24.8,
+   "dist_prp1p2_m": 7.85,
+   "dist_prp2p2_m": 2.23,
+   "dist_inj1p3_HS5_m": 7.65,
+   "onset_min": 8.514000456780195,
+   "prp_onset_min": 154.41660451392332,
+   "max_change": -157.1953969495964,
+   "offset_last30min": -45.92743810396502
+  },
+  {
+   "interval": "prp2p2",
+   "fbs": 1,
+   "sensor": 7,
+   "depth_m": 23.35,
+   "dist_prp1p2_m": 8.77,
+   "dist_prp2p2_m": 2.32,
+   "dist_inj1p3_HS5_m": 8.92,
+   "onset_min": 11.263933908194304,
+   "prp_onset_min": 154.41660451392332,
+   "max_change": -284.7913263159763,
+   "offset_last30min": -201.96496869634004
+  }
+ ]
+}
