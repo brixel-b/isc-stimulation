@@ -19,9 +19,10 @@ for r in FP.itertuples():
     key = f"{r.source}>{r.obs}"
     for st, camp in STATES.items():
         g = lambda c: getattr(r, f"{c}")
-        fld = dict(logT=g(f"logT_{camp}") if (g(f"usable_{camp}") and g(f"theis_{camp}_ok")) else np.nan,
-                   logS=g(f"logS_{camp}") if (g(f"usable_{camp}") and g(f"theis_{camp}_ok")) else np.nan,
-                   n=g(f"grf_{camp}_n") if g(f"grf_{camp}_ok") else np.nan,
+        ok = lambda c: g(c) is True or g(c) == True   # flags are True / False / NaN (NaN is truthy): only True counts
+        fld = dict(logT=g(f"logT_{camp}") if (ok(f"usable_{camp}") and ok(f"theis_{camp}_ok")) else np.nan,
+                   logS=g(f"logS_{camp}") if (ok(f"usable_{camp}") and ok(f"theis_{camp}_ok")) else np.nan,
+                   n=g(f"grf_{camp}_n") if ok(f"grf_{camp}_ok") else np.nan,
                    logton=np.log10(g(f"ton_{camp}")) if (np.isfinite(g(f"ton_{camp}")) and g(f"ton_{camp}") > 0) else np.nan)
         rec = dict(source=r.source, obs=r.obs, state=st, **{f"field_{k}": float(v) if v is not None else np.nan for k, v in fld.items()})
         for v in VER:
