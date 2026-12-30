@@ -1,0 +1,57 @@
+source,obs,change,HS2,HS4,HS5,HS3,HS8,HS1,n_eligible,n_not_reached
+inj1p1,inj1p2,earlier onset,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,2,0
+inj1p1,inj1p3,earlier onset,ELIGIBLE (stimulated interval),UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,2,0
+inj1p1,inj1p4,earlier onset,ELIGIBLE (stimulated interval),ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,2,0
+inj1p1,inj1p5,earlier onset,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,2,0
+inj1p1,inj2p1,earlier onset,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,ELIGIBLE (stimulated interval),2,0
+inj1p1,inj2p2,gained,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,1,0
+inj1p1,inj2p3,earlier onset,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,1,0
+inj1p1,inj2p5,earlier onset,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,1,0
+inj1p2,inj1p1,gained,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,2,0
+inj1p2,inj1p3,gained,UNKNOWN,UNKNOWN,ELIGIBLE (stimulated interval),ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,2,0
+inj1p2,inj1p4,gained,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,2,0
+inj1p2,inj2p1,gained,UNKNOWN,UNKNOWN,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,ELIGIBLE (stimulated interval),2,0
+inj1p2,inj2p2,gained,UNKNOWN,UNKNOWN,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,1,0
+inj1p2,inj2p3,gained,UNKNOWN,UNKNOWN,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,1,0
+inj1p3,inj1p4,earlier onset,UNKNOWN,ELIGIBLE (stimulated interval),ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,2,0
+inj1p3,inj2p3,earlier onset,UNKNOWN,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,1,0
+inj1p4,inj1p1,gained,ELIGIBLE (stimulated interval),ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,2,0
+inj1p4,inj1p3,earlier onset,UNKNOWN,ELIGIBLE (stimulated interval),ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,2,0
+inj1p4,inj2p1,gained,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,ELIGIBLE (stimulated interval),2,0
+inj1p4,inj2p3,earlier onset,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,1,0
+inj1p4,inj2p4,earlier onset,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,1,0
+inj1p4,inj2p5,earlier onset,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,1,0
+inj1p4,prp1p2,earlier onset,ELIGIBLE (pressure reached),ELIGIBLE (stimulated interval),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),6,0
+inj1p4,prp1p3,earlier onset,UNKNOWN,ELIGIBLE (stimulated interval),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),UNKNOWN,4,0
+inj1p4,prp2p2,earlier onset,UNKNOWN,ELIGIBLE (stimulated interval),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),5,0
+inj2p4,inj1p1,earlier onset,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,1,0
+inj2p4,inj1p2,gained,UNKNOWN,UNKNOWN,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,1,0
+inj2p4,inj1p3,earlier onset,UNKNOWN,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,1,0
+inj2p4,inj1p4,earlier onset,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,1,0
+inj2p4,inj1p5,earlier onset,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,1,0
+inj2p4,prp1p1,gained,ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),UNKNOWN,5,0
+inj2p5,inj1p1,gained,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,1,0
+inj2p5,inj1p2,gained,UNKNOWN,UNKNOWN,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,1,0
+inj2p5,inj1p4,earlier onset,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,1,0
+inj2p5,inj1p5,gained,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,ELIGIBLE (stimulated interval),UNKNOWN,1,0
+inj2p5,inj2p3,earlier onset,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,0,0
+prp1p1,inj1p1,earlier onset,ELIGIBLE (stimulated interval),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),UNKNOWN,5,0
+prp1p1,inj1p4,earlier onset,ELIGIBLE (pressure reached),ELIGIBLE (stimulated interval),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),UNKNOWN,5,0
+prp1p1,inj2p4,gained,ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),UNKNOWN,5,0
+prp1p2,inj1p2,gained,ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (stimulated interval),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),6,0
+prp1p2,inj1p3,earlier onset,ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (stimulated interval),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),6,0
+prp1p2,inj1p4,earlier onset,ELIGIBLE (pressure reached),ELIGIBLE (stimulated interval),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),6,0
+prp1p2,inj1p5,gained,ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (stimulated interval),ELIGIBLE (pressure reached),6,0
+prp1p2,inj2p3,earlier onset,ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),6,0
+prp1p2,inj2p4,earlier onset,ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),6,0
+prp1p2,inj2p5,earlier onset,ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),6,0
+prp1p3,inj1p1,gained,ELIGIBLE (stimulated interval),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),UNKNOWN,5,0
+prp1p3,inj1p2,gained,UNKNOWN,ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (stimulated interval),ELIGIBLE (pressure reached),UNKNOWN,4,0
+prp1p3,inj1p3,earlier onset,UNKNOWN,ELIGIBLE (pressure reached),ELIGIBLE (stimulated interval),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),UNKNOWN,4,0
+prp1p3,inj1p4,earlier onset,UNKNOWN,ELIGIBLE (stimulated interval),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),UNKNOWN,4,0
+prp1p3,inj2p3,earlier onset,UNKNOWN,ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),UNKNOWN,4,0
+prp1p3,inj2p4,earlier onset,UNKNOWN,ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),UNKNOWN,4,0
+prp2p2,inj1p2,gained,UNKNOWN,ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (stimulated interval),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),5,0
+prp2p2,inj1p3,earlier onset,UNKNOWN,ELIGIBLE (pressure reached),ELIGIBLE (stimulated interval),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),5,0
+prp2p2,inj1p4,earlier onset,UNKNOWN,ELIGIBLE (stimulated interval),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),5,0
+prp2p2,inj2p5,earlier onset,UNKNOWN,ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),ELIGIBLE (pressure reached),5,0

@@ -1,0 +1,53 @@
+{
+ "kind": "DESCRIPTIVE",
+ "rules": "hs_monitor_prereg.md + hs_monitor_amend2.md (1, 2, 5) + hs_monitor_amend3.md",
+ "classes": {
+  "HS1": {
+   "HYDRAULIC": 3,
+   "NONE": 1,
+   "PRESSURE DROP": 2,
+   "SMALL": 2
+  },
+  "HS2": {
+   "HYDRAULIC": 3,
+   "NONE": 4,
+   "PRESSURE DROP": 0,
+   "SMALL": 1
+  },
+  "HS3": {
+   "HYDRAULIC": 4,
+   "NONE": 3,
+   "PRESSURE DROP": 0,
+   "SMALL": 1
+  },
+  "HS4": {
+   "HYDRAULIC": 6,
+   "NONE": 1,
+   "PRESSURE DROP": 0,
+   "SMALL": 1
+  },
+  "HS5": {
+   "HYDRAULIC": 5,
+   "NONE": 1,
+   "PRESSURE DROP": 0,
+   "SMALL": 2
+  },
+  "HS8": {
+   "HYDRAULIC": 6,
+   "NONE": 1,
+   "PRESSURE DROP": 0,
+   "SMALL": 1
+  }
+ },
+ "categories": {
+  "during only": 16,
+  "neither": 11,
+  "during=False, March not tested": 5,
+  "during=True, March ND": 4,
+  "during and March": 4,
+  "during=False, March ND": 3,
+  "during=True, March not tested": 3,
+  "March only": 2
+ },
+ "n_pairs": 48
+}
