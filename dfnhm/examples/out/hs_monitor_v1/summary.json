@@ -1,0 +1,47 @@
+{
+ "kind": "DESCRIPTIVE",
+ "rules": "hs_monitor_prereg.md",
+ "classes": {
+  "HS1": {
+   "DEFORMATION-LIKE": 7,
+   "HYDRAULIC": 1,
+   "NONE": 0
+  },
+  "HS2": {
+   "DEFORMATION-LIKE": 7,
+   "HYDRAULIC": 1,
+   "NONE": 0
+  },
+  "HS3": {
+   "DEFORMATION-LIKE": 3,
+   "HYDRAULIC": 4,
+   "NONE": 1
+  },
+  "HS4": {
+   "DEFORMATION-LIKE": 3,
+   "HYDRAULIC": 4,
+   "NONE": 1
+  },
+  "HS5": {
+   "DEFORMATION-LIKE": 5,
+   "HYDRAULIC": 3,
+   "NONE": 0
+  },
+  "HS8": {
+   "DEFORMATION-LIKE": 5,
+   "HYDRAULIC": 3,
+   "NONE": 0
+  }
+ },
+ "categories": {
+  "neither": 18,
+  "during only": 9,
+  "during=False, March not tested": 7,
+  "during=False, March ND": 4,
+  "during=True, March ND": 3,
+  "March only": 3,
+  "during and March": 3,
+  "during=True, March not tested": 1
+ },
+ "n_pairs": 48
+}
