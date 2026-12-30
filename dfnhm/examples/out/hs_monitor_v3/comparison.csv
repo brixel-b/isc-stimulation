@@ -1,0 +1,49 @@
+hs,source,obs,during_cls,jan,march,category,model_before,model_after,model_n
+HS2,inj1p1,prp1p1,HYDRAULIC,RESPONDS,ND,"during=True, March ND",3,3,4
+HS2,inj1p1,prp1p2,HYDRAULIC,RESPONDS,RESPONDS,during and March,4,4,4
+HS2,inj1p1,prp1p3,NONE/UNCLEAR,RESPONDS,RESPONDS,March only,4,4,4
+HS2,inj1p1,prp2p1,NONE/UNCLEAR,ND,ND,"during=False, March ND",0,0,0
+HS2,inj1p1,prp2p2,NONE/UNCLEAR,ND,RESPONDS,March only,0,0,0
+HS2,inj1p1,prp3p1,NONE/UNCLEAR,NO RESPONSE,NO RESPONSE,neither,4,4,4
+HS2,inj1p1,prp3p2,NONE/UNCLEAR,ND,ND,"during=False, March ND",0,0,0
+HS2,inj1p1,sbh4p1,NONE/UNCLEAR,NO RESPONSE,NO RESPONSE,neither,0,0,0
+HS4,inj1p4,prp1p1,HYDRAULIC,NO RESPONSE,NO RESPONSE,during only,2,2,4
+HS4,inj1p4,prp1p2,HYDRAULIC,RESPONDS,RESPONDS,during and March,4,4,4
+HS4,inj1p4,prp1p3,HYDRAULIC,RESPONDS,RESPONDS,during and March,4,4,4
+HS4,inj1p4,prp2p1,HYDRAULIC,NO RESPONSE,NO RESPONSE,during only,4,4,4
+HS4,inj1p4,prp2p2,HYDRAULIC,RESPONDS,RESPONDS,during and March,4,4,4
+HS4,inj1p4,prp3p1,NONE/UNCLEAR,RESPONDS,NO RESPONSE,neither,4,4,4
+HS4,inj1p4,prp3p2,NONE/UNCLEAR,ND,ND,"during=False, March ND",0,0,0
+HS4,inj1p4,sbh4p1,NONE/UNCLEAR,NO RESPONSE,NO RESPONSE,neither,0,0,0
+HS5,inj1p3,prp1p1,NONE/UNCLEAR,NO RESPONSE,NO RESPONSE,neither,0,0,4
+HS5,inj1p3,prp1p2,HYDRAULIC,ND,NO RESPONSE,during only,0,0,0
+HS5,inj1p3,prp1p3,NONE/UNCLEAR,NO RESPONSE,NO RESPONSE,neither,0,1,4
+HS5,inj1p3,prp2p1,HYDRAULIC,NO RESPONSE,NO RESPONSE,during only,0,0,4
+HS5,inj1p3,prp2p2,HYDRAULIC,NO RESPONSE,NO RESPONSE,during only,0,1,4
+HS5,inj1p3,prp3p1,NONE/UNCLEAR,NO RESPONSE,NO RESPONSE,neither,0,0,4
+HS5,inj1p3,prp3p2,NONE/UNCLEAR,NO RESPONSE,NO RESPONSE,neither,0,0,4
+HS5,inj1p3,sbh4p1,NONE/UNCLEAR,NO RESPONSE,NO RESPONSE,neither,0,0,0
+HS3,inj1p2,prp1p1,HYDRAULIC,NO RESPONSE,ND,"during=True, March ND",2,2,4
+HS3,inj1p2,prp1p2,HYDRAULIC,NO RESPONSE,NO RESPONSE,during only,4,4,4
+HS3,inj1p2,prp1p3,HYDRAULIC,NO RESPONSE,NO RESPONSE,during only,4,4,4
+HS3,inj1p2,prp2p1,NONE/UNCLEAR,ND,ND,"during=False, March ND",0,0,0
+HS3,inj1p2,prp2p2,HYDRAULIC,NO RESPONSE,NO RESPONSE,during only,4,4,4
+HS3,inj1p2,prp3p1,NONE/UNCLEAR,NO RESPONSE,ND,"during=False, March ND",1,1,4
+HS3,inj1p2,prp3p2,NONE/UNCLEAR,NO RESPONSE,NO RESPONSE,neither,4,4,4
+HS3,inj1p2,sbh4p1,NONE/UNCLEAR,NO RESPONSE,NO RESPONSE,neither,0,0,0
+HS8,inj1p5,prp1p1,NONE/UNCLEAR,NO RESPONSE,NO RESPONSE,neither,0,0,4
+HS8,inj1p5,prp1p2,HYDRAULIC,NO RESPONSE,NO RESPONSE,during only,0,0,4
+HS8,inj1p5,prp1p3,HYDRAULIC,NO RESPONSE,NO RESPONSE,during only,0,0,4
+HS8,inj1p5,prp2p1,HYDRAULIC,NO RESPONSE,NO RESPONSE,during only,0,0,4
+HS8,inj1p5,prp2p2,HYDRAULIC,NO RESPONSE,NO RESPONSE,during only,0,0,4
+HS8,inj1p5,prp3p1,NONE/UNCLEAR,NO RESPONSE,NO RESPONSE,neither,0,0,4
+HS8,inj1p5,prp3p2,NONE/UNCLEAR,NO RESPONSE,NO RESPONSE,neither,0,0,4
+HS8,inj1p5,sbh4p1,NONE/UNCLEAR,NO RESPONSE,NO RESPONSE,neither,0,0,0
+HS1,inj2p1,prp1p1,DEFORMATION-LIKE,not tested,not tested,"during=False, March not tested",0,0,0
+HS1,inj2p1,prp1p2,HYDRAULIC,not tested,not tested,"during=True, March not tested",0,0,0
+HS1,inj2p1,prp1p3,NONE/UNCLEAR,not tested,not tested,"during=False, March not tested",0,0,0
+HS1,inj2p1,prp2p1,HYDRAULIC,not tested,not tested,"during=True, March not tested",0,0,0
+HS1,inj2p1,prp2p2,NONE/UNCLEAR,not tested,not tested,"during=False, March not tested",0,0,0
+HS1,inj2p1,prp3p1,NONE/UNCLEAR,not tested,not tested,"during=False, March not tested",0,0,0
+HS1,inj2p1,prp3p2,NONE/UNCLEAR,not tested,not tested,"during=False, March not tested",0,0,0
+HS1,inj2p1,sbh4p1,NONE/UNCLEAR,not tested,not tested,"during=False, March not tested",0,0,0
