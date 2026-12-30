@@ -1,0 +1,172 @@
+{
+ "prereg": "coregap_prereg.md (commit c7f18717)",
+ "gate_base_reproduces_onsetscale": true,
+ "gate_counts": {
+  "core": 294,
+  "background-long": 69,
+  "background-short": 62,
+  "damage": 42
+ },
+ "ref_counts": {
+  "core": 294,
+  "background-long": 69,
+  "background-short": 62,
+  "damage": 42
+ },
+ "qc": {
+  "settings": {
+   "L_MIN": 0.01,
+   "DT_PER_DEC": "12",
+   "SITE_DX": "0.25",
+   "DFN_LMIN": null,
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "python": "3.13.18"
+  },
+  "seeds": [
+   27,
+   59,
+   87,
+   194,
+   199,
+   202,
+   218,
+   231,
+   247
+  ],
+  "scenarios": {
+   "BASE": null,
+   "S1+1": [
+    "S1open",
+    1.0
+   ],
+   "S1-1": [
+    "S1open",
+    -1.0
+   ],
+   "S1gap-13": [
+    "S1gap",
+    -13.0
+   ],
+   "S1gap-12": [
+    "S1gap",
+    -12.0
+   ],
+   "S3+1": [
+    "S3",
+    1.0
+   ],
+   "S3-1": [
+    "S3",
+    -1.0
+   ]
+  },
+  "tmin": 1e-14,
+  "inputs": {
+   "out/onset_distance_v1.csv": "81dda630206a926d5a383303c204fd40139844eac1b5e8af0a60629fb53dfbe9",
+   "out/onsetscale/c_critbond.csv": "b04daaf1aa2a25a968ce2b7a72b99bd0d7529ca9e346ead1351588977d4d2ef1"
+  }
+ },
+ "scenarios": {
+  "BASE": {
+   "n_connected": 467,
+   "share_connected": 0.9103313840155945,
+   "shares": {
+    "core": 0.6295503211991434,
+    "background-long": 0.14775160599571735,
+    "background-short": 0.13276231263383298,
+    "damage": 0.08993576017130621
+   },
+   "core_share": 0.6295503211991434,
+   "core_S1_share": 0.18843683083511778,
+   "core_S3_share": 0.4411134903640257,
+   "core_closed_patch_share": 0.09421841541755889
+  },
+  "S1+1": {
+   "n_connected": 467,
+   "share_connected": 0.9103313840155945,
+   "shares": {
+    "core": 0.6188436830835118,
+    "background-long": 0.145610278372591,
+    "background-short": 0.1349036402569593,
+    "damage": 0.1006423982869379
+   },
+   "core_share": 0.6188436830835118,
+   "core_S1_share": 0.16916488222698073,
+   "core_S3_share": 0.44967880085653106,
+   "core_closed_patch_share": 0.1349036402569593
+  },
+  "S1-1": {
+   "n_connected": 467,
+   "share_connected": 0.9103313840155945,
+   "shares": {
+    "core": 0.6145610278372591,
+    "background-long": 0.15845824411134904,
+    "background-short": 0.1349036402569593,
+    "damage": 0.09207708779443255
+   },
+   "core_share": 0.6145610278372591,
+   "core_S1_share": 0.16488222698072805,
+   "core_S3_share": 0.44967880085653106,
+   "core_closed_patch_share": 0.055674518201284794
+  },
+  "S1gap-13": {
+   "n_connected": 467,
+   "share_connected": 0.9103313840155945,
+   "shares": {
+    "core": 0.5224839400428265,
+    "background-long": 0.18629550321199143,
+    "background-short": 0.145610278372591,
+    "damage": 0.145610278372591
+   },
+   "core_share": 0.5224839400428265,
+   "core_S1_share": 0.10278372591006424,
+   "core_S3_share": 0.4197002141327623,
+   "core_closed_patch_share": 0.08137044967880086
+  },
+  "S1gap-12": {
+   "n_connected": 467,
+   "share_connected": 0.9103313840155945,
+   "shares": {
+    "core": 0.5224839400428265,
+    "background-long": 0.18629550321199143,
+    "background-short": 0.145610278372591,
+    "damage": 0.145610278372591
+   },
+   "core_share": 0.5224839400428265,
+   "core_S1_share": 0.10278372591006424,
+   "core_S3_share": 0.4197002141327623,
+   "core_closed_patch_share": 0.08137044967880086
+  },
+  "S3+1": {
+   "n_connected": 467,
+   "share_connected": 0.9103313840155945,
+   "shares": {
+    "core": 0.5460385438972163,
+    "background-long": 0.17987152034261242,
+    "damage": 0.14132762312633834,
+    "background-short": 0.13276231263383298
+   },
+   "core_share": 0.5460385438972163,
+   "core_S1_share": 0.22483940042826553,
+   "core_S3_share": 0.32119914346895073,
+   "core_closed_patch_share": 0.10278372591006424
+  },
+  "S3-1": {
+   "n_connected": 467,
+   "share_connected": 0.9103313840155945,
+   "shares": {
+    "core": 0.6252676659528907,
+    "background-short": 0.14775160599571735,
+    "damage": 0.11991434689507495,
+    "background-long": 0.10706638115631692
+   },
+   "core_share": 0.6252676659528907,
+   "core_S1_share": 0.27194860813704497,
+   "core_S3_share": 0.3533190578158458,
+   "core_closed_patch_share": 0.21841541755888652
+  }
+ },
+ "below_50": [],
+ "reading": "CORE CONTROL ROBUST"
+}
