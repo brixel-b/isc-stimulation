@@ -1,0 +1,495 @@
+{
+ "27": {
+  "pre": {
+   "model_responds": true,
+   "ton_on": 21406.0,
+   "widest": {
+    "bottleneck_logT": -8.69,
+    "bottleneck_zone": "S1.1",
+    "bottleneck_fid": 1,
+    "path_zones": [
+     "S1.1",
+     "S1.2",
+     "S3.2",
+     "background"
+    ],
+    "path_len_m": 37.2
+   },
+   "n_fracture_cuts_to_below_m10": 1,
+   "cuts": [
+    {
+     "cut": 0,
+     "bottleneck_logT": -8.69,
+     "zone": "S1.1",
+     "fid": 1
+    },
+    {
+     "cut": 1,
+     "bottleneck_logT": -10.37,
+     "zone": "background",
+     "fid": 3914
+    }
+   ]
+  },
+  "after_HS2": {
+   "model_responds": true,
+   "ton_on": 21397.0,
+   "widest": {
+    "bottleneck_logT": -8.69,
+    "bottleneck_zone": "S1.1",
+    "bottleneck_fid": 1,
+    "path_zones": [
+     "S1.1",
+     "S1.2",
+     "S3.2",
+     "background"
+    ],
+    "path_len_m": 37.2
+   },
+   "n_fracture_cuts_to_below_m10": 1,
+   "cuts": [
+    {
+     "cut": 0,
+     "bottleneck_logT": -8.69,
+     "zone": "S1.1",
+     "fid": 1
+    },
+    {
+     "cut": 1,
+     "bottleneck_logT": -10.37,
+     "zone": "background",
+     "fid": 3914
+    }
+   ]
+  },
+  "after_HS1": {
+   "model_responds": true,
+   "ton_on": 16519.0,
+   "widest": {
+    "bottleneck_logT": -8.69,
+    "bottleneck_zone": "S1.1",
+    "bottleneck_fid": 1,
+    "path_zones": [
+     "S1.1",
+     "S3.2",
+     "background"
+    ],
+    "path_len_m": 29.9
+   },
+   "n_fracture_cuts_to_below_m10": 1,
+   "cuts": [
+    {
+     "cut": 0,
+     "bottleneck_logT": -8.69,
+     "zone": "S1.1",
+     "fid": 1
+    },
+    {
+     "cut": 1,
+     "bottleneck_logT": -10.37,
+     "zone": "background",
+     "fid": 3914
+    }
+   ]
+  }
+ },
+ "199": {
+  "pre": {
+   "model_responds": true,
+   "ton_on": 12823.0,
+   "widest": {
+    "bottleneck_logT": -8.0,
+    "bottleneck_zone": "S1.1",
+    "bottleneck_fid": 1,
+    "path_zones": [
+     "S1.1",
+     "S1.3",
+     "S3.2",
+     "background"
+    ],
+    "path_len_m": 44.5
+   },
+   "n_fracture_cuts_to_below_m10": 4,
+   "cuts": [
+    {
+     "cut": 0,
+     "bottleneck_logT": -8.0,
+     "zone": "S1.1",
+     "fid": 1
+    },
+    {
+     "cut": 1,
+     "bottleneck_logT": -8.61,
+     "zone": "background",
+     "fid": 510
+    },
+    {
+     "cut": 2,
+     "bottleneck_logT": -9.7,
+     "zone": "background",
+     "fid": 3013
+    },
+    {
+     "cut": 3,
+     "bottleneck_logT": -9.88,
+     "zone": "background",
+     "fid": 3027
+    },
+    {
+     "cut": 4,
+     "bottleneck_logT": -10.2,
+     "zone": "background",
+     "fid": 4540
+    }
+   ]
+  },
+  "after_HS2": {
+   "model_responds": true,
+   "ton_on": 12827.0,
+   "widest": {
+    "bottleneck_logT": -8.0,
+    "bottleneck_zone": "S1.1",
+    "bottleneck_fid": 1,
+    "path_zones": [
+     "S1.1",
+     "S1.3",
+     "S3.2",
+     "background"
+    ],
+    "path_len_m": 44.5
+   },
+   "n_fracture_cuts_to_below_m10": 4,
+   "cuts": [
+    {
+     "cut": 0,
+     "bottleneck_logT": -8.0,
+     "zone": "S1.1",
+     "fid": 1
+    },
+    {
+     "cut": 1,
+     "bottleneck_logT": -8.61,
+     "zone": "background",
+     "fid": 510
+    },
+    {
+     "cut": 2,
+     "bottleneck_logT": -9.7,
+     "zone": "background",
+     "fid": 3013
+    },
+    {
+     "cut": 3,
+     "bottleneck_logT": -9.88,
+     "zone": "background",
+     "fid": 3027
+    },
+    {
+     "cut": 4,
+     "bottleneck_logT": -10.2,
+     "zone": "background",
+     "fid": 4540
+    }
+   ]
+  },
+  "after_HS1": {
+   "model_responds": true,
+   "ton_on": 12551.0,
+   "widest": {
+    "bottleneck_logT": -8.0,
+    "bottleneck_zone": "S1.1",
+    "bottleneck_fid": 1,
+    "path_zones": [
+     "S1.1",
+     "S1.3",
+     "S3.2",
+     "background"
+    ],
+    "path_len_m": 44.2
+   },
+   "n_fracture_cuts_to_below_m10": 4,
+   "cuts": [
+    {
+     "cut": 0,
+     "bottleneck_logT": -8.0,
+     "zone": "S1.1",
+     "fid": 1
+    },
+    {
+     "cut": 1,
+     "bottleneck_logT": -8.61,
+     "zone": "background",
+     "fid": 510
+    },
+    {
+     "cut": 2,
+     "bottleneck_logT": -9.7,
+     "zone": "background",
+     "fid": 3013
+    },
+    {
+     "cut": 3,
+     "bottleneck_logT": -9.88,
+     "zone": "background",
+     "fid": 3027
+    },
+    {
+     "cut": 4,
+     "bottleneck_logT": -10.2,
+     "zone": "background",
+     "fid": 4540
+    }
+   ]
+  }
+ },
+ "218": {
+  "pre": {
+   "model_responds": true,
+   "ton_on": 25862.0,
+   "widest": {
+    "bottleneck_logT": -9.09,
+    "bottleneck_zone": "S1.1",
+    "bottleneck_fid": 1,
+    "path_zones": [
+     "S1.1",
+     "S1.2",
+     "S3.2",
+     "background"
+    ],
+    "path_len_m": 32.6
+   },
+   "n_fracture_cuts_to_below_m10": 3,
+   "cuts": [
+    {
+     "cut": 0,
+     "bottleneck_logT": -9.09,
+     "zone": "S1.1",
+     "fid": 1
+    },
+    {
+     "cut": 1,
+     "bottleneck_logT": -9.57,
+     "zone": "background",
+     "fid": 4600
+    },
+    {
+     "cut": 2,
+     "bottleneck_logT": -9.84,
+     "zone": "background",
+     "fid": 3652
+    },
+    {
+     "cut": 3,
+     "bottleneck_logT": -10.5,
+     "zone": "background",
+     "fid": 2867
+    }
+   ]
+  },
+  "after_HS2": {
+   "model_responds": true,
+   "ton_on": 25804.0,
+   "widest": {
+    "bottleneck_logT": -9.09,
+    "bottleneck_zone": "S1.1",
+    "bottleneck_fid": 1,
+    "path_zones": [
+     "S1.1",
+     "S1.2",
+     "S3.2",
+     "background"
+    ],
+    "path_len_m": 32.6
+   },
+   "n_fracture_cuts_to_below_m10": 3,
+   "cuts": [
+    {
+     "cut": 0,
+     "bottleneck_logT": -9.09,
+     "zone": "S1.1",
+     "fid": 1
+    },
+    {
+     "cut": 1,
+     "bottleneck_logT": -9.57,
+     "zone": "background",
+     "fid": 4600
+    },
+    {
+     "cut": 2,
+     "bottleneck_logT": -9.84,
+     "zone": "background",
+     "fid": 3652
+    },
+    {
+     "cut": 3,
+     "bottleneck_logT": -10.5,
+     "zone": "background",
+     "fid": 2867
+    }
+   ]
+  },
+  "after_HS1": {
+   "model_responds": true,
+   "ton_on": 19583.0,
+   "widest": {
+    "bottleneck_logT": -8.59,
+    "bottleneck_zone": "S1.1",
+    "bottleneck_fid": 1,
+    "path_zones": [
+     "S1.1",
+     "S1.2",
+     "S3.2",
+     "background"
+    ],
+    "path_len_m": 32.8
+   },
+   "n_fracture_cuts_to_below_m10": 3,
+   "cuts": [
+    {
+     "cut": 0,
+     "bottleneck_logT": -8.59,
+     "zone": "S1.1",
+     "fid": 1
+    },
+    {
+     "cut": 1,
+     "bottleneck_logT": -9.57,
+     "zone": "background",
+     "fid": 4600
+    },
+    {
+     "cut": 2,
+     "bottleneck_logT": -9.84,
+     "zone": "background",
+     "fid": 3652
+    },
+    {
+     "cut": 3,
+     "bottleneck_logT": -10.5,
+     "zone": "background",
+     "fid": 2867
+    }
+   ]
+  }
+ },
+ "247": {
+  "pre": {
+   "model_responds": true,
+   "ton_on": 8981.0,
+   "widest": {
+    "bottleneck_logT": -8.08,
+    "bottleneck_zone": "S1.1",
+    "bottleneck_fid": 1,
+    "path_zones": [
+     "S1.1",
+     "S1.2",
+     "S1.3",
+     "S3.1",
+     "S3.2",
+     "background"
+    ],
+    "path_len_m": 73.7
+   },
+   "n_fracture_cuts_to_below_m10": 2,
+   "cuts": [
+    {
+     "cut": 0,
+     "bottleneck_logT": -8.08,
+     "zone": "S1.1",
+     "fid": 1
+    },
+    {
+     "cut": 1,
+     "bottleneck_logT": -9.76,
+     "zone": "background",
+     "fid": 4057
+    },
+    {
+     "cut": 2,
+     "bottleneck_logT": -15.0,
+     "zone": "S1.1",
+     "fid": 1
+    }
+   ]
+  },
+  "after_HS2": {
+   "model_responds": true,
+   "ton_on": 8662.0,
+   "widest": {
+    "bottleneck_logT": -8.08,
+    "bottleneck_zone": "S1.1",
+    "bottleneck_fid": 1,
+    "path_zones": [
+     "S1.1",
+     "S1.2",
+     "S1.3",
+     "S3.1",
+     "S3.2",
+     "background"
+    ],
+    "path_len_m": 67.5
+   },
+   "n_fracture_cuts_to_below_m10": 2,
+   "cuts": [
+    {
+     "cut": 0,
+     "bottleneck_logT": -8.08,
+     "zone": "S1.1",
+     "fid": 1
+    },
+    {
+     "cut": 1,
+     "bottleneck_logT": -9.76,
+     "zone": "background",
+     "fid": 4057
+    },
+    {
+     "cut": 2,
+     "bottleneck_logT": -15.0,
+     "zone": "S1.1",
+     "fid": 1
+    }
+   ]
+  },
+  "after_HS1": {
+   "model_responds": true,
+   "ton_on": 8419.0,
+   "widest": {
+    "bottleneck_logT": -8.08,
+    "bottleneck_zone": "S1.1",
+    "bottleneck_fid": 1,
+    "path_zones": [
+     "S1.1",
+     "S1.2",
+     "S1.3",
+     "S3.1",
+     "S3.2",
+     "background"
+    ],
+    "path_len_m": 68.0
+   },
+   "n_fracture_cuts_to_below_m10": 2,
+   "cuts": [
+    {
+     "cut": 0,
+     "bottleneck_logT": -8.08,
+     "zone": "S1.1",
+     "fid": 1
+    },
+    {
+     "cut": 1,
+     "bottleneck_logT": -9.76,
+     "zone": "background",
+     "fid": 4057
+    },
+    {
+     "cut": 2,
+     "bottleneck_logT": -15.0,
+     "zone": "S1.1",
+     "fid": 1
+    }
+   ]
+  }
+ }
+}
