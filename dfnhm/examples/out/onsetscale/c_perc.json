@@ -1,0 +1,130 @@
+{
+ "prereg": "onsetscale_prereg.md (commit 41469a67)",
+ "qc": {
+  "settings": {
+   "L_MIN": 0.01,
+   "DT_PER_DEC": "12",
+   "SITE_DX": "0.25",
+   "DFN_LMIN": null,
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "python": "3.13.18"
+  },
+  "seeds": [
+   27,
+   59,
+   87,
+   194,
+   199,
+   202,
+   218,
+   231,
+   247
+  ],
+  "long_m": 8.0,
+  "env": {
+   "P2N_BC": "noflow",
+   "OVR_SITESEC": "sitesec_v16",
+   "IV_T0": "refit_v2"
+  },
+  "note": "no flow solved; networks rebuilt; segment apertures from out/scen_gk9_v28"
+ },
+ "p_c_isotropic_2d": 5.6,
+ "per_network": {
+  "27": {
+   "background": 5.87262549856097,
+   "damage_S1": 1.1710437871592936,
+   "core_length_S1": 690.0668888795066,
+   "n_damage_S1": 1285,
+   "damage_S3": 1.7234567230809232,
+   "core_length_S3": 428.13663107031044,
+   "n_damage_S3": 2066,
+   "n_background": 7175
+  },
+  "59": {
+   "background": 5.9305501359948165,
+   "damage_S1": 0.9824858468044513,
+   "core_length_S1": 690.0668888795066,
+   "n_damage_S1": 1267,
+   "damage_S3": 1.9136852249178646,
+   "core_length_S3": 428.13663107031044,
+   "n_damage_S3": 2112,
+   "n_background": 7063
+  },
+  "87": {
+   "background": 5.594743747978564,
+   "damage_S1": 1.0649613458286424,
+   "core_length_S1": 690.0668888795066,
+   "n_damage_S1": 1252,
+   "damage_S3": 1.787094778731872,
+   "core_length_S3": 428.13663107031044,
+   "n_damage_S3": 2097,
+   "n_background": 7189
+  },
+  "194": {
+   "background": 6.093099600096547,
+   "damage_S1": 1.0481049929990274,
+   "core_length_S1": 690.0668888795066,
+   "n_damage_S1": 1299,
+   "damage_S3": 1.6734982241246839,
+   "core_length_S3": 428.13663107031044,
+   "n_damage_S3": 2040,
+   "n_background": 7142
+  },
+  "199": {
+   "background": 6.217825941994544,
+   "damage_S1": 1.1249648460744728,
+   "core_length_S1": 690.0668888795066,
+   "n_damage_S1": 1295,
+   "damage_S3": 1.8878353854930634,
+   "core_length_S3": 428.13663107031044,
+   "n_damage_S3": 2052,
+   "n_background": 7217
+  },
+  "202": {
+   "background": 5.83341053250818,
+   "damage_S1": 1.138088859053478,
+   "core_length_S1": 690.0668888795066,
+   "n_damage_S1": 1301,
+   "damage_S3": 1.5961290691711922,
+   "core_length_S3": 428.13663107031044,
+   "n_damage_S3": 2054,
+   "n_background": 7136
+  },
+  "218": {
+   "background": 6.358378861806946,
+   "damage_S1": 1.193825340946497,
+   "core_length_S1": 690.0668888795066,
+   "n_damage_S1": 1319,
+   "damage_S3": 1.7366278544674425,
+   "core_length_S3": 428.13663107031044,
+   "n_damage_S3": 2083,
+   "n_background": 7175
+  },
+  "231": {
+   "background": 5.96833694676407,
+   "damage_S1": 1.1357135407158678,
+   "core_length_S1": 690.0668888795066,
+   "n_damage_S1": 1305,
+   "damage_S3": 1.7461161499941422,
+   "core_length_S3": 428.13663107031044,
+   "n_damage_S3": 2072,
+   "n_background": 7139
+  },
+  "247": {
+   "background": 5.899320178315625,
+   "damage_S1": 1.0703507814360116,
+   "core_length_S1": 690.0668888795066,
+   "n_damage_S1": 1303,
+   "damage_S3": 1.6854528532873838,
+   "core_length_S3": 428.13663107031044,
+   "n_damage_S3": 2059,
+   "n_background": 7218
+  }
+ },
+ "median": {
+  "background": 5.9305501359948165,
+  "damage_S1": 1.1249648460744728,
+  "damage_S3": 1.7366278544674425
+ }
+}
