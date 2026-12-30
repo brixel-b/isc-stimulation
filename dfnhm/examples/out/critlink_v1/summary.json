@@ -1,0 +1,192 @@
+{
+ "kind": "DESCRIPTIVE (Bernard's statement 04:14)",
+ "n": 467,
+ "gate_n_equals_critsharp": true,
+ "classes": {
+  "core:S1.0": {
+   "n": 10,
+   "share": 0.021413276231263382,
+   "n_networks": 5,
+   "cut_share": 0.0,
+   "drop_rep_median_finite": 1.0045622418997553,
+   "by_type": {
+    "core-S1": 10
+   }
+  },
+  "core:S1.1": {
+   "n": 25,
+   "share": 0.05353319057815846,
+   "n_networks": 8,
+   "cut_share": 0.0,
+   "drop_rep_median_finite": 0.4307869928016288,
+   "by_type": {
+    "core-S1": 25
+   }
+  },
+  "core:S1.2": {
+   "n": 23,
+   "share": 0.04925053533190578,
+   "n_networks": 7,
+   "cut_share": 0.0,
+   "drop_rep_median_finite": 0.5295189184233919,
+   "by_type": {
+    "core-S1": 23
+   }
+  },
+  "core:S1.3": {
+   "n": 30,
+   "share": 0.06423982869379015,
+   "n_networks": 5,
+   "cut_share": 0.0,
+   "drop_rep_median_finite": 0.4188565993038082,
+   "by_type": {
+    "core-S1": 30
+   }
+  },
+  "core:S3.1": {
+   "n": 142,
+   "share": 0.30406852248394006,
+   "n_networks": 9,
+   "cut_share": 0.0,
+   "drop_rep_median_finite": 0.41672646562803006,
+   "by_type": {
+    "core-S3": 142
+   }
+  },
+  "core:S3.2": {
+   "n": 64,
+   "share": 0.13704496788008566,
+   "n_networks": 7,
+   "cut_share": 0.0,
+   "drop_rep_median_finite": 0.371914647427757,
+   "by_type": {
+    "core-S3": 64
+   }
+  },
+  "free": {
+   "n": 79,
+   "share": 0.16916488222698073,
+   "n_networks": 5,
+   "cut_share": 0.7721518987341772,
+   "drop_rep_median_finite": 1.2350670794374894,
+   "by_type": {
+    "background-short": 35,
+    "damage": 28,
+    "background-long": 16
+   }
+  },
+  "link:S1-S1": {
+   "n": 3,
+   "share": 0.006423982869379015,
+   "n_networks": 1,
+   "cut_share": 1.0,
+   "drop_rep_median_finite": null,
+   "by_type": {
+    "background-long": 3
+   }
+  },
+  "link:S1-S3": {
+   "n": 9,
+   "share": 0.019271948608137045,
+   "n_networks": 3,
+   "cut_share": 0.0,
+   "drop_rep_median_finite": 0.2345288577461941,
+   "by_type": {
+    "background-long": 8,
+    "damage": 1
+   }
+  },
+  "link:S3.1-S3.2": {
+   "n": 23,
+   "share": 0.04925053533190578,
+   "n_networks": 3,
+   "cut_share": 0.0,
+   "drop_rep_median_finite": 0.3695298526170401,
+   "by_type": {
+    "background-long": 20,
+    "damage": 3
+   }
+  },
+  "touch:S1.1": {
+   "n": 9,
+   "share": 0.019271948608137045,
+   "n_networks": 1,
+   "cut_share": 0.0,
+   "drop_rep_median_finite": 1.1413056753311182,
+   "by_type": {
+    "background-long": 9
+   }
+  },
+  "touch:S1.3": {
+   "n": 12,
+   "share": 0.02569593147751606,
+   "n_networks": 4,
+   "cut_share": 0.5,
+   "drop_rep_median_finite": 1.775984394736326,
+   "by_type": {
+    "background-long": 9,
+    "background-short": 3
+   }
+  },
+  "touch:S3.1": {
+   "n": 7,
+   "share": 0.014989293361884369,
+   "n_networks": 3,
+   "cut_share": 0.0,
+   "drop_rep_median_finite": 1.115511456526412,
+   "by_type": {
+    "damage": 7
+   }
+  },
+  "touch:S3.2": {
+   "n": 31,
+   "share": 0.06638115631691649,
+   "n_networks": 3,
+   "cut_share": 0.25806451612903225,
+   "drop_rep_median_finite": 0.875438360095858,
+   "by_type": {
+    "background-short": 24,
+    "background-long": 4,
+    "damage": 3
+   }
+  }
+ },
+ "share_core": 0.6295503211991434,
+ "share_S3_core": 0.4411134903640257,
+ "share_S3_link": 0.04925053533190578,
+ "share_core_or_S3_link": 0.6788008565310493,
+ "share_core_or_any_link": 0.7044967880085653,
+ "qc": {
+  "settings": {
+   "L_MIN": 0.01,
+   "DT_PER_DEC": "12",
+   "SITE_DX": "0.25",
+   "DFN_LMIN": null,
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "python": "3.13.18"
+  },
+  "seeds": [
+   27,
+   59,
+   87,
+   194,
+   199,
+   202,
+   218,
+   231,
+   247
+  ],
+  "tmin": 1e-14,
+  "env": {
+   "P2N_BC": "noflow",
+   "OVR_SITESEC": "sitesec_v16",
+   "IV_T0": "refit_v2"
+  },
+  "inputs": {
+   "out/onset_distance_v1.csv": "81dda630206a926d5a383303c204fd40139844eac1b5e8af0a60629fb53dfbe9",
+   "out/critsharp_v1/pairs.csv": "c28f3572d393dc52926ac854263d19fe3d6fb257ad6a8dd5b1d75d8140a55504"
+  },
+  "note": "no flow solved; MST ties as onsetscale_c (insertion order), see audit 30 Dec item 2"
+ }
+}

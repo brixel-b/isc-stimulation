@@ -1,0 +1,68 @@
+{
+ "kind": "DESCRIPTIVE (Bernard 04:15)",
+ "well": "inj2p4",
+ "r_int": 2.0,
+ "networks_with_S3_link_at_node": 0,
+ "networks_with_S3_link_within_2m": 6,
+ "per_network": {
+  "27": {
+   "at_node": "borehole:2.0m[]",
+   "links_within_2m": 1
+  },
+  "59": {
+   "at_node": "borehole:2.0m[]",
+   "links_within_2m": 0
+  },
+  "87": {
+   "at_node": "borehole:2.0m[]",
+   "links_within_2m": 0
+  },
+  "194": {
+   "at_node": "borehole:2.0m[]",
+   "links_within_2m": 1
+  },
+  "199": {
+   "at_node": "borehole:2.0m[]",
+   "links_within_2m": 1
+  },
+  "202": {
+   "at_node": "borehole:2.0m[]",
+   "links_within_2m": 2
+  },
+  "218": {
+   "at_node": "borehole:2.0m[]",
+   "links_within_2m": 1
+  },
+  "231": {
+   "at_node": "borehole:2.0m[]",
+   "links_within_2m": 1
+  },
+  "247": {
+   "at_node": "borehole:2.0m[]",
+   "links_within_2m": 0
+  }
+ },
+ "qc": {
+  "settings": {
+   "L_MIN": 0.01,
+   "DT_PER_DEC": "12",
+   "SITE_DX": "0.25",
+   "DFN_LMIN": null,
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "python": "3.13.18"
+  },
+  "seeds": [
+   27,
+   59,
+   87,
+   194,
+   199,
+   202,
+   218,
+   231,
+   247
+  ],
+  "note": "no flow solved"
+ }
+}

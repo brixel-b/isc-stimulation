@@ -1,0 +1,56 @@
+27 done
+59 done
+87 done
+194 done
+199 done
+202 done
+218 done
+231 done
+247 done
+{
+ "kind": "DESCRIPTIVE (Bernard 04:15)",
+ "well": "inj2p4",
+ "r_int": 2.0,
+ "networks_with_S3_link_at_node": 0,
+ "networks_with_S3_link_within_2m": 6,
+ "per_network": {
+  "27": {
+   "at_node": "borehole:2.0m[]",
+   "links_within_2m": 1
+  },
+  "59": {
+   "at_node": "borehole:2.0m[]",
+   "links_within_2m": 0
+  },
+  "87": {
+   "at_node": "borehole:2.0m[]",
+   "links_within_2m": 0
+  },
+  "194": {
+   "at_node": "borehole:2.0m[]",
+   "links_within_2m": 1
+  },
+  "199": {
+   "at_node": "borehole:2.0m[]",
+   "links_within_2m": 1
+  },
+  "202": {
+   "at_node": "borehole:2.0m[]",
+   "links_within_2m": 2
+  },
+  "218": {
+   "at_node": "borehole:2.0m[]",
+   "links_within_2m": 1
+  },
+  "231": {
+   "at_node": "borehole:2.0m[]",
+   "links_within_2m": 1
+  },
+  "247": {
+   "at_node": "borehole:2.0m[]",
+   "links_within_2m": 0
+  }
+ }
+}
+
+---STDERR---
