@@ -1,0 +1,35 @@
+v16u8 27 {'variant': 'v16u8', 'seed': 27, 'n_fr': 4757, 'ivnf_inj2p4': 5}
+
+v16u9 27 {'variant': 'v16u9', 'seed': 27, 'n_fr': 4758, 'ivnf_inj2p4': 6, 'link_fid': 4757, 'link_match_m': 0.0, 'link_touches': ['S3.1', 'S3.2'], 'link_in_inj2p4_conditioning': True, 'link_logT_cells': {'n': 76, 'min': -6.424504751322326, 'median': -3.4347334738773316, 'max': -2.637748437004917}, 'link_len_m': 3.4138659492073593, 'link_n_segments': 21, 'link_min_seg_m': 0.019999999999996812}
+
+v16u8 59 {'variant': 'v16u8', 'seed': 59, 'n_fr': 4603, 'ivnf_inj2p4': 2}
+
+v16u9 59 {'variant': 'v16u9', 'seed': 59, 'n_fr': 4604, 'ivnf_inj2p4': 3, 'link_fid': 4603, 'link_match_m': 0.0, 'link_touches': ['S3.1', 'S3.2'], 'link_in_inj2p4_conditioning': True, 'link_logT_cells': {'n': 76, 'min': -5.719631462927456, 'median': -4.070956322792448, 'max': -2.3837860596975227}, 'link_len_m': 3.4138659492073593, 'link_n_segments': 21, 'link_min_seg_m': 0.003996913735097059}
+
+v16u8 87 {'variant': 'v16u8', 'seed': 87, 'n_fr': 4528, 'ivnf_inj2p4': 3}
+
+v16u9 87 {'variant': 'v16u9', 'seed': 87, 'n_fr': 4531, 'ivnf_inj2p4': 4, 'link_fid': 4530, 'link_match_m': 0.0, 'link_touches': ['S3.1', 'S3.2'], 'link_in_inj2p4_conditioning': True, 'link_logT_cells': {'n': 78, 'min': -6.212352711891397, 'median': -4.40376770196422, 'max': -2.4985748712945464}, 'link_len_m': 3.4138659492073593, 'link_n_segments': 22, 'link_min_seg_m': 0.003461317968072541}
+
+v16u8 194 {'variant': 'v16u8', 'seed': 194, 'n_fr': 4817, 'ivnf_inj2p4': 5}
+
+v16u9 194 {'variant': 'v16u9', 'seed': 194, 'n_fr': 4818, 'ivnf_inj2p4': 6, 'link_fid': 4817, 'link_match_m': 0.0, 'link_touches': ['S3.1', 'S3.2'], 'link_in_inj2p4_conditioning': True, 'link_logT_cells': {'n': 78, 'min': -6.686284375222449, 'median': -4.094264392050653, 'max': -2.341720180307394}, 'link_len_m': 3.4138659492073593, 'link_n_segments': 23, 'link_min_seg_m': 0.019999999999996812}
+
+v16u8 199 {'variant': 'v16u8', 'seed': 199, 'n_fr': 5142, 'ivnf_inj2p4': 1}
+
+v16u9 199 {'variant': 'v16u9', 'seed': 199, 'n_fr': 5143, 'ivnf_inj2p4': 2, 'link_fid': 5142, 'link_match_m': 0.0, 'link_touches': ['S3.1', 'S3.2'], 'link_in_inj2p4_conditioning': True, 'link_logT_cells': {'n': 78, 'min': -7.808039853145503, 'median': -4.6252863970618705, 'max': -2.255926064955794}, 'link_len_m': 3.4138659492073593, 'link_n_segments': 24, 'link_min_seg_m': 0.013768111089879803}
+
+v16u8 202 {'variant': 'v16u8', 'seed': 202, 'n_fr': 4110, 'ivnf_inj2p4': 3}
+
+v16u9 202 {'variant': 'v16u9', 'seed': 202, 'n_fr': 4111, 'ivnf_inj2p4': 4, 'link_fid': 4110, 'link_match_m': 0.0, 'link_touches': ['S3.1', 'S3.2'], 'link_in_inj2p4_conditioning': True, 'link_logT_cells': {'n': 78, 'min': -7.371805760375689, 'median': -4.865318796359208, 'max': -2.4985748712945464}, 'link_len_m': 3.4138659492073593, 'link_n_segments': 24, 'link_min_seg_m': 0.011906065540534137}
+
+v16u8 218 {'variant': 'v16u8', 'seed': 218, 'n_fr': 4622, 'ivnf_inj2p4': 2}
+
+v16u9 218 {'variant': 'v16u9', 'seed': 218, 'n_fr': 4623, 'ivnf_inj2p4': 3, 'link_fid': 4622, 'link_match_m': 0.0, 'link_touches': ['S3.1', 'S3.2'], 'link_in_inj2p4_conditioning': True, 'link_logT_cells': {'n': 77, 'min': -6.830344572538525, 'median': -4.362984620910148, 'max': -2.398595144460731}, 'link_len_m': 3.4138659492073593, 'link_n_segments': 23, 'link_min_seg_m': 0.013567369358535758}
+
+v16u8 231 {'variant': 'v16u8', 'seed': 231, 'n_fr': 4902, 'ivnf_inj2p4': 2}
+
+v16u9 231 {'variant': 'v16u9', 'seed': 231, 'n_fr': 4905, 'ivnf_inj2p4': 3, 'link_fid': 4904, 'link_match_m': 0.0, 'link_touches': ['S3.1', 'S3.2'], 'link_in_inj2p4_conditioning': True, 'link_logT_cells': {'n': 76, 'min': -6.718753570761222, 'median': -5.063146152200716, 'max': -2.398595144460731}, 'link_len_m': 3.4138659492073593, 'link_n_segments': 20, 'link_min_seg_m': 0.019999999999996812}
+
+v16u8 247 {'variant': 'v16u8', 'seed': 247, 'n_fr': 4761, 'ivnf_inj2p4': 4}
+
+v16u9 247 {'variant': 'v16u9', 'seed': 247, 'n_fr': 4762, 'ivnf_inj2p4': 5, 'link_fid': 4761, 'link_match_m': 0.0, 'link_touches': ['S3.1', 'S3.2'], 'link_in_inj2p4_conditioning': True, 'link_logT_cells': {'n': 76, 'min': -5.79064844214016, 'median': -2.9884700034863325, 'max': -2.0896797077695917}, 'link_len_m': 3.4138659492073593, 'link_n_segments': 21, 'link_min_seg_m': 0.01461731391627747}
