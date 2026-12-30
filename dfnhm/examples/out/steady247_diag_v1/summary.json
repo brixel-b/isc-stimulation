@@ -1,0 +1,195 @@
+{
+ "kind": "DESCRIPTIVE",
+ "rules": "steady247_prereg.md",
+ "network": 247,
+ "source": "inj1p3",
+ "results": {
+  "after_HS4": {
+   "baseline": {
+    "qc": {
+     "kind": "steady",
+     "rel_residual": 1.9216298138370188e-14,
+     "dir_balance": 8.320502613579473e-07,
+     "ok": false,
+     "max_imbalance_over_Q": 1.6399864078965089e-06,
+     "tol_cw": 1e-08,
+     "tol_imb": 1e-06,
+     "n_refine": 6,
+     "scaling": "jacobi"
+    },
+    "Q": 8.921841043729728e-11,
+    "max_imb_over_Q": 1.6399864078965089e-06,
+    "max_imb_over_maxq": 1.6399939536131175e-06,
+    "node": 15358,
+    "node_n_seg": 4,
+    "node_adj_logT": [
+     -5.29,
+     -5.29,
+     -2.0,
+     -2.0
+    ],
+    "node_p": 9999.999892328873,
+    "live_logT_range": [
+     -14.999999999999998,
+     -1.9999999999999991
+    ]
+   },
+   "refined": {
+    "qc": {
+     "kind": "steady",
+     "rel_residual": 8.277845874820665e-16,
+     "dir_balance": 2.6579862306562422e-08,
+     "ok": true,
+     "max_imbalance_over_Q": 7.253862359681548e-07,
+     "tol_cw": 1e-08,
+     "tol_imb": 1e-06
+    },
+    "history_imb_over_Q": [
+     8.826486931229191e-07,
+     8.355464774270707e-07,
+     7.253862359681548e-07
+    ],
+    "Q": 8.921818839269235e-11,
+    "max_imb_over_Q": 7.253862359681548e-07,
+    "max_imb_over_maxq": 7.253887220727414e-07,
+    "node": 15358,
+    "node_n_seg": 4,
+    "node_adj_logT": [
+     -5.29,
+     -5.29,
+     -2.0,
+     -2.0
+    ],
+    "node_p": 9999.999892328937,
+    "live_logT_range": [
+     -14.999999999999998,
+     -1.9999999999999991
+    ]
+   },
+   "max_abs_share_diff": 2.4887645014848303e-06,
+   "share2m": {
+    "prp1p2:FBS3@33.80": {
+     "baseline": 3.010851027044331,
+     "refined": 3.0108586178245758
+    },
+    "prp1p2:FBS3@35.10": {
+     "baseline": 2.748720162067506,
+     "refined": 2.7487270519566955
+    },
+    "prp1p2:FBS3@32.60": {
+     "baseline": 2.706398740808029,
+     "refined": 2.706405602369764
+    },
+    "prp2p2:FBS1@24.30": {
+     "baseline": 11.730286680909908,
+     "refined": 11.730315977025755
+    },
+    "prp2p2:FBS1@24.80": {
+     "baseline": 11.07635195879857,
+     "refined": 11.076379614250033
+    },
+    "prp2p2:FBS1@23.35": {
+     "baseline": 11.755844099106312,
+     "refined": 11.755873483513504
+    }
+   }
+  },
+  "after_HS5": {
+   "baseline": {
+    "qc": {
+     "kind": "steady",
+     "rel_residual": 1.6106974226663223e-14,
+     "dir_balance": 8.467624626321036e-09,
+     "ok": true,
+     "max_imbalance_over_Q": 8.459797142094918e-09,
+     "tol_cw": 1e-08,
+     "tol_imb": 1e-06,
+     "n_refine": 6,
+     "scaling": "jacobi"
+    },
+    "Q": 2.866214021679525e-08,
+    "max_imb_over_Q": 8.459797142094918e-09,
+    "max_imb_over_maxq": 8.534919464270409e-09,
+    "node": 16715,
+    "node_n_seg": 2,
+    "node_adj_logT": [
+     -2.0,
+     -2.0
+    ],
+    "node_p": 9639.318567767297,
+    "live_logT_range": [
+     -14.999999999999998,
+     -1.9999999999999991
+    ]
+   },
+   "refined": {
+    "qc": {
+     "kind": "steady",
+     "rel_residual": 6.546287822170291e-14,
+     "dir_balance": 3.0629712870731384e-09,
+     "ok": true,
+     "max_imbalance_over_Q": 6.8484880342603515e-09,
+     "tol_cw": 1e-08,
+     "tol_imb": 1e-06
+    },
+    "history_imb_over_Q": [
+     1.7142271056742578e-08,
+     6.8484880342603515e-09
+    ],
+    "Q": 2.866213977270604e-08,
+    "max_imb_over_Q": 6.8484880342603515e-09,
+    "max_imb_over_maxq": 6.90930198498634e-09,
+    "node": 12844,
+    "node_n_seg": 4,
+    "node_adj_logT": [
+     -3.0,
+     -3.0,
+     -2.0,
+     -2.0
+    ],
+    "node_p": 8435.903170944242,
+    "live_logT_range": [
+     -14.999999999999998,
+     -1.9999999999999991
+    ]
+   },
+   "max_abs_share_diff": 2.5350421040126747e-08,
+   "share2m": {
+    "prp1p2:FBS3@33.80": {
+     "baseline": 16.975037159299877,
+     "refined": 16.975037449551888
+    },
+    "prp1p2:FBS3@35.10": {
+     "baseline": 20.14860529308183,
+     "refined": 20.148605545555178
+    },
+    "prp1p2:FBS3@32.60": {
+     "baseline": 12.128074429178096,
+     "refined": 12.128074697251275
+    },
+    "prp2p2:FBS1@24.30": {
+     "baseline": 6.274250590614082,
+     "refined": 6.274251203463443
+    },
+    "prp2p2:FBS1@24.80": {
+     "baseline": 5.743086301306636,
+     "refined": 5.7430868718328245
+    },
+    "prp2p2:FBS1@23.35": {
+     "baseline": 6.546629188580928,
+     "refined": 6.546629750717107
+    }
+   }
+  }
+ },
+ "decision": "write steady_refined_v3 and fbg_structures_v3 (B4 for 247)",
+ "settings": {
+  "L_MIN": 0.01,
+  "DT_PER_DEC": "12",
+  "SITE_DX": "0.25",
+  "DFN_LMIN": null,
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "python": "3.13.18"
+ }
+}
