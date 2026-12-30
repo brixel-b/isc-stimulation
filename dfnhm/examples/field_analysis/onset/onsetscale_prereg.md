@@ -61,3 +61,8 @@ Store a QC record in each output (key qc: dfnhm.qc.settings(), environment, seed
 (o_results.json, o_by_source.csv, c_critbond.csv, c_summary.json, c_perc.json); new names, never overwritten; frozen with chattr +i and a
 SHA-256 manifest. Tags (Bernard, laptop): onsetscale-prereg-20261230 on this commit; onsetscale-results-20261230 on the results commit.
 Anything decided after seeing results is labelled descriptive.
+
+## Implementation fix 1 (30 Dec 2026 02:20, logged before any part-C output existed)
+Part C first stopped at its own check (segment count differed from out/scen_gk9_v28): the build wrapper was installed before
+p2n_core.setup_env, which built a different network. Fix: install it after setup_env (as prune_check_v1), and check that seg_i and
+seg_j equal those stored in seg_<seed>.npz. No procedure, pair set or reading changes. Part O had already run (unaffected).

@@ -9,14 +9,15 @@ OUT = os.path.join(EX, "out", "onsetscale"); os.makedirs(OUT, exist_ok=True)
 CSV, JS, JP = (os.path.join(OUT, f) for f in ("c_critbond.csv", "c_summary.json", "c_perc.json"))
 for f in (CSV, JS, JP): assert not os.path.exists(f)
 import p2n_core as C
-import concept_model_v15 as CM
 from dfnhm import qc
+CAL = json.load(open(os.path.join(EX, "out", "p2n", "v16u8_L160_noflow", "2a_choice.json"), encoding="utf-8")); I = C.setup_env("v16u8", CAL, 160)
+# Fix 30 Dec 02:20 (before any part-C output): wrap only after setup_env, as prune_check_v1; wrapping before it built a different network
+import concept_model_v15 as CM
 CAP = {}
 _bn, _bd = CM.build_network, CM.build
 def _wn(fr, *a, **k): CAP["fr_gen"] = fr; return _bn(fr, *a, **k)
 def _wb(*a, **k): m, info = _bd(*a, **k); CAP["pop"] = np.asarray(info["pop"]); return m, info
 CM.build_network, CM.build = _wn, _wb
-CAL = json.load(open(os.path.join(EX, "out", "p2n", "v16u8_L160_noflow", "2a_choice.json"), encoding="utf-8")); I = C.setup_env("v16u8", CAL, 160)
 SEEDS = [27, 59, 87, 194, 199, 202, 218, 231, 247]; LONG = 8.0; BETA = dict(S1=0.64, S3=1.02)
 ON = pd.read_csv(os.path.join(EX, "out", "onset_distance_v1.csv"), encoding="utf-8")
 ONP = ON[(ON.campaign == "before") & np.isfinite(ON.t_field) & (ON.t_field > 0)][["source", "obs"]].drop_duplicates()
@@ -40,7 +41,7 @@ for sd in SEEDS:
         p = str(pop[fid[e]]); L = float(flen[fid[e]])
         return ("background-long" if L >= LONG else "background-short") if p == "background" else p, L
     Z = np.load(os.path.join(EX, "out", "scen_gk9_v28", "v16u8", f"seg_{sd}.npz")); bh = np.asarray(fw.S["bh"], bool)
-    assert len(Z["b_pre"]) == len(si)
+    assert len(Z["b_pre"]) == len(si) and np.array_equal(Z["seg_i"], si) and np.array_equal(Z["seg_j"], sj), "network differs from scen_gk9_v28"
     R = json.load(open(os.path.join(EX, "out", "scen_gk9_v28", "v16u8", f"r{sd}.json"), encoding="utf-8"))
     T = {k: fw.m.fluid.rho_g * Z[f"b_{k}"] ** 3 / (12 * fw.m.fluid.mu) for k in ("pre", "GK9o2m")}
     br = ((np.log10(Z["b_K9o2"]) - np.log10(Z["b_pre"])) > 0.3) & ~bh; G0, G1 = graph(T["pre"], si, sj), graph(T["GK9o2m"], si, sj)
