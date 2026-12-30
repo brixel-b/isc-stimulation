@@ -1,0 +1,1 @@
+{"tag": "link", "shift": 3.0, "H": 10, "line": 1, "seed": 20, "obj": 4.362099479182801, "n": 102, "noresp": 3, "qc": {"settings": {"L_MIN": 0.01, "DT_PER_DEC": "12", "SITE_DX": "0.25", "DFN_LMIN": null, "numpy": "2.5.3", "scipy": "1.18.1", "python": "3.13.18"}, "link": "/home/claude/isc-stimulation/dfnhm/examples/out/link_inj2p4_v1.json"}}
