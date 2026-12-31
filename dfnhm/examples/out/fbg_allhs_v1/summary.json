@@ -1,0 +1,189 @@
+{
+ "kind": "DESCRIPTIVE",
+ "rules": "fbg_allhs_prereg.md",
+ "fbg_sha256_12": {
+  "HS2_FBS1": "9a3c169f4ec2",
+  "HS2_FBS2": "218a86333aaf",
+  "HS2_FBS3": "1e01d94aeda2",
+  "HS4_FBS1": "9a3c169f4ec2",
+  "HS4_FBS2": "218a86333aaf",
+  "HS4_FBS3": "1e01d94aeda2",
+  "HS5_FBS1": "9a3c169f4ec2",
+  "HS5_FBS2": "218a86333aaf",
+  "HS5_FBS3": "1e01d94aeda2",
+  "HS3_FBS1": "9a3c169f4ec2",
+  "HS3_FBS2": "218a86333aaf",
+  "HS3_FBS3": "1e01d94aeda2",
+  "HS8_FBS1": "9a3c169f4ec2",
+  "HS8_FBS2": "218a86333aaf",
+  "HS8_FBS3": "1e01d94aeda2",
+  "HS1_FBS1": "9a3c169f4ec2",
+  "HS1_FBS2": "218a86333aaf",
+  "HS1_FBS3": "1e01d94aeda2"
+ },
+ "viewer_sha256_12": "dd127f3bf855",
+ "per_hs": {
+  "HS2": {
+   "source": "inj1p1",
+   "zone": "S1.2",
+   "n_sensors": 60,
+   "n_onset": 60,
+   "n_lasting": 3,
+   "lasting_dist_range_m": [
+    5.333642376462819,
+    7.386917692786347
+   ],
+   "max_abs_offset": 38.74194940842905,
+   "straddled_faults": [],
+   "responding_intervals": [
+    "prp1p1",
+    "prp1p2",
+    "prp2p1"
+   ],
+   "dist_responding_to_lasting_m": {
+    "prp1p1": 9.857747967969154,
+    "prp1p2": 7.358955428591754,
+    "prp2p1": 3.478913910978544
+   }
+  },
+  "HS4": {
+   "source": "inj1p4",
+   "zone": "S3.1",
+   "n_sensors": 60,
+   "n_onset": 60,
+   "n_lasting": 12,
+   "lasting_dist_range_m": [
+    3.608505092139962,
+    17.66593866739042
+   ],
+   "max_abs_offset": 373.9534968805731,
+   "straddled_faults": [],
+   "responding_intervals": [
+    "prp1p1",
+    "prp1p2",
+    "prp1p3",
+    "prp2p1",
+    "prp2p2",
+    "prp3p2"
+   ],
+   "dist_responding_to_lasting_m": {
+    "prp1p1": 9.857747967969154,
+    "prp1p2": 6.48193134798572,
+    "prp1p3": 3.5370409949560964,
+    "prp2p1": 3.478913910978544,
+    "prp2p2": 2.6704314258186814,
+    "prp3p2": 9.997157746079635
+   }
+  },
+  "HS5": {
+   "source": "inj1p3",
+   "zone": "S3.2",
+   "n_sensors": 60,
+   "n_onset": 60,
+   "n_lasting": 20,
+   "lasting_dist_range_m": [
+    4.159232381101112,
+    13.66033487876487
+   ],
+   "max_abs_offset": 224.22489851843994,
+   "straddled_faults": [
+    "S1.1",
+    "S3.2"
+   ],
+   "responding_intervals": [
+    "prp1p1",
+    "prp1p2",
+    "prp1p3",
+    "prp2p1",
+    "prp2p2"
+   ],
+   "dist_responding_to_lasting_m": {
+    "prp1p1": 9.857747967969154,
+    "prp1p2": 1.4903828367234961,
+    "prp1p3": 5.187233270251105,
+    "prp2p1": 3.478913910978544,
+    "prp2p2": 2.1556653265291423
+   }
+  },
+  "HS3": {
+   "source": "inj1p2",
+   "zone": "S1.1",
+   "n_sensors": 60,
+   "n_onset": 60,
+   "n_lasting": 1,
+   "lasting_dist_range_m": [
+    8.33052393310289,
+    8.33052393310289
+   ],
+   "max_abs_offset": 10.68752319514465,
+   "straddled_faults": [],
+   "responding_intervals": [
+    "prp1p1",
+    "prp1p2",
+    "prp1p3",
+    "prp2p2"
+   ],
+   "dist_responding_to_lasting_m": {
+    "prp1p1": 19.50746546837902,
+    "prp1p2": 6.718118858728236,
+    "prp1p3": 6.279091733682506,
+    "prp2p2": 3.7564464590886932
+   }
+  },
+  "HS8": {
+   "source": "inj1p5",
+   "zone": "S1.0",
+   "n_sensors": 60,
+   "n_onset": 60,
+   "n_lasting": 13,
+   "lasting_dist_range_m": [
+    3.0263010425269967,
+    20.275360539334436
+   ],
+   "max_abs_offset": 181.72100667229586,
+   "straddled_faults": [
+    "S1.0",
+    "S3.1"
+   ],
+   "responding_intervals": [
+    "prp1p1",
+    "prp1p2",
+    "prp1p3",
+    "prp2p1",
+    "prp2p2",
+    "prp3p1"
+   ],
+   "dist_responding_to_lasting_m": {
+    "prp1p1": 9.857747967969154,
+    "prp1p2": 6.718118858728236,
+    "prp1p3": 3.5370409949560964,
+    "prp2p1": 3.478913910978544,
+    "prp2p2": 2.1556653265291423,
+    "prp3p1": 12.600525941404191
+   }
+  },
+  "HS1": {
+   "source": "inj2p1",
+   "zone": "S1.3",
+   "n_sensors": 60,
+   "n_onset": 60,
+   "n_lasting": 16,
+   "lasting_dist_range_m": [
+    12.256460500487085,
+    20.661003799428528
+   ],
+   "max_abs_offset": 45.55328653978657,
+   "straddled_faults": [],
+   "responding_intervals": [
+    "prp1p2",
+    "prp2p1",
+    "prp2p2"
+   ],
+   "dist_responding_to_lasting_m": {
+    "prp1p2": 1.4903828367234961,
+    "prp2p1": 3.478913910978544,
+    "prp2p2": 2.1556653265291423
+   }
+  }
+ }
+}
