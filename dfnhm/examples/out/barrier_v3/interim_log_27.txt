@@ -1,0 +1,36 @@
+27 reject 1318 -8.69 lost ['inj1p4>prp3p1']
+27 reject 1319 -8.69 lost ['inj1p4>prp3p1']
+27 {'n_sealed': 1, 'length': 0.24998732463926923, 'seg': 1297, 'logT_before': -8.157362506410719, 'protected_by_route': True, 'sources_checked': ['inj1p1', 'inj1p3', 'inj1p4', 'inj2p4', 'inj2p5', 'prp1p2', 'prp1p3', 'prp2p2'], 'dp_end': 21.049915920781682, 'resp': True}
+27 reject 75356 -8.42 lost ['inj1p4>prp3p1']
+27 reject 75357 -8.41 lost ['inj1p4>prp3p1']
+27 reject 75358 -8.23 lost ['inj1p4>prp3p1']
+27 reject 75355 -8.2 lost ['inj1p4>prp3p1']
+27 reject 75359 -8.03 lost ['inj1p4>prp3p1']
+27 reject 75360 -7.69 lost ['inj1p4>prp3p1']
+27 reject 75348 -7.64 lost ['inj1p4>prp3p1']
+27 reject 1345 -7.59 lost ['inj1p4>prp3p1']
+Traceback (most recent call last):
+  File "/home/claude/isc-stimulation/dfnhm/examples/field_analysis/windows/barrier_v3.py", line 70, in <module>
+    r, q = jan(src, b); qcs.append(q); res_[src] = r
+           ~~~^^^^^^^^
+  File "/home/claude/isc-stimulation/dfnhm/examples/field_analysis/windows/barrier_v3.py", line 52, in jan
+    obs = obs or [o for (s_, o) in M.pairs if s_ == src]; tt = np.asarray(fw.grid(1.0, dur, 12)); xh = fw.fxh(fw.m, src, obs, Q, tt, sol)
+                                                                                                       ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/isc-stimulation/dfnhm/dfnhm/model.py", line 538, in fast_crosshole
+    t, rec = solver.run(times, q={net.wells[src]: Q}, record=nodes)
+             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/isc-stimulation/dfnhm/dfnhm/model.py", line 514, in run
+    x, _ = self._step(dt, x, qv)
+           ~~~~~~~~~~^^^^^^^^^^^
+  File "/home/claude/isc-stimulation/dfnhm/dfnhm/model.py", line 472, in _step
+    x1 = self.solve(h, self.Cf / h * (c1 * xg - c2 * x) + qv)
+  File "/home/claude/isc-stimulation/dfnhm/dfnhm/model.py", line 496, in solve
+    r = rhs - (self.Aff @ x + self.Cf / dt * x)
+               ~~~~~~~~~^~~
+  File "/usr/local/lib/python3.13/site-packages/scipy/sparse/_base.py", line 1010, in __matmul__
+    return self._matmul_dispatch(other)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/sparse/_base.py", line 875, in _matmul_dispatch
+    def _matmul_dispatch(self, other):
+    
+KeyboardInterrupt
