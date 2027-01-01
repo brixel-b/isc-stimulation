@@ -1,0 +1,13 @@
+{
+ "config": "A_dec23",
+ "shift": 3.5,
+ "H": 20,
+ "line": 1,
+ "seed": 9,
+ "obj": 2.3486111535477256,
+ "n": 102,
+ "sitesec": "sitesec_v15",
+ "T0_source": {},
+ "link": false,
+ "noresp": 1
+}

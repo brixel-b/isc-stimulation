@@ -1,0 +1,31 @@
+{
+ "config": "B_refit",
+ "shift": 3.0,
+ "H": 20,
+ "line": 1,
+ "seed": 20,
+ "obj": 3.947057444008497,
+ "n": 102,
+ "sitesec": "sitesec_v16",
+ "T0_source": {
+  "inj1p1": "refit_v2",
+  "inj1p2": "refit_v2",
+  "inj1p3": "refit_v2",
+  "inj1p4": "refit_v2",
+  "inj1p5": "refit_v2",
+  "inj2p1": "refit_v2",
+  "inj2p2": "jgr",
+  "inj2p3": "jgr",
+  "inj2p5": "jgr",
+  "prp1p1": "jgr",
+  "prp1p2": "jgr",
+  "prp1p3": "jgr",
+  "prp2p1": "jgr",
+  "prp2p2": "jgr",
+  "prp3p1": "jgr",
+  "prp3p2": "jgr",
+  "inj2p4": "jgr"
+ },
+ "link": false,
+ "noresp": 4
+}
