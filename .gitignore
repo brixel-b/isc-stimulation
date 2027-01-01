@@ -11,3 +11,4 @@ venv/
 # scratch smoke-test outputs (1 Jan 2027)
 dfnhm/examples/out/p2n/_smoke_v2/
 dfnhm/examples/out/p2n_pp_smoke/
+dfnhm/examples/out/p2n_pp_smoke_v4/
