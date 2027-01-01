@@ -3,7 +3,7 @@
 Supersedes REPRODUCE_p2n_pp.md (which ran p2n_run_v2.py). Amendment 2 (`p2n_pp_amend2.md`): the server first recomputes the 96 stage-1
 cells and stops if they differ from the cloud values (gate.json); every cell checks mass balance on all 9 scored sources.
 
-Registration: `p2n_pp_prereg.md` + `p2n_pp_amend1.md` + `p2n_pp_amend2.md` (tag `p2npp-s2-prereg-20270101`). Script: `p2n_run_v4.py`.
+Registration: `p2n_pp_prereg.md` + `p2n_pp_amend1.md` + `p2n_pp_amend2.md` + `p2n_pp_amend3.md` (tag `p2npp-s2-prereg-20270101`). Script: `p2n_run_v4.py`.
 1,120 cells of about 60 s each on one core (the 96 gate cells come first): about 2.5 h on 8 cores. Resumable: rerunning the same command skips finished cells.
 
 ## 1. ON THE SERVER (Hetzner, Ubuntu 24.04), in a tmux session

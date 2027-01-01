@@ -1,0 +1,113 @@
+{
+ "per_network": {
+  "4": {
+   "line0": {
+    "line": 0,
+    "seed": 4,
+    "nseg": 79017,
+    "n_bh_sub": 0,
+    "n_frac": 4764,
+    "dev": 8.881784197001252e-16,
+    "closed": 0.22667490128004164,
+    "min_open": 1,
+    "any_all_sealed": false,
+    "min_cell_storage": 6.530183524582196e-14
+   },
+   "line1": {
+    "line": 1,
+    "seed": 4,
+    "nseg": 80076,
+    "n_bh_sub": 1769,
+    "n_frac": 4826,
+    "dev": 1.0293019769846978e-09,
+    "closed": 0.22458031568342723,
+    "min_open": 2,
+    "any_all_sealed": false,
+    "min_cell_storage": 6.530194260280133e-14
+   },
+   "ok": true
+  },
+  "7": {
+   "line0": {
+    "line": 0,
+    "seed": 7,
+    "nseg": 68097,
+    "n_bh_sub": 0,
+    "n_frac": 4294,
+    "dev": 8.881784197001252e-16,
+    "closed": 0.23962480663578464,
+    "min_open": 1,
+    "any_all_sealed": false,
+    "min_cell_storage": 6.504397444098791e-14
+   },
+   "line1": {
+    "line": 1,
+    "seed": 7,
+    "nseg": 68962,
+    "n_bh_sub": 1771,
+    "n_frac": 4352,
+    "dev": 1.6739956976152826e-08,
+    "closed": 0.23800184202987065,
+    "min_open": 2,
+    "any_all_sealed": false,
+    "min_cell_storage": 6.504397100003644e-14
+   },
+   "ok": true
+  },
+  "9": {
+   "line0": {
+    "line": 0,
+    "seed": 9,
+    "nseg": 76074,
+    "n_bh_sub": 0,
+    "n_frac": 4587,
+    "dev": 8.881784197001252e-16,
+    "closed": 0.2306501878652551,
+    "min_open": 1,
+    "any_all_sealed": false,
+    "min_cell_storage": 6.539539425588402e-14
+   },
+   "line1": {
+    "line": 1,
+    "seed": 9,
+    "nseg": 76882,
+    "n_bh_sub": 1753,
+    "n_frac": 4641,
+    "dev": 4.1172043552251125e-09,
+    "closed": 0.2288830178057658,
+    "min_open": 2,
+    "any_all_sealed": false,
+    "min_cell_storage": 6.538729359846791e-14
+   },
+   "ok": true
+  },
+  "12": {
+   "line0": {
+    "line": 0,
+    "seed": 12,
+    "nseg": 67866,
+    "n_bh_sub": 0,
+    "n_frac": 4253,
+    "dev": 8.881784197001252e-16,
+    "closed": 0.23069303870179256,
+    "min_open": 1,
+    "any_all_sealed": false,
+    "min_cell_storage": 6.754315608669267e-14
+   },
+   "line1": {
+    "line": 1,
+    "seed": 12,
+    "nseg": 68813,
+    "n_bh_sub": 1774,
+    "n_frac": 4306,
+    "dev": 1.0043974540963063e-08,
+    "closed": 0.2293281704352429,
+    "min_open": 3,
+    "any_all_sealed": false,
+    "min_cell_storage": 6.754315608669267e-14
+   },
+   "ok": true
+  }
+ },
+ "all_ok": true
+}
