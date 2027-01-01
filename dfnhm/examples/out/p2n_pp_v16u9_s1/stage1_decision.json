@@ -1,0 +1,23 @@
+{
+ "best": {
+  "line": 1,
+  "shift": 3.5,
+  "H": 20.0,
+  "obj": 2.637685870371576,
+  "noresp": 2.5
+ },
+ "old": {
+  "line": 1,
+  "shift": 3.0,
+  "H": 20,
+  "obj": 3.159469256580903,
+  "noresp": 2.5
+ },
+ "obj_old_minus_best": 0.5217833862093268,
+ "tol": 0.01,
+ "best_on_edge": false,
+ "verdict": "MOVED: run stage 2 to confirm",
+ "n_cells": 96,
+ "prereg": "p2n_pp_prereg.md + p2n_pp_amend1.md",
+ "qc_all_passed": true
+}
