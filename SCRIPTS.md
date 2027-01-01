@@ -63,3 +63,14 @@ All use [`dfnhm/examples/field_analysis/isc_style.py`](dfnhm/examples/field_anal
 
 - The script that produced `data/cri_paired_D_v12.csv` and `data/rawcri_v12/` is not in the repository and its values cannot be reproduced (xr_gate_report.md). The v12 changes are superseded by CS; do not quote them.
 - Pulse-test and stimulation archives (pre/post pulse records, HS1–HS8 packages) are inputs kept outside git; the scripts name the archive they read.
+
+## Model checks, 31 Dec 2026 – 1 Jan 2027 (details and commits: REPRODUCE_20270101.md)
+
+| What | Script | Output |
+|---|---|---|
+| Transient verification against the stimulation records | `dfnhm/examples/field_analysis/windows/verify_transient_v1.py` | `out/verify_transient_v1/` |
+| Weakest-link locations (descriptive) | `dfnhm/examples/field_analysis/windows/bottleneck_locations_v1.py` | `out/bottleneck_locations_v1/` |
+| Step D on v16u9 and v16u8 control | `dfnhm/examples/field_analysis/windows/baseline_v2.py` | `out/stepd_v16u9_v1/` |
+| Step D on G1 (descriptive) | `dfnhm/examples/field_analysis/windows/baseline_v3.py` | `out/stepd_g1_v1/` |
+| pre′ state for any shift, and its check | `preprime.py`, `check_preprime_v1.py` | `out/preprime_check_v1.json` |
+| Recalibration on pre′ (stage 1 / stage 2) | `p2n_run_v3.py` / `p2n_run_v2.py` | `out/p2n_pp_v16u9_s1/` / `out/p2n_pp_v16u9/` |
