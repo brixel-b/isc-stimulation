@@ -2,7 +2,7 @@
 exactly: every array of seg_<seed>.npz, and every state's per-pair features, gains and opened lengths in r<seed>.json (the 'cal' and 'qc'
 blocks are excluded: cal now records its source, qc holds run-specific settings).
 usage (from dfnhm/examples/field_analysis/windows):
-  LINK_FILE=<abs>/out/link_inj2p4_v1.json K9_BUDGET=5 python3 -I -B scen_v30.py v16u8 --cal 3.0,20,1 --seeds 27 --np 1 --out ../../out/robust_cal_check_v1
+  LINK_FILE=<abs>/out/link_inj2p4_v1.json K9_BUDGET=5 python3 -I -B scen_v30.py v16u8 --cal 3.0,20,1 --seeds 27 --np 1 --out <abs>/dfnhm/examples/out/robust_cal_check_v1   (absolute: setup_env changes the working folder)
   python3 -I -B check_scen_v30.py 27      -> out/robust_cal_check_v1/check_27.json (refused if it exists)"""
 import sys, json
 from pathlib import Path
