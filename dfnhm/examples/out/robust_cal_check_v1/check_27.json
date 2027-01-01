@@ -1,0 +1,14 @@
+{
+ "seed": 27,
+ "npz_all_equal": true,
+ "npz_keys_not_equal": [],
+ "extra_npz_keys": [],
+ "json_keys_differing": [],
+ "cal_v30": {
+  "M14_SHIFT": 3.0,
+  "H": 20.0,
+  "LINE": 1,
+  "source": "--cal (scen_v30)"
+ },
+ "ok": true
+}

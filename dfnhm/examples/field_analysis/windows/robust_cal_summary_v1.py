@@ -6,7 +6,8 @@ out/robust_cal_v1/calibrations.json, then the robustness criteria:
   R3 (as revised before registration, Bernard 1 Jan 23:20) at every calibration the same as at C0: whether the median over networks of dD
      is larger for K9o2 than for G2, and whether the local-gain contribution (GK9o2m - K9o2) is "added", for dT, dD and dDapp. (At C0 on
      v16u9: K9o2 dD > G2 dD; local contribution added for dT only.)
-Also requires: every state's transient QC passed, and C0 reproduces out/scen_gk9_v29_link exactly (check_scen_v30 rule, all 9 networks).
+Also requires: every state's transient QC passed, and C0 reproduces out/scen_gk9_v29_link in all 9 networks (integers and strings exactly,
+numbers within 1e-6 relative, since the run is on another machine; check_scen_v30.py checks exact equality on the same machine).
 usage (from dfnhm/examples/field_analysis/windows): python3 -I -B robust_cal_summary_v1.py  -> out/robust_cal_v1/summary.json"""
 import sys, json
 from pathlib import Path
@@ -49,12 +50,31 @@ def readings(D):
     return T, READ, LOCAL, bool(qc_ok)
 
 
+REL = 1e-6   # C0 reproduction tolerance across machines (the stage-2 gate found up to 3.4e-8 relative between cloud and server)
+
+
+def close(a, b):
+    if isinstance(a, dict) and isinstance(b, dict): return set(a) == set(b) and all(close(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(close(x, y) for x, y in zip(a, b))
+    if isinstance(a, bool) or isinstance(b, bool) or isinstance(a, str) or isinstance(b, str) or a is None or b is None: return a == b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        if not (np.isfinite(a) and np.isfinite(b)): return (np.isnan(a) and np.isnan(b)) or a == b
+        return abs(a - b) <= REL * max(abs(a), abs(b), 1e-300)
+    return a == b
+
+
+def arr_close(x, y):
+    if x.shape != y.shape: return False
+    if x.dtype.kind in 'fc': return bool(np.allclose(x, y, rtol=REL, atol=0.0, equal_nan=True))
+    return bool(np.array_equal(x, y))
+
+
 def reproduces_v29():
     A = OUT / 'scen_gk9_v29_link' / 'v16u8'; B = R / tag(CAL['C0']) / 'v16u8'; res = {}
     for sd in SEEDS:
         za, zb = np.load(A / f'seg_{sd}.npz', allow_pickle=False), np.load(B / f'seg_{sd}.npz', allow_pickle=False)
         ra, rb = (json.loads((d / f'r{sd}.json').read_text(encoding='utf-8')) for d in (A, B))
-        res[sd] = bool(all(k in zb.files and np.array_equal(za[k], zb[k]) for k in za.files) and all(ra.get(k) == rb.get(k) for k in set(ra) | set(rb) if k not in ('cal', 'qc')))
+        res[sd] = bool(all(k in zb.files and arr_close(za[k], zb[k]) for k in za.files) and all(close(ra.get(k), rb.get(k)) for k in set(ra) | set(rb) if k not in ('cal', 'qc')))
     return res
 
 
