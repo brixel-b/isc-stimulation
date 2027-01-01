@@ -143,8 +143,9 @@ if __name__ == '__main__':
     if bad: sys.exit(f'model switches set in the launching environment (F10), unset them first: {bad}')
     os.environ.setdefault('OMP_NUM_THREADS', '1')
     if a.smoke:
-        for ln in (1, 0): print(grid_job((3.0, 20, ln, 4)))
-        print(grid_job((4.0, 120, 0, 12)))                            # a stage-2 QC failure: must write 2a_qcfail/
+        # each smoke cell in its own process, as in the real run: model settings are read once per process (smoke of v4 ran its cells
+        # in one process, so its line-0 cell inherited the line-1 settings; found 2 Jan 2027)
+        with Pool(1, maxtasksperchild=1) as p: print(p.map(grid_job, [(3.0, 20, 1, 4), (3.0, 20, 0, 4), (4.0, 120, 0, 12)], chunksize=1))
         sys.exit()
     fc = OUT / '2a_choice.json'; assert not fc.exists(), 'choice exists: never overwritten'
     # ---- F6: cross-machine gate on the stage-1 window first
