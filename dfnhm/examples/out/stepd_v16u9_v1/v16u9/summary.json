@@ -1,0 +1,66 @@
+{
+ "set": "v16u9",
+ "ensemble": [
+  27,
+  59,
+  87,
+  194,
+  199,
+  202,
+  218,
+  231,
+  247
+ ],
+ "n_networks": 9,
+ "cal": {
+  "M14_SHIFT": 3.0,
+  "H": 20.0,
+  "LINE": 1,
+  "obj": 2.174712296060466,
+  "grid_extensions": [],
+  "H_edge": false,
+  "model": "v16u8",
+  "site_l": 160
+ },
+ "bars": {
+  "D1": 0.5,
+  "D2": 0.6,
+  "D3": 2.0,
+  "D4": 0.1
+ },
+ "prereg": "stepd_v16u9_prereg.md",
+ "D1_all": 0.6583474771116737,
+ "D1_heldout": 0.8291648553287483,
+ "D2_all": 0.7181818181818181,
+ "D2_heldout": 0.9,
+ "D3": {
+  "inj1p1": 1.0000000000000002,
+  "inj1p4": 1.0000000000000002,
+  "inj2p4": 1.0000000000000002
+ },
+ "D4_edge": 0.0,
+ "D4_up": 0.04838709677419355,
+ "n_model_silent_median": 3.0,
+ "pass": {
+  "D1": false,
+  "D2": true,
+  "D3": true,
+  "D4": true
+ },
+ "heldout_pass": {
+  "D1": false,
+  "D2": true
+ },
+ "verdict": "BASELINE NOT ADEQUATE: D1",
+ "channelling": {
+  "n_fits": 312,
+  "share_at_lower_bound": 0.7948717948717948,
+  "median_n": 1.0000000000000002,
+  "cut": 1.001,
+  "field": {
+   "at_bound": "7/37",
+   "median_n": 1.29
+  }
+ },
+ "qc_all_passed": true
+}
