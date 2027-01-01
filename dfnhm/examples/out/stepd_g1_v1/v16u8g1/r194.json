@@ -1,0 +1,476 @@
+{
+ "set": "v16u8g1",
+ "seed": 194,
+ "cal": {
+  "M14_SHIFT": 3.0,
+  "H": 20.0,
+  "LINE": 1,
+  "obj": 2.174712296060466,
+  "grid_extensions": [],
+  "H_edge": false,
+  "model": "v16u8",
+  "site_l": 160
+ },
+ "prereg": "none (descriptive, baseline_v3)",
+ "D1": {
+  "all": 0.5681020321529358,
+  "heldout": 0.7672859374018891,
+  "n_all": 62,
+  "n_heldout": 12,
+  "n_model_silent": 0
+ },
+ "D2": {
+  "all": 0.7090909090909091,
+  "heldout": 0.9166666666666666,
+  "n_all": 110,
+  "n_heldout": 60
+ },
+ "D3": {
+  "inj1p1": {
+   "median_n": 1.0000000000000002,
+   "n_fits": 8
+  },
+  "inj1p4": {
+   "median_n": 1.0000000000000002,
+   "n_fits": 9
+  },
+  "inj2p4": {
+   "median_n": 1.0000000000000002,
+   "n_fits": 11
+  }
+ },
+ "D4": {
+  "edge_share": 0.0,
+  "up_excess": 0.03225806451612903
+ },
+ "grf_fits": {
+  "inj1p1>inj1p2": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj1p1>inj1p3": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj1p1>inj1p4": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj1p1>inj1p5": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj1p1>inj2p3": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj1p1>inj2p4": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj1p1>inj2p5": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj1p1>prp1p1": {
+   "ok": true,
+   "n": 1.0308148607945193
+  },
+  "inj1p4>inj1p2": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj1p4>inj1p3": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj1p4>inj1p5": {
+   "ok": true,
+   "n": 1.1024303794560724
+  },
+  "inj1p4>inj2p2": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj1p4>inj2p3": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj1p4>inj2p4": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj1p4>inj2p5": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj1p4>prp1p2": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj1p4>prp1p3": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj2p4>inj1p1": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj2p4>inj1p3": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj2p4>inj1p4": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj2p4>inj1p5": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj2p4>inj2p1": {
+   "ok": false,
+   "n": 1.0000000000000002
+  },
+  "inj2p4>inj2p2": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj2p4>inj2p3": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj2p4>inj2p5": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj2p4>prp1p2": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj2p4>prp1p3": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj2p4>prp2p2": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj2p4>prp3p2": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj2p5>inj1p3": {
+   "ok": false,
+   "n": 1.0000000000000002
+  },
+  "inj2p5>inj1p4": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "inj2p5>inj2p3": {
+   "ok": false,
+   "n": 1.0000000000000002
+  },
+  "inj2p5>inj2p4": {
+   "ok": true,
+   "n": 1.0000000000000016
+  },
+  "prp1p1>inj1p1": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "prp1p2>inj1p3": {
+   "ok": true,
+   "n": 1.3734541070238653
+  },
+  "prp1p2>inj2p5": {
+   "ok": true,
+   "n": 1.0000000000000024
+  },
+  "prp1p3>inj2p3": {
+   "ok": true,
+   "n": 1.0000000000000473
+  },
+  "prp1p3>inj2p4": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "prp1p3>inj2p5": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "prp2p2>inj1p4": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "prp2p2>inj2p4": {
+   "ok": true,
+   "n": 1.0000000000000002
+  },
+  "prp2p2>inj2p5": {
+   "ok": true,
+   "n": 1.0000000000000002
+  }
+ },
+ "qc": {
+  "settings": {
+   "L_MIN": 0.01,
+   "DT_PER_DEC": "12",
+   "SITE_DX": "0.25",
+   "DFN_LMIN": null,
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "python": "3.13.18"
+  },
+  "SITE_DX": "0.25",
+  "L_MIN": 0.01,
+  "scheme": "trbdf2",
+  "time_grid": {
+   "t_min": 1.0,
+   "per_decade": 12,
+   "t_max": "t* per source"
+  },
+  "env": {
+   "P2N_BC": "noflow",
+   "OVR_SITESEC": "sitesec_v16",
+   "IV_T0": "refit_v2",
+   "LINK_FILE": null
+  },
+  "state_file": "G1 (fw.properties, multipliers 0); topology checked against scen_gk9_v28/v16u8/seg_194.npz",
+  "state_sha256": "4c06222e90b56b254b57f2cea8dceba3b1230bdda0caaf85e8fa46b7f3e9915f",
+  "rebuilt_vs_stored_max_dlogb": 4.199999999999999,
+  "sealed_closure": {
+   "n_seg": 80012,
+   "closed_in_pre_prime": 18388,
+   "closed_in_G1": 0,
+   "closed_share_length_pre_prime": 0.241023033769716
+  },
+  "transient": [
+   {
+    "V_in": 0.0043691666666666705,
+    "V_stored": 0.004369166677772326,
+    "V_out": -2.1990784465957553e-11,
+    "rel_mass_error": 2.4913512893082576e-09,
+    "scheme": "trbdf2",
+    "kind": "transient",
+    "ok": true,
+    "src": "inj1p1",
+    "n_steps": 73,
+    "t_max": 104860.0
+   },
+   {
+    "V_in": 0.0020083333333333338,
+    "V_stored": 0.002008333333448028,
+    "V_out": -3.8346554432136054e-12,
+    "rel_mass_error": 1.8522628206638914e-09,
+    "scheme": "trbdf2",
+    "kind": "transient",
+    "ok": true,
+    "src": "inj1p4",
+    "n_steps": 61,
+    "t_max": 12050.0
+   },
+   {
+    "V_in": 0.12440951093333329,
+    "V_stored": 0.1244095108361021,
+    "V_out": -3.2145476305181077e-09,
+    "rel_mass_error": 2.6619980957342845e-08,
+    "scheme": "trbdf2",
+    "kind": "transient",
+    "ok": true,
+    "src": "inj2p4",
+    "n_steps": 73,
+    "t_max": 223936.0
+   },
+   {
+    "V_in": 4.783333333333335e-05,
+    "V_stored": 4.7833333366500645e-05,
+    "V_out": -1.8164951229602034e-14,
+    "rel_mass_error": 3.136378743781654e-10,
+    "scheme": "trbdf2",
+    "kind": "transient",
+    "ok": true,
+    "src": "prp1p2",
+    "n_steps": 49,
+    "t_max": 1148.0
+   }
+  ]
+ },
+ "residuals": {
+  "inj1p1>inj1p2": -0.8204121527018882,
+  "inj1p1>inj1p3": -0.8013314840930401,
+  "inj1p1>inj1p4": -0.5578854555910189,
+  "inj1p1>inj1p5": -0.7876144632736728,
+  "inj1p1>inj2p1": -2.2136743190671413,
+  "inj1p1>inj2p3": -0.3112200954941704,
+  "inj1p1>inj2p4": -0.1378068338133791,
+  "inj1p1>inj2p5": -0.44679576705158786,
+  "inj1p1>prp1p1": -1.1446943812882182,
+  "inj1p1>prp1p2": -0.7295396784762116,
+  "inj1p1>prp1p3": -0.5431561332087051,
+  "inj1p3>inj1p4": -0.5492608527586413,
+  "inj1p3>inj1p5": -0.42856671299218974,
+  "inj1p3>inj2p3": -0.15546007369541837,
+  "inj1p3>inj2p4": -0.7433891441244316,
+  "inj1p3>inj2p5": 0.2805608234707626,
+  "inj1p4>inj1p2": -0.2379782499168921,
+  "inj1p4>inj1p3": -0.42934847292366163,
+  "inj1p4>inj1p5": 0.4074853265782681,
+  "inj1p4>inj2p2": -0.1574827865553603,
+  "inj1p4>inj2p3": 0.3573114462127145,
+  "inj1p4>inj2p4": 0.1187958551012489,
+  "inj1p4>inj2p5": 0.2852357284807492,
+  "inj1p4>prp1p2": -0.3196309911786308,
+  "inj1p4>prp1p3": -0.5787589139191116,
+  "inj1p4>prp2p2": -0.7054137818721351,
+  "inj1p4>prp3p1": -0.26066638912716567,
+  "inj2p4>inj1p1": -0.8055387767261575,
+  "inj2p4>inj1p3": -0.47319096109122993,
+  "inj2p4>inj1p4": 0.06151803791921484,
+  "inj2p4>inj1p5": -0.34933467523853645,
+  "inj2p4>inj2p1": 0.19336372535797208,
+  "inj2p4>inj2p2": -0.30102999566398125,
+  "inj2p4>inj2p3": 0.2051430561135037,
+  "inj2p4>inj2p5": 0.16272729749769965,
+  "inj2p4>prp1p2": -0.16606091756475383,
+  "inj2p4>prp1p3": 0.4691155997951495,
+  "inj2p4>prp2p2": -0.18959372945932818,
+  "inj2p4>prp3p1": -1.5063916821324561,
+  "inj2p4>prp3p2": -1.1711839245609372,
+  "inj2p5>inj1p3": -0.0972257487412671,
+  "inj2p5>inj1p4": 0.5577057151767253,
+  "inj2p5>inj2p3": 0.1781722140764006,
+  "inj2p5>inj2p4": -0.11079108554700756,
+  "prp1p1>inj1p1": -0.22792289732854942,
+  "prp1p1>inj1p4": 0.16091048891175364,
+  "prp1p1>inj2p5": 0.16485757030029147,
+  "prp1p2>inj1p3": -0.02454294107752597,
+  "prp1p2>inj1p4": -0.08093361351689055,
+  "prp1p2>inj2p3": 0.04364054812946261,
+  "prp1p2>inj2p4": -0.4305587695227575,
+  "prp1p2>inj2p5": -0.03504274890671821,
+  "prp1p3>inj1p3": -0.09767349603252651,
+  "prp1p3>inj1p4": -0.32801348534957464,
+  "prp1p3>inj2p3": 0.48154320037374454,
+  "prp1p3>inj2p4": 0.500105161640352,
+  "prp1p3>inj2p5": 1.0303623911278814,
+  "prp2p2>inj1p3": -0.3544503795671843,
+  "prp2p2>inj1p4": 0.1324267580008498,
+  "prp2p2>inj2p3": 0.06409454596454056,
+  "prp2p2>inj2p4": -0.0031132354241432125,
+  "prp2p2>inj2p5": -0.13512103938009234
+ },
+ "silent_agree": {
+  "inj1p1>inj2p2": false,
+  "inj1p1>prp3p1": false,
+  "inj1p2>inj1p1": true,
+  "inj1p2>inj1p3": false,
+  "inj1p2>inj1p4": false,
+  "inj1p2>inj1p5": false,
+  "inj1p2>inj2p1": true,
+  "inj1p2>inj2p2": false,
+  "inj1p2>inj2p3": false,
+  "inj1p2>inj2p4": false,
+  "inj1p2>inj2p5": false,
+  "inj1p2>prp1p1": true,
+  "inj1p2>prp1p2": true,
+  "inj1p2>prp1p3": true,
+  "inj1p2>prp2p2": true,
+  "inj1p2>prp3p1": true,
+  "inj1p2>prp3p2": true,
+  "inj1p3>inj1p1": false,
+  "inj1p3>inj1p2": false,
+  "inj1p3>inj2p1": false,
+  "inj1p3>inj2p2": false,
+  "inj1p3>prp1p1": true,
+  "inj1p3>prp1p3": true,
+  "inj1p3>prp2p1": true,
+  "inj1p3>prp2p2": true,
+  "inj1p3>prp3p1": true,
+  "inj1p3>prp3p2": true,
+  "inj1p4>inj1p1": false,
+  "inj1p4>inj2p1": false,
+  "inj1p4>prp1p1": false,
+  "inj1p4>prp2p1": false,
+  "inj1p5>inj1p1": true,
+  "inj1p5>inj1p3": true,
+  "inj1p5>inj1p4": true,
+  "inj1p5>inj2p1": true,
+  "inj1p5>inj2p2": true,
+  "inj1p5>inj2p3": true,
+  "inj1p5>inj2p4": true,
+  "inj1p5>inj2p5": true,
+  "inj1p5>prp1p1": true,
+  "inj1p5>prp1p2": true,
+  "inj1p5>prp1p3": true,
+  "inj1p5>prp2p1": true,
+  "inj1p5>prp2p2": true,
+  "inj1p5>prp3p1": true,
+  "inj1p5>prp3p2": true,
+  "inj2p3>inj1p1": true,
+  "inj2p3>inj1p2": true,
+  "inj2p3>inj1p3": true,
+  "inj2p3>inj1p4": true,
+  "inj2p3>inj1p5": true,
+  "inj2p3>inj2p1": true,
+  "inj2p3>inj2p2": true,
+  "inj2p3>inj2p4": true,
+  "inj2p3>inj2p5": true,
+  "inj2p3>prp1p1": true,
+  "inj2p3>prp1p2": true,
+  "inj2p3>prp1p3": true,
+  "inj2p3>prp2p1": true,
+  "inj2p3>prp2p2": true,
+  "inj2p3>prp3p1": true,
+  "inj2p3>prp3p2": true,
+  "inj2p4>inj1p2": false,
+  "inj2p4>prp1p1": false,
+  "inj2p4>prp2p1": false,
+  "inj2p5>inj1p1": false,
+  "inj2p5>inj1p2": false,
+  "inj2p5>inj1p5": false,
+  "inj2p5>inj2p1": true,
+  "inj2p5>prp1p1": true,
+  "inj2p5>prp1p2": true,
+  "inj2p5>prp1p3": true,
+  "inj2p5>prp2p1": true,
+  "inj2p5>prp2p2": true,
+  "inj2p5>prp3p1": true,
+  "inj2p5>prp3p2": true,
+  "prp1p1>inj2p1": false,
+  "prp1p1>inj2p2": false,
+  "prp1p1>inj2p4": false,
+  "prp1p1>prp1p2": true,
+  "prp1p1>prp1p3": true,
+  "prp1p1>prp2p1": true,
+  "prp1p1>prp2p2": true,
+  "prp1p1>prp3p1": true,
+  "prp1p1>prp3p2": true,
+  "prp1p2>inj1p1": false,
+  "prp1p2>inj1p2": false,
+  "prp1p2>inj1p5": false,
+  "prp1p2>inj2p1": true,
+  "prp1p2>prp1p1": true,
+  "prp1p2>prp1p3": true,
+  "prp1p2>prp2p1": true,
+  "prp1p2>prp2p2": true,
+  "prp1p2>prp3p1": true,
+  "prp1p2>prp3p2": true,
+  "prp1p3>inj1p1": true,
+  "prp1p3>inj1p2": false,
+  "prp1p3>inj2p1": true,
+  "prp1p3>prp1p1": true,
+  "prp1p3>prp2p1": true,
+  "prp1p3>prp3p1": true,
+  "prp1p3>prp3p2": true,
+  "prp2p2>inj1p1": false,
+  "prp2p2>inj1p2": false,
+  "prp2p2>prp1p1": true,
+  "prp2p2>prp1p2": true,
+  "prp2p2>prp1p3": true,
+  "prp2p2>prp2p1": true,
+  "prp2p2>prp3p1": true,
+  "prp2p2>prp3p2": true
+ }
+}
