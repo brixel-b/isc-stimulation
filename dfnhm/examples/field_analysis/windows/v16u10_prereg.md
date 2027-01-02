@@ -1,6 +1,8 @@
 # v16u10: rebuild of the v16u9 reference at calibration C1. Pre-registration (DRAFT for Bernard's approval, 2 Jan 2027)
 
 Status: draft, not approved. Nothing below has been run except where marked "done". Tag v16u10-prereg-<date> after approval.
+Revision 2 (2 Jan, ~05:10, before approval): server procedure moved to REPRODUCE_v16u10.md (separate git worktree; the first draft's
+`git checkout` would have failed on the server's untracked stage-2 outputs); run time corrected; input hashes added.
 
 ## Why
 The recalibration on pre' (stage 2, out/p2n_pp_v16u9_s2/2a_choice.json) moved the best calibration from C0 (+3.0 / 20 m / line) to
@@ -21,10 +23,16 @@ it (no hardcoded lists).
 
 ## Stage 1a: step-by-step states (Hetzner)
 - Final states G2, K9o2, GK9o2m, GK9o2: reused from out/robust_cal_v1/s+3.5_H20_L1 (scen_v30, QC passed, frozen; audit item 5). Done.
-- Step-by-step states: scen_v30_seq.py (commit 3214d1b7) for all 9 networks, run on the Hetzner server that built the reference.
+- Step-by-step states: scen_v30_seq.py (commit 3214d1b7) for all 9 networks, run on the Hetzner server that built the reference, in a
+  clean git worktree at the registration commit (REPRODUCE_v16u10.md). Inputs checked by SHA-256 before the run: calibration
+  2a_choice.json 820d7fb9..., link file 386cf56c..., reference records as in MANIFEST_robust_cal_v1_20270102.sha256. Expected run time
+  about 10-30 min (cloud end-to-end test: 6 min for one network on one core, 7 states, 12 QC'd sources per state).
   Gate: pre and the state after the last stimulation must equal the reference b_pre/s_pre and b_GK9o2m/s_GK9o2m bitwise, else the run
-  stops. The gate is not relaxed: if it fails on the server, the run stops and is reported. (Cloud test, descriptive: max relative
-  difference 5.4e-14 against the server, identical bridges, networks 27 and 199.)
+  stops. The gate is not relaxed: if it fails on the server, the run stops and is reported. (Cloud tests, descriptive, before
+  registration: (i) networks 27 and 199 differ from the server's states by at most 5.4e-14 relative, with identical bridges, so the
+  bitwise gate stops in the cloud, as designed; (ii) end-to-end run of network 27 with a scratch copy whose gate tolerance was 1e-12:
+  all 7 states, 12 sources per state, all transient QC passed (max mass error 9.6e-8), final_equals_GK9o2m true, provenance complete;
+  its after_HS1 features equal the reference GK9o2m features within 4.3e-8 relative and its pre features within 2.1e-8.)
 - QC: transient mass balance on every source of every state, gated (TOL_MASS); settings, time grid, scheme, mesh; provenance (git commit,
   input SHA-256, environment, library versions).
 - Output out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8, archived, checked and frozen as before (extract_results.py, manifest).
@@ -46,7 +54,7 @@ Where the two differ in a registered reading, the paper states both and says the
 
 ## Stage 2: can the model constrain D2? (separate pre-registration, after stage 1 is verified)
 Question: at C1, how often does a network show the field connectivity signature (earlier onsets, apparent S down), and which bridges
-produce it? Planned: an ensemble of v16u9 networks at C1 (size and selection to be registered, at least the 112 of E1), the field-like
+produce it? Planned: an ensemble of networks built with the v16u10 model (v16u9 code at C1; size, generator seeds and selection to be registered), the field-like
 fraction with its 95 % interval, and leave-one-out bridge ablation on the networks that show the signature. Registered before it runs.
 
 ## Already known at registration (disclosed)
