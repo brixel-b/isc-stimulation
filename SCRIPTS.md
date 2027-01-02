@@ -76,3 +76,5 @@ All use [`dfnhm/examples/field_analysis/isc_style.py`](dfnhm/examples/field_anal
 | Recalibration on pre′ (stage 1 / stage 2) | `p2n_run_v3.py` / `p2n_run_v2.py` | `out/p2n_pp_v16u9_s1/` / `out/p2n_pp_v16u9/` |
 
 | fig_model_lineage_v1.py | 2 Jan 2027 | Documentation figure: lineage of models, states and calibrations (figures_out/docs/model_lineage_v1.png). |
+| fig_model_support_c0c1_v2.py | figures_out/paper/fig_model_support_c0c1_v2.png | model vs field changes (dT, dD, onset dDapp, dS) for local/bridges/both at C0 and C1, 9 networks, field-like filled (robust_cal_v1, fieldlike_v2); v1 same content, layout superseded |
+| fig_bneck_checks_v1.py | figures_out/paper/fig_bneck_checks_v1.png | bottleneck (maximin) checks 1-3 at C0: flow share, conductance response vs controls, path share of step change (bneck_checks_v1_s123) |
