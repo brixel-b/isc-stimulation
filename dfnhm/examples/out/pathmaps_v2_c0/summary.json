@@ -1,0 +1,1747 @@
+{
+ "kind": "DESCRIPTIVE",
+ "rules": "verify_seq_prereg.md P4 (definitions) + open-graph paths (audit A2)",
+ "per_network": {
+  "27": {
+   "field_like": true,
+   "HS2_before": {
+    "source": "inj1p1",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp2p1"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 69140,
+      "logT": -10.499999999999996,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 65081,
+      "logT": -7.575510784343813,
+      "zone": "background"
+     },
+     "prp2p1": {
+      "seg": 2119,
+      "logT": -7.492635943536776,
+      "zone": "S1.2"
+     }
+    },
+    "disconnected": []
+   },
+   "HS2_after": {
+    "source": "inj1p1",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp2p1"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 69140,
+      "logT": -10.499999999999996,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 65081,
+      "logT": -7.575510784343813,
+      "zone": "background"
+     },
+     "prp2p1": {
+      "seg": 2119,
+      "logT": -7.492635943536776,
+      "zone": "S1.2"
+     }
+    },
+    "disconnected": []
+   },
+   "HS4_before": {
+    "source": "inj1p4",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2",
+     "prp3p2"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 69140,
+      "logT": -10.499999999999996,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 3874,
+      "logT": -8.169357953933618,
+      "zone": "S3.1"
+     },
+     "prp1p3": {
+      "seg": 3874,
+      "logT": -8.169357953933618,
+      "zone": "S3.1"
+     },
+     "prp2p1": {
+      "seg": 3874,
+      "logT": -8.169357953933618,
+      "zone": "S3.1"
+     },
+     "prp2p2": {
+      "seg": 3874,
+      "logT": -8.169357953933618,
+      "zone": "S3.1"
+     },
+     "prp3p2": {
+      "seg": 3874,
+      "logT": -8.169357953933618,
+      "zone": "S3.1"
+     }
+    },
+    "disconnected": []
+   },
+   "HS4_after": {
+    "source": "inj1p4",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2",
+     "prp3p2"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 69140,
+      "logT": -10.499999999999996,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 5137,
+      "logT": -5.920242509439324,
+      "zone": "S3.2"
+     },
+     "prp1p3": {
+      "seg": 62303,
+      "logT": -3.9434927749213484,
+      "zone": "background"
+     },
+     "prp2p1": {
+      "seg": 65081,
+      "logT": -7.575510784343813,
+      "zone": "background"
+     },
+     "prp2p2": {
+      "seg": 13091,
+      "logT": -5.920242509439324,
+      "zone": "background"
+     },
+     "prp3p2": {
+      "seg": 3961,
+      "logT": -6.389015100957779,
+      "zone": "S3.1"
+     }
+    },
+    "disconnected": []
+   },
+   "HS5_before": {
+    "source": "inj1p3",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 69140,
+      "logT": -10.499999999999996,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 43403,
+      "logT": -7.987894806503754,
+      "zone": "background"
+     },
+     "prp1p3": {
+      "seg": 43403,
+      "logT": -7.987894806503754,
+      "zone": "background"
+     },
+     "prp2p1": {
+      "seg": 43403,
+      "logT": -7.987894806503754,
+      "zone": "background"
+     },
+     "prp2p2": {
+      "seg": 43403,
+      "logT": -7.987894806503754,
+      "zone": "background"
+     }
+    },
+    "disconnected": []
+   },
+   "HS5_after": {
+    "source": "inj1p3",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 69140,
+      "logT": -10.499999999999996,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 43403,
+      "logT": -7.987894806503754,
+      "zone": "background"
+     },
+     "prp1p3": {
+      "seg": 43403,
+      "logT": -7.987894806503754,
+      "zone": "background"
+     },
+     "prp2p1": {
+      "seg": 43403,
+      "logT": -7.987894806503754,
+      "zone": "background"
+     },
+     "prp2p2": {
+      "seg": 43403,
+      "logT": -7.987894806503754,
+      "zone": "background"
+     }
+    },
+    "disconnected": []
+   },
+   "HS3_before": {
+    "source": "inj1p2",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 69140,
+      "logT": -10.499999999999996,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 5114,
+      "logT": -7.360519339222547,
+      "zone": "S3.2"
+     },
+     "prp1p3": {
+      "seg": 5114,
+      "logT": -7.360519339222547,
+      "zone": "S3.2"
+     },
+     "prp2p2": {
+      "seg": 5114,
+      "logT": -7.360519339222547,
+      "zone": "S3.2"
+     }
+    },
+    "disconnected": []
+   },
+   "HS3_after": {
+    "source": "inj1p2",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 69140,
+      "logT": -10.499999999999996,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 20247,
+      "logT": -6.792469139476625,
+      "zone": "background"
+     },
+     "prp1p3": {
+      "seg": 20247,
+      "logT": -6.792469139476625,
+      "zone": "background"
+     },
+     "prp2p2": {
+      "seg": 20247,
+      "logT": -6.792469139476625,
+      "zone": "background"
+     }
+    },
+    "disconnected": []
+   },
+   "HS8_before": {
+    "source": "inj1p5",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2",
+     "prp3p1"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 69140,
+      "logT": -10.499999999999996,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 64298,
+      "logT": -7.851401737717524,
+      "zone": "background"
+     },
+     "prp1p3": {
+      "seg": 64298,
+      "logT": -7.851401737717524,
+      "zone": "background"
+     },
+     "prp2p1": {
+      "seg": 64298,
+      "logT": -7.851401737717524,
+      "zone": "background"
+     },
+     "prp2p2": {
+      "seg": 64298,
+      "logT": -7.851401737717524,
+      "zone": "background"
+     },
+     "prp3p1": {
+      "seg": 1318,
+      "logT": -8.68654625788782,
+      "zone": "S1.1"
+     }
+    },
+    "disconnected": []
+   },
+   "HS8_after": {
+    "source": "inj1p5",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2",
+     "prp3p1"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 69140,
+      "logT": -10.499999999999996,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 64298,
+      "logT": -7.851401737717524,
+      "zone": "background"
+     },
+     "prp1p3": {
+      "seg": 64298,
+      "logT": -7.851401737717524,
+      "zone": "background"
+     },
+     "prp2p1": {
+      "seg": 64298,
+      "logT": -7.851401737717524,
+      "zone": "background"
+     },
+     "prp2p2": {
+      "seg": 64298,
+      "logT": -7.851401737717524,
+      "zone": "background"
+     },
+     "prp3p1": {
+      "seg": 1318,
+      "logT": -8.68654625788782,
+      "zone": "S1.1"
+     }
+    },
+    "disconnected": []
+   },
+   "HS1_before": {
+    "source": "inj2p1",
+    "responders": [
+     "prp1p2",
+     "prp2p1",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p2": {
+      "seg": 65081,
+      "logT": -7.575510784343813,
+      "zone": "background"
+     },
+     "prp2p1": {
+      "seg": 2985,
+      "logT": -6.556991684304316,
+      "zone": "S1.3"
+     },
+     "prp2p2": {
+      "seg": 65081,
+      "logT": -7.575510784343813,
+      "zone": "background"
+     }
+    },
+    "disconnected": []
+   },
+   "HS1_after": {
+    "source": "inj2p1",
+    "responders": [
+     "prp1p2",
+     "prp2p1",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p2": {
+      "seg": 2119,
+      "logT": -7.492635943536776,
+      "zone": "S1.2"
+     },
+     "prp2p1": {
+      "seg": 2976,
+      "logT": -6.013553098045664,
+      "zone": "S1.3"
+     },
+     "prp2p2": {
+      "seg": 2119,
+      "logT": -7.492635943536776,
+      "zone": "S1.2"
+     }
+    },
+    "disconnected": []
+   }
+  },
+  "199": {
+   "field_like": true,
+   "HS2_before": {
+    "source": "inj1p1",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp2p1"
+    ],
+    "bottlenecks": {
+     "prp1p2": {
+      "seg": 5121,
+      "logT": -7.013628417679929,
+      "zone": "S3.2"
+     },
+     "prp2p1": {
+      "seg": 2930,
+      "logT": -7.299625062167285,
+      "zone": "S1.3"
+     }
+    },
+    "disconnected": [
+     "prp1p1"
+    ]
+   },
+   "HS2_after": {
+    "source": "inj1p1",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp2p1"
+    ],
+    "bottlenecks": {
+     "prp1p2": {
+      "seg": 5121,
+      "logT": -7.013628417679929,
+      "zone": "S3.2"
+     },
+     "prp2p1": {
+      "seg": 2930,
+      "logT": -7.299625062167285,
+      "zone": "S1.3"
+     }
+    },
+    "disconnected": [
+     "prp1p1"
+    ]
+   },
+   "HS4_before": {
+    "source": "inj1p4",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2",
+     "prp3p2"
+    ],
+    "bottlenecks": {
+     "prp1p2": {
+      "seg": 5150,
+      "logT": -6.290410394941187,
+      "zone": "S3.2"
+     },
+     "prp1p3": {
+      "seg": 3921,
+      "logT": -6.260998970150792,
+      "zone": "S3.1"
+     },
+     "prp2p1": {
+      "seg": 2930,
+      "logT": -7.299625062167285,
+      "zone": "S1.3"
+     },
+     "prp2p2": {
+      "seg": 3947,
+      "logT": -6.583566639073748,
+      "zone": "S3.1"
+     },
+     "prp3p2": {
+      "seg": 3947,
+      "logT": -6.583566639073748,
+      "zone": "S3.1"
+     }
+    },
+    "disconnected": [
+     "prp1p1"
+    ]
+   },
+   "HS4_after": {
+    "source": "inj1p4",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2",
+     "prp3p2"
+    ],
+    "bottlenecks": {
+     "prp1p2": {
+      "seg": 5150,
+      "logT": -6.290410394941187,
+      "zone": "S3.2"
+     },
+     "prp1p3": {
+      "seg": 3931,
+      "logT": -5.323306271092902,
+      "zone": "S3.1"
+     },
+     "prp2p1": {
+      "seg": 2930,
+      "logT": -7.299625062167285,
+      "zone": "S1.3"
+     },
+     "prp2p2": {
+      "seg": 3931,
+      "logT": -5.323306271092902,
+      "zone": "S3.1"
+     },
+     "prp3p2": {
+      "seg": 5171,
+      "logT": -5.965999999999999,
+      "zone": "S3.2"
+     }
+    },
+    "disconnected": [
+     "prp1p1"
+    ]
+   },
+   "HS5_before": {
+    "source": "inj1p3",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p2": {
+      "seg": 5150,
+      "logT": -6.290410394941187,
+      "zone": "S3.2"
+     },
+     "prp1p3": {
+      "seg": 16106,
+      "logT": -5.497521113845598,
+      "zone": "background"
+     },
+     "prp2p1": {
+      "seg": 2930,
+      "logT": -7.299625062167285,
+      "zone": "S1.3"
+     },
+     "prp2p2": {
+      "seg": 16106,
+      "logT": -5.497521113845598,
+      "zone": "background"
+     }
+    },
+    "disconnected": [
+     "prp1p1"
+    ]
+   },
+   "HS5_after": {
+    "source": "inj1p3",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p2": {
+      "seg": 5150,
+      "logT": -6.290410394941187,
+      "zone": "S3.2"
+     },
+     "prp1p3": {
+      "seg": 3931,
+      "logT": -5.323306271092902,
+      "zone": "S3.1"
+     },
+     "prp2p1": {
+      "seg": 2930,
+      "logT": -7.299625062167285,
+      "zone": "S1.3"
+     },
+     "prp2p2": {
+      "seg": 3931,
+      "logT": -5.323306271092902,
+      "zone": "S3.1"
+     }
+    },
+    "disconnected": [
+     "prp1p1"
+    ]
+   },
+   "HS3_before": {
+    "source": "inj1p2",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p2": {
+      "seg": 1254,
+      "logT": -7.006527462424197,
+      "zone": "S1.1"
+     },
+     "prp1p3": {
+      "seg": 1254,
+      "logT": -7.006527462424197,
+      "zone": "S1.1"
+     },
+     "prp2p2": {
+      "seg": 1254,
+      "logT": -7.006527462424197,
+      "zone": "S1.1"
+     }
+    },
+    "disconnected": [
+     "prp1p1"
+    ]
+   },
+   "HS3_after": {
+    "source": "inj1p2",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p2": {
+      "seg": 5150,
+      "logT": -6.290410394941187,
+      "zone": "S3.2"
+     },
+     "prp1p3": {
+      "seg": 1254,
+      "logT": -5.360036786941129,
+      "zone": "S1.1"
+     },
+     "prp2p2": {
+      "seg": 1254,
+      "logT": -5.360036786941129,
+      "zone": "S1.1"
+     }
+    },
+    "disconnected": [
+     "prp1p1"
+    ]
+   },
+   "HS8_before": {
+    "source": "inj1p5",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2",
+     "prp3p1"
+    ],
+    "bottlenecks": {
+     "prp1p2": {
+      "seg": 435,
+      "logT": -7.34925282878015,
+      "zone": "S1.0"
+     },
+     "prp1p3": {
+      "seg": 435,
+      "logT": -7.34925282878015,
+      "zone": "S1.0"
+     },
+     "prp2p1": {
+      "seg": 435,
+      "logT": -7.34925282878015,
+      "zone": "S1.0"
+     },
+     "prp2p2": {
+      "seg": 435,
+      "logT": -7.34925282878015,
+      "zone": "S1.0"
+     },
+     "prp3p1": {
+      "seg": 1332,
+      "logT": -7.999046197265162,
+      "zone": "S1.1"
+     }
+    },
+    "disconnected": [
+     "prp1p1"
+    ]
+   },
+   "HS8_after": {
+    "source": "inj1p5",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2",
+     "prp3p1"
+    ],
+    "bottlenecks": {
+     "prp1p2": {
+      "seg": 435,
+      "logT": -7.34925282878015,
+      "zone": "S1.0"
+     },
+     "prp1p3": {
+      "seg": 435,
+      "logT": -7.34925282878015,
+      "zone": "S1.0"
+     },
+     "prp2p1": {
+      "seg": 435,
+      "logT": -7.34925282878015,
+      "zone": "S1.0"
+     },
+     "prp2p2": {
+      "seg": 435,
+      "logT": -7.34925282878015,
+      "zone": "S1.0"
+     },
+     "prp3p1": {
+      "seg": 1332,
+      "logT": -7.999046197265162,
+      "zone": "S1.1"
+     }
+    },
+    "disconnected": [
+     "prp1p1"
+    ]
+   },
+   "HS1_before": {
+    "source": "inj2p1",
+    "responders": [
+     "prp1p2",
+     "prp2p1",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p2": {
+      "seg": 2129,
+      "logT": -7.9720373682388175,
+      "zone": "S1.2"
+     },
+     "prp2p1": {
+      "seg": 2129,
+      "logT": -7.9720373682388175,
+      "zone": "S1.2"
+     },
+     "prp2p2": {
+      "seg": 2129,
+      "logT": -7.9720373682388175,
+      "zone": "S1.2"
+     }
+    },
+    "disconnected": []
+   },
+   "HS1_after": {
+    "source": "inj2p1",
+    "responders": [
+     "prp1p2",
+     "prp2p1",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p2": {
+      "seg": 2129,
+      "logT": -7.9720373682388175,
+      "zone": "S1.2"
+     },
+     "prp2p1": {
+      "seg": 2129,
+      "logT": -7.9720373682388175,
+      "zone": "S1.2"
+     },
+     "prp2p2": {
+      "seg": 2129,
+      "logT": -7.9720373682388175,
+      "zone": "S1.2"
+     }
+    },
+    "disconnected": []
+   }
+  },
+  "218": {
+   "field_like": true,
+   "HS2_before": {
+    "source": "inj1p1",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp2p1"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 38333,
+      "logT": -7.5775877042586375,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 5085,
+      "logT": -7.17700128814757,
+      "zone": "S3.2"
+     },
+     "prp2p1": {
+      "seg": 2916,
+      "logT": -7.427510085059396,
+      "zone": "S1.3"
+     }
+    },
+    "disconnected": []
+   },
+   "HS2_after": {
+    "source": "inj1p1",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp2p1"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 38333,
+      "logT": -7.5775877042586375,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 5085,
+      "logT": -7.17700128814757,
+      "zone": "S3.2"
+     },
+     "prp2p1": {
+      "seg": 2909,
+      "logT": -6.9889168340113415,
+      "zone": "S1.3"
+     }
+    },
+    "disconnected": []
+   },
+   "HS4_before": {
+    "source": "inj1p4",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2",
+     "prp3p2"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 38333,
+      "logT": -7.5775877042586375,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 19651,
+      "logT": -6.5323279599910995,
+      "zone": "background"
+     },
+     "prp1p3": {
+      "seg": 3916,
+      "logT": -6.223021598004173,
+      "zone": "S3.1"
+     },
+     "prp2p1": {
+      "seg": 5085,
+      "logT": -7.17700128814757,
+      "zone": "S3.2"
+     },
+     "prp2p2": {
+      "seg": 3937,
+      "logT": -6.2797257054667455,
+      "zone": "S3.1"
+     },
+     "prp3p2": {
+      "seg": 3967,
+      "logT": -6.769606123770629,
+      "zone": "S3.1"
+     }
+    },
+    "disconnected": []
+   },
+   "HS4_after": {
+    "source": "inj1p4",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2",
+     "prp3p2"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 38333,
+      "logT": -7.5775877042586375,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 40125,
+      "logT": -4.0837412244249105,
+      "zone": "background"
+     },
+     "prp1p3": {
+      "seg": 3916,
+      "logT": -6.223021598004173,
+      "zone": "S3.1"
+     },
+     "prp2p1": {
+      "seg": 5085,
+      "logT": -7.17700128814757,
+      "zone": "S3.2"
+     },
+     "prp2p2": {
+      "seg": 3937,
+      "logT": -6.2797257054667455,
+      "zone": "S3.1"
+     },
+     "prp3p2": {
+      "seg": 3967,
+      "logT": -6.769606123770629,
+      "zone": "S3.1"
+     }
+    },
+    "disconnected": []
+   },
+   "HS5_before": {
+    "source": "inj1p3",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 67470,
+      "logT": -7.847128860359474,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 67470,
+      "logT": -7.847128860359474,
+      "zone": "background"
+     },
+     "prp1p3": {
+      "seg": 67470,
+      "logT": -7.847128860359474,
+      "zone": "background"
+     },
+     "prp2p1": {
+      "seg": 67470,
+      "logT": -7.847128860359474,
+      "zone": "background"
+     },
+     "prp2p2": {
+      "seg": 67470,
+      "logT": -7.847128860359474,
+      "zone": "background"
+     }
+    },
+    "disconnected": []
+   },
+   "HS5_after": {
+    "source": "inj1p3",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 38333,
+      "logT": -7.5775877042586375,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 5113,
+      "logT": -7.019240464945904,
+      "zone": "S3.2"
+     },
+     "prp1p3": {
+      "seg": 5113,
+      "logT": -7.019240464945904,
+      "zone": "S3.2"
+     },
+     "prp2p1": {
+      "seg": 5085,
+      "logT": -7.17700128814757,
+      "zone": "S3.2"
+     },
+     "prp2p2": {
+      "seg": 5113,
+      "logT": -7.019240464945904,
+      "zone": "S3.2"
+     }
+    },
+    "disconnected": []
+   },
+   "HS3_before": {
+    "source": "inj1p2",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 38333,
+      "logT": -7.5775877042586375,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 1270,
+      "logT": -7.432496194696478,
+      "zone": "S1.1"
+     },
+     "prp1p3": {
+      "seg": 1270,
+      "logT": -7.432496194696478,
+      "zone": "S1.1"
+     },
+     "prp2p2": {
+      "seg": 1270,
+      "logT": -7.432496194696478,
+      "zone": "S1.1"
+     }
+    },
+    "disconnected": []
+   },
+   "HS3_after": {
+    "source": "inj1p2",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 38333,
+      "logT": -7.5775877042586375,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 5113,
+      "logT": -7.019240464945904,
+      "zone": "S3.2"
+     },
+     "prp1p3": {
+      "seg": 5113,
+      "logT": -7.019240464945904,
+      "zone": "S3.2"
+     },
+     "prp2p2": {
+      "seg": 5113,
+      "logT": -7.019240464945904,
+      "zone": "S3.2"
+     }
+    },
+    "disconnected": []
+   },
+   "HS8_before": {
+    "source": "inj1p5",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2",
+     "prp3p1"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 38333,
+      "logT": -7.5775877042586375,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 71665,
+      "logT": -7.07372808839788,
+      "zone": "background"
+     },
+     "prp1p3": {
+      "seg": 71665,
+      "logT": -7.07372808839788,
+      "zone": "background"
+     },
+     "prp2p1": {
+      "seg": 71665,
+      "logT": -7.07372808839788,
+      "zone": "background"
+     },
+     "prp2p2": {
+      "seg": 71665,
+      "logT": -7.07372808839788,
+      "zone": "background"
+     },
+     "prp3p1": {
+      "seg": 1307,
+      "logT": -8.58633173195057,
+      "zone": "S1.1"
+     }
+    },
+    "disconnected": []
+   },
+   "HS8_after": {
+    "source": "inj1p5",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2",
+     "prp3p1"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 38333,
+      "logT": -7.5775877042586375,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 71665,
+      "logT": -7.07372808839788,
+      "zone": "background"
+     },
+     "prp1p3": {
+      "seg": 71665,
+      "logT": -7.07372808839788,
+      "zone": "background"
+     },
+     "prp2p1": {
+      "seg": 71665,
+      "logT": -7.07372808839788,
+      "zone": "background"
+     },
+     "prp2p2": {
+      "seg": 71665,
+      "logT": -7.07372808839788,
+      "zone": "background"
+     },
+     "prp3p1": {
+      "seg": 1307,
+      "logT": -8.58633173195057,
+      "zone": "S1.1"
+     }
+    },
+    "disconnected": []
+   },
+   "HS1_before": {
+    "source": "inj2p1",
+    "responders": [
+     "prp1p2",
+     "prp2p1",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p2": {
+      "seg": 5113,
+      "logT": -7.019240464945904,
+      "zone": "S3.2"
+     },
+     "prp2p1": {
+      "seg": 68495,
+      "logT": -4.0016148233505815,
+      "zone": "background"
+     },
+     "prp2p2": {
+      "seg": 5113,
+      "logT": -7.019240464945904,
+      "zone": "S3.2"
+     }
+    },
+    "disconnected": []
+   },
+   "HS1_after": {
+    "source": "inj2p1",
+    "responders": [
+     "prp1p2",
+     "prp2p1",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p2": {
+      "seg": 5113,
+      "logT": -7.019240464945904,
+      "zone": "S3.2"
+     },
+     "prp2p1": {
+      "seg": 68495,
+      "logT": -4.0016148233505815,
+      "zone": "background"
+     },
+     "prp2p2": {
+      "seg": 5113,
+      "logT": -7.019240464945904,
+      "zone": "S3.2"
+     }
+    },
+    "disconnected": []
+   }
+  },
+  "247": {
+   "field_like": true,
+   "HS2_before": {
+    "source": "inj1p1",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp2p1"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 72769,
+      "logT": -7.624550272128512,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 2853,
+      "logT": -7.3280650331592545,
+      "zone": "S1.3"
+     },
+     "prp2p1": {
+      "seg": 2889,
+      "logT": -8.1985182544127,
+      "zone": "S1.3"
+     }
+    },
+    "disconnected": []
+   },
+   "HS2_after": {
+    "source": "inj1p1",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp2p1"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 72769,
+      "logT": -7.624550272128512,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 2853,
+      "logT": -7.3280650331592545,
+      "zone": "S1.3"
+     },
+     "prp2p1": {
+      "seg": 2889,
+      "logT": -8.1985182544127,
+      "zone": "S1.3"
+     }
+    },
+    "disconnected": []
+   },
+   "HS4_before": {
+    "source": "inj1p4",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2",
+     "prp3p2"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 72769,
+      "logT": -7.624550272128512,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 3877,
+      "logT": -6.8210263883799405,
+      "zone": "S3.1"
+     },
+     "prp1p3": {
+      "seg": 3857,
+      "logT": -6.625806468957139,
+      "zone": "S3.1"
+     },
+     "prp2p1": {
+      "seg": 2889,
+      "logT": -8.1985182544127,
+      "zone": "S1.3"
+     },
+     "prp2p2": {
+      "seg": 3877,
+      "logT": -6.8210263883799405,
+      "zone": "S3.1"
+     },
+     "prp3p2": {
+      "seg": 3894,
+      "logT": -6.962060441139968,
+      "zone": "S3.1"
+     }
+    },
+    "disconnected": []
+   },
+   "HS4_after": {
+    "source": "inj1p4",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2",
+     "prp3p2"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 72769,
+      "logT": -7.624550272128512,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 3857,
+      "logT": -6.625806468957139,
+      "zone": "S3.1"
+     },
+     "prp1p3": {
+      "seg": 3857,
+      "logT": -6.625806468957139,
+      "zone": "S3.1"
+     },
+     "prp2p1": {
+      "seg": 2889,
+      "logT": -8.1985182544127,
+      "zone": "S1.3"
+     },
+     "prp2p2": {
+      "seg": 3857,
+      "logT": -6.625806468957139,
+      "zone": "S3.1"
+     },
+     "prp3p2": {
+      "seg": 3894,
+      "logT": -6.962060441139968,
+      "zone": "S3.1"
+     }
+    },
+    "disconnected": []
+   },
+   "HS5_before": {
+    "source": "inj1p3",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 42246,
+      "logT": -10.499999999999998,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 42246,
+      "logT": -10.499999999999998,
+      "zone": "background"
+     },
+     "prp1p3": {
+      "seg": 42246,
+      "logT": -10.499999999999998,
+      "zone": "background"
+     },
+     "prp2p1": {
+      "seg": 42246,
+      "logT": -10.499999999999998,
+      "zone": "background"
+     },
+     "prp2p2": {
+      "seg": 42246,
+      "logT": -10.499999999999998,
+      "zone": "background"
+     }
+    },
+    "disconnected": []
+   },
+   "HS5_after": {
+    "source": "inj1p3",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 72769,
+      "logT": -7.624550272128512,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 5051,
+      "logT": -5.576539987065034,
+      "zone": "S3.2"
+     },
+     "prp1p3": {
+      "seg": 5077,
+      "logT": -6.1285190533954035,
+      "zone": "S3.2"
+     },
+     "prp2p1": {
+      "seg": 2889,
+      "logT": -8.1985182544127,
+      "zone": "S1.3"
+     },
+     "prp2p2": {
+      "seg": 5077,
+      "logT": -6.1285190533954035,
+      "zone": "S3.2"
+     }
+    },
+    "disconnected": []
+   },
+   "HS3_before": {
+    "source": "inj1p2",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 72769,
+      "logT": -7.624550272128512,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 14967,
+      "logT": -7.145799245525407,
+      "zone": "background"
+     },
+     "prp1p3": {
+      "seg": 14967,
+      "logT": -7.145799245525407,
+      "zone": "background"
+     },
+     "prp2p2": {
+      "seg": 14967,
+      "logT": -7.145799245525407,
+      "zone": "background"
+     }
+    },
+    "disconnected": []
+   },
+   "HS3_after": {
+    "source": "inj1p2",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 72769,
+      "logT": -7.624550272128512,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 14967,
+      "logT": -7.145799245525407,
+      "zone": "background"
+     },
+     "prp1p3": {
+      "seg": 14967,
+      "logT": -7.145799245525407,
+      "zone": "background"
+     },
+     "prp2p2": {
+      "seg": 14967,
+      "logT": -7.145799245525407,
+      "zone": "background"
+     }
+    },
+    "disconnected": []
+   },
+   "HS8_before": {
+    "source": "inj1p5",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2",
+     "prp3p1"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 15047,
+      "logT": -7.72271221544481,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 15047,
+      "logT": -7.72271221544481,
+      "zone": "background"
+     },
+     "prp1p3": {
+      "seg": 15047,
+      "logT": -7.72271221544481,
+      "zone": "background"
+     },
+     "prp2p1": {
+      "seg": 2889,
+      "logT": -8.1985182544127,
+      "zone": "S1.3"
+     },
+     "prp2p2": {
+      "seg": 15047,
+      "logT": -7.72271221544481,
+      "zone": "background"
+     },
+     "prp3p1": {
+      "seg": 1284,
+      "logT": -8.075653733031565,
+      "zone": "S1.1"
+     }
+    },
+    "disconnected": []
+   },
+   "HS8_after": {
+    "source": "inj1p5",
+    "responders": [
+     "prp1p1",
+     "prp1p2",
+     "prp1p3",
+     "prp2p1",
+     "prp2p2",
+     "prp3p1"
+    ],
+    "bottlenecks": {
+     "prp1p1": {
+      "seg": 15047,
+      "logT": -7.72271221544481,
+      "zone": "background"
+     },
+     "prp1p2": {
+      "seg": 15047,
+      "logT": -7.72271221544481,
+      "zone": "background"
+     },
+     "prp1p3": {
+      "seg": 15047,
+      "logT": -7.72271221544481,
+      "zone": "background"
+     },
+     "prp2p1": {
+      "seg": 2889,
+      "logT": -8.1985182544127,
+      "zone": "S1.3"
+     },
+     "prp2p2": {
+      "seg": 15047,
+      "logT": -7.72271221544481,
+      "zone": "background"
+     },
+     "prp3p1": {
+      "seg": 1284,
+      "logT": -8.075653733031565,
+      "zone": "S1.1"
+     }
+    },
+    "disconnected": []
+   },
+   "HS1_before": {
+    "source": "inj2p1",
+    "responders": [
+     "prp1p2",
+     "prp2p1",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p2": {
+      "seg": 2052,
+      "logT": -7.920392858844596,
+      "zone": "S1.2"
+     },
+     "prp2p1": {
+      "seg": 2889,
+      "logT": -8.1985182544127,
+      "zone": "S1.3"
+     },
+     "prp2p2": {
+      "seg": 2052,
+      "logT": -7.920392858844596,
+      "zone": "S1.2"
+     }
+    },
+    "disconnected": []
+   },
+   "HS1_after": {
+    "source": "inj2p1",
+    "responders": [
+     "prp1p2",
+     "prp2p1",
+     "prp2p2"
+    ],
+    "bottlenecks": {
+     "prp1p2": {
+      "seg": 2052,
+      "logT": -7.920392858844596,
+      "zone": "S1.2"
+     },
+     "prp2p1": {
+      "seg": 2889,
+      "logT": -8.1985182544127,
+      "zone": "S1.3"
+     },
+     "prp2p2": {
+      "seg": 2052,
+      "logT": -7.920392858844596,
+      "zone": "S1.2"
+     }
+    },
+    "disconnected": []
+   }
+  }
+ },
+ "provenance": {
+  "cal": {
+   "M14_SHIFT": 3.0,
+   "H": 20.0,
+   "LINE": 1
+  },
+  "cal_file": "/home/claude/isc-stimulation/dfnhm/examples/out/p2n/v16u8_L160_noflow/2a_choice.json",
+  "states": "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v29_seq",
+  "networks": [
+   27,
+   199,
+   218,
+   247
+  ],
+  "fieldlike": null,
+  "inputs": {
+   "/home/claude/isc-stimulation/dfnhm/examples/out/p2n/v16u8_L160_noflow/2a_choice.json": "0a6da749c84d7fc3d0b8f37a8b2ed43117e0bf583d915d6a698e07896bc095c6",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/hs_monitor_v4/responses.csv": "14a1c7452414c59c91647fe9ae8d1f795715edb27ea81a13206df33ac28298ad"
+  },
+  "git_commit": "669daa608ca059573fad2bf836a71579c4f0fd7b",
+  "git_dirty": [],
+  "env": {
+   "BC": "noflow",
+   "CAL_FILE": "/tmp/p2n_cal_2926.json",
+   "DZ_LMAX": "8",
+   "ENV_OVERRIDE": "{\"SITE_DX\": \"0.25\"}",
+   "FEAT_GRID": "fixed",
+   "GEN": "v15",
+   "IV_COND": "shifted",
+   "IV_NEAREST": "1",
+   "IV_T0": "refit_v2",
+   "LINK_FILE": "/home/claude/isc-stimulation/dfnhm/examples/out/link_inj2p4_v1.json",
+   "M14_EPS_LAMBDA": "0.5",
+   "M14_SHIFT": "3.0",
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "OVR_SITESEC": "sitesec_v17",
+   "P2N_BC": "noflow",
+   "P2N_SITE_L": "160",
+   "SEALED_IMP": "0",
+   "SITESEC": "sitesec_v17",
+   "SITE_DX": "0.25",
+   "SITE_L": "160",
+   "TIME_SCHEME": "trbdf2",
+   "V15_BG_P21": "0.818",
+   "V15_DZ_PEAK_S1": "1.723",
+   "V15_DZ_PEAK_S3": "2.757"
+  },
+  "libs": {
+   "python": "3.13.18",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+   "pandas": "3.0.5",
+   "networkx": "3.7",
+   "blas": "scipy-openblas"
+  },
+  "qc_settings": {
+   "L_MIN": 0.01,
+   "DT_PER_DEC": "12",
+   "SITE_DX": "0.25",
+   "DFN_LMIN": null,
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "python": "3.13.18"
+  },
+  "argv": [
+   "pathmaps_v2.py",
+   "--cal-file",
+   "p2n/v16u8_L160_noflow/2a_choice.json",
+   "--states",
+   "scen_gk9_v29_seq",
+   "--fieldlike-file",
+   "fieldlike_v2_c0/fieldlike.json",
+   "--out",
+   "pathmaps_v2_c0"
+  ]
+ }
+}
