@@ -89,3 +89,4 @@ All use [`dfnhm/examples/field_analysis/isc_style.py`](dfnhm/examples/field_anal
 | fig_xh_paths_c1_v1.py | widest paths of a cross-hole test source pre vs post, bottlenecks, added responses (INJ2-4, network 27, C1) | figures_out/paper/fig_xh_paths_inj2p4_s27_c1_v1.png |
 | xh_prepost_c1_v1.py | model pre'/after-HS1 cross-hole curves (INJ1-1, INJ2-4), 9 networks, C1, QC gated | out/xh_prepost_c1_v1 |
 | fig_xh_prepost_c1_v2.py (v1 kept: fifth column cut, y range) | field vs model pre/post cross-hole curves per responding interval; needs FLD3_RAW (preCri/postCri extracted) | figures_out/paper/fig_xh_prepost_<source>_c1_v2.png |
+| fig_xh_prepost_c1_v3.py (v2 kept) | as v2, curves coloured only inside the registered fit windows, grey elsewhere | figures_out/paper/fig_xh_prepost_<source>_c1_v3.png |
