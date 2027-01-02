@@ -86,3 +86,4 @@ All use [`dfnhm/examples/field_analysis/isc_style.py`](dfnhm/examples/field_anal
 | fig_seq_verify_v12.py (v11 kept: panel d cut) | step verification figure at C1, 9 networks | figures_out/paper/fig_seq_verify_v12_c1.png |
 | fig_key_results_c1_v2.py (v1 kept: label crowding, clipped zeros) | summary of stage-1b results at C1 (model vs field, bottleneck checks 3-4, transient verification, opening vs moment) | figures_out/paper/fig_key_results_c1_v2.png |
 | fig_pathchange_c1_v2.py (v1 kept: labels hid markers) | widest paths activated/abandoned and bottleneck positions per stimulation, network 27 at C1 | figures_out/paper/fig_pathchange_s27_c1_v2.png |
+| fig_xh_paths_c1_v1.py | widest paths of a cross-hole test source pre vs post, bottlenecks, added responses (INJ2-4, network 27, C1) | figures_out/paper/fig_xh_paths_inj2p4_s27_c1_v1.png |
