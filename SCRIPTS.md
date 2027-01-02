@@ -78,3 +78,6 @@ All use [`dfnhm/examples/field_analysis/isc_style.py`](dfnhm/examples/field_anal
 | fig_model_lineage_v1.py | 2 Jan 2027 | Documentation figure: lineage of models, states and calibrations (figures_out/docs/model_lineage_v1.png). |
 | fig_model_support_c0c1_v2.py | figures_out/paper/fig_model_support_c0c1_v2.png | model vs field changes (dT, dD, onset dDapp, dS) for local/bridges/both at C0 and C1, 9 networks, field-like filled (robust_cal_v1, fieldlike_v2); v1 same content, layout superseded |
 | fig_bneck_checks_v1.py | figures_out/paper/fig_bneck_checks_v1.png | bottleneck (maximin) checks 1-3 at C0: flow share, conductance response vs controls, path share of step change (bneck_checks_v1_s123) |
+| seis_seq_v2.py / check_seis_seq_v2.py | seismicity per step, inputs as arguments; C0 reproduces seis_seq_v16u9_v1 | out/seis_seq_v2_c0, out/seis_seq_v2_c1 (9 networks) |
+| verify_seq_v3.py (amend1, after v2 stopped at C1) | step verification; isolated sources skipped and listed; C0 identical to v2 | out/verify_seq_v3_c0, out/verify_seq_v3_c1 |
+| fig_seq_seis_v4.py (v2, v3 kept: legend touched a bar) | step reconstruction with seismicity, v16u10 C1, network 27 | figures_out/paper/fig_seq_seis_s27_v4_c1.png |
