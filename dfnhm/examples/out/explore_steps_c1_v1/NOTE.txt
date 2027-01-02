@@ -1,0 +1,1 @@
+NOTE (2 Jan 2027): summary.json field C0_vs_C1_4networks.diff_bridge_targets lists steps with no bridge at either calibration as different (NaN != NaN, my bug). Checked directly from the k9 records: bridges (targets and sealed lengths) are identical at C0 and C1 in networks 27, 199, 218, 247.
