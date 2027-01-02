@@ -1,0 +1,363 @@
+{
+ "prereg": "pairclass_prereg.md",
+ "amendments": [
+  "pairclass_amend1.md"
+ ],
+ "field": {
+  "theis_windows": {
+   "A": {
+    "dT": {
+     "n": 18,
+     "n_sources": 7,
+     "median": 0.1755303719823531,
+     "lo": 0.08014678002537323,
+     "hi": 0.3806947092499584,
+     "counts_only": false,
+     "frac_up": 0.8333333333333334
+    },
+    "dS": {
+     "n": 18,
+     "n_sources": 7,
+     "median": -0.18876155086412805,
+     "lo": -0.3176201353430077,
+     "hi": -0.114548274058353,
+     "counts_only": false,
+     "frac_up": 0.8888888888888888
+    },
+    "dD": {
+     "n": 18,
+     "n_sources": 7,
+     "median": 0.3617829269687849,
+     "lo": 0.15317308344632152,
+     "hi": 0.6254736684142634,
+     "counts_only": false,
+     "frac_up": 0.8888888888888888
+    }
+   },
+   "B": {
+    "dT": {
+     "n": 0,
+     "n_sources": 0,
+     "median": null,
+     "lo": null,
+     "hi": null,
+     "counts_only": true,
+     "frac_up": null
+    },
+    "dS": {
+     "n": 0,
+     "n_sources": 0,
+     "median": null,
+     "lo": null,
+     "hi": null,
+     "counts_only": true,
+     "frac_up": null
+    },
+    "dD": {
+     "n": 0,
+     "n_sources": 0,
+     "median": null,
+     "lo": null,
+     "hi": null,
+     "counts_only": true,
+     "frac_up": null
+    }
+   },
+   "C": {
+    "dT": {
+     "n": 7,
+     "n_sources": 3,
+     "median": 0.22363039423316078,
+     "lo": 0.0062944691980719725,
+     "hi": 0.28897836752598494,
+     "counts_only": false,
+     "frac_up": 0.8571428571428571
+    },
+    "dS": {
+     "n": 7,
+     "n_sources": 3,
+     "median": -0.06411733583120771,
+     "lo": -0.218472644251424,
+     "hi": 0.035679342253474466,
+     "counts_only": false,
+     "frac_up": 0.5714285714285714
+    },
+    "dD": {
+     "n": 7,
+     "n_sources": 3,
+     "median": 0.3004845237967926,
+     "lo": 0.25329902527251,
+     "hi": 0.3461170277170603,
+     "counts_only": false,
+     "frac_up": 0.7142857142857143
+    }
+   },
+   "reading_dT": "INTER-WELL EVIDENCE",
+   "reading_dD": "UNDETERMINED"
+  },
+  "onset": {
+   "A": {
+    "dDapp": {
+     "n": 35,
+     "n_sources": 9,
+     "median": 0.2779646915952877,
+     "lo": 0.16964055664656907,
+     "hi": 0.37508636202551593,
+     "counts_only": false,
+     "frac_up": 0.9142857142857143
+    }
+   },
+   "B": {
+    "dDapp": {
+     "n": 1,
+     "n_sources": 1,
+     "median": -0.194432715252793,
+     "lo": null,
+     "hi": null,
+     "counts_only": true,
+     "frac_up": 0.0
+    }
+   },
+   "C": {
+    "dDapp": {
+     "n": 18,
+     "n_sources": 6,
+     "median": 0.0483643066348894,
+     "lo": -0.0518721489283618,
+     "hi": 0.20199862423936785,
+     "counts_only": false,
+     "frac_up": 0.6666666666666666
+    }
+   },
+   "reading_dDapp": "NEAR-WELL ONLY"
+  },
+  "curve_shift_descriptive": {
+   "A": {
+    "dT": {
+     "n": 13,
+     "n_sources": 3,
+     "median": 0.3533963081862455,
+     "lo": 0.1538919767921745,
+     "hi": 0.4046550358937732,
+     "counts_only": false,
+     "frac_up": 1.0
+    },
+    "dS": {
+     "n": 13,
+     "n_sources": 3,
+     "median": -0.2801505043660199,
+     "lo": -0.3061080232078255,
+     "hi": -0.2026064275948768,
+     "counts_only": false,
+     "frac_up": 0.9230769230769231
+    },
+    "dD": {
+     "n": 13,
+     "n_sources": 3,
+     "median": 0.63,
+     "lo": 0.46,
+     "hi": 0.655,
+     "counts_only": false,
+     "frac_up": 1.0
+    }
+   },
+   "B": {
+    "dT": {
+     "n": 0,
+     "n_sources": 0,
+     "median": null,
+     "lo": null,
+     "hi": null,
+     "counts_only": true,
+     "frac_up": null
+    },
+    "dS": {
+     "n": 0,
+     "n_sources": 0,
+     "median": null,
+     "lo": null,
+     "hi": null,
+     "counts_only": true,
+     "frac_up": null
+    },
+    "dD": {
+     "n": 0,
+     "n_sources": 0,
+     "median": null,
+     "lo": null,
+     "hi": null,
+     "counts_only": true,
+     "frac_up": null
+    }
+   },
+   "C": {
+    "dT": {
+     "n": 6,
+     "n_sources": 2,
+     "median": 0.35903467252091936,
+     "lo": 0.1455865561020275,
+     "hi": 0.3652278703839248,
+     "counts_only": false,
+     "frac_up": 1.0
+    },
+    "dS": {
+     "n": 6,
+     "n_sources": 2,
+     "median": -0.0181159709923366,
+     "lo": -0.022158525342086,
+     "hi": 0.4155865561020275,
+     "counts_only": false,
+     "frac_up": 0.6666666666666666
+    },
+    "dD": {
+     "n": 6,
+     "n_sources": 2,
+     "median": 0.365,
+     "lo": -0.27,
+     "hi": 0.375,
+     "counts_only": false,
+     "frac_up": 0.8333333333333334
+    }
+   },
+   "reading_dT": "INTER-WELL EVIDENCE",
+   "reading_dD": "NEAR-WELL ONLY"
+  }
+ },
+ "model": {
+  "G2": {
+   "A": {
+    "n_pairs_per_network": 13.0,
+    "dT": 0.10761054190423325,
+    "dS": -0.03155072553960814,
+    "dDapp": 0.02511004544689931,
+    "dlogCeff": null,
+    "n_networks_dT_gt_0p02": 9,
+    "n_networks_Ceff_gt_0p02": 0,
+    "n_disconnected_pre": 0,
+    "n_disconnected_state": 0,
+    "n_connection_created": 0
+   },
+   "B": {
+    "n_pairs_per_network": 0.0,
+    "dT": null,
+    "dS": null,
+    "dDapp": -0.045757490560675115,
+    "dlogCeff": null,
+    "n_networks_dT_gt_0p02": 0,
+    "n_networks_Ceff_gt_0p02": 0,
+    "n_disconnected_pre": 0,
+    "n_disconnected_state": 0,
+    "n_connection_created": 0
+   },
+   "C": {
+    "n_pairs_per_network": 4.0,
+    "dT": 0.04588535517068637,
+    "dS": -0.0013832376661255807,
+    "dDapp": -0.0260777001942904,
+    "dlogCeff": 0.0021740229644263737,
+    "n_networks_dT_gt_0p02": 9,
+    "n_networks_Ceff_gt_0p02": 3,
+    "n_disconnected_pre": 0,
+    "n_disconnected_state": 0,
+    "n_connection_created": 0
+   },
+   "reading_C": "fitted T gain WITHOUT conductance gain (estimator effect)"
+  },
+  "K9o2": {
+   "A": {
+    "n_pairs_per_network": 13.0,
+    "dT": 0.11280559367162457,
+    "dS": -0.044621474189655785,
+    "dDapp": 0.00957434440549955,
+    "dlogCeff": null,
+    "n_networks_dT_gt_0p02": 9,
+    "n_networks_Ceff_gt_0p02": 0,
+    "n_disconnected_pre": 0,
+    "n_disconnected_state": 0,
+    "n_connection_created": 0
+   },
+   "B": {
+    "n_pairs_per_network": 0.0,
+    "dT": null,
+    "dS": null,
+    "dDapp": -0.01046543367816498,
+    "dlogCeff": null,
+    "n_networks_dT_gt_0p02": 0,
+    "n_networks_Ceff_gt_0p02": 0,
+    "n_disconnected_pre": 0,
+    "n_disconnected_state": 0,
+    "n_connection_created": 0
+   },
+   "C": {
+    "n_pairs_per_network": 4.0,
+    "dT": 0.04450390053895692,
+    "dS": -0.019011601397812772,
+    "dDapp": -0.02364090982810765,
+    "dlogCeff": 0.04297098492939057,
+    "n_networks_dT_gt_0p02": 7,
+    "n_networks_Ceff_gt_0p02": 6,
+    "n_disconnected_pre": 1,
+    "n_disconnected_state": 0,
+    "n_connection_created": 1
+   },
+   "reading_C": "fitted T gain WITH conductance gain"
+  },
+  "GK9o2m": {
+   "A": {
+    "n_pairs_per_network": 13.0,
+    "dT": 0.13193492166343201,
+    "dS": -0.040652413518002195,
+    "dDapp": 0.055085971837946626,
+    "dlogCeff": null,
+    "n_networks_dT_gt_0p02": 9,
+    "n_networks_Ceff_gt_0p02": 0,
+    "n_disconnected_pre": 0,
+    "n_disconnected_state": 0,
+    "n_connection_created": 0
+   },
+   "B": {
+    "n_pairs_per_network": 0.0,
+    "dT": null,
+    "dS": null,
+    "dDapp": -0.05931400121598195,
+    "dlogCeff": null,
+    "n_networks_dT_gt_0p02": 0,
+    "n_networks_Ceff_gt_0p02": 0,
+    "n_disconnected_pre": 0,
+    "n_disconnected_state": 0,
+    "n_connection_created": 0
+   },
+   "C": {
+    "n_pairs_per_network": 4.0,
+    "dT": 0.05151455873779387,
+    "dS": 0.012695420072461161,
+    "dDapp": -0.07147899444436573,
+    "dlogCeff": 0.10552484882965728,
+    "n_networks_dT_gt_0p02": 7,
+    "n_networks_Ceff_gt_0p02": 7,
+    "n_disconnected_pre": 1,
+    "n_disconnected_state": 0,
+    "n_connection_created": 1
+   },
+   "reading_C": "fitted T gain WITH conductance gain"
+  }
+ },
+ "steady_worst_two_end_balance": 5.625079020724124e-06,
+ "class_counts": {
+  "field": {
+   "theis_windows": {
+    "A": 18,
+    "C": 7
+   },
+   "onset": {
+    "A": 35,
+    "C": 18,
+    "B": 1
+   },
+   "curve_shift_descriptive": {
+    "A": 13,
+    "C": 6
+   }
+  }
+ }
+}
