@@ -1,0 +1,164 @@
+{
+ "rule": "s1 > 0.02 and dS < -0.02 on K9o2 (fieldlike_v16u9_v1, unchanged)",
+ "cal": {
+  "M14_SHIFT": 3.5,
+  "H": 20.0,
+  "LINE": 1
+ },
+ "states": "/home/claude/isc-stimulation/dfnhm/examples/out/robust_cal_v1/s+3.5_H20_L1",
+ "per_network": {
+  "27": {
+   "s1": 0.1232161728123018,
+   "dS": -0.14193586422143412,
+   "n_theis": 17,
+   "n_s1": 50,
+   "field_like": true,
+   "margin_s1": 0.10321617281230179,
+   "margin_dS": 0.12193586422143411
+  },
+  "59": {
+   "s1": -0.012409309683326472,
+   "dS": -0.021999623743005348,
+   "n_theis": 18,
+   "n_s1": 54,
+   "field_like": false,
+   "margin_s1": -0.032409309683326476,
+   "margin_dS": 0.001999623743005347
+  },
+  "87": {
+   "s1": 0.013121851048076045,
+   "dS": -0.025326772574045364,
+   "n_theis": 12,
+   "n_s1": 38,
+   "field_like": false,
+   "margin_s1": -0.006878148951923955,
+   "margin_dS": 0.005326772574045364
+  },
+  "194": {
+   "s1": -0.009049111046398113,
+   "dS": -0.017890444254798243,
+   "n_theis": 18,
+   "n_s1": 52,
+   "field_like": false,
+   "margin_s1": -0.029049111046398114,
+   "margin_dS": -0.002109555745201757
+  },
+  "199": {
+   "s1": 0.006882782437984234,
+   "dS": -0.056995293131644864,
+   "n_theis": 15,
+   "n_s1": 51,
+   "field_like": false,
+   "margin_s1": -0.013117217562015766,
+   "margin_dS": 0.03699529313164486
+  },
+  "202": {
+   "s1": -0.016186761093275277,
+   "dS": -0.021887910338078242,
+   "n_theis": 17,
+   "n_s1": 49,
+   "field_like": false,
+   "margin_s1": -0.036186761093275274,
+   "margin_dS": 0.001887910338078242
+  },
+  "218": {
+   "s1": 0.005815279915936956,
+   "dS": -0.05809702161472252,
+   "n_theis": 18,
+   "n_s1": 46,
+   "field_like": false,
+   "margin_s1": -0.014184720084063044,
+   "margin_dS": 0.03809702161472252
+  },
+  "231": {
+   "s1": -0.0076891779724359965,
+   "dS": -0.007096869649079185,
+   "n_theis": 16,
+   "n_s1": 52,
+   "field_like": false,
+   "margin_s1": -0.027689177972435995,
+   "margin_dS": -0.012903130350920815
+  },
+  "247": {
+   "s1": 0.022335197459730498,
+   "dS": -0.019760350674937754,
+   "n_theis": 15,
+   "n_s1": 42,
+   "field_like": false,
+   "margin_s1": 0.0023351974597304974,
+   "margin_dS": -0.00023964932506224598
+  }
+ },
+ "field_like": [
+  27
+ ],
+ "n_field_like": 1,
+ "record": {
+  "cal": {
+   "M14_SHIFT": 3.5,
+   "H": 20.0,
+   "LINE": 1
+  },
+  "cal_file": "/home/claude/isc-stimulation/dfnhm/examples/out/p2n_pp_v16u9_s2/2a_choice.json",
+  "states": "/home/claude/isc-stimulation/dfnhm/examples/out/robust_cal_v1/s+3.5_H20_L1",
+  "networks": [
+   27,
+   59,
+   87,
+   194,
+   199,
+   202,
+   218,
+   231,
+   247
+  ],
+  "fieldlike": null,
+  "inputs": {
+   "/home/claude/isc-stimulation/dfnhm/examples/out/p2n_pp_v16u9_s2/2a_choice.json": "820d7fb90787fdd7f26ed3cddba063204bb04d9df2e652038edb100ab453ea87",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/robust_cal_v1/s+3.5_H20_L1/v16u8/r27.json": "e02376039536cd22337177b78dc186266932e814f3d353645be87be157173ea0",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/robust_cal_v1/s+3.5_H20_L1/v16u8/r59.json": "7b9e8e2a88dbb45846fd41bab7a719dd3b036c8aff2d161e03dbb9f0d7887eb5",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/robust_cal_v1/s+3.5_H20_L1/v16u8/r87.json": "47bbd638b3e81535fe7dc00c2194a1b859d457fde6eb145267f0cce1c6862133",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/robust_cal_v1/s+3.5_H20_L1/v16u8/r194.json": "a7e7ce55ab45a148c4e5c9190d58f072eb74404ab70b187c66a75eb444ebf9ea",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/robust_cal_v1/s+3.5_H20_L1/v16u8/r199.json": "f8b578d9bd872f7a15fe63d5bf4f5708d5f3869e2dd26e6965ed3295d4245a1a",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/robust_cal_v1/s+3.5_H20_L1/v16u8/r202.json": "31be87834271e16e0f3c0604a8b52c764a7bf2e98ad981ed7843f9b1775f491c",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/robust_cal_v1/s+3.5_H20_L1/v16u8/r218.json": "b2c1532532ed93ce1fc3c6aea98f81f768fd99b5bba2b421863222103ec7a65d",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/robust_cal_v1/s+3.5_H20_L1/v16u8/r231.json": "a69a37625fda488a9e47203167e3da1b09667d1bc3498f223317435c8e69e037",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/robust_cal_v1/s+3.5_H20_L1/v16u8/r247.json": "4368f8e0fe5da83e916f4b210bc8e5c57a8127e319b2c453b229de9efd7760e4",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/fieldlike_v2_c1/signatures.json": "645714a0b66fb65113e6c128b56e9daef8516227396a42412ccbce3978cf86bc"
+  },
+  "git_commit": "c305d66828d128d5f8a65133d77784f36ba5b948",
+  "git_dirty": [],
+  "env": {
+   "OPENBLAS_CORETYPE": "Haswell",
+   "OPENBLAS_L2_SIZE": "2048",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "libs": {
+   "python": "3.13.18",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+   "pandas": "3.0.5",
+   "networkx": "3.7",
+   "blas": "scipy-openblas"
+  },
+  "qc_settings": {
+   "L_MIN": 0.01,
+   "DT_PER_DEC": "12",
+   "SITE_DX": null,
+   "DFN_LMIN": null,
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "python": "3.13.18"
+  },
+  "argv": [
+   "fieldlike_v2.py",
+   "--cal-file",
+   "p2n_pp_v16u9_s2/2a_choice.json",
+   "--states",
+   "robust_cal_v1/s+3.5_H20_L1",
+   "--out",
+   "fieldlike_v2_c1"
+  ]
+ }
+}
