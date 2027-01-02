@@ -85,3 +85,4 @@ All use [`dfnhm/examples/field_analysis/isc_style.py`](dfnhm/examples/field_anal
 | seq_steps_summary_v2.py / check_seq_steps_summary_v2.py | step medians (a-c of the step figure); C0 reproduces seq_v16u9_dates_v1.json | out/seq_steps_summary_v2_c0.json, out/seq_steps_summary_v2_c1.json (9 networks) |
 | fig_seq_verify_v12.py (v11 kept: panel d cut) | step verification figure at C1, 9 networks | figures_out/paper/fig_seq_verify_v12_c1.png |
 | fig_key_results_c1_v2.py (v1 kept: label crowding, clipped zeros) | summary of stage-1b results at C1 (model vs field, bottleneck checks 3-4, transient verification, opening vs moment) | figures_out/paper/fig_key_results_c1_v2.png |
+| fig_pathchange_c1_v2.py (v1 kept: labels hid markers) | widest paths activated/abandoned and bottleneck positions per stimulation, network 27 at C1 | figures_out/paper/fig_pathchange_s27_c1_v2.png |
