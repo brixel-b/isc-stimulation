@@ -59,8 +59,8 @@ for k, h in enumerate(ORDER):
     rw = rows[k]
     ax.text(0.02, 0.98, f"{k + 1}. {h} from {lab(src)}", transform=ax.transAxes, ha="left", va="top", fontsize=6.2, color=ST.INK,
             bbox=dict(fc="white", ec="none", alpha=0.8, pad=0.6))
-    ax.text(0.5, -0.025, f"+{rw['new_m']:.1f} m activated, \u2212{rw['gone_m']:.1f} m abandoned; {rw['moved']} of {rw['n_bn']} bottlenecks moved",
-            transform=ax.transAxes, ha="center", va="top", fontsize=5.4, color=ST.INK2)
+    ax.text(0.5, -0.025, f"+{rw['new_m']:.1f} m activated, \u2212{rw['gone_m']:.1f} m abandoned\n{rw['moved']} of {rw['n_bn']} bottlenecks moved",
+            transform=ax.transAxes, ha="center", va="top", fontsize=5.4, color=ST.INK2, linespacing=1.2)
     if k == 0:
         ax.plot([C0[0] + HALF - 7, C0[0] + HALF - 2], [C0[1] - HALF + 2.5] * 2, c=ST.INK, lw=1.0, zorder=9)
         ax.text(C0[0] + HALF - 4.5, C0[1] - HALF + 3.2, "5 m", ha="center", va="bottom", fontsize=5.4, color=ST.INK)
