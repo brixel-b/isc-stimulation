@@ -74,3 +74,5 @@ All use [`dfnhm/examples/field_analysis/isc_style.py`](dfnhm/examples/field_anal
 | Step D on G1 (descriptive) | `dfnhm/examples/field_analysis/windows/baseline_v3.py` | `out/stepd_g1_v1/` |
 | pre′ state for any shift, and its check | `preprime.py`, `check_preprime_v1.py` | `out/preprime_check_v1.json` |
 | Recalibration on pre′ (stage 1 / stage 2) | `p2n_run_v3.py` / `p2n_run_v2.py` | `out/p2n_pp_v16u9_s1/` / `out/p2n_pp_v16u9/` |
+
+| fig_model_lineage_v1.py | 2 Jan 2027 | Documentation figure: lineage of models, states and calibrations (figures_out/docs/model_lineage_v1.png). |
