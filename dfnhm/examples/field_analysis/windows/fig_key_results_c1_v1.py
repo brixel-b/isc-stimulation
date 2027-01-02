@@ -32,11 +32,11 @@ rho_e = spearmanr(SS.opened_len, SS.M0_sum).correlation; print("e rho opened_len
 ST.apply(); WF, HF = 183, 128; fig = ST.figure(WF, HF)
 # ---- a: model vs field after all six
 a = ST.axes(fig, 16, 72, 74, 40); QN = ["\u0394log T", "\u0394log S", "\u0394log D", "onset\n\u0394log D$_{app}$"]; x = np.arange(4)
-for dx, J, col, mk, lab in ((-0.22, J0, "#8c8c8c", "o", "model C0 (4 field-like networks)"), (0.0, J1, "#2a6fdb", "s", "model C1 (9 networks)")):
+for dx, J, col, mk, lab in ((-0.22, J0, "#8c8c8c", "o", "model C0, 4 networks"), (0.0, J1, "#2a6fdb", "s", "model C1, 9 networks")):
     m = np.array(J["steps"][K]["median"]); ci = np.array(J["steps"][K]["ci"])
     a.errorbar(x + dx, m, yerr=[m - ci[:, 0], ci[:, 1] - m], fmt=mk, ms=3.6, color=col, mfc="white", mew=0.9, elinewidth=0.8, capsize=1.6, label=lab)
 fm = np.array(J1["field"]["median"]); fci = np.array(J1["field"]["ci"])
-a.errorbar(x + 0.22, fm, yerr=[fm - fci[:, 0], fci[:, 1] - fm], fmt="D", ms=3.6, color="#111111", elinewidth=0.8, capsize=1.6, label="field, Jan \u2192 Mar")
+a.errorbar(x + 0.22, fm, yerr=[fm - fci[:, 0], fci[:, 1] - fm], fmt="D", ms=3.6, color="#111111", elinewidth=0.8, capsize=1.6, label="field")
 a.axhline(0, color=ST.SPC, lw=0.5); a.set_xticks(x); a.set_xticklabels(QN, fontsize=6.3); a.set_xlim(-0.5, 3.5)
 a.set_ylabel("change after all six\nstimulations (log\u2081\u2080)", fontsize=6.6); a.tick_params(labelsize=6)
 fig.legend(*a.get_legend_handles_labels(), loc="lower left", bbox_to_anchor=(16 / WF, 113.5 / HF), ncol=3, fontsize=5.6, handletextpad=0.3, columnspacing=0.9, borderaxespad=0)
