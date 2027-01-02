@@ -62,7 +62,7 @@ def base(ax):
 def wells(ax, resp, add=()):
     for o in resp:
         a_ = o in add; ax.plot(*X[W[o]], "o", ms=3.4 if a_ else 2.6, mfc=ST.POST if a_ else "white", mec=ST.INK, mew=0.6, zorder=7)
-        ax.annotate(lab(o), X[W[o]], xytext=(2.5, 1.5), textcoords="offset points", fontsize=4.8, color=ST.POST if a_ else ST.INK2, zorder=9)
+        if a_: ax.annotate(lab(o), X[W[o]], xytext=(2.5, 1.5), textcoords="offset points", fontsize=5.0, color=ST.POST, zorder=9)   # only added responses labelled (the rest crowd)
     ax.plot(*X[W[SRC]], marker="*", ms=8, mfc="#ffd400", mec="black", mew=0.5, zorder=9)
 for k, (st, ttl) in enumerate((("pre", "pre\u2032 (before the stimulations)"), ("post", "after the six stimulations"))):
     ax = ST.axes(fig, xs[k], y0, s, s); base(ax)
