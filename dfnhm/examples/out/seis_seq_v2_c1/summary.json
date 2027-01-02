@@ -1,0 +1,190 @@
+{
+ "kind": "DESCRIPTIVE",
+ "networks": [
+  27,
+  59,
+  87,
+  194,
+  199,
+  202,
+  218,
+  231,
+  247
+ ],
+ "bridge_length_by_class": {
+  "inside": 42.155141192041114,
+  "fringe": 27.02192700044138,
+  "beyond": 7.007049039595761
+ },
+ "bridge_length_share": {
+  "inside": 0.5533324100038424,
+  "fringe": 0.3546923949794547,
+  "beyond": 0.091975195016703
+ },
+ "by_hs": {
+  "HS1": {
+   "n_events": 56,
+   "M0_sum": 84796.91778034046,
+   "new_bridge_len_median": 0.0,
+   "opened_len_median": 8.449636212582108,
+   "s1_like_median": -0.010168452654380242
+  },
+  "HS2": {
+   "n_events": 58,
+   "M0_sum": 47972.97415366584,
+   "new_bridge_len_median": 1.5369995000305712,
+   "opened_len_median": 1.3587211659599954,
+   "s1_like_median": 0.0
+  },
+  "HS3": {
+   "n_events": 53,
+   "M0_sum": 16544.06309240333,
+   "new_bridge_len_median": 0.0,
+   "opened_len_median": 4.5334705221878275,
+   "s1_like_median": -0.0229839069206896
+  },
+  "HS4": {
+   "n_events": 3103,
+   "M0_sum": 2522087.2202516617,
+   "new_bridge_len_median": 1.948951871533163,
+   "opened_len_median": 5.7716395833019565,
+   "s1_like_median": -0.0026083831075282013
+  },
+  "HS5": {
+   "n_events": 622,
+   "M0_sum": 1101510.7872696551,
+   "new_bridge_len_median": 0.6492419489222632,
+   "opened_len_median": 9.283847149315324,
+   "s1_like_median": -0.010961676869184159
+  },
+  "HS8": {
+   "n_events": 450,
+   "M0_sum": 292399.3233046124,
+   "new_bridge_len_median": 0.17055999070611721,
+   "opened_len_median": 6.9702383729147135,
+   "s1_like_median": -0.009527584778626107
+  }
+ },
+ "qc": {
+  "settings": {
+   "L_MIN": 0.01,
+   "DT_PER_DEC": "12",
+   "SITE_DX": "0.25",
+   "DFN_LMIN": null,
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "python": "3.13.18"
+  },
+  "env": {
+   "P2N_BC": "noflow",
+   "IV_T0": "refit_v2",
+   "OVR_SITESEC": "sitesec_v17",
+   "LINK_FILE": "/home/claude/isc-stimulation/dfnhm/examples/out/link_inj2p4_v1.json"
+  },
+  "oop_m": 5.0,
+  "moment": "M0 = 10^(1.5 MA + 9.1) N m",
+  "inputs": {
+   "data/seismic_catalogue_viewer.csv": "42609dcf6801891e94e6451b8da3ff5d0b9e376ac09dae3b05c059fd014bbe33",
+   "out/onset/pairs.csv": "8a515715c189f34f915dc0ed91aa976f2f1e2327ce86682b029f6367277474b9"
+  }
+ },
+ "provenance": {
+  "cal": {
+   "M14_SHIFT": 3.5,
+   "H": 20.0,
+   "LINE": 1
+  },
+  "cal_file": "/home/claude/isc-stimulation/dfnhm/examples/out/p2n_pp_v16u9_s2/2a_choice.json",
+  "states": "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8",
+  "networks": [
+   27,
+   59,
+   87,
+   194,
+   199,
+   202,
+   218,
+   231,
+   247
+  ],
+  "fieldlike": null,
+  "inputs": {
+   "/home/claude/isc-stimulation/dfnhm/examples/out/p2n_pp_v16u9_s2/2a_choice.json": "820d7fb90787fdd7f26ed3cddba063204bb04d9df2e652038edb100ab453ea87",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8/r27.json": "0492cdcc8848c274350c2d45c87bce68a6022af622bb75dfcbf92d70d6a93363",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8/r59.json": "fe84d69caf1cc248ca387d9b4eeebabb80881e32c8ce72d1f7d1077eb34c5a9d",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8/r87.json": "83864949a24d158fc97591f87173dd7d6b7b29d02e53840a94541d9769331763",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8/r194.json": "9cc29c47ec80cb2bc5dee950376bacc535a87e637b50323ef95c0199988044f8",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8/r199.json": "fe65aec373037f44a455a885cbb3f66dd4f5c49ec193f6ee86e325d33e44bdbc",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8/r202.json": "0d9e0b6df919dcbec07702361505771ad1f74a4add82aba5c99638da2c8652b0",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8/r218.json": "5aa7114e860f5cad84f4442b6cc0576955cdd9f74b4551b4872c0b191e383e86",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8/r231.json": "96025b3506d3d280dda0cceeeb060c354386b9791da4410c95fbb1d8407ce905",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8/r247.json": "91edbc888fd20dca220e93b5973ab4be3e5b0b8862b84463c4bf45ba007aaad4",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8/seg_27.npz": "17cfd58b78f100021b31e58df9f82c839b2ecbe05d5f4f671db9cb9b8e7f42ab",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8/seg_59.npz": "5e6a63d299b2709b716f12ddc23e8ca86d843259e54caff6a2834041695eb6ff",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8/seg_87.npz": "048a237f5163104c161610eec77cc13096d668a6b58b1e982667f0ec775555a0",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8/seg_194.npz": "d1dd11d238683702bb8d63cb639aa205ee34ab6d98bb51b0dce7a00c1ab0b2c5",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8/seg_199.npz": "edafb36c75301725ceaa0f4641847b20f66eb7102057af5175106a048e9d9abc",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8/seg_202.npz": "2354f28cff45096e950af2aa4d7d1b52ce3ac4ba14e85beeae80096d5aa2d561",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8/seg_218.npz": "77bc9b6ad7346476c1370b8ff2ee5028be5af449dfaf807b2625129f0a5275f7",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8/seg_231.npz": "cced2fdda03e4dcd0e630b0c471e7d4166a0604914d6274ff37ec87e956b914e",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v30_seq/s+3.5_H20_L1/v16u8/seg_247.npz": "682a131a4e0b96e2fc599df4b20330aefacca8e335a2d6cea6d628bcaa3c11d0"
+  },
+  "git_commit": "eb6fdb53f929d1e7967cb27e35b9bae32749349a",
+  "git_dirty": [],
+  "env": {
+   "BC": "noflow",
+   "CAL_FILE": "/tmp/p2n_cal_3256.json",
+   "DZ_LMAX": "8",
+   "ENV_OVERRIDE": "{\"SITE_DX\": \"0.25\"}",
+   "FEAT_GRID": "fixed",
+   "GEN": "v15",
+   "IV_COND": "shifted",
+   "IV_NEAREST": "1",
+   "IV_T0": "refit_v2",
+   "LINK_FILE": "/home/claude/isc-stimulation/dfnhm/examples/out/link_inj2p4_v1.json",
+   "M14_EPS_LAMBDA": "0.5",
+   "M14_SHIFT": "3.5",
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "OVR_SITESEC": "sitesec_v17",
+   "P2N_BC": "noflow",
+   "P2N_SITE_L": "160",
+   "SEALED_IMP": "0",
+   "SITESEC": "sitesec_v17",
+   "SITE_DX": "0.25",
+   "SITE_L": "160",
+   "TIME_SCHEME": "trbdf2",
+   "V15_BG_P21": "0.818",
+   "V15_DZ_PEAK_S1": "1.723",
+   "V15_DZ_PEAK_S3": "2.757"
+  },
+  "libs": {
+   "python": "3.13.18",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+   "pandas": "3.0.5",
+   "networkx": "3.7",
+   "blas": "scipy-openblas"
+  },
+  "qc_settings": {
+   "L_MIN": 0.01,
+   "DT_PER_DEC": "12",
+   "SITE_DX": "0.25",
+   "DFN_LMIN": null,
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "python": "3.13.18"
+  },
+  "argv": [
+   "seis_seq_v2.py",
+   "--cal-file",
+   "p2n_pp_v16u9_s2/2a_choice.json",
+   "--states",
+   "scen_gk9_v30_seq/s+3.5_H20_L1",
+   "--out",
+   "seis_seq_v2_c1"
+  ]
+ }
+}

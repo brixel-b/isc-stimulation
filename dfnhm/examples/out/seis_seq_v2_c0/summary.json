@@ -1,0 +1,168 @@
+{
+ "kind": "DESCRIPTIVE",
+ "networks": [
+  27,
+  218,
+  199
+ ],
+ "bridge_length_by_class": {
+  "inside": 11.409008271137582,
+  "fringe": 15.443928785083184,
+  "beyond": 3.9400440345068204
+ },
+ "bridge_length_share": {
+  "inside": 0.3705067800198492,
+  "fringe": 0.5015405536599272,
+  "beyond": 0.12795266632022356
+ },
+ "by_hs": {
+  "HS1": {
+   "n_events": 56,
+   "M0_sum": 84796.91778034046,
+   "new_bridge_len_median": 0.0,
+   "opened_len_median": 7.779568483170267,
+   "s1_like_median": 0.0610565512836732
+  },
+  "HS2": {
+   "n_events": 58,
+   "M0_sum": 47972.97415366584,
+   "new_bridge_len_median": 0.0,
+   "opened_len_median": 0.9964326615189213,
+   "s1_like_median": 0.0
+  },
+  "HS3": {
+   "n_events": 53,
+   "M0_sum": 16544.06309240333,
+   "new_bridge_len_median": 2.97908184555327,
+   "opened_len_median": 4.679715222647876,
+   "s1_like_median": 0.0
+  },
+  "HS4": {
+   "n_events": 3103,
+   "M0_sum": 2522087.2202516617,
+   "new_bridge_len_median": 4.487171516192454,
+   "opened_len_median": 6.885158305959863,
+   "s1_like_median": -0.0022278785729134814
+  },
+  "HS5": {
+   "n_events": 622,
+   "M0_sum": 1101510.7872696551,
+   "new_bridge_len_median": 0.0,
+   "opened_len_median": 11.315745781010358,
+   "s1_like_median": -0.002100594285920565
+  },
+  "HS8": {
+   "n_events": 450,
+   "M0_sum": 292399.3233046124,
+   "new_bridge_len_median": 0.0,
+   "opened_len_median": 6.26509491333834,
+   "s1_like_median": 0.061472750797491246
+  }
+ },
+ "qc": {
+  "settings": {
+   "L_MIN": 0.01,
+   "DT_PER_DEC": "12",
+   "SITE_DX": "0.25",
+   "DFN_LMIN": null,
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "python": "3.13.18"
+  },
+  "env": {
+   "P2N_BC": "noflow",
+   "IV_T0": "refit_v2",
+   "OVR_SITESEC": "sitesec_v17",
+   "LINK_FILE": "/home/claude/isc-stimulation/dfnhm/examples/out/link_inj2p4_v1.json"
+  },
+  "oop_m": 5.0,
+  "moment": "M0 = 10^(1.5 MA + 9.1) N m",
+  "inputs": {
+   "data/seismic_catalogue_viewer.csv": "42609dcf6801891e94e6451b8da3ff5d0b9e376ac09dae3b05c059fd014bbe33",
+   "out/onset/pairs.csv": "8a515715c189f34f915dc0ed91aa976f2f1e2327ce86682b029f6367277474b9"
+  }
+ },
+ "provenance": {
+  "cal": {
+   "M14_SHIFT": 3.0,
+   "H": 20.0,
+   "LINE": 1
+  },
+  "cal_file": "/home/claude/isc-stimulation/dfnhm/examples/out/p2n/v16u8_L160_noflow/2a_choice.json",
+  "states": "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v29_seq/v16u8",
+  "networks": [
+   27,
+   218,
+   199
+  ],
+  "fieldlike": null,
+  "inputs": {
+   "/home/claude/isc-stimulation/dfnhm/examples/out/p2n/v16u8_L160_noflow/2a_choice.json": "0a6da749c84d7fc3d0b8f37a8b2ed43117e0bf583d915d6a698e07896bc095c6",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v29_seq/v16u8/r27.json": "1814f164cd70dca6054883cd63a6d327c30eee12d1eaea3ab12e89e9dd199b15",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v29_seq/v16u8/r218.json": "3a3eff5fbdf508e6d5969ff08c8000e690ebad2036b4dd303a49becc735ea07a",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v29_seq/v16u8/r199.json": "191a5b3926dd87a8034b55bf34449a0cfbf3ef41508b9a4cb44993270d46bcf6",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v29_seq/v16u8/seg_27.npz": "d214eefd2a23dec251ebc8b3b8150f39907de54f5fe790e39290d277a94010a8",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v29_seq/v16u8/seg_218.npz": "94ebf6b3796d6fa0a5045a9b4d945208310b0e631d61262e0168e52165a6264d",
+   "/home/claude/isc-stimulation/dfnhm/examples/out/scen_gk9_v29_seq/v16u8/seg_199.npz": "7327459b5634a925ccc9873e48a64ccbc8a8c4551217349fd277df8070b9f816"
+  },
+  "git_commit": "eb6fdb53f929d1e7967cb27e35b9bae32749349a",
+  "git_dirty": [],
+  "env": {
+   "BC": "noflow",
+   "CAL_FILE": "/tmp/p2n_cal_3185.json",
+   "DZ_LMAX": "8",
+   "ENV_OVERRIDE": "{\"SITE_DX\": \"0.25\"}",
+   "FEAT_GRID": "fixed",
+   "GEN": "v15",
+   "IV_COND": "shifted",
+   "IV_NEAREST": "1",
+   "IV_T0": "refit_v2",
+   "LINK_FILE": "/home/claude/isc-stimulation/dfnhm/examples/out/link_inj2p4_v1.json",
+   "M14_EPS_LAMBDA": "0.5",
+   "M14_SHIFT": "3.0",
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "OVR_SITESEC": "sitesec_v17",
+   "P2N_BC": "noflow",
+   "P2N_SITE_L": "160",
+   "SEALED_IMP": "0",
+   "SITESEC": "sitesec_v17",
+   "SITE_DX": "0.25",
+   "SITE_L": "160",
+   "TIME_SCHEME": "trbdf2",
+   "V15_BG_P21": "0.818",
+   "V15_DZ_PEAK_S1": "1.723",
+   "V15_DZ_PEAK_S3": "2.757"
+  },
+  "libs": {
+   "python": "3.13.18",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+   "pandas": "3.0.5",
+   "networkx": "3.7",
+   "blas": "scipy-openblas"
+  },
+  "qc_settings": {
+   "L_MIN": 0.01,
+   "DT_PER_DEC": "12",
+   "SITE_DX": "0.25",
+   "DFN_LMIN": null,
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "python": "3.13.18"
+  },
+  "argv": [
+   "seis_seq_v2.py",
+   "--cal-file",
+   "p2n/v16u8_L160_noflow/2a_choice.json",
+   "--states",
+   "scen_gk9_v29_seq",
+   "--out",
+   "seis_seq_v2_c0",
+   "--seeds",
+   "27,218,199"
+  ]
+ }
+}
