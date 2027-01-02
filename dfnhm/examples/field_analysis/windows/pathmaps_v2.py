@@ -1,18 +1,18 @@
 """pathmaps_v2 (2 Jan 2027; v16u10_prereg.md stage 1b item 3; audit_c1_v1 A2 and B1) = pathmaps_v1 with:
   1. widest paths on the OPEN graph (dfnhm.paths_graph): a responder joined to the source only through closed segments is DISCONNECTED
      (listed, no bottleneck) instead of getting a closed "bottleneck";
-  2. calibration, step-by-step states and networks as arguments (rebuild_io_v2; networks and field-like flags from --fieldlike); provenance;
+  2. calibration, step-by-step states and networks as arguments (rebuild_io_v2; field-like flags from --fieldlike-file, which is computed on the final states at the same calibration); provenance;
   3. all networks of the states folder (v16u10 option a), each with its field-like flag.
 Definitions otherwise as verify_seq_prereg.md P4 / pathmaps_v1. Every pair here joins a stimulated interval to a responder: pair class A.
 usage (from dfnhm/examples/field_analysis/windows):
-  python3 -I -B pathmaps_v2.py --cal-file <choice.json> --states <step states folder> --fieldlike <fieldlike.json> --out <new folder>
+  python3 -I -B pathmaps_v2.py --cal-file <choice.json> --states <step states folder> --fieldlike-file <fieldlike.json> --out <new folder>
 Check on C0: connected pairs must give exactly pathmaps_v1's bottlenecks (check_pathmaps_v2.py)."""
 import os, sys, json, argparse
 import numpy as np, pandas as pd
 WD = os.path.dirname(os.path.abspath(__file__)); EX = os.path.abspath(os.path.join(WD, "..", "..")); sys.path[:0] = [WD, EX, os.path.dirname(EX), os.path.join(EX, "field_analysis")]
 import rebuild_io_v2 as RIO
-A = argparse.ArgumentParser(); RIO.add_args(A, need_fieldlike=False); A.add_argument("--fieldlike", required=True); a = A.parse_args()
-FLJ = json.loads(open(RIO._path(a.fieldlike), encoding="utf-8").read())
+A = argparse.ArgumentParser(); RIO.add_args(A, need_fieldlike=False); A.add_argument("--fieldlike-file", required=True, help="fieldlike_v2 output for the FINAL states at this calibration"); a = A.parse_args()
+FLJ = json.loads(open(RIO._path(a.fieldlike_file), encoding="utf-8").read())
 CTX = RIO.Context(a); OUT = str(CTX.out)   # Context checks the states were built at --cal-file
 FL = {int(k): v["field_like"] for k, v in FLJ["per_network"].items()}
 assert FLJ["cal"] == CTX.cal, (FLJ["cal"], CTX.cal)
