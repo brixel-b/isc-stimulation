@@ -1,0 +1,110 @@
+{
+ "descriptive": true,
+ "note": "not used for the choice (amendment 4, A4c)",
+ "choice_obj": 2.6376858873130216,
+ "combos": [
+  {
+   "line": 0,
+   "shift": 3.5,
+   "H": 5,
+   "obj": 13.050730300994651,
+   "above_choice": false
+  },
+  {
+   "line": 0,
+   "shift": 3.5,
+   "H": 10,
+   "obj": 11.274156905974454,
+   "above_choice": false
+  },
+  {
+   "line": 0,
+   "shift": 3.5,
+   "H": 20,
+   "obj": 10.289691107750714,
+   "above_choice": false
+  },
+  {
+   "line": 0,
+   "shift": 3.5,
+   "H": 40,
+   "obj": 10.37428822653279,
+   "above_choice": false
+  },
+  {
+   "line": 0,
+   "shift": 3.5,
+   "H": 60,
+   "obj": 11.379029246663377,
+   "above_choice": false
+  },
+  {
+   "line": 0,
+   "shift": 3.5,
+   "H": 80,
+   "obj": 12.096265941792105,
+   "above_choice": false
+  },
+  {
+   "line": 0,
+   "shift": 3.5,
+   "H": 120,
+   "obj": 13.170028818295277,
+   "above_choice": false
+  },
+  {
+   "line": 0,
+   "shift": 4.0,
+   "H": 5,
+   "obj": 12.459392620543586,
+   "above_choice": false
+  },
+  {
+   "line": 0,
+   "shift": 4.0,
+   "H": 10,
+   "obj": 10.828815904903221,
+   "above_choice": false
+  },
+  {
+   "line": 0,
+   "shift": 4.0,
+   "H": 20,
+   "obj": 10.283937331501887,
+   "above_choice": false
+  },
+  {
+   "line": 0,
+   "shift": 4.0,
+   "H": 40,
+   "obj": 11.50265586069927,
+   "above_choice": false
+  },
+  {
+   "line": 0,
+   "shift": 4.0,
+   "H": 60,
+   "obj": 12.412861974042949,
+   "above_choice": false
+  },
+  {
+   "line": 0,
+   "shift": 4.0,
+   "H": 80,
+   "obj": 13.001661805565314,
+   "above_choice": false
+  },
+  {
+   "line": 0,
+   "shift": 4.0,
+   "H": 120,
+   "obj": 14.130437526652344,
+   "above_choice": false
+  }
+ ],
+ "any_above_choice": false,
+ "git": {
+  "commit": "907b7a9832afe2ebf68e63bbf64203219d8d1017",
+  "dirty": false
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "M14_SHIFT": 3.5,
+ "H": 20.0,
+ "LINE": 1,
+ "obj": 2.6376858873130216,
+ "grid_extensions": [],
+ "H_edge": false,
+ "model": "v16u9_pp",
+ "site_l": 160,
+ "n_cells": 1099,
+ "runner_up": {
+  "line": 1,
+  "shift": 4.0,
+  "H": 20,
+  "obj": 2.7235002163556237
+ },
+ "rank_of_23dec_choice": 5,
+ "obj_23dec_choice": 3.159469274342084,
+ "excluded_negative_storage": [
+  {
+   "line": 1,
+   "shift": -0.5,
+   "H": 5
+  },
+  {
+   "line": 1,
+   "shift": -0.5,
+   "H": 10
+  },
+  {
+   "line": 1,
+   "shift": -0.5,
+   "H": 20
+  },
+  {
+   "line": 1,
+   "shift": -0.5,
+   "H": 40
+  },
+  {
+   "line": 0,
+   "shift": -0.5,
+   "H": 5
+  },
+  {
+   "line": 1,
+   "shift": -0.5,
+   "H": 60
+  },
+  {
+   "line": 1,
+   "shift": -0.5,
+   "H": 80
+  },
+  {
+   "line": 0,
+   "shift": -0.5,
+   "H": 10
+  },
+  {
+   "line": 1,
+   "shift": -0.5,
+   "H": 120
+  },
+  {
+   "line": 0,
+   "shift": -0.5,
+   "H": 20
+  },
+  {
+   "line": 0,
+   "shift": -0.5,
+   "H": 40
+  },
+  {
+   "line": 0,
+   "shift": -0.5,
+   "H": 60
+  },
+  {
+   "line": 0,
+   "shift": -0.5,
+   "H": 80
+  },
+  {
+   "line": 0,
+   "shift": -0.5,
+   "H": 120
+  }
+ ],
+ "excluded_qc_failed": [
+  {
+   "line": 0,
+   "shift": 3.5,
+   "H": 5
+  },
+  {
+   "line": 0,
+   "shift": 3.5,
+   "H": 10
+  },
+  {
+   "line": 0,
+   "shift": 3.5,
+   "H": 20
+  },
+  {
+   "line": 0,
+   "shift": 3.5,
+   "H": 40
+  },
+  {
+   "line": 0,
+   "shift": 3.5,
+   "H": 60
+  },
+  {
+   "line": 0,
+   "shift": 3.5,
+   "H": 80
+  },
+  {
+   "line": 0,
+   "shift": 3.5,
+   "H": 120
+  },
+  {
+   "line": 0,
+   "shift": 4.0,
+   "H": 5
+  },
+  {
+   "line": 0,
+   "shift": 4.0,
+   "H": 10
+  },
+  {
+   "line": 0,
+   "shift": 4.0,
+   "H": 20
+  },
+  {
+   "line": 0,
+   "shift": 4.0,
+   "H": 40
+  },
+  {
+   "line": 0,
+   "shift": 4.0,
+   "H": 60
+  },
+  {
+   "line": 0,
+   "shift": 4.0,
+   "H": 80
+  },
+  {
+   "line": 0,
+   "shift": 4.0,
+   "H": 120
+  }
+ ],
+ "n_qc_failed_cells": 21,
+ "qc_all_passed": true,
+ "prereg": "p2n_pp_prereg.md + p2n_pp_amend1.md + p2n_pp_amend2.md + p2n_pp_amend4.md",
+ "git": {
+  "commit": "907b7a9832afe2ebf68e63bbf64203219d8d1017",
+  "dirty": false
+ }
+}
