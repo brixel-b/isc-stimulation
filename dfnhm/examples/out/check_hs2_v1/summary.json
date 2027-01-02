@@ -1,0 +1,170 @@
+{
+ "segments_changed_by_HS2": {
+  "27": {
+   "n_changed": 73,
+   "n_changed_closed_in_pre": 12,
+   "n_closed_opened": 8,
+   "logT_pre_median": -3.9398443139705033,
+   "logT_after_median": -3.854076258063221,
+   "dlogT_median": 0.11014542330583987,
+   "dlogT_max": 7.89983385421797
+  },
+  "59": {
+   "n_changed": 26,
+   "n_changed_closed_in_pre": 26,
+   "n_closed_opened": 26,
+   "logT_pre_median": -14.999999999999998,
+   "logT_after_median": -3.052457302010722,
+   "dlogT_median": 11.947542697989277,
+   "dlogT_max": 12.999767247061373
+  },
+  "87": {
+   "n_changed": 6,
+   "n_changed_closed_in_pre": 6,
+   "n_closed_opened": 6,
+   "logT_pre_median": -14.999999999999998,
+   "logT_after_median": -2.9115464064264676,
+   "dlogT_median": 12.088453593573531,
+   "dlogT_max": 13.412832047528719
+  },
+  "194": {
+   "n_changed": 44,
+   "n_changed_closed_in_pre": 0,
+   "n_closed_opened": 0,
+   "logT_pre_median": -3.7435496688265353,
+   "logT_after_median": -3.63334071040125,
+   "dlogT_median": 0.11020895842528544,
+   "dlogT_max": 0.8255518457351236
+  },
+  "199": {
+   "n_changed": 72,
+   "n_changed_closed_in_pre": 4,
+   "n_closed_opened": 4,
+   "logT_pre_median": -4.0445796644905165,
+   "logT_after_median": -3.934387377157587,
+   "dlogT_median": 0.11019228733292952,
+   "dlogT_max": 7.7959287493277705
+  },
+  "202": {
+   "n_changed": 65,
+   "n_changed_closed_in_pre": 20,
+   "n_closed_opened": 20,
+   "logT_pre_median": -3.8015416158042217,
+   "logT_after_median": -3.6913326573789367,
+   "dlogT_median": 0.110208958425285,
+   "dlogT_max": 13.412832047528719
+  },
+  "218": {
+   "n_changed": 81,
+   "n_changed_closed_in_pre": 15,
+   "n_closed_opened": 13,
+   "logT_pre_median": -4.0445796644905165,
+   "logT_after_median": -3.934387377157587,
+   "dlogT_median": 0.11019228733292952,
+   "dlogT_max": 13.412832047528719
+  },
+  "231": {
+   "n_changed": 58,
+   "n_changed_closed_in_pre": 12,
+   "n_closed_opened": 10,
+   "logT_pre_median": -3.8015416158042217,
+   "logT_after_median": -3.6913617844134867,
+   "dlogT_median": 0.11017983139073495,
+   "dlogT_max": 13.41283204752872
+  },
+  "247": {
+   "n_changed": 53,
+   "n_changed_closed_in_pre": 23,
+   "n_closed_opened": 23,
+   "logT_pre_median": -7.582557777923881,
+   "logT_after_median": -3.4377908512401185,
+   "dlogT_median": 1.4423086594400374,
+   "dlogT_max": 12.153867956506367
+  }
+ },
+ "pairs": {
+  "n_all": 145,
+  "n_without_inj1p1": 98,
+  "median_dT_HS2_all": 0.07762538586752576,
+  "median_dT_HS2_without_inj1p1": 0.03817003711903588,
+  "median_dT_G2_without_inj1p1": 0.0422211207704426
+ },
+ "HS2_by_path_after_uses_changed": {
+  "False": {
+   "n": 92,
+   "median_dT": 0.03817003711903588,
+   "frac_gt_0p02": 0.6086956521739131
+  },
+  "True": {
+   "n": 6,
+   "median_dT": 0.04904536078327615,
+   "frac_gt_0p02": 0.6666666666666666
+  }
+ },
+ "HS2_by_bottleneck_pre_changed": {
+  "False": {
+   "n": 98,
+   "median_dT": 0.03817003711903588,
+   "frac_gt_0p02": 0.6122448979591837
+  }
+ },
+ "G2_by_path_G2_uses_changed": {
+  "False": {
+   "n": 93,
+   "median_dT": 0.04112112979896487,
+   "frac_gt_0p02": 0.6129032258064516
+  },
+  "True": {
+   "n": 5,
+   "median_dT": 0.043321111741920326,
+   "frac_gt_0p02": 0.6
+  }
+ },
+ "per_network_without_inj1p1": {
+  "27": {
+   "n": 12,
+   "median_dT_HS2": 0.027608770899341994,
+   "frac_path_after_uses_changed": 0.0
+  },
+  "59": {
+   "n": 12,
+   "median_dT_HS2": 0.046822056819336044,
+   "frac_path_after_uses_changed": 0.0
+  },
+  "87": {
+   "n": 9,
+   "median_dT_HS2": 0.03829146422631968,
+   "frac_path_after_uses_changed": 0.5555555555555556
+  },
+  "194": {
+   "n": 12,
+   "median_dT_HS2": 0.04027831210184063,
+   "frac_path_after_uses_changed": 0.0
+  },
+  "199": {
+   "n": 10,
+   "median_dT_HS2": 0.02657315743616273,
+   "frac_path_after_uses_changed": 0.0
+  },
+  "202": {
+   "n": 12,
+   "median_dT_HS2": 0.05707365812827492,
+   "frac_path_after_uses_changed": 0.0
+  },
+  "218": {
+   "n": 11,
+   "median_dT_HS2": 0.03804861001175208,
+   "frac_path_after_uses_changed": 0.0
+  },
+  "231": {
+   "n": 12,
+   "median_dT_HS2": 0.04383707998266795,
+   "frac_path_after_uses_changed": 0.0
+  },
+  "247": {
+   "n": 8,
+   "median_dT_HS2": 0.03650593020713089,
+   "frac_path_after_uses_changed": 0.125
+  }
+ }
+}
