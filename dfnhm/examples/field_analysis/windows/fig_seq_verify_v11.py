@@ -71,7 +71,7 @@ leg([Line2D([], [], color=ST.POST, lw=1.3, marker="o", ms=3.2, mec="white", mew=
 leg([Patch(fc="#4d9221"), Patch(fc="#c7e9b4"), Patch(fc="#d6604d")], ["inside reach (p90)", "fringe (p90\u2013max)", "beyond reach"], YE + HM + 1)
 fig.text(XL / WF, (YE + HM - 11.5) / HF, "\u2713 / \u2717 fault zone straddled\nby lasting strain changed\n/ not changed by the step", fontsize=FS_LEG, va="top", color=ST.INK2, linespacing=1.25)
 leg([Line2D([], [], ls="none", marker="o", ms=3, mfc="white", mec="#666666"), Line2D([], [], ls="none", marker="o", ms=3, color=ST.POST)], ["before the step", "after the step"], YF + HM + 1)
-leg([Line2D([], [], ls="none", marker=MK[s], ms=3, mfc="white", mec="#333333") for s in NETS], [f"network {s}" for s in NETS], YF + HM - 9, ncols=3, columnspacing=0.5, handlelength=1.0, handletextpad=0.4)
+leg([Line2D([], [], ls="none", marker=MK[s], ms=3, mfc="white", mec="#333333") for s in NETS], [f"{s}" for s in NETS], YF + HM - 9, ncols=3, columnspacing=0.5, title="network", title_fontsize=FS_LEG, alignment="left", handlelength=1.0, handletextpad=0.4)
 # Shows: Step-by-step reconstruction on the v16u10 (C1) reference, ordinal axis (before, six stimulations, after): a-c pooled median cross-hole dlog T, S, D over 9 networks with field after all six; d rank correlation field vs transient model; e changed length vs seismic reach; f weakest links.
 # Changed: v11 draws the C1 reference pooled over 9 networks (v10: C0, 4 field-like networks); y limits of a-c from the data; 9 network symbols in f.
 # Methods:
