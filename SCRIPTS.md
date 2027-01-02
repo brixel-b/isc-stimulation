@@ -81,3 +81,6 @@ All use [`dfnhm/examples/field_analysis/isc_style.py`](dfnhm/examples/field_anal
 | seis_seq_v2.py / check_seis_seq_v2.py | seismicity per step, inputs as arguments; C0 reproduces seis_seq_v16u9_v1 | out/seis_seq_v2_c0, out/seis_seq_v2_c1 (9 networks) |
 | verify_seq_v3.py (amend1, after v2 stopped at C1) | step verification; isolated sources skipped and listed; C0 identical to v2 | out/verify_seq_v3_c0, out/verify_seq_v3_c1 |
 | fig_seq_seis_v4.py (v2, v3 kept: legend touched a bar) | step reconstruction with seismicity, v16u10 C1, network 27 | figures_out/paper/fig_seq_seis_s27_v4_c1.png |
+| verify_transient_v2.py / check_verify_transient_v2.py (amend1) | transient verification; C0 reproduces v1 | out/verify_transient_v2_c0, out/verify_transient_v2_c1 (9 networks) |
+| seq_steps_summary_v2.py / check_seq_steps_summary_v2.py | step medians (a-c of the step figure); C0 reproduces seq_v16u9_dates_v1.json | out/seq_steps_summary_v2_c0.json, out/seq_steps_summary_v2_c1.json (9 networks) |
+| fig_seq_verify_v12.py (v11 kept: panel d cut) | step verification figure at C1, 9 networks | figures_out/paper/fig_seq_verify_v12_c1.png |
