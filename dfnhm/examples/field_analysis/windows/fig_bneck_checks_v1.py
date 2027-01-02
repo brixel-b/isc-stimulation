@@ -28,7 +28,7 @@ assert abs(float(P.f_bn.median()) - SM["check2"]["median_f"]) < 1e-12 and abs(fl
 # 6. Bars: median; dashed lines: the registered thresholds (0.8 in a, 0.5 in b).
 S.apply()
 fig = S.figure(183, 66)
-ax1 = S.axes(fig, 14, 17, 50, 42); ax2 = S.axes(fig, 80, 17, 44, 42); ax3 = S.axes(fig, 141, 17, 38, 42)
+ax1 = S.axes(fig, 14, 17, 50, 42); ax2 = S.axes(fig, 82, 17, 46, 42); ax3 = S.axes(fig, 145, 17, 35, 42)
 for i, n in enumerate(NETS):
     for dx, tag, c in ((-0.17, "before", S.PRE), (0.17, "after", S.POST)):
         v = P[(P.seed == n) & (P.tag == tag)].f_bn.values; x = i + dx + np.linspace(-0.09, 0.09, len(v))
@@ -39,7 +39,7 @@ ax1.set_xticks(range(4)); ax1.set_xticklabels([str(n) for n in NETS]); ax1.set_x
 ax1.set_ylabel("share of pair flow through\nthe bottleneck bond")
 ax1.plot([], [], "o", ms=2.5, mec=S.PRE, mfc="none", label="before step"); ax1.plot([], [], "o", ms=2.5, mec=S.POST, mfc="none", label="after step")
 ax1.legend(loc="lower left", fontsize=5.6, handletextpad=0.2, borderaxespad=0.2)
-labs = [("S_bn", "bottleneck"), ("S_med", "path\nmedian seg."), ("S_off", "off-path\n(≤5 m)")]
+labs = [("S_bn", "bottle-\nneck"), ("S_med", "path\nmedian"), ("S_off", "off-path\n≤ 5 m")]
 for i, (c, l) in enumerate(labs):
     v = P[c].values; lo = v < FLOOR; x = i + np.linspace(-0.25, 0.25, len(v))
     ax2.plot(x[~lo], v[~lo], "o", ms=1.8, mec=S.INK, mfc="none", mew=0.45)
